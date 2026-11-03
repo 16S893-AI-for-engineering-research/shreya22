@@ -133,6 +133,63 @@
 
 .source { font-size: 12px; color: var(--ink-soft); margin-top: 28px; overflow-wrap: anywhere; }
 
+/* Separate the visual walkthrough from the live comparison. */
+.trip-walkthrough { margin-top: 40px; padding-top: 24px; border-top: 2px solid var(--line); scroll-margin-top: 24px; }
+.trip-walkthrough h2 { margin: 0 0 12px; }
+
+/* HTML figures keep labels selectable and readable without scripts or images. */
+.tt-figure { margin: 28px 0; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.tt-figure__header { margin-bottom: 22px; }
+.tt-figure__header h3 { margin: 6px 0 10px; font-size: 22px; }
+.tt-figure__header p { margin: 0; color: var(--ink-soft); }
+.tt-eyebrow { display: block; font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); }
+.tt-figure figcaption { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+.tt-flow { max-width: 680px; margin: 0 auto; }
+.tt-flow__node { padding: 16px 20px; border: 1px solid #aeb9cc; border-radius: 10px; background: #f4f6fb; }
+.tt-flow__node strong { display: block; margin-top: 4px; font-size: 16px; }
+.tt-flow__node p { margin: 8px 0 0; font-size: 13px; line-height: 1.6; }
+.tt-flow__node--decision { border: 2px solid #8a4b00; background: #fff7e6; text-align: center; }
+.tt-flow__node--direct { border-top: 4px solid var(--tt-p2p); background: #f3f7ff; }
+.tt-flow__node--connecting { border-top: 4px double var(--tt-hs); background: #fff7ef; }
+.tt-flow__node--browser { border: 2px solid var(--ink); background: #fff; }
+.tt-flow__arrow { display: block; text-align: center; color: var(--ink-soft); font-size: 26px; line-height: 38px; }
+.tt-flow__branches { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.tt-flow__branch { display: flex; flex-direction: column; min-width: 0; }
+.tt-flow__branch .tt-flow__node { flex: 1; }
+.tt-flow__answer { padding: 10px 0; text-align: center; font-size: 14px; font-weight: 700; }
+.tt-flow__join { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; text-align: center; color: var(--ink-soft); font-size: 26px; line-height: 38px; }
+.tt-commits { list-style: none; padding: 0; margin: 0; }
+.tt-commit { position: relative; padding: 0 0 24px 54px; }
+.tt-commit:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 36px; bottom: 0; border-left: 2px solid #aeb9cc; }
+.tt-commit:not(:last-child)::after { content: ""; position: absolute; left: 13px; bottom: 7px; width: 8px; height: 8px; border-right: 2px solid #aeb9cc; border-bottom: 2px solid #aeb9cc; transform: rotate(45deg); }
+.tt-commit__number { position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; }
+.tt-commit__card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.tt-commit__card h4 { margin: 6px 0 12px; font-size: 18px; }
+.tt-commit__card p { font-size: 14px; line-height: 1.6; }
+.tt-commit__transition { padding: 10px 12px; background: #f4f6fb; border-left: 3px solid var(--tt-p2p); border-radius: 0 6px 6px 0; }
+.tt-commit__card dl { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px 14px; margin: 16px 0; font-size: 13px; line-height: 1.6; }
+.tt-commit__card dt { font-weight: 700; }
+.tt-commit__card dd { margin: 0; overflow-wrap: anywhere; }
+.tt-commit__link { display: inline-block; padding: 6px 0; font-size: 13px; overflow-wrap: anywhere; }
+.tt-pending { border: 2px dashed #8a4b00; border-radius: 10px; padding: 16px 20px; background: #fff7e6; }
+.tt-pending strong { display: block; margin-top: 5px; }
+.tt-pending p { margin-bottom: 0; font-size: 14px; }
+
+@media (max-width: 560px) {
+  .tt-figure { padding: 16px 12px; }
+  .tt-flow__branches, .tt-flow__join { gap: 8px; }
+  .tt-flow__node { padding: 12px 10px; }
+  .tt-flow__node strong { font-size: 14px; }
+  .tt-flow__node p { font-size: 12px; }
+  .tt-commit { padding-left: 40px; }
+  .tt-commit__number { width: 28px; height: 28px; font-size: 13px; }
+  .tt-commit:not(:last-child)::before { left: 13px; top: 28px; }
+  .tt-commit:not(:last-child)::after { left: 9px; }
+  .tt-commit__card { padding: 14px 12px; }
+  .tt-commit__card dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tt-commit__card dd + dt { margin-top: 8px; }
+}
+
 .summary-scroll { overflow-x: auto; max-width: 100%; }
 .summary-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 16px; background: #fff; }
 .summary-table caption { text-align: left; font-weight: 700; padding: 4px 0; }

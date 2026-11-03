@@ -70,6 +70,150 @@
 
     <p id="source" class="source"></p>
 
+    <section id="walkthrough" class="trip-walkthrough" aria-labelledby="walkthrough-title">
+      <h2 id="walkthrough-title">How the trip tool works (Walkthrough)</h2>
+      <p>
+        Follow the data from observed flights to the side-by-side comparison,
+        including the routing rules, fuel calculations, maps, and limitations.
+        The flowchart explains the calculation pipeline; the commit map shows
+        how each development step added a capability.
+      </p>
+      <figure class="tt-figure" aria-labelledby="trip-flow-title">
+        <header class="tt-figure__header">
+          <span class="tt-eyebrow">01 / Data flow</span>
+          <h3 id="trip-flow-title">From observed flights to a trip comparison</h3>
+          <p>The model runs offline. Selecting airports only reads the saved results.</p>
+        </header>
+        <div class="tt-flow">
+          <div class="tt-flow__node">
+            <span class="tt-eyebrow">Observed inputs · 2019 Q1</span>
+            <strong>Passengers + flight segments + airport coordinates</strong>
+            <p>DB1B tells us which connections passengers used. T-100 supplies departures, aircraft mixes, seats, and load factors.</p>
+          </div>
+          <span class="tt-flow__arrow" aria-hidden="true">↓</span>
+          <div class="tt-flow__node">
+            <span class="tt-eyebrow">Build the connecting scenario</span>
+            <strong>Choose one hub</strong>
+            <p>Most-used eligible DB1B hub → shortest eligible top-ten hub → shortest fallback with missing-leg warnings.</p>
+          </div>
+          <span class="tt-flow__arrow" aria-hidden="true">↓</span>
+          <div class="tt-flow__node tt-flow__node--decision">
+            <span class="tt-eyebrow">Decide the point-to-point scenario</span>
+            <strong>Is a usable nonstop observed?</strong>
+            <p>At least 13 departures in the quarter, with usable seat/passenger data and airport coordinates.</p>
+          </div>
+          <div class="tt-flow__branches">
+            <div class="tt-flow__branch">
+              <span class="tt-flow__answer">↓ Yes</span>
+              <div class="tt-flow__node tt-flow__node--direct">
+                <strong>Use the nonstop</strong>
+                <p>Point-to-point has one direct leg; hub-and-spoke keeps its connection.</p>
+              </div>
+            </div>
+            <div class="tt-flow__branch">
+              <span class="tt-flow__answer">↓ No</span>
+              <div class="tt-flow__node tt-flow__node--connecting">
+                <strong>Copy the connecting route</strong>
+                <p>Both scenarios show the same trip. The page explains why.</p>
+              </div>
+            </div>
+          </div>
+          <div class="tt-flow__join" aria-hidden="true"><span>↓</span><span>↓</span></div>
+          <div class="tt-flow__node">
+            <span class="tt-eyebrow">Offline calculation → saved JSON</span>
+            <strong>Estimate fuel and NOx for each leg</strong>
+            <p>Weight mapped aircraft by departure share, divide by passengers per flight, then sum the legs. Keep unmapped-aircraft warnings.</p>
+          </div>
+          <span class="tt-flow__arrow" aria-hidden="true">↓</span>
+          <div class="tt-flow__node tt-flow__node--browser">
+            <span class="tt-eyebrow">Browser display</span>
+            <strong>Pick airports → compare stored results</strong>
+            <p>Tables + great-circle maps + altitude profiles. No new OpenAP calculation runs in the browser.</p>
+          </div>
+        </div>
+        <figcaption>
+          The nonstop gate checks observed service, not nominal aircraft range. Range flags warn about model reliability;
+          fuel and NOx are intermediate outputs, not health-impact findings.
+        </figcaption>
+      </figure>
+
+      <figure class="tt-figure" aria-labelledby="trip-commits-title">
+        <header class="tt-figure__header">
+          <span class="tt-eyebrow">02 / Commit map</span>
+          <h3 id="trip-commits-title">What each commit makes possible</h3>
+          <p>Four actual trip-tool milestones in repository order. Unrelated commits are omitted; this is not a new commit plan.</p>
+        </header>
+        <ol class="tt-commits">
+          <li class="tt-commit">
+            <span class="tt-commit__number" aria-hidden="true">1</span>
+            <div class="tt-commit__card">
+              <span class="tt-eyebrow">Compute · backend</span>
+              <h4>Turn observed travel into comparable trips</h4>
+              <p class="tt-commit__transition">Raw observations <span aria-hidden="true">→</span> <strong>2,450 saved trip comparisons</strong></p>
+              <p>Adds hub selection, nonstop fallback, per-passenger fuel/NOx, profiles, and the shared JSON contract.</p>
+              <dl>
+                <dt>Code + output</dt><dd><code>trip_compare.py</code>, <code>precompute_trips.py</code>, trip JSON files</dd>
+                <dt>Checks added</dt><dd>Synthetic fixtures, routing and weighting assertions, deterministic export, and a real OpenAP leg check.</dd>
+              </dl>
+              <a class="tt-commit__link" href="https://github.com/16S893-AI-for-engineering-research/shreya22/commit/c23a3a12064fbe86dde8c0a6647aa4380db1dc98">Inspect the trip-computation commit <code>c23a3a1</code> ↗</a>
+            </div>
+          </li>
+          <li class="tt-commit">
+            <span class="tt-commit__number" aria-hidden="true">2</span>
+            <div class="tt-commit__card">
+              <span class="tt-eyebrow">Explore · interface</span>
+              <h4>Make the saved comparisons interactive</h4>
+              <p class="tt-commit__transition">JSON files <span aria-hidden="true">→</span> <strong>An airport picker and two comparison columns</strong></p>
+              <p>Adds selection, swapping, shareable trip links, leg details, profile plots, and visible caveats without recalculating fuel.</p>
+              <dl>
+                <dt>Code + output</dt><dd><code>project-trip-tool.html</code>, <code>trip-tool-core.js</code>, <code>trip-tool.js</code>, page styles</dd>
+                <dt>Checks added</dt><dd>Pure-logic tests with hand-written fixtures, plus a Node test step in continuous integration.</dd>
+              </dl>
+              <a class="tt-commit__link" href="https://github.com/16S893-AI-for-engineering-research/shreya22/commit/af36c05fdc7cb99bbacd8cc45a2e379ffdd4d339">Inspect the interactive-page commit <code>af36c05</code> ↗</a>
+            </div>
+          </li>
+          <li class="tt-commit">
+            <span class="tt-commit__number" aria-hidden="true">3</span>
+            <div class="tt-commit__card">
+              <span class="tt-eyebrow">Interpret · correction</span>
+              <h4>Warn about the model, not an impossible flight</h4>
+              <p class="tt-commit__transition">“Cannot fly” <span aria-hidden="true">→</span> <strong>“Modeled fuel may be unreliable”</strong></p>
+              <p>The flights were observed. Exceeding OpenAP's nominal range signals a modeling limitation, not proof the aircraft cannot fly the route.</p>
+              <dl>
+                <dt>Changed output</dt><dd>Range-warning text and its tests; numerical trip outputs stay unchanged.</dd>
+                <dt>Atomicity note</dt><dd>This commit also makes the navigation test order-based. It bundles two fixes rather than a single concern.</dd>
+              </dl>
+              <a class="tt-commit__link" href="https://github.com/16S893-AI-for-engineering-research/shreya22/commit/1a6c32fba02c050577e517dc831c79cb96265888">Inspect the warning-correction commit <code>1a6c32f</code> ↗</a>
+            </div>
+          </li>
+          <li class="tt-commit">
+            <span class="tt-commit__number" aria-hidden="true">4</span>
+            <div class="tt-commit__card">
+              <span class="tt-eyebrow">See · geography</span>
+              <h4>Show where the two routes diverge</h4>
+              <p class="tt-commit__transition">Route labels <span aria-hidden="true">→</span> <strong>Two maps at a shared scale</strong></p>
+              <p>Adds great-circle arcs, numbered connecting legs, labeled hubs, and explanations when coordinates are unavailable.</p>
+              <dl>
+                <dt>Code + output</dt><dd><code>trip-tool-geo.js</code>, <code>build_trip_airports.py</code>, airport coordinates, and SVG rendering</dd>
+                <dt>Checks added</dt><dd>Geographic geometry, shared framing, missing-coordinate behavior, and deterministic airport export.</dd>
+              </dl>
+              <a class="tt-commit__link" href="https://github.com/16S893-AI-for-engineering-research/shreya22/commit/2c16954a5159b8f7c1b06c4371689b0a122545c1">Inspect the ground-track-map commit <code>2c16954</code> ↗</a>
+            </div>
+          </li>
+        </ol>
+        <aside class="tt-pending" aria-label="Uncommitted preview changes">
+          <span class="tt-eyebrow">Local preview · not a commit</span>
+          <strong>Explain the tool visually</strong>
+          <p>This flowchart and commit map are pending review. Nothing has been committed or pushed for this page integration.</p>
+        </aside>
+        <figcaption>
+          An atomic commit has one reviewable purpose, with the code, data, and tests needed for that purpose.
+          These cards show the actual change boundaries rather than pretending every historical commit is perfectly atomic.
+        </figcaption>
+      </figure>
+
+    </section>
+
     <nav class="next-up">
       <span>Back to:</span>
       <a href="project-prototype.html">&larr; Prototype</a>
