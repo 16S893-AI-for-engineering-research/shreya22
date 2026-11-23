@@ -458,6 +458,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                                 [--single-hub-choice min_detour|origin|destination]
                                 [--leg-mix fill|t100]
                                 [--lf-floor 0.5] [--min-seats-per-departure 10]
+                                [--gauge observed|responsive] [--gauge-scale X]
                                 [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
@@ -471,6 +472,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
     2  bad usage / inputs
     3  conservation or invariant check failure
     """
+    from pipeline import DEFAULT_GAUGE as _DEFAULT_GAUGE
     parser = argparse.ArgumentParser(
         prog="cli pipeline",
         description="Real data-driven P2P vs hub-and-spoke pipeline.",
@@ -537,6 +539,15 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                              "(default 0.5; 0 = off).  Flights/passenger <= 1/(lf_floor x min seats).")
     parser.add_argument("--min-seats-per-departure", type=float, default=10.0, dest="min_seats",
                         help="NW-57: floor on a segment's seats per departure (default 10; 0 = off).")
+    parser.add_argument("--gauge", default=_DEFAULT_GAUGE, choices=("observed", "responsive"),
+                        help="NW-60 (ADR 0015): 'observed' keeps each leg's T-100 (or origin-band) mix, "
+                             "seats per departure and load factor whatever traffic is routed onto it; "
+                             "'responsive' lets them respond to the routed passengers with the "
+                             "calibrated elasticities (data/gauge-response/).  Unchanged where routed "
+                             f"traffic equals observed traffic.  Default {_DEFAULT_GAUGE}.")
+    parser.add_argument("--gauge-scale", type=float, default=None, dest="gauge_scale",
+                        help="NW-60: multiplier on the calibrated seats and load-factor elasticities "
+                             "(sensitivity; 0 = observed, 1 = calibrated).")
     parser.add_argument("--workers", type=int, default=1,
                         help="Worker processes for the OpenAP pre-computation "
                              "(default 1 = serial; results are identical).")
@@ -598,6 +609,8 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         leg_mix=args.leg_mix,
         lf_floor=args.lf_floor,
         min_seats_per_departure=args.min_seats,
+        gauge=args.gauge,
+        gauge_scale=args.gauge_scale,
     )
     if args.perf_cache:
         perf_fn.save()
