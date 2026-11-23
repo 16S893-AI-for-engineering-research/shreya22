@@ -34,8 +34,8 @@ NW-41/NW-42's job. No open EEDB source exists for NH3 or OC/volatile PM.
   `project/scripts/build_eedb_extract.py` builds `project/data/eedb_engine_ei.csv`
   (25 engines behind `fleet.BTS_TO_OPENAP`): HC/CO/NOx EI (g/kg), fuel flow (kg/s),
   smoke number, measured nvPM EImass_SL (mg/kg) per LTO mode.
-  The extract's gaseous columns equal OpenAP's bundled engine table for all
-  25 engines (tested), so NOx/HC/CO and nvPM come from the same databank version.
+  The extract's fuel-flow, NOx, HC and CO columns equal OpenAP's bundled engine
+  table for all 25 engines (tested), so NOx/HC/CO and nvPM come from the same databank version.
 * **nvPM**: measured `EImass_SL` (system-loss corrected) for 16/25 engines;
   **FOA3 from smoke number** (Wayson, Fleming & Iovinelli 2009,
   doi:10.3155/1047-3289.59.1.91) for the other 9 (all of A343, B734, B752, B763,
