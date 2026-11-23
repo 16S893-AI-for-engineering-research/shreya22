@@ -13,6 +13,11 @@ NW-40/NW-51) and distributes it over a lat / lon / vertical grid:
 * CCD phase (climb / cruise / descent above 3000 ft) -> along the great-circle
   track from origin to destination, at the along-track fraction
   (distance flown / total distance) and altitude of each trajectory row.
+* GND phase (NW-55, ADR 0012; taxi / idle and APU, only when network_perf was run with
+  ground emissions) -> the airport's surface cell: the departure side of a segment at
+  the ORIGIN, the arrival side at the DESTINATION, in the lowest vertical level (the
+  source is on the ground; there is no trajectory to follow).  Flight phases are
+  unchanged.
 
 Each species' phase total is distributed in proportion to that species' own
 per-row mass in an OpenAP-derived :class:`FlightProfile`.  Weights are
@@ -44,9 +49,10 @@ A3 Altitude is pressure altitude in the ISA; a pressure vertical axis is
    Ap/Bp level edges for a given Psurf) are NOT modelled: pass the pressure
    edges you want (:func:`hybrid_pressure_edges` builds them for a fixed Psurf).
 A4 The synthetic OpenAP trajectory has no taxi and no airport elevation
-   (altitude = height above the airport = MSL); taxi / idle emissions are
-   already omitted upstream (flight_emissions.py).  LTO rows sit at their
-   trajectory altitude, directly above the airport coordinates.
+   (altitude = height above the airport = MSL); taxi / idle / APU emissions are
+   a separate GND phase (ground_emissions.py, NW-55) that is put at the airport
+   coordinates at altitude 0 m.  LTO rows sit at their trajectory altitude,
+   directly above the airport coordinates.
 A5 The track is the great circle (spherical Earth, R = 6 371 000 m) and the
    along-track position of a row is s / s_total of the OpenAP trajectory.
 A6 Cell areas are spherical (R above) and are provided for the later
@@ -70,6 +76,8 @@ import numpy as np
 # Trajectory-interval roles.
 LTO_DEP, LTO_ARR, CCD = 0, 1, 2
 PHASES: Tuple[str, str] = ("LTO", "CCD")
+GND = "GND"                       # ground (taxi/idle + APU) phase, placed at the airport (NW-55)
+ALL_PHASES: Tuple[str, str, str] = ("LTO", "CCD", GND)
 EARTH_RADIUS_M = 6_371_000.0
 FUEL = "fuel"
 CONSERVATION_RTOL = 1e-12
@@ -492,8 +500,8 @@ class GriddedEmissions:
 
 
 def _check_total(species: str, phase: str, kg) -> float:
-    if phase not in PHASES:
-        raise ValueError(f"unknown phase {phase!r} for {species!r}; expected one of {PHASES}")
+    if phase not in ALL_PHASES:
+        raise ValueError(f"unknown phase {phase!r} for {species!r}; expected one of {ALL_PHASES}")
     kg = float(kg)
     if not math.isfinite(kg) or kg < 0.0:
         raise ValueError(f"{species}/{phase}: kg must be finite and non-negative (negative or non-finite: {kg!r})")
@@ -535,6 +543,8 @@ def grid_segment(
         m = profile.mass[sp]
         for ph, kg in phases.items():
             kg = _check_total(sp, ph, kg)
+            if ph == GND:
+                raise ValueError("GND mass is placed with grid_ground, not grid_segment")
             sel = (lto_dep | lto_arr) if ph == "LTO" else ccd
             w = np.where(sel, m, 0.0)
             wsum = w.sum()
@@ -548,12 +558,44 @@ def grid_segment(
             out.outside[sp][ph] = out.outside[sp].get(ph, 0.0) + float(placed[~inside].sum())
 
 
+def grid_ground(
+    out: GriddedEmissions,
+    airport: Tuple[float, float],
+    masses: Mapping[str, float],
+) -> None:
+    """Add ground-phase (GND) mass {species: kg} at one airport's surface cell (lowest level).
+
+    Outside-domain mass goes to the explicit ``outside`` ledger like every other phase."""
+    lat, lon = airport
+    iz, ilat, ilon, inside = locate(out.grid, [lat], [lon], [0.0])
+    for sp, kg in masses.items():
+        kg = _check_total(sp, GND, kg)
+        arr = out._cell(sp, GND)
+        if kg == 0.0:
+            continue
+        if bool(inside[0]):
+            arr[int(iz[0]), int(ilat[0]), int(ilon[0])] += kg
+        else:
+            out.outside[sp][GND] = out.outside[sp].get(GND, 0.0) + kg
+
+
 # ── network level ────────────────────────────────────────────────────────────
 def _seg_totals(seg: Mapping) -> Dict[str, Dict[str, float]]:
     tot = {sp: dict(ph) for sp, ph in (seg.get("species_kg") or {}).items()}
     if seg.get("fuel_phase_kg"):
         tot[FUEL] = dict(seg["fuel_phase_kg"])
     return tot
+
+
+def _ground_masses(seg: Mapping, side: str) -> Dict[str, float]:
+    """{species or 'fuel': kg} of one side ('dep' / 'arr') of a segment's ground emissions."""
+    gnd = seg.get("ground")
+    if not gnd:
+        return {}
+    mv = gnd[side]
+    out = {sp: kg for sp, kg in mv["species_kg"].items()}
+    out[FUEL] = mv["fuel_kg"]
+    return out
 
 
 def expected_totals(perf_result: Mapping) -> Dict[str, Dict[str, float]]:
@@ -564,6 +606,9 @@ def expected_totals(perf_result: Mapping) -> Dict[str, Dict[str, float]]:
         for sp, ph in _seg_totals(seg).items():
             for p, kg in ph.items():
                 acc.setdefault(sp, {})[p] = acc.get(sp, {}).get(p, 0.0) + kg
+        for side in ("dep", "arr"):                         # NW-55: ground phase
+            for sp, kg in _ground_masses(seg, side).items():
+                acc.setdefault(sp, {})[GND] = acc.get(sp, {}).get(GND, 0.0) + kg
     return acc
 
 
@@ -580,7 +625,7 @@ def conservation_report(out: GriddedEmissions, perf_result: Mapping) -> Dict[str
     rep: Dict[str, float] = {}
     for sp in set(exp) | set(out.fields):
         worst = 0.0
-        for p in PHASES:
+        for p in ALL_PHASES:
             e = exp.get(sp, {}).get(p, 0.0)
             got = out.total_kg(sp, p) + out.outside_kg(sp, p)
             scale = max(abs(e), abs(got), 1e-300)
@@ -620,6 +665,9 @@ def grid_network(
         if not totals:
             raise ValueError(f"segment {(o, d)} has no species_kg / fuel_phase_kg to grid")
         grid_segment(out, profile_fn(o, d, seg), coords[o], coords[d], totals)
+        if seg.get("ground"):                                # NW-55: at the airports, on the ground
+            grid_ground(out, coords[o], _ground_masses(seg, "dep"))
+            grid_ground(out, coords[d], _ground_masses(seg, "arr"))
     if check:
         check_conservation(out, perf_result)
     return out

@@ -1,0 +1,20 @@
+{
+  "source": "BTS On-Time Performance (Reporting Carrier), fields TaxiOut / TaxiIn",
+  "inputs": [
+    {
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_1.zip",
+      "bytes": 29527308,
+      "sha256": "e0d43e9fca6a298a0f67886e15ad3c2a6641fd0e064e7c93a826e827190ace2d"
+    },
+    {
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_2.zip",
+      "bytes": 27392090,
+      "sha256": "f875de8d70c18229d0e0d1b2e8d7da83b8cfdf4daa10772256e74586859f5003"
+    },
+    {
+      "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_3.zip",
+      "bytes": 31992570,
+      "sha256": "cacf26234b805c20aa6fe6195616b4e4cdc64d190b684474171b9b045b2e670c"
+    }
+  ]
+}

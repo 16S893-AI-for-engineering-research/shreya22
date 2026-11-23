@@ -59,11 +59,11 @@ Fuel flow: kg/s per engine. All reported masses: kg.
 
 ## Known limitations (read before publishing)
 
-1. **No taxi/idle ground phase**: OpenAP trajectories start at brake release,
-   so LTO here is take-off + initial climb + final approach/landing. Taxi-out/in
-   and APU emissions, which dominate HC/CO/nvPM at the airport, are omitted.
-   Needed for local-exposure realism; a follow-up (open ICAO LTO time-in-mode:
-   26 min taxi at idle, 0.7 / 2.2 / 4.0 min at T/O, C/O, App — to be confirmed).
+1. **Taxi/idle and APU are a separate phase (NW-55, ADR 0012), with large uncertainty.**
+   OpenAP trajectories start at brake release, so ground emissions are added as phase `GND`
+   (see "Ground emissions" below). The APU rates are ICAO's averaged proprietary
+   manufacturer data (Doc 9889 says "a large order of uncertainty"); BTS taxi times include
+   pushback and queueing; every number is a parameter (`ground_emissions.GroundParams`).
 2. **nvPM at cruise is extrapolated**: EEDB nvPM is certified at sea level; the
    EI is interpolated at the sea-level-equivalent fuel flow with no altitude
    correction (the CCD nvPM EI is ~0.02-0.06 g/kg across tested aircraft).
@@ -117,9 +117,50 @@ the CSV `notes` column). BR700-725A1-12 uses the one non-superseded v32B nvPM ro
 Adding a species needs no pipeline change: `register_species(...)` and it appears
 in every output, the manifest and `--species all`.
 
+## Ground emissions: taxi, idle and APU (NW-55, ADR 0012)
+
+Status: implementation notes, not a decision record. Ground emissions are phase `GND`,
+reported separately from `LTO` and `CCD`; flight-phase numbers, `fuel_kg`, `nox_kg` and the
+LTO+CCD balance are unchanged (a test and the national run pin this: all flight columns of
+`segments.csv` and `segment_species.csv`, and all pre-existing totals, are identical with ground
+on and off). `pipeline_totals.json` carries `ground` (total, taxi, apu) and `all_in`
+(flight + ground, explicit) per structure.
+
+| Piece | Source | Where |
+|---|---|---|
+| Taxi/idle time, per airport | BTS On-Time Performance (Reporting Carrier), `TaxiOut` (gate to wheels-off) and `TaxiIn` (wheels-on to gate), 2019 Jan-Mar, 1.7 M flights, 347 airports; input zip sha256 in `data/taxi_times_2019Q1.sources.json`. Doc 9889 App. 1 Ch. 3 para 6.24 "option A" (measured airport taxi times) | `data/taxi_times_2019Q1.csv`, `scripts/build_taxi_times.py` |
+| Taxi time default | ICAO Doc 9889 (2nd ed. 2020) Table 3-A1-1: taxi and ground idle 26 min = 19.0 out + 7.0 in. Used where an airport has fewer than `min_taxi_obs` (30) observations, or `--taxi-source icao` | `GroundParams` |
+| Taxi fuel, EIs | EEDB v32B idle point (7 % thrust): fuel flow x engines x time; EIs from the species registry evaluated at the idle flow (NOx/HC/CO/nvPM from EEDB, SO2/SO4 from the 600 ppm / 2 % assumption of ADR 0012) | `data/eedb_engine_ei.csv`, `flight_emissions.integrate_species` |
+| APU rates by size group | Doc 9889 Tables 3-A1-6 (fuel), -7 (NOx), -8 (HC), -9 (CO), -10 (tPMmass), kg/h in three modes. All 30 rows are checked against the PDF text by `scripts/build_apu_table.py --pdf` | `data/apu_doc9889.csv` |
+| APU times at load | Doc 9889 Table 3-A1-5: start-up 3 min; pre-departure running 3.6 (two-engine) / 5.3 (four-engine) min; main-engine start 35 / 140 s; 15 min after arrival | `GroundParams` |
+
+Doc 9889 copy used: the Wayback capture of `https://www.icao.int/publications/Documents/9889_cons_en.pdf`
+(sha256 `8e5e3d1701ded7bf936938d12d090f06f102b8ba3a45eb6d9cdf49c07360502c`); the ICAO URLs tried directly were
+not reachable. A reviewer should re-read Tables 3-A1-1 and 3-A1-5..10 in the official copy.
+
+Placement: the departure movement is placed at the segment's origin airport and the arrival movement at its
+destination, at the airport coordinates on the ground (`airport_ground.csv` per structure and airport;
+`gridding.grid_ground` puts `GND` mass in the lowest level of the cell containing the airport, with the same
+conservation ledger as the other phases). Aircraft with no model carry no ground, like they carry no fuel.
+
+Assumptions (all parameters; none is an ADR; flagged for NW-46): all engines at idle for the whole taxi
+(`--taxi-engine-fraction` for single-engine taxi); APU runs the Doc 9889 default times everywhere (no gate
+power); APU group by seats (midpoint of OpenAP's pax range), `--apu-vintage mean` averages "newer" and "older"
+types; the APU's nvPM is Doc 9889's tPMmass (an upper bound, it includes volatile PM); the light-jet fallback
+`c550` has no APU while turboprops and pistons mapped to regional-jet models do get a regional-jet APU (an
+over-estimate); BTS taxi times are Q1 2019 means over all carriers and runways.
+
+National 2019 Q1 (hub-and-spoke vs point-to-point, `national2019`, `adr0009`): ground adds 6.2 % (P2P) and
+7.7 % (HS) to fuel but 35-39 % of all-in HC and 27-31 % of all-in CO (NOx only 2-3 %), so it matters most for
+the species that drive local exposure. Hub-and-spoke has 1.39x the P2P ground fuel (more movements, because
+of connecting legs) against 1.13x for flight fuel, so including ground moves the all-in HS/P2P fuel ratio from
+1.129 to 1.145 and the HC ratio from 1.113 to 1.184.
+
 ## Reproduce
 
 ```
 uv run --directory project -p 3.11 python project/scripts/build_eedb_extract.py   # downloads + sha256-checks the xlsx
+uv run --directory project -p 3.11 python project/scripts/build_taxi_times.py     # BTS On-Time zips (about 90 MB), writes data/taxi_times_2019Q1.*
+uv run --directory project -p 3.11 --with pypdf python project/scripts/build_apu_table.py --pdf Doc9889.pdf   # checks every APU number
 uv run --directory project -p 3.11 pytest -q
 ```

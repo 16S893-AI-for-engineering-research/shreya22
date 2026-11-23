@@ -45,6 +45,16 @@ By-class breakdown (NW-37)
     (they are counted, never dropped); if perf returns numbers for a code that
     classify calls 'unmapped' the call raises ValueError (inconsistent layers).
 
+Ground emissions (NW-55)
+    With ``ground=callable(bts_code, airport, kind) -> movement dict or None`` every
+    flight of a mapped aircraft share also carries one DEPARTURE movement at the segment's
+    origin and one ARRIVAL movement at its destination (taxi/idle + APU, ground_emissions.py,
+    phase 'GND').  They are reported separately: per segment ('ground': {'dep','arr'}),
+    per airport ('ground_by_airport') and in total ('total_ground').  Flight numbers (fuel_kg,
+    nox_kg, LTO/CCD, flights, by_class) are NOT changed by it.  A mapped aircraft whose ground
+    function returns None is an error (never a silent zero); unmapped shares carry no ground
+    (their flights have no aircraft model), the same as their fuel.
+
 Missing segments
     If a segment appears in routes but is absent from mix, the default
     behaviour is to raise ValueError naming all missing segments (a list is
@@ -76,6 +86,23 @@ CLASSES = ("exact", "proxy", "fallback", "unmapped")
 
 def _default_classify(code: str) -> str:
     return "exact"
+
+
+def _g_zero() -> Dict:
+    return {"fuel_kg": 0.0, "species_kg": {},
+            "taxi": {"fuel_kg": 0.0, "species_kg": {}}, "apu": {"fuel_kg": 0.0, "species_kg": {}}}
+
+
+def _g_add(acc: Dict, mv: Dict, w: float) -> None:
+    """acc += w x mv for fuel, species and the taxi / apu split (mv may lack the split)."""
+    acc["fuel_kg"] += w * mv["fuel_kg"]
+    for s_, v in mv["species_kg"].items():
+        acc["species_kg"][s_] = acc["species_kg"].get(s_, 0.0) + w * v
+    for part in ("taxi", "apu"):
+        if part in mv:
+            acc[part]["fuel_kg"] += w * mv[part]["fuel_kg"]
+            for s_, v in mv[part]["species_kg"].items():
+                acc[part]["species_kg"][s_] = acc[part]["species_kg"].get(s_, 0.0) + w * v
 
 
 def segment_loads(routes: Iterable[RouteFlow]) -> Dict[_Seg, float]:
@@ -118,6 +145,7 @@ def network_perf(
     allow_missing: bool = False,
     renormalise: bool = False,
     classify: Optional[_ClassFn] = None,
+    ground: Optional[Callable[[str, str, str], Optional[Dict]]] = None,
 ) -> Dict:
     """Compute per-segment and network-level fuel and NOx from leg flows.
 
@@ -158,6 +186,10 @@ def network_perf(
     classify:
         Optional callable bts_code -> one of CLASSES, used only for the
         ``by_class`` breakdown (see module docstring).  Does not change fuel.
+    ground:
+        NW-55.  Optional callable (bts_code, airport, 'dep'|'arr') -> {'fuel_kg',
+        'species_kg': {s: kg}, 'taxi': {...}, 'apu': {...}} per movement, or None for
+        an aircraft with no model.  See the module docstring.
 
     Returns
     -------
@@ -181,6 +213,11 @@ def network_perf(
         "by_class": {cls: {"flights", "fuel_kg", "nox_kg"} for cls in CLASSES}
         "missing_segments": list  # only present when allow_missing=True
         "missing_segment_passengers": float  # passengers on missing segments
+        # only when ``ground`` is given (NW-55):
+        "segments"[seg]["ground"]: {"dep": M, "arr": M} with M = {"fuel_kg", "species_kg",
+            "taxi": {"fuel_kg","species_kg"}, "apu": {...}} summed over all flights of the segment
+        "ground_by_airport": {airport: {"departures","arrivals","fuel_kg","species_kg","taxi","apu"}}
+        "total_ground": {"fuel_kg","species_kg","taxi","apu"}  # = sum over airports = sum over segments
 
     Raises
     ------
@@ -215,6 +252,9 @@ def network_perf(
     by_class: Dict[str, Dict[str, float]] = {
         c: {"flights": 0.0, "fuel_kg": 0.0, "nox_kg": 0.0} for c in CLASSES
     }
+
+    total_ground = _g_zero() if ground is not None else None
+    by_airport: Dict[str, Dict] = {}
 
     for seg, pax_load in loads.items():
         if seg in missing_segs:
@@ -327,6 +367,23 @@ def network_perf(
             seg_fuel_phase[ph] *= flights
         seg_unmapped = unmapped_share_total
 
+        seg_ground = None
+        if ground is not None:
+            seg_ground = {"dep": _g_zero(), "arr": _g_zero()}
+            for bts_code, share in mapped_shares.items():
+                for kind, airport in (("dep", seg[0]), ("arr", seg[1])):
+                    mv = ground(bts_code, airport, kind)
+                    if mv is None:
+                        raise ValueError(
+                            f"Segment {seg}: ground function returned None for mapped code "
+                            f"{bts_code!r} at {airport}; ground emissions must not be silently zero.")
+                    _g_add(seg_ground[kind], mv, share * flights)
+            for kind, airport in (("dep", seg[0]), ("arr", seg[1])):
+                a = by_airport.setdefault(airport, dict(_g_zero(), departures=0.0, arrivals=0.0))
+                _g_add(a, seg_ground[kind], 1.0)
+                a["departures" if kind == "dep" else "arrivals"] += flights
+                _g_add(total_ground, seg_ground[kind], 1.0)
+
         seg_results[seg] = {
             "passengers": pax_load,
             "flights": flights,
@@ -344,6 +401,9 @@ def network_perf(
             seg_results[seg]["fuel_phase_kg"] = seg_fuel_phase
             for ph, kg in seg_fuel_phase.items():
                 total_fuel_phase[ph] = total_fuel_phase.get(ph, 0.0) + kg
+
+        if seg_ground is not None:
+            seg_results[seg]["ground"] = seg_ground
 
         total_fuel += seg_fuel
         total_nox += seg_nox
@@ -365,6 +425,10 @@ def network_perf(
         "total_fuel_phase_kg": total_fuel_phase,
         "by_class": by_class,
     }
+
+    if ground is not None:
+        result["ground_by_airport"] = dict(sorted(by_airport.items()))
+        result["total_ground"] = total_ground
 
     if allow_missing:
         result["missing_segments"] = missing_segs
