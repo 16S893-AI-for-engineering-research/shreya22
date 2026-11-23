@@ -144,7 +144,7 @@ def test_db1b_zip_rejects_non_zip_and_writes_nothing(tmp_path):
     Cannot catch: a truncated zip with valid magic (testzip covers that below)."""
     with mock.patch("bts_fetch._open_url", return_value=_resp(b"<html>err</html>", "text/html")), \
             mock.patch("time.sleep"):
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="Expected a ZIP response"):
             fetch_db1b_market_zip(2019, 2, tmp_path)
     assert list(tmp_path.iterdir()) == []
 
@@ -181,7 +181,9 @@ def test_update_manifest_preserves_existing_entries_exactly(tmp_path):
     before["files"]["a.csv"]["retrieval_date"] = "2026-10-15"
     man.write_text(json.dumps(before, indent=2, sort_keys=True))
     new = _mk(cache, "b.csv", b"new\n")
-    update_manifest({str(new): "u/b"}, man)
+    # pass the OLD file again too (as the CLI does for cached files): its
+    # entry, including the original retrieval_date, must survive untouched
+    update_manifest({str(new): "u/b", str(old): "u/a"}, man)
     after = json.loads(man.read_text())
     assert after["files"]["a.csv"] == before["files"]["a.csv"]
     assert set(after["files"]) == {"a.csv", "b.csv"}
