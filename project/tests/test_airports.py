@@ -111,13 +111,15 @@ def test_airports_csv_schema():
 
 def test_airports_csv_row_count():
     """
-    Example test — airports.csv must have ~806 rows (the number of T-100 Q1-2019
-    passenger airports that match a non-closed OurAirports iata_code).
+    Example test — airports.csv row count.
 
-    Kind: example (golden count from reviewer measurement).
-    Tolerance: ±20 rows — allows for minor variation due to filtering edge cases
-    (e.g. whitespace in iata_code, duplicate handling), but tight enough to
-    catch wholesale omission of airports.
+    NW-50: the universe grew from T-100 Q1-2019 passenger airports (806 rows,
+    exact IATA only) to every code in T-100 2019 (12 months) + DB1B 2019 Q1-Q4
+    resolved by exact IATA or the source-backed alias tiers (1047 rows, of which
+    1027 exact + 20 gated aliases).
+
+    Kind: example (golden count from the regenerated table).
+    Tolerance: ±20 rows — tight enough to catch wholesale omission.
     Cannot catch: wrong set of airports that still sums to the right count.
     """
     import pandas as pd
@@ -128,9 +130,9 @@ def test_airports_csv_row_count():
 
     df = pd.read_csv(airports_csv, comment="#")
     n = len(df)
-    assert 786 <= n <= 826, (
-        f"airports.csv has {n} rows; expected ~806 (±20). "
-        "Reviewer measured 806 matched airports in Q1-2019 T-100 passenger data."
+    assert 1027 <= n <= 1067, (
+        f"airports.csv has {n} rows; expected ~1047 (±20): 1027 exact-IATA + "
+        "20 gated aliases over the T-100 2019 + DB1B 2019 code universe."
     )
 
 
@@ -380,19 +382,23 @@ def test_distance_nm_unknown_code_raises():
 
 def test_distance_nm_faa_style_code_raises():
     """
-    Example test — distance_nm raises KeyError for FAA-style codes like '1G4'
-    that appear in T-100 but are not in OurAirports.
+    Example test — distance_nm raises KeyError for FAA-style codes like '1CA'
+    that appear in T-100 but cannot be resolved to an OurAirports record.
+
+    (NW-50: '1G4' was the example here, but it now resolves through the FAA
+    local-code alias to K1G4 (Grand Canyon West); '1CA' has no OurAirports
+    record by any tier and stays unresolved.)
 
     Kind: example.
     Tolerance: none.
-    Cannot catch: '1G4' coincidentally appearing in AIRPORT_COORDS.
+    Cannot catch: '1CA' coincidentally appearing in AIRPORT_COORDS.
     """
     import distance
 
     with pytest.raises(KeyError) as exc_info:
-        distance.distance_nm("1G4", "BOS")
-    assert "1G4" in str(exc_info.value), (
-        f"KeyError message should name '1G4', got: {exc_info.value}"
+        distance.distance_nm("1CA", "BOS")
+    assert "1CA" in str(exc_info.value), (
+        f"KeyError message should name '1CA', got: {exc_info.value}"
     )
 
 

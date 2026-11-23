@@ -1,0 +1,6 @@
+Origin,OriginCountry,Dest,DestCountry,Passengers
+PBI,US,DEN,US,3.0
+DEN,US,ISN,US,2.0
+SSB,US,BOS,US,1.0
+ATY,US,BOS,US,1.0
+BOS,US,ZZZ,US,4.0
