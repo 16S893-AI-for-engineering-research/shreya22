@@ -1,0 +1,27 @@
+iata,airport,carriers,source_tier,source_ids
+ANC,Ted Stevens Anchorage International,Alaska,secondary,wikipedia-alaska-2019-12-30
+ATL,Hartsfield-Jackson Atlanta International,Delta,primary,delta-10k-fy2019
+BOS,Boston Logan International,Delta,primary,delta-10k-fy2019
+CLT,Charlotte Douglas International,American,primary,american-10k-fy2019
+DCA,Ronald Reagan Washington National,American,primary,american-10k-fy2019
+DEN,Denver International,United,primary,united-10k-fy2019
+DFW,Dallas/Fort Worth International,American,primary,american-10k-fy2019
+DTW,Detroit Metropolitan Wayne County,Delta,primary,delta-10k-fy2019
+EWR,Newark Liberty International,United,primary,united-10k-fy2019
+GUM,Antonio B. Won Pat International (Guam),United,primary,united-10k-fy2019
+HNL,Daniel K. Inouye International (Honolulu),Hawaiian,primary,hawaiian-10k-fy2019
+IAD,Washington Dulles International,United,primary,united-10k-fy2019
+IAH,George Bush Intercontinental (Houston),United,primary,united-10k-fy2019
+JFK,John F. Kennedy International,American;Delta,primary,american-10k-fy2019;delta-10k-fy2019
+LAX,Los Angeles International,American;Delta;United;Alaska,primary,american-10k-fy2019;delta-10k-fy2019;united-10k-fy2019;alaska-10k-fy2019
+LGA,LaGuardia,American;Delta,primary,american-10k-fy2019;delta-10k-fy2019
+MIA,Miami International,American,primary,american-10k-fy2019
+MSP,Minneapolis-Saint Paul International,Delta,primary,delta-10k-fy2019
+OGG,Kahului (Maui),Hawaiian,primary,hawaiian-10k-fy2019
+ORD,Chicago O'Hare International,American;United,primary,american-10k-fy2019;united-10k-fy2019
+PDX,Portland International,Alaska,primary,alaska-10k-fy2019
+PHL,Philadelphia International,American,primary,american-10k-fy2019
+PHX,Phoenix Sky Harbor International,American,primary,american-10k-fy2019
+SEA,Seattle-Tacoma International,Delta;Alaska,primary,delta-10k-fy2019;alaska-10k-fy2019
+SFO,San Francisco International,United;Alaska,primary,united-10k-fy2019;alaska-10k-fy2019
+SLC,Salt Lake City International,Delta,primary,delta-10k-fy2019

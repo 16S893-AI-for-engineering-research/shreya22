@@ -26,6 +26,16 @@ p2p_rule options
              of OD pairs forced to connect.
 Default: 'observed' (per ADR 0007).
 
+hub_routing options (NW-54, ADR 0010)
+-------------------------------------
+'single' (default): every hub-and-spoke itinerary connects through at most
+           ONE hub; if O or D is a hub the leg is nonstop.  When H(O) != H(D)
+           the single hub is chosen by ``single_hub_choice`` ('min_detour'
+           default: the one of the two minimising d(O,h)+d(h,D); 'origin';
+           'destination').  Also used for the connecting itineraries of the
+           P2P scenario.
+'two':     the pre-NW-54 rule O -> H(O) -> H(D) -> D, kept for sensitivity.
+
 Outputs in out_dir (no timestamps, no absolute paths, byte-identical across runs)
 ----------------------------------------------------------------------------------
 pipeline_totals.json   per structure: passengers, passenger_legs, flights,
@@ -117,6 +127,8 @@ from networks import (
     load_demand,
     build_routes_point_to_point,
     build_routes_hub_spoke,
+    HUB_ROUTINGS,
+    SINGLE_HUB_CHOICES,
 )
 from invariants import check_endpoints, check_hub_spoke_routes, check_nonnegative
 from fleet import (
@@ -178,6 +190,27 @@ What is modelled
   slot availability, alliance membership, and directional traffic flows are
   not considered.  This choice is a prototype modelling decision and should
   not be interpreted as a research finding.
+* Hub routing (hub_routing option, default 'single'; ADR 0010, NW-54): every
+  hub-and-spoke itinerary connects through AT MOST ONE hub.
+    - O or D is itself a hub: nonstop (no hub stop).  A hub-to-spoke leg can
+      therefore serve a spoke assigned to a different hub; the nearest-hub map
+      alone would not contain that leg.
+    - H(O) == H(D): O -> H -> D.
+    - H(O) != H(D): the itinerary connects at ONE of the two hubs, chosen by
+      single_hub_choice (default 'min_detour').
+  The ADR left open which of the two hubs is used.  MODELLING CHOICE - not
+  covered by an ADR (proposed in backlog NW-54, reversible by option):
+  'min_detour' picks the hub h in {H(O), H(D)} minimising the great-circle
+  path d(O,h) + d(h,D), exact ties to the hub earlier in the hub list.  It is
+  the choice that keeps passenger-distance closest to direct, it does not
+  depend on direction (O->D and D->O use the same hub) and it needs no
+  traffic data.  Alternatives 'origin' and 'destination' (always H(O) or
+  always H(D)) are available for the sensitivity analysis, as is
+  hub_routing='two' (the earlier spoke-hub-hub-spoke chaining).  The same
+  routing is used for the connecting itineraries of the P2P scenario.
+  The recorded choice is in manifest.json / pipeline_totals.json (hub_routing,
+  single_hub_choice).  Hub list: pass --hubs national2019 for the 2019 US
+  carrier hubs (data/national-hubs-2019, sources in sources.csv).
 
 What is NOT modelled
 --------------------
@@ -276,6 +309,7 @@ def _build_p2p_observed(
     demand: List[ODDemand],
     hubs: List[str],
     observed_segs: Set[Tuple[str, str]],
+    hub_kwargs: Optional[Dict] = None,
 ) -> Tuple[List[RouteFlow], int]:
     """Build P2P routes, falling back to hub routing when nonstop is absent.
 
@@ -312,7 +346,7 @@ def _build_p2p_observed(
             # Force through hub: re-use hub-and-spoke routing for this OD
             forced += 1
             # build_routes_hub_spoke for a single OD record
-            single_hs = build_routes_hub_spoke([rec], hubs=hubs)
+            single_hs = build_routes_hub_spoke([rec], hubs=hubs, **(hub_kwargs or {}))
             routes.extend(single_hs)
 
     return routes, forced
@@ -331,6 +365,8 @@ def run_pipeline(
     scale: float = 1.0,
     hub_assign: str = "nearest",
     unmapped_treatment: str = "size_class",
+    hub_routing: str = "single",
+    single_hub_choice: str = "min_detour",
 ) -> int:
     """Run the full P2P vs hub-and-spoke comparison pipeline.
 
@@ -360,6 +396,12 @@ def run_pipeline(
     unmapped_treatment:
         'size_class' (default) or 'exclude' (NW-37; see module docstring).
         perf_fn must be consistent with it (fleet.openap_code).
+    hub_routing:
+        'single' (default, ADR 0010) or 'two' (pre-NW-54 two-hub chains); see
+        the module docstring.
+    single_hub_choice:
+        'min_detour' (default), 'origin' or 'destination': which of H(O), H(D)
+        a single-hub itinerary uses when they differ.
 
     Returns
     -------
@@ -384,6 +426,16 @@ def run_pipeline(
     if unmapped_treatment not in UNMAPPED_TREATMENTS:
         print(f"ERROR: unmapped_treatment must be one of {UNMAPPED_TREATMENTS}, "
               f"got {unmapped_treatment!r}", file=sys.stderr)
+        return 2
+
+    if hub_routing not in HUB_ROUTINGS:
+        print(f"ERROR: hub_routing must be one of {HUB_ROUTINGS}, got {hub_routing!r}",
+              file=sys.stderr)
+        return 2
+
+    if single_hub_choice not in SINGLE_HUB_CHOICES:
+        print(f"ERROR: single_hub_choice must be one of {SINGLE_HUB_CHOICES}, "
+              f"got {single_hub_choice!r}", file=sys.stderr)
         return 2
 
     if hub_assign not in ("nearest", "first"):
@@ -463,14 +515,23 @@ def run_pipeline(
         print(f"ERROR: hub assignment failed: {exc}", file=sys.stderr)
         return 2
 
+    # NW-54: one options bundle for every hub-routed itinerary (the hub-and-
+    # spoke network and the connecting pairs of the P2P network).
+    hub_kwargs = {
+        "assign": assign_map,
+        "hub_routing": hub_routing,
+        "single_hub_choice": single_hub_choice,
+        "distance_fn": _distance_nm,
+    }
+    max_hub_stops = 1 if hub_routing == "single" else 2
     try:
         if p2p_rule == "all":
             p2p_routes = build_routes_point_to_point(demand)
         else:  # 'observed'
             p2p_routes, forced_connections = _build_p2p_observed(
-                demand, hub_codes, observed_segs
+                demand, hub_codes, observed_segs, hub_kwargs
             )
-        hs_routes = build_routes_hub_spoke(demand, hubs=hub_codes, assign=assign_map)
+        hs_routes = build_routes_hub_spoke(demand, hubs=hub_codes, **hub_kwargs)
     except Exception as exc:
         print(f"ERROR: route building failed: {exc}", file=sys.stderr)
         return 2
@@ -484,8 +545,8 @@ def run_pipeline(
         # NW-35: multi-hub routes must be simple paths with hub interiors and
         # at most MAX_HUB_STOPS hub stops.  The P2P set is checked too because
         # 'observed' routes forced pairs through hubs.
-        check_hub_spoke_routes(hs_routes, hub_codes)
-        check_hub_spoke_routes(p2p_routes, hub_codes)
+        check_hub_spoke_routes(hs_routes, hub_codes, max_hub_stops)
+        check_hub_spoke_routes(p2p_routes, hub_codes, max_hub_stops)
     except ValueError as exc:
         print(f"ERROR: invariant check failed: {exc}", file=sys.stderr)
         return 3
@@ -629,6 +690,8 @@ def run_pipeline(
         "scale_factor": scale,
         "p2p_rule": p2p_rule,
         "hub_assign": hub_assign,
+        "hub_routing": hub_routing,
+        "single_hub_choice": single_hub_choice,
         "unmapped_treatment": unmapped_treatment,
         "p2p": p2p_summary,
         "hub_spoke": hs_summary,
@@ -645,6 +708,8 @@ def run_pipeline(
             hub_codes=hub_codes,
             p2p_rule=p2p_rule,
             hub_assign=hub_assign,
+            hub_routing=hub_routing,
+            single_hub_choice=single_hub_choice,
             scale=scale,
             totals_data=totals_data,
             p2p_perf=p2p_perf,
@@ -695,6 +760,8 @@ def _write_outputs(
     hub_codes: List[str],
     p2p_rule: str,
     hub_assign: str,
+    hub_routing: str,
+    single_hub_choice: str,
     scale: float,
     totals_data: Dict,
     p2p_perf: Dict,
@@ -813,12 +880,16 @@ def _write_outputs(
         "hubs": hub_codes,
         "p2p_rule": p2p_rule,
         "hub_assign": hub_assign,
+        "hub_routing": hub_routing,
+        "single_hub_choice": single_hub_choice,
         "scale_factor": scale,
         "scaled": scale != 1.0,
         "parameters": {
             "scale_factor": scale,
             "p2p_rule": p2p_rule,
             "hub_assign": hub_assign,
+            "hub_routing": hub_routing,
+            "single_hub_choice": single_hub_choice,
             "unmapped_treatment": unmapped_treatment,
         },
         "forced_connections": forced_connections,

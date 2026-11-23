@@ -400,6 +400,8 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                                 --out DIR [--p2p-rule observed|all]
                                 [--scale 1.0] [--hub-assign nearest|first]
                                 [--unmapped-treatment size_class|exclude]
+                                [--hub-routing single|two]
+                                [--single-hub-choice min_detour|origin|destination]
                                 [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
@@ -420,7 +422,8 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--demand", required=True,
                         help="Path to demand CSV (origin,destination,passengers).")
     parser.add_argument("--hubs", required=True,
-                        help="Comma-separated hub airport codes, e.g. ORD,DEN.")
+                        help="Comma-separated hub airport codes, e.g. ORD,DEN, or "
+                             "'national2019' for the 2019 US carrier hubs (NW-54).")
     parser.add_argument("--t100", required=True, nargs="+", dest="t100_paths",
                         help="One or more T-100 CSV files.")
     parser.add_argument("--out", required=True,
@@ -441,6 +444,14 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                              "uses a size-class fallback model so their departures carry "
                              "fuel/NOx; 'exclude' gives them zero fuel (lower bound).")
 
+    parser.add_argument("--hub-routing", default="single", dest="hub_routing",
+                        choices=("single", "two"),
+                        help="NW-54 / ADR 0010: 'single' (default) = at most one hub per "
+                             "itinerary; 'two' = spoke-hub-hub-spoke chaining (sensitivity).")
+    parser.add_argument("--single-hub-choice", default="min_detour", dest="single_hub_choice",
+                        choices=("min_detour", "origin", "destination"),
+                        help="Which of H(O)/H(D) a single-hub itinerary uses when they "
+                             "differ (default min_detour).")
     parser.add_argument("--workers", type=int, default=1,
                         help="Worker processes for the OpenAP pre-computation "
                              "(default 1 = serial; results are identical).")
@@ -450,7 +461,8 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
 
     args = parser.parse_args(argv)
 
-    hub_codes = [h.strip().upper() for h in args.hubs.split(",") if h.strip()]
+    from national_hubs import expand_hubs_arg
+    hub_codes = expand_hubs_arg(args.hubs)
     if not hub_codes:
         print("ERROR: --hubs must be non-empty.", file=sys.stderr)
         return 2
@@ -482,6 +494,8 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         scale=args.scale,
         hub_assign=args.hub_assign,
         unmapped_treatment=args.unmapped_treatment,
+        hub_routing=args.hub_routing,
+        single_hub_choice=args.single_hub_choice,
     )
     if args.perf_cache:
         perf_fn.save()

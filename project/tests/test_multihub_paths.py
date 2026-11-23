@@ -191,7 +191,7 @@ def test_two_hub_routes_actually_occur_in_property_domain():
     """
     routes = build_routes_hub_spoke(
         [ODDemand("BOS", "SFO", 1.0)], hubs=["ORD", "DEN"],
-        assign={"BOS": "ORD", "SFO": "DEN"},
+        assign={"BOS": "ORD", "SFO": "DEN"}, hub_routing="two",  # NW-54: 'single' never chains
     )
     assert routes[0].route == ("BOS", "ORD", "DEN", "SFO")
     assert check_hub_spoke_routes(routes, ["ORD", "DEN"]) is None
@@ -219,8 +219,8 @@ def _looping_builder(original):
     Passengers and endpoints are preserved so that ONLY the multi-hub check can
     stop the run (not endpoint/non-negative/conservation checks).
     """
-    def _build(demand, hubs, assign=None):
-        routes = original(demand, hubs=hubs, assign=assign)
+    def _build(demand, hubs, assign=None, **kw):
+        routes = original(demand, hubs=hubs, assign=assign, **kw)
         r = routes[0]
         looped = RouteFlow(
             r.origin, r.destination,
@@ -293,21 +293,22 @@ def test_pipeline_forced_p2p_connection_routes_are_checked(tmp_path, capsys):
     out.mkdir()
     original = networks.build_routes_hub_spoke
 
-    def _loop_single(demand, hubs, assign=None):
-        routes = original(demand, hubs=hubs, assign=assign)
+    def _loop_single(demand, hubs, assign=None, **kw):
+        routes = original(demand, hubs=hubs, assign=assign, **kw)
         return [
             RouteFlow(r.origin, r.destination,
                       (r.origin, "ORD", "DEN", r.origin, r.destination), r.passengers)
             for r in routes
         ]
 
-    # Only the forced-connection call (assign=None, single OD) is looped; the
-    # real HS network call (assign given) is left alone, so a failure here can
-    # only come from checking the P2P routes.
-    def _selective(demand, hubs, assign=None):
-        if assign is None:
-            return _loop_single(demand, hubs, assign)
-        return original(demand, hubs=hubs, assign=assign)
+    # Only the forced-connection calls (one OD record per call) are looped; the
+    # real HS network call (the whole demand list) is left alone, so a failure
+    # here can only come from checking the P2P routes.
+    def _selective(demand, hubs, assign=None, **kw):
+        demand = list(demand)
+        if len(demand) == 1:
+            return _loop_single(demand, hubs, assign, **kw)
+        return original(demand, hubs=hubs, assign=assign, **kw)
 
     with mock.patch("pipeline.build_routes_hub_spoke", _selective):
         rc = pipeline.run_pipeline(

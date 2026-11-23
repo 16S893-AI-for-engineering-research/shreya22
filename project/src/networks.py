@@ -4,7 +4,9 @@ Core data model and routing for the hub-and-spoke vs point-to-point comparison.
 This module provides a tiny interface to:
 - load_demand(path): read a CSV with columns origin,destination,passengers
 - build_routes_point_to_point(demand)
-- build_routes_hub_spoke(demand, hubs, assign=None)
+- build_routes_hub_spoke(demand, hubs, assign=None, *, hub_routing='single',
+  single_hub_choice='min_detour', distance_fn=None)   (one hub per itinerary by
+  default, ADR 0010; hub_routing='two' keeps the earlier two-hub rule)
 
 Notes
 - Route records include origin and destination fields so tests can re-aggregate
@@ -17,7 +19,7 @@ Notes
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Iterable, List, Dict, Tuple, Optional
+from typing import Callable, Iterable, List, Dict, Tuple, Optional
 import csv
 
 import hubs as _hubs_module
@@ -64,10 +66,20 @@ def build_routes_point_to_point(demand: Iterable[ODDemand]) -> List[RouteFlow]:
     return routes
 
 
+HUB_ROUTINGS = ("single", "two")
+SINGLE_HUB_CHOICES = ("min_detour", "origin", "destination")
+DEFAULT_HUB_ROUTING = "single"
+DEFAULT_SINGLE_HUB_CHOICE = "min_detour"
+
+
 def build_routes_hub_spoke(
     demand: Iterable[ODDemand],
     hubs: Iterable[str],
     assign: Optional[Dict[str, str]] = None,
+    *,
+    hub_routing: str = DEFAULT_HUB_ROUTING,
+    single_hub_choice: str = DEFAULT_SINGLE_HUB_CHOICE,
+    distance_fn: Optional[Callable[[str, str], float]] = None,
 ) -> List[RouteFlow]:
     """Map each OD to a path through assigned hubs.
 
@@ -80,7 +92,21 @@ def build_routes_hub_spoke(
     - If ``assign`` is provided, it is forwarded to _hubs_module.hub_of which
       normalises keys case-insensitively (Rule 2).  Lower-case assign keys work.
     - If ``assign`` is None, every non-hub maps to the first hub (Rule 3).
-    - Routing:
+    - Routing, ``hub_routing='single'`` (default; ADR 0010, NW-54): at most ONE
+      hub per itinerary.
+        * O or D is a hub: nonstop [O, D].  (If the other end is a spoke of a
+          different hub this is a hub-to-spoke leg that the nearest-hub map
+          alone would not contain.)
+        * H(O) == H(D): [O, H, D].
+        * H(O) != H(D), both spokes: connect at ONE of the two hubs,
+          chosen by ``single_hub_choice``:
+            'min_detour' (default): the hub h in {H(O), H(D)} minimising the
+                great-circle path O-h-D (distance_fn(O,h)+distance_fn(h,D));
+                exact ties go to the hub earlier in the hub list.  The choice
+                is symmetric in direction, so O->D and D->O use the same hub.
+            'origin': always H(O);  'destination': always H(D).
+          ``distance_fn`` defaults to distance.distance_nm (loaded lazily).
+    - Routing, ``hub_routing='two'`` (pre-NW-54 rule, kept for sensitivity):
         * If H(O) == H(D): [O, H(O), D] unless O or D already equals H(O), in
           which case the path compresses naturally (e.g., H -> D becomes [H, D]).
         * If H(O) != H(D): [O, H(O), H(D), D], with natural compression for
@@ -89,19 +115,44 @@ def build_routes_hub_spoke(
 
     This function preserves total passengers but makes no optimality claims.
     """
+    if hub_routing not in HUB_ROUTINGS:
+        raise ValueError(f"hub_routing must be one of {HUB_ROUTINGS}, got {hub_routing!r}")
+    if single_hub_choice not in SINGLE_HUB_CHOICES:
+        raise ValueError(
+            f"single_hub_choice must be one of {SINGLE_HUB_CHOICES}, got {single_hub_choice!r}"
+        )
     hubset = tuple(h.upper() for h in hubs)
     if not hubset:
         raise ValueError("At least one hub must be provided")
+    hub_rank = {h: i for i, h in enumerate(hubset)}
 
     # Normalise hubs/assign once (NW-36): hub_of() rebuilds them per call,
     # which is quadratic for a national assignment map.  Same semantics.
     resolve = _hubs_module.make_hub_resolver(hubset, assign)
+    dist = distance_fn
     routes: List[RouteFlow] = []
     for rec in demand:
         ho = resolve(rec.origin)
         hd = resolve(rec.destination)
         path: List[str]
-        if ho == hd:
+        if hub_routing == "single":
+            o_up, d_up = rec.origin.upper(), rec.destination.upper()
+            if o_up in hub_rank or d_up in hub_rank:
+                path = [rec.origin, rec.destination]
+            elif ho == hd or single_hub_choice == "origin":
+                path = [rec.origin, ho, rec.destination]
+            elif single_hub_choice == "destination":
+                path = [rec.origin, hd, rec.destination]
+            else:  # min_detour between the two candidate hubs
+                if dist is None:
+                    from distance import distance_nm as dist  # lazy: avoids a hard import cycle
+                cand = sorted((ho, hd), key=lambda h: hub_rank[h])  # list order breaks ties
+                best = min(
+                    cand,
+                    key=lambda h: dist(rec.origin.upper(), h) + dist(h, rec.destination.upper()),
+                )
+                path = [rec.origin, best, rec.destination]
+        elif ho == hd:
             # collapse repeated nodes naturally
             path = [rec.origin]
             if rec.origin != ho:
