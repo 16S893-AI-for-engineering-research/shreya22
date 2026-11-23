@@ -1,0 +1,129 @@
+{
+  "year": 2019,
+  "region": [
+    "BOS",
+    "DEN",
+    "DTW",
+    "MSP",
+    "ORD",
+    "SFO"
+  ],
+  "hubs": [
+    "ORD",
+    "DEN"
+  ],
+  "p2p_rule": "observed",
+  "hub_assign": "nearest",
+  "quarters": {
+    "1": {
+      "db1b": {
+        "path": "DB1BMarket_2019_1.zip",
+        "sha256": "6aa2bccdaf5165a2762668a8cb41f560d84dde6c7c948a1c956d474fff08b9d5"
+      },
+      "t100": [
+        {
+          "path": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "path": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "path": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "demand_csv": {
+        "path": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      }
+    },
+    "2": {
+      "db1b": {
+        "path": "DB1BMarket_2019_2.zip",
+        "sha256": "43e21376ec44185d8c0f32f7dbe9486ec723aab8d18d8074598b1a681e714e48"
+      },
+      "t100": [
+        {
+          "path": "t100_2019_04.csv",
+          "sha256": "38e068d1e9b2228dc0013beeb289e110829f5dfe645f9d9be144b2a03c4785ec"
+        },
+        {
+          "path": "t100_2019_05.csv",
+          "sha256": "5173e7716fb75312197e9b412eb49f3e6445c7b3615b16d282c1aba2c2a508ba"
+        },
+        {
+          "path": "t100_2019_06.csv",
+          "sha256": "e9b316c7a7d98fbf84452a769c6adff467afea2261f4875cafc05d8d222a9a05"
+        }
+      ],
+      "demand_csv": {
+        "path": "demand_region_2019Q2.csv",
+        "sha256": "840d8fd54912d637994900f1261f2aebb85d99294d36e1884cd681c2c5b15820"
+      }
+    },
+    "3": {
+      "db1b": {
+        "path": "DB1BMarket_2019_3.zip",
+        "sha256": "c7b7659710c9d90cc05d9bd067ab5d8373e28d9b1d479f2763b59ab6a9f4f94c"
+      },
+      "t100": [
+        {
+          "path": "t100_2019_07.csv",
+          "sha256": "06aa7f7d1f6a010f3d304ff85ffcb3875db6ce8e6108c1d5e67ecb94b2c782fe"
+        },
+        {
+          "path": "t100_2019_08.csv",
+          "sha256": "d43e8dc0d3c0c918e88007a2ef8c39e21c04c811c7b4cc59b2e5986f6c0b71e0"
+        },
+        {
+          "path": "t100_2019_09.csv",
+          "sha256": "f4b55b3b217f8d35f27281b4bc1b0a18ba7a52c8eb73b57443b142d1dbabf2aa"
+        }
+      ],
+      "demand_csv": {
+        "path": "demand_region_2019Q3.csv",
+        "sha256": "fa10c989cfe02bab774256a58b8992fbdbcfe27a0ce0f6732ce7bafad4a167ed"
+      }
+    },
+    "4": {
+      "db1b": {
+        "path": "DB1BMarket_2019_4.zip",
+        "sha256": "4259c4643a46c50379feeba01c0cefc2e87cacc1ee989c13393735b7c7c996cc"
+      },
+      "t100": [
+        {
+          "path": "t100_2019_10.csv",
+          "sha256": "d677491d2aad731416bae020ac35232ebe9696a868e2ce6e641a5362699d4927"
+        },
+        {
+          "path": "t100_2019_11.csv",
+          "sha256": "1a2d5f4f24aa7fb347343a8e89d43cc179d6a00ee7f070ddae2d23b7d255e90e"
+        },
+        {
+          "path": "t100_2019_12.csv",
+          "sha256": "4fb7328980303521fe608e84dea67ad6505cb6f44e3f7bf6b8ce5577fb3b53aa"
+        }
+      ],
+      "demand_csv": {
+        "path": "demand_region_2019Q4.csv",
+        "sha256": "e68727fca737cc173614222293940d1a28862cc7fd00e3c602a1203d00a7c75b"
+      }
+    }
+  },
+  "outputs": {
+    "annual_totals.json": {
+      "sha256": "e1f5b1648f43d9ede09017ea892f3fa66f1b77f89ed0c60f9402ba30831af269"
+    },
+    "annual_totals.csv": {
+      "sha256": "b1d3ff33a19a092a77947de5b942688d33abeb840d5d3535d71f1e45bf23d59e"
+    },
+    "demand_totals.csv": {
+      "sha256": "c911128ad7d9eb29341fe393ac782fdfc393e493a9d5ab67d54ebc7a7840919a"
+    },
+    "MODEL.txt": {
+      "sha256": "62d056ab6176fb7e68477dec8d72ab67270e0b0b8c9dd3b2e095f4a5e12bd784"
+    }
+  }
+}

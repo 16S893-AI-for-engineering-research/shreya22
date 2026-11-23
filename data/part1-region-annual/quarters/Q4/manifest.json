@@ -1,0 +1,58 @@
+{
+  "inputs": {
+    "demand": {
+      "path": "demand_region_2019Q4.csv",
+      "sha256": "e68727fca737cc173614222293940d1a28862cc7fd00e3c602a1203d00a7c75b"
+    },
+    "t100": [
+      {
+        "path": "t100_2019_10.csv",
+        "sha256": "d677491d2aad731416bae020ac35232ebe9696a868e2ce6e641a5362699d4927"
+      },
+      {
+        "path": "t100_2019_11.csv",
+        "sha256": "1a2d5f4f24aa7fb347343a8e89d43cc179d6a00ee7f070ddae2d23b7d255e90e"
+      },
+      {
+        "path": "t100_2019_12.csv",
+        "sha256": "4fb7328980303521fe608e84dea67ad6505cb6f44e3f7bf6b8ce5577fb3b53aa"
+      }
+    ],
+    "airports_csv_sha256": "00985a9219220fc6443d38dd1897f1d760f7fb8726735b0303e4ed702abeedbd"
+  },
+  "hubs": [
+    "ORD",
+    "DEN"
+  ],
+  "p2p_rule": "observed",
+  "hub_assign": "nearest",
+  "scale_factor": 1.0,
+  "scaled": false,
+  "parameters": {
+    "scale_factor": 1.0,
+    "p2p_rule": "observed",
+    "hub_assign": "nearest"
+  },
+  "forced_connections": 0,
+  "missing_segments": [],
+  "unmapped_codes": [
+    "479",
+    "608",
+    "655",
+    "688"
+  ],
+  "outputs": {
+    "pipeline_totals.json": {
+      "sha256": "b65662294444a6c95f06fdfb4df1d8b1ffc6615a7ab4997d8932b59900a9c99b"
+    },
+    "pipeline_totals.csv": {
+      "sha256": "bbd6dc6d777fcc9b5fcc0885d9f57ea26edb65be9db7f2ca8d9ee9458a2ce154"
+    },
+    "segments.csv": {
+      "sha256": "4fe94a8c98d7841949a1dd7fa3647cea7ecf6fb9c87b8b6a3850f7579bcf698e"
+    },
+    "MODEL.txt": {
+      "sha256": "1f5b3e5d4ff186d98bd7cf504439a8beb9d5364494aeaeb6e82c9a574e2ba1a6"
+    }
+  }
+}
