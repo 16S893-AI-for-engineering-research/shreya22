@@ -51,7 +51,7 @@ from networks import (
     build_routes_hub_spoke,
     RouteFlow,
 )
-from invariants import check_endpoints, check_nonnegative
+from invariants import check_endpoints, check_hub_spoke_routes, check_nonnegative
 from totals import network_totals
 import figures as _figures
 
@@ -229,6 +229,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         check_nonnegative(p2p_routes)
         check_endpoints(hs_routes)
         check_nonnegative(hs_routes)
+        # NW-35: simple path, hub interiors, <= MAX_HUB_STOPS hub stops.
+        check_hub_spoke_routes(hs_routes, hub_codes)
+        check_hub_spoke_routes(p2p_routes, hub_codes)
     except ValueError as exc:
         print(f"ERROR: invariant check failed: {exc}", file=sys.stderr)
         return 3

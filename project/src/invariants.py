@@ -9,7 +9,22 @@ check_nonnegative(routes, tol=1e-9)
     Raise ValueError if any RouteFlow has passengers < -tol.
     Values in [-tol, 0) are treated as float noise and accepted.
 
-Both functions return None on success so callers can use ``assert``
+check_simple_path(routes)
+    Raise ValueError if any route visits an airport more than once.
+
+check_hub_intermediates(routes, hubs)
+    Raise ValueError if any interior node of a route is not a hub.
+
+check_max_hub_stops(routes, max_hub_stops=MAX_HUB_STOPS)
+    Raise ValueError if any route has more than ``max_hub_stops`` interior
+    (hub) stops.  MAX_HUB_STOPS = 2 is the most the hub-and-spoke builder can
+    produce: origin -> H(origin) -> H(destination) -> destination.
+
+check_hub_spoke_routes(routes, hubs, max_hub_stops=MAX_HUB_STOPS)
+    The three multi-hub guards above, applied together.  This is what the
+    pipeline and CLI call on every route set they build (NW-35).
+
+All functions return None on success so callers can use ``assert``
 or ignore the return value.
 """
 from __future__ import annotations
@@ -17,6 +32,11 @@ from __future__ import annotations
 from typing import Iterable, Optional
 
 from networks import RouteFlow
+
+# Maximum number of interior (hub) stops on any route.  The hub-and-spoke
+# builder routes O -> H(O) -> H(D) -> D, i.e. at most two hub stops.  A third
+# stop (e.g. O -> hubA -> hubB -> hubC -> D) can only come from a builder bug.
+MAX_HUB_STOPS: int = 2
 
 
 def check_endpoints(routes: Iterable[RouteFlow]) -> None:
@@ -162,4 +182,47 @@ def check_hub_intermediates(routes, hubs) -> None:
                     f"Hub-intermediate violation: interior node {node!r} is not "
                     f"in hubs {sorted(hub_upper)} for record {rf}."
                 )
+    return None
+
+
+def check_max_hub_stops(routes, max_hub_stops: int = MAX_HUB_STOPS) -> None:
+    """Validate that no route has more than ``max_hub_stops`` interior nodes.
+
+    Interior nodes are ``route[1:-1]``.  A nonstop route has 0 hub stops,
+    O -> H -> D has 1, O -> H1 -> H2 -> D has 2.
+
+    Raises
+    ------
+    ValueError
+        On the first record with more than ``max_hub_stops`` interior nodes,
+        or if ``max_hub_stops`` is negative.
+
+    Returns
+    -------
+    None
+        When all records are valid.
+    """
+    if max_hub_stops < 0:
+        raise ValueError(f"max_hub_stops must be >= 0, got {max_hub_stops}")
+    for rf in routes:
+        n_stops = max(len(rf.route) - 2, 0)
+        if n_stops > max_hub_stops:
+            raise ValueError(
+                f"Max-hub-stops violation: route {rf.route} has {n_stops} "
+                f"interior stops, more than the maximum {max_hub_stops}, "
+                f"for record {rf}."
+            )
+    return None
+
+
+def check_hub_spoke_routes(routes, hubs, max_hub_stops: int = MAX_HUB_STOPS) -> None:
+    """Apply the simple-path, hub-intermediate and max-hub-stops checks.
+
+    ``routes`` is materialised once so a generator can be passed.  Raises
+    ValueError from the first failing check.
+    """
+    routes = list(routes)
+    check_simple_path(routes)
+    check_hub_intermediates(routes, hubs)
+    check_max_hub_stops(routes, max_hub_stops)
     return None
