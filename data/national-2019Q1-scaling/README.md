@@ -31,3 +31,24 @@ Excluded because no airport coordinates in `project/data/airports.csv`
 PBI is a material gap (1.5 % of demand, a top-50 airport) and is fixable by a
 coordinate alias (outside this task: `distance.py` / `airports.csv` also feed
 the committed region manifests). See the NW-36 notes.
+
+## Update (NW-50): the three codes above are now resolved
+
+`project/scripts/build_airports.py` now resolves every code in DB1B 2019 Q1-Q4
+and T-100 2019 (12 months) through documented tiers (exact IATA, then
+K-ident / FAA local code, then OurAirports `keywords`), with each alias gated on
+BTS's own T-100 DISTANCE. No coordinates are hand-typed; every alias is recorded
+in `project/data/airports_meta.json` (`resolved_aliases`, `rejected_aliases`).
+
+| Code | Resolved to | Method |
+|---|---|---|
+| PBI | KPBI (OurAirports `iata_code` now DJT; PBI only in `keywords`) | ident K+code |
+| ISN | US-11527 Sloulin Field (closed record; keyword ISN) | keyword_closed |
+| SSB | VI32 Christiansted Harbor Seaplane Base (exact IATA) | iata (was missed only because the old universe was T-100 Q1) |
+
+Re-running the national pipeline (placeholder hubs, as above) gives
+`coverage.json -> coordinates`: 65,642 of 65,642 OD pairs and all 133,494,020
+passengers kept, `airports_without_coordinates: []`.
+Remaining unresolved T-100 2019 codes (123, all FAA-style identifiers with no
+OurAirports record, a rejected alias, or the ambiguous DTT) carry 0.005 % of
+T-100 endpoint passengers and none appears in DB1B.

@@ -2,64 +2,528 @@
   "source_url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
   "download_date": "2026-10-15",
   "source_sha256": "536d6de0dfeed92d4bbe8fd7411ba6bc14c43251c2161f34b9fbfd50ee3f4113",
-  "oa_csv_used": "/private/tmp/nw-wt/NW-19/data/bts-cache/ourairports_airports.csv",
+  "oa_csv_used": "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/ourairports_airports.csv",
   "t100_csvs_used": [
-    "/private/tmp/nw-wt/NW-19/data/bts-cache/t100_2019_01.csv",
-    "/private/tmp/nw-wt/NW-19/data/bts-cache/t100_2019_02.csv",
-    "/private/tmp/nw-wt/NW-19/data/bts-cache/t100_2019_03.csv"
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_01.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_02.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_03.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_04.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_05.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_06.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_07.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_08.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_09.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_10.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_11.csv",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/t100_2019_12.csv"
   ],
-  "n_t100_airports": 855,
-  "n_matched": 806,
-  "n_unmatched": 49,
+  "db1b_files_used": [
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/DB1BMarket_2019_1.zip",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/DB1BMarket_2019_2.zip",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/DB1BMarket_2019_3.zip",
+    "/Users/shreyasharma/worktrees/shreya22/nw-50/data/bts-cache/DB1BMarket_2019_4.zip"
+  ],
+  "n_t100_airports": 1168,
+  "n_db1b_airports": 452,
+  "n_codes": 1170,
+  "n_matched": 1047,
+  "n_matched_exact_iata": 1027,
+  "n_matched_alias": 20,
+  "n_unmatched": 123,
+  "resolved_aliases": {
+    "1B1": {
+      "method": "ident",
+      "ident": "K1B1",
+      "name": "Columbia County Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "HCC",
+      "lat": 42.291302,
+      "lon": -73.710297
+    },
+    "1G4": {
+      "method": "ident",
+      "ident": "K1G4",
+      "name": "Grand Canyon West Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "GCW",
+      "lat": 35.985787,
+      "lon": -113.817072
+    },
+    "6B0": {
+      "method": "ident",
+      "ident": "6B0",
+      "name": "Middlebury State Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 43.986392,
+      "lon": -73.09556
+    },
+    "7AK": {
+      "method": "ident",
+      "ident": "PAUT",
+      "name": "Akutan Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "KQA",
+      "lat": 54.14459,
+      "lon": -165.604332
+    },
+    "B21": {
+      "method": "ident",
+      "ident": "KB21",
+      "name": "Sugarloaf Regional Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 45.085339,
+      "lon": -70.216394
+    },
+    "DTO": {
+      "method": "ident",
+      "ident": "KDTO",
+      "name": "Denton Enterprise Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 33.201769,
+      "lon": -97.197983
+    },
+    "EKY": {
+      "method": "ident",
+      "ident": "KEKY",
+      "name": "Bessemer Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 33.312901,
+      "lon": -86.925903
+    },
+    "FHB": {
+      "method": "ident",
+      "ident": "K55J",
+      "name": "Fernandina Beach Municipal Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 30.611799,
+      "lon": -81.461197
+    },
+    "FTG": {
+      "method": "ident",
+      "ident": "KFTG",
+      "name": "Colorado Air and Space Port",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 39.784194,
+      "lon": -104.537639
+    },
+    "GVQ": {
+      "method": "ident",
+      "ident": "KGVQ",
+      "name": "Genesee County Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 43.0317,
+      "lon": -78.167603
+    },
+    "HIK": {
+      "method": "ident",
+      "ident": "PHIK",
+      "name": "Hickam Air Force Base",
+      "oa_type": "medium_airport",
+      "oa_iata_code": "",
+      "lat": 21.335278,
+      "lon": -157.948333
+    },
+    "ISN": {
+      "method": "keyword_closed",
+      "ident": "US-11527",
+      "name": "Sloulin Field International Airport",
+      "oa_type": "closed",
+      "oa_iata_code": "",
+      "lat": 48.177898,
+      "lon": -103.641998
+    },
+    "JGG": {
+      "method": "ident",
+      "ident": "KJGG",
+      "name": "Williamsburg Jamestown Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 37.239201,
+      "lon": -76.716103
+    },
+    "L41": {
+      "method": "ident",
+      "ident": "KL41",
+      "name": "Marble Canyon Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "MYH",
+      "lat": 36.8125,
+      "lon": -111.647003
+    },
+    "LPR": {
+      "method": "ident",
+      "ident": "KLPR",
+      "name": "Lorain County Regional Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 41.344299,
+      "lon": -82.177597
+    },
+    "M91": {
+      "method": "ident",
+      "ident": "KM91",
+      "name": "Springfield Robertson County Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 36.536801,
+      "lon": -86.921182
+    },
+    "NYL": {
+      "method": "ident",
+      "ident": "KNYL",
+      "name": "Yuma International Airport / Marine Corps Air Station Yuma",
+      "oa_type": "medium_airport",
+      "oa_iata_code": "YUM",
+      "lat": 32.650938,
+      "lon": -114.609375
+    },
+    "PBI": {
+      "method": "ident",
+      "ident": "KPBI",
+      "name": "President Donald J. Trump International Airport",
+      "oa_type": "large_airport",
+      "oa_iata_code": "DJT",
+      "lat": 26.683201,
+      "lon": -80.095596
+    },
+    "PPD": {
+      "method": "keyword_closed",
+      "ident": "PR-0013",
+      "name": "Palmas del Mar Airstrip",
+      "oa_type": "closed",
+      "oa_iata_code": "",
+      "lat": 18.086200714111,
+      "lon": -65.796501159668
+    },
+    "VGC": {
+      "method": "ident",
+      "ident": "KVGC",
+      "name": "Hamilton Municipal Airport",
+      "oa_type": "small_airport",
+      "oa_iata_code": "",
+      "lat": 42.8438,
+      "lon": -75.561401
+    }
+  },
+  "rejected_aliases": {
+    "1TX": {
+      "reason": "t100_distance_mismatch",
+      "ident": "27XS",
+      "method": "keyword",
+      "n_segments": 2,
+      "worst": {
+        "other": "PGA",
+        "reported_sm": 531.0,
+        "haversine_sm": 1017.5
+      }
+    },
+    "A20": {
+      "reason": "t100_distance_mismatch",
+      "ident": "KA20",
+      "method": "ident",
+      "n_segments": 4,
+      "worst": {
+        "other": "ANC",
+        "reported_sm": 636.0,
+        "haversine_sm": 2382.1
+      }
+    },
+    "A26": {
+      "reason": "t100_distance_mismatch",
+      "ident": "A26",
+      "method": "ident",
+      "n_segments": 5,
+      "worst": {
+        "other": "BRW",
+        "reported_sm": 196.0,
+        "haversine_sm": 2415.8
+      }
+    },
+    "A27": {
+      "reason": "t100_distance_mismatch",
+      "ident": "A27",
+      "method": "ident",
+      "n_segments": 2,
+      "worst": {
+        "other": "FAI",
+        "reported_sm": 91.0,
+        "haversine_sm": 391.7
+      }
+    },
+    "C01": {
+      "reason": "t100_distance_mismatch",
+      "ident": "C01",
+      "method": "ident",
+      "n_segments": 22,
+      "worst": {
+        "other": "BNA",
+        "reported_sm": 1831.0,
+        "haversine_sm": 680.5
+      }
+    },
+    "CO1": {
+      "reason": "t100_distance_mismatch",
+      "ident": "US-0623",
+      "method": "ident",
+      "n_segments": 5,
+      "worst": {
+        "other": "BFI",
+        "reported_sm": 1076.0,
+        "haversine_sm": 1137.1
+      }
+    },
+    "IN2": {
+      "reason": "t100_distance_mismatch",
+      "ident": "US-1980",
+      "method": "ident",
+      "n_segments": 4,
+      "worst": {
+        "other": "BOS",
+        "reported_sm": 810.0,
+        "haversine_sm": 720.1
+      }
+    },
+    "IN6": {
+      "reason": "t100_distance_mismatch",
+      "ident": "US-1505",
+      "method": "ident",
+      "n_segments": 4,
+      "worst": {
+        "other": "CLE",
+        "reported_sm": 294.0,
+        "haversine_sm": 243.6
+      }
+    },
+    "JZI": {
+      "reason": "t100_distance_mismatch",
+      "ident": "KJZI",
+      "method": "ident",
+      "n_segments": 2,
+      "worst": {
+        "other": "HPN",
+        "reported_sm": 754.0,
+        "haversine_sm": 674.4
+      }
+    },
+    "MA2": {
+      "reason": "t100_distance_mismatch",
+      "ident": "US-11619",
+      "method": "keyword_closed",
+      "n_segments": 8,
+      "worst": {
+        "other": "BOS",
+        "reported_sm": 79.0,
+        "haversine_sm": 25.7
+      }
+    },
+    "ME2": {
+      "reason": "t100_distance_mismatch",
+      "ident": "ME2",
+      "method": "ident",
+      "n_segments": 5,
+      "worst": {
+        "other": "DXR",
+        "reported_sm": 308.0,
+        "haversine_sm": 388.3
+      }
+    },
+    "ME3": {
+      "reason": "t100_distance_mismatch",
+      "ident": "ME3",
+      "method": "ident",
+      "n_segments": 3,
+      "worst": {
+        "other": "BED",
+        "reported_sm": 176.0,
+        "haversine_sm": 293.7
+      }
+    },
+    "MQI": {
+      "reason": "t100_distance_mismatch",
+      "ident": "KMQI",
+      "method": "ident",
+      "n_segments": 2,
+      "worst": {
+        "other": "TEB",
+        "reported_sm": 186.0,
+        "haversine_sm": 352.0
+      }
+    },
+    "NM2": {
+      "reason": "t100_distance_mismatch",
+      "ident": "US-1586",
+      "method": "ident",
+      "n_segments": 1,
+      "worst": {
+        "other": "SCF",
+        "reported_sm": 289.0,
+        "haversine_sm": 323.8
+      }
+    },
+    "NY9": {
+      "reason": "t100_distance_mismatch",
+      "ident": "NY9",
+      "method": "ident",
+      "n_segments": 2,
+      "worst": {
+        "other": "BVY",
+        "reported_sm": 346.0,
+        "haversine_sm": 200.7
+      }
+    },
+    "UT1": {
+      "reason": "t100_distance_mismatch",
+      "ident": "US-3402",
+      "method": "keyword",
+      "n_segments": 6,
+      "worst": {
+        "other": "SLC",
+        "reported_sm": 36.0,
+        "haversine_sm": 132.4
+      }
+    }
+  },
+  "alias_gate": {
+    "rel_tol": 0.05,
+    "abs_tol_sm": 10.0
+  },
+  "ambiguous_codes": {
+    "DTT": [
+      "KDTW",
+      "KYIP"
+    ]
+  },
   "unmatched_codes": [
     "1CA",
-    "1G4",
     "1GA",
     "1NC",
+    "1TX",
     "2CA",
     "2GA",
-    "6B0",
-    "7AK",
+    "3GA",
+    "A01",
     "A1K",
     "A20",
+    "A26",
     "A27",
+    "A99",
     "AL7",
     "AZ1",
     "AZ3",
-    "B21",
+    "AZ7",
     "C01",
     "CO1",
+    "CO6",
+    "CT1",
+    "CT2",
+    "CT7",
+    "DE2",
+    "DNE",
     "DQK",
     "DQL",
+    "DQS",
     "DTT",
-    "FHB",
-    "FTG",
+    "FL7",
+    "FVG",
+    "FVQ",
     "GA3",
+    "GA5",
     "GA6",
+    "GA8",
     "GA9",
-    "HIK",
+    "IA4",
+    "ID1",
     "IL3",
+    "IN2",
     "IN6",
-    "ISN",
     "JRV",
+    "JZE",
     "JZI",
+    "JZM",
+    "JZT",
+    "JZU",
+    "KS3",
+    "KY5",
     "LA1",
+    "LA5",
+    "MA2",
     "MA4",
+    "MA5",
+    "MD2",
+    "ME2",
     "ME3",
+    "ME4",
+    "MI2",
+    "MI7",
     "MQI",
+    "N1J",
+    "N1Y",
     "N2C",
+    "N2Y",
+    "N4Y",
+    "N5Y",
+    "N6Y",
     "NC1",
+    "NH5",
+    "NJ1",
+    "NJ5",
+    "NJ9",
+    "NM2",
+    "NV5",
     "NV6",
-    "NYL",
+    "NY3",
+    "NY5",
+    "NY7",
+    "NY8",
+    "NY9",
+    "OR4",
+    "P1A",
+    "PA4",
     "PA5",
-    "PBI",
+    "PUO",
     "QMA",
+    "QMN",
+    "QQB",
+    "RLU",
+    "RQI",
+    "RQR",
+    "RQZ",
+    "RYE",
+    "SC1",
+    "SC6",
+    "T1N",
+    "T1X",
+    "T2N",
+    "T8X",
+    "TN2",
     "TN8",
     "UBF",
     "UT1",
+    "UXR",
+    "VA2",
+    "VIK",
     "VWD",
+    "VWE",
+    "VWK",
+    "VZY",
+    "WA5",
+    "WA9",
+    "WAR",
     "WKV",
+    "WQZ",
     "WY1",
+    "XSM",
+    "XWW",
+    "XXW",
+    "XXX",
     "ZXU"
-  ]
+  ],
+  "unmatched_db1b_passengers": {}
 }
