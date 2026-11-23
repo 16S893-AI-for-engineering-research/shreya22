@@ -614,25 +614,23 @@ def test_progress_verification_checks_mentioned() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 11. Methods-page stale note present
+# 11. Methods-page 'spectrum' framing is gone (NW-48 supersedes the old note)
 # ---------------------------------------------------------------------------
 
-def test_progress_has_methods_stale_note() -> None:
+def test_methods_stale_spectrum_note_retired() -> None:
     """
-    Example test — project-progress.html must contain a note that the
-    Methods page uses older 'spectrum' framing (per task requirements and
-    CONTEXT.md).
+    Example test — NW-48 rewrote project-methods.html to the binary network
+    comparison (ADR 0001) and removed the Progress-page note that flagged the
+    old 'spectrum' framing.  Neither page may carry that framing any more.
 
     Kind: example.
     Tolerance: none.
-    Cannot catch: note present but factually incorrect.
+    Cannot catch: stale framing expressed without the word 'spectrum'.
     """
-    text = PROGRESS_PAGE.read_text(encoding="utf-8")
-    lower = text.lower()
-    assert "methods" in lower and "spectrum" in lower, (
-        "project-progress.html must have a note about the Methods page "
-        "using stale 'spectrum' framing"
-    )
+    methods = (REPO_ROOT / "project-methods.html").read_text(encoding="utf-8").lower()
+    progress = PROGRESS_PAGE.read_text(encoding="utf-8").lower()
+    assert "spectrum" not in methods, "Methods page still uses 'spectrum' framing"
+    assert "spectrum" not in progress, "Progress page still carries the stale-spectrum note"
 
 
 # ---------------------------------------------------------------------------

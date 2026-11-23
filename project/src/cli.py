@@ -399,6 +399,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         python -m cli pipeline --demand PATH --hubs ORD,DEN --t100 FILE [FILE ...]
                                 --out DIR [--p2p-rule observed|all]
                                 [--scale 1.0] [--hub-assign nearest|first]
+                                [--unmapped-treatment size_class|exclude]
                                 [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
@@ -434,6 +435,11 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                         choices=("nearest", "first"),
                         help="Hub assignment mode: 'nearest' (default, by great-circle "
                              "distance) or 'first' (every non-hub to first hub in list).")
+    parser.add_argument("--unmapped-treatment", default="size_class", dest="unmapped_treatment",
+                        choices=("size_class", "exclude"),
+                        help="Aircraft with no OpenAP model (NW-37): 'size_class' (default) "
+                             "uses a size-class fallback model so their departures carry "
+                             "fuel/NOx; 'exclude' gives them zero fuel (lower bound).")
 
     parser.add_argument("--workers", type=int, default=1,
                         help="Worker processes for the OpenAP pre-computation "
@@ -455,8 +461,11 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
     # the old inline wrapper and adds parallel prefetch + an optional on-disk
     # cache; numbers are unchanged.
     try:
+        # NW-37: the BTS code -> OpenAP code lookup honours the unmapped-aircraft
+        # treatment (fleet.openap_code); CachedPerf applies it per call.
         from perf_cache import CachedPerf as _CachedPerf
-        perf_fn = _CachedPerf(workers=args.workers, path=args.perf_cache)
+        perf_fn = _CachedPerf(workers=args.workers, path=args.perf_cache,
+                              treatment=args.unmapped_treatment)
     except Exception as exc:
         print(f"ERROR: could not initialise OpenAP perf function: {exc}",
               file=sys.stderr)
@@ -472,6 +481,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         p2p_rule=args.p2p_rule,
         scale=args.scale,
         hub_assign=args.hub_assign,
+        unmapped_treatment=args.unmapped_treatment,
     )
     if args.perf_cache:
         perf_fn.save()
@@ -482,24 +492,14 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
 # Annual subcommand (NW-39)
 # ---------------------------------------------------------------------------
 
-def _build_real_perf():
-    """Cached OpenAP perf function (same rounding/cache as main_pipeline)."""
-    from openap_perf import flight_fuel_nox as _flight_fuel_nox
-    from fleet import BTS_TO_OPENAP as _BTS_TO_OPENAP
-    cache: dict = {}
+def _build_real_perf(treatment: Optional[str] = None):
+    """Cached OpenAP perf function (same rounding/cache as main_pipeline).
 
-    def _perf(bts_code: str, distance_nm_val: float) -> Optional[dict]:
-        openap_code = _BTS_TO_OPENAP.get(bts_code)
-        if openap_code is None:
-            return None
-        dist_rounded = round(distance_nm_val / 10.0) * 10.0
-        key = (openap_code, dist_rounded)
-        if key not in cache:
-            r = _flight_fuel_nox(openap_code, dist_rounded)
-            cache[key] = {"fuel_kg": r["fuel_kg"], "nox_kg": r["nox_kg"]}
-        return cache[key]
-
-    return _perf
+    NW-36/NW-37: a perf_cache.CachedPerf resolving codes through
+    fleet.openap_code(code, treatment).
+    """
+    from perf_cache import CachedPerf as _CachedPerf
+    return _CachedPerf(treatment=treatment)
 
 
 def main_annual(argv: Optional[List[str]] = None) -> int:
@@ -510,6 +510,7 @@ def main_annual(argv: Optional[List[str]] = None) -> int:
         python -m cli annual --cache DIR --region BOS,DEN,... --hubs ORD,DEN
                              --out DIR [--year 2019] [--p2p-rule observed]
                              [--hub-assign nearest]
+                             [--unmapped-treatment size_class|exclude]
 
     Exit codes: 0 success; non-zero (nothing written) on missing input/failure.
     """
@@ -528,6 +529,9 @@ def main_annual(argv: Optional[List[str]] = None) -> int:
                         choices=("all", "observed"))
     parser.add_argument("--hub-assign", default="nearest", dest="hub_assign",
                         choices=("nearest", "first"))
+    parser.add_argument("--unmapped-treatment", default="size_class", dest="unmapped_treatment",
+                        choices=("size_class", "exclude"),
+                        help="Aircraft with no OpenAP model (NW-37); see 'pipeline'.")
     args = parser.parse_args(argv)
 
     region = [c.strip().upper() for c in args.region.split(",") if c.strip()]
@@ -536,7 +540,7 @@ def main_annual(argv: Optional[List[str]] = None) -> int:
         print("ERROR: --region and --hubs must be non-empty.", file=sys.stderr)
         return 2
     try:
-        perf_fn = _build_real_perf()
+        perf_fn = _build_real_perf(args.unmapped_treatment)
     except Exception as exc:
         print(f"ERROR: could not initialise OpenAP perf function: {exc}", file=sys.stderr)
         return 2
@@ -544,7 +548,7 @@ def main_annual(argv: Optional[List[str]] = None) -> int:
     return annual.run_annual(
         year=args.year, region=region, hubs=hubs, cache_dir=args.cache,
         out_dir=args.out, perf_fn=perf_fn, p2p_rule=args.p2p_rule,
-        hub_assign=args.hub_assign,
+        hub_assign=args.hub_assign, unmapped_treatment=args.unmapped_treatment,
     )
 
 

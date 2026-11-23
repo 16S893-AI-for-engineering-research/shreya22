@@ -1,0 +1,95 @@
+{
+  "scaled": false,
+  "scale_factor": 1.0,
+  "p2p_rule": "observed",
+  "hub_assign": "nearest",
+  "unmapped_treatment": "exclude",
+  "p2p": {
+    "passengers": 2395440.0,
+    "passenger_legs": 2395440.0,
+    "flights": 18495.74334854955,
+    "fuel_kg": 137954427.11613202,
+    "nox_kg": 1974442.5674620608,
+    "unmapped_share": 0.0744276039987101,
+    "missing_segment_count": 0,
+    "missing_segment_passengers": 0,
+    "by_class": {
+      "exact": {
+        "flights": 14447.816362469865,
+        "fuel_kg": 108090608.19453868,
+        "nox_kg": 1535604.2412140768,
+        "flight_share": 0.7811427791899412,
+        "fuel_share": 0.7835240264058103,
+        "nox_share": 0.7777406476745158
+      },
+      "proxy": {
+        "flights": 3007.9756789793746,
+        "fuel_kg": 29863818.921593368,
+        "nox_kg": 438838.3262479836,
+        "flight_share": 0.16263069952337236,
+        "fuel_share": 0.21647597359418969,
+        "nox_share": 0.22225935232548416
+      },
+      "fallback": {
+        "flights": 0.0,
+        "fuel_kg": 0.0,
+        "nox_kg": 0.0,
+        "flight_share": 0.0,
+        "fuel_share": 0.0,
+        "nox_share": 0.0
+      },
+      "unmapped": {
+        "flights": 1039.9513071003112,
+        "fuel_kg": 0.0,
+        "nox_kg": 0.0,
+        "flight_share": 0.05622652128668648,
+        "fuel_share": 0.0,
+        "nox_share": 0.0
+      }
+    }
+  },
+  "hub_spoke": {
+    "passengers": 2395440.0,
+    "passenger_legs": 3813920.0,
+    "flights": 32397.43668065794,
+    "fuel_kg": 170440011.59573436,
+    "nox_kg": 2688067.787462794,
+    "unmapped_share": 0.10149293700207539,
+    "missing_segment_count": 0,
+    "missing_segment_passengers": 0,
+    "by_class": {
+      "exact": {
+        "flights": 22935.819355906235,
+        "fuel_kg": 122576725.2976871,
+        "nox_kg": 2057243.990270086,
+        "flight_share": 0.7079516685836905,
+        "fuel_share": 0.7191781093539592,
+        "nox_share": 0.7653244460073203
+      },
+      "proxy": {
+        "flights": 6445.821725487845,
+        "fuel_kg": 47863286.29804724,
+        "nox_kg": 630823.7971927084,
+        "flight_share": 0.19896085573140918,
+        "fuel_share": 0.28082189064604085,
+        "nox_share": 0.23467555399267984
+      },
+      "fallback": {
+        "flights": 0.0,
+        "fuel_kg": 0.0,
+        "nox_kg": 0.0,
+        "flight_share": 0.0,
+        "fuel_share": 0.0,
+        "nox_share": 0.0
+      },
+      "unmapped": {
+        "flights": 3015.7955992638413,
+        "fuel_kg": 0.0,
+        "nox_kg": 0.0,
+        "flight_share": 0.0930874756849003,
+        "fuel_share": 0.0,
+        "nox_share": 0.0
+      }
+    }
+  }
+}

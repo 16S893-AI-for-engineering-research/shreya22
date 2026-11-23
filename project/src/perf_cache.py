@@ -5,8 +5,10 @@ function for the national run (NW-36).
 ``CachedPerf`` is a drop-in for the inline ``_real_perf`` wrapper that used to
 live in ``cli.main_pipeline``:
 
-* BTS aircraft code -> OpenAP code through ``fleet.BTS_TO_OPENAP`` (a code that
-  is absent or maps to ``None`` is *unmapped* and returns ``None``).
+* BTS aircraft code -> OpenAP code through ``fleet.openap_code(code,
+  treatment)`` (NW-37): exact/proxy table, then the size-class fallback under
+  ``treatment='size_class'``; ``None`` (unmapped) returns ``None``.  Under
+  ``'exclude'`` this equals the pre-NW-37 ``BTS_TO_OPENAP`` lookup.
 * distance is rounded to the nearest 10 nm and the result is cached per
   ``(openap_code, rounded_distance)`` — identical numbers to before.
 
@@ -86,14 +88,29 @@ class CachedPerf:
         path: Optional[os.PathLike] = None,
         fingerprint: Optional[str] = None,
         workers: int = 1,
+        treatment: Optional[str] = None,
     ) -> None:
         self._custom_eval = evaluate is not None
         self._evaluate: _Eval = evaluate or _default_evaluate
+        # code_map (tests / explicit override) wins; otherwise resolve through
+        # fleet.openap_code under the unmapped-aircraft treatment.
         if code_map is None:
-            from fleet import BTS_TO_OPENAP
+            from fleet import DEFAULT_UNMAPPED_TREATMENT, UNMAPPED_TREATMENTS, openap_code
 
-            code_map = BTS_TO_OPENAP
-        self._code_map = code_map
+            if treatment is None:
+                treatment = DEFAULT_UNMAPPED_TREATMENT
+            if treatment not in UNMAPPED_TREATMENTS:
+                raise ValueError(
+                    f"unknown unmapped treatment {treatment!r}; "
+                    f"expected one of {sorted(UNMAPPED_TREATMENTS)}"
+                )
+            self.treatment = treatment
+            self._lookup: Callable[[str], Optional[str]] = (
+                lambda code, _t=treatment: openap_code(code, _t)
+            )
+        else:
+            self.treatment = treatment
+            self._lookup = code_map.get
         self._path = pathlib.Path(path) if path is not None else None
         self._fingerprint = fingerprint if fingerprint is not None else default_fingerprint()
         self.workers = workers
@@ -149,7 +166,7 @@ class CachedPerf:
 
     # ── core ──────────────────────────────────────────────────────────────
     def _key(self, bts_code: str, distance_nm: float) -> Optional[_Key]:
-        openap_code = self._code_map.get(bts_code)
+        openap_code = self._lookup(bts_code)
         if openap_code is None:
             return None
         return (openap_code, float(_round_key(distance_nm)))

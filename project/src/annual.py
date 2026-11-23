@@ -151,6 +151,7 @@ def run_annual(
     perf_fn: Callable,
     p2p_rule: str = "observed",
     hub_assign: str = "nearest",
+    unmapped_treatment: str = "size_class",
 ) -> int:
     """Run the pipeline for each quarter of *year* and write the annual report.
 
@@ -185,7 +186,8 @@ def run_annual(
             rc = pipeline.run_pipeline(
                 demand_path=str(demand_csv), hubs=hub_codes,
                 t100_paths=[str(p) for p in tpaths], out_dir=str(qdir),
-                perf_fn=perf_fn, p2p_rule=p2p_rule, hub_assign=hub_assign)
+                perf_fn=perf_fn, p2p_rule=p2p_rule, hub_assign=hub_assign,
+                unmapped_treatment=unmapped_treatment)
             if rc != 0:
                 print(f"ERROR: pipeline failed for {year} Q{q} (rc={rc})", file=sys.stderr)
                 return rc
