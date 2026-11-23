@@ -435,3 +435,206 @@ def test_real_data_q1_2019_total_passengers(tmp_path: pathlib.Path) -> None:
         print(f"  {o}→{d}: {p:,.0f}")
     print(f"Total passengers: {total_pax:,.0f}")
     print(f"Unique OD pairs: {len(od_map)}")
+
+
+# ===========================================================================
+# NW-36: national (region=ALL) mode, drop accounting and reconciliation
+# ===========================================================================
+
+from db1b import ALL_REGION, MarketStats, read_market_with_stats  # noqa: E402
+
+
+_HEADER = (
+    "ItinID,MktID,MktCoupons,Year,Quarter,Origin,OriginCountry,Dest,DestCountry,"
+    "AirportGroup,RPCarrier,TkCarrier,OpCarrier,Passengers,MktFare,MktDistance,NonStopMiles"
+)
+
+
+def _write_rows(path: pathlib.Path, rows: list) -> pathlib.Path:
+    lines = [_HEADER]
+    for i, (o, oc, d, dc, pax) in enumerate(rows):
+        lines.append(f"{i},{i}01,1,2019,1,{o},{oc},{d},{dc},{o}:{d},AA,AA,AA,{pax},100.0,500.0,500.0")
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
+def _independent_domestic_total(path: pathlib.Path) -> float:
+    """Independent of db1b: plain csv.DictReader sum of raw domestic Passengers."""
+    total = 0.0
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["OriginCountry"].strip() == "US" and row["DestCountry"].strip() == "US":
+                total += float(row["Passengers"])
+    return total
+
+
+def test_all_region_keeps_every_domestic_od() -> None:
+    """
+    Kind: golden/differential (independent csv.DictReader total).
+    Tolerance: exact (integer-valued passengers).
+    Reason: region=ALL_REGION must keep every domestic row, so the scaled
+    total equals SAMPLE_SCALE x independent raw domestic total.
+    Cannot catch: a bug that is also in the independent helper's country test.
+    """
+    od = read_market(_FIXTURE, ALL_REGION)
+    assert sum(r.passengers for r in od) == _independent_domestic_total(_FIXTURE) * SAMPLE_SCALE
+
+
+def test_all_region_differs_from_a_restricted_region(tmp_path: pathlib.Path) -> None:
+    """
+    Kind: example.
+    Reason: with an outside airport (LAX) present, ALL keeps it and a
+    restricted region drops it; guards against ALL being treated as an empty
+    or fixed set.
+    """
+    p = _write_rows(tmp_path / "m.csv", [
+        ("BOS", "US", "ORD", "US", 5), ("BOS", "US", "LAX", "US", 7),
+        ("LAX", "US", "SEA", "US", 11),
+    ])
+    assert sum(r.passengers for r in read_market(p, ALL_REGION)) == 230.0
+    assert sum(r.passengers for r in read_market(p, {"BOS", "ORD"})) == 50.0
+    assert {(r.origin, r.destination) for r in read_market(p, ALL_REGION)} == {
+        ("BOS", "ORD"), ("BOS", "LAX"), ("LAX", "SEA")}
+
+
+def test_all_region_equals_explicit_region_of_all_airports() -> None:
+    """
+    Kind: differential/metamorphic.
+    Reason: ALL must equal passing the explicit set of every airport that
+    appears in the file.  Catches an ALL path with different filtering.
+    """
+    airports: set = set()
+    with open(_FIXTURE, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            airports.add(row["Origin"]); airports.add(row["Dest"])
+    assert _od_map(read_market(_FIXTURE, ALL_REGION)) == _od_map(read_market(_FIXTURE, airports))
+
+
+def test_all_region_chunksize_invariance() -> None:
+    """Kind: metamorphic. ALL results must not depend on chunksize."""
+    assert _od_map(read_market(_FIXTURE, ALL_REGION, chunksize=3)) == _od_map(
+        read_market(_FIXTURE, ALL_REGION, chunksize=10_000))
+
+
+def test_stats_reconcile_every_raw_passenger(tmp_path: pathlib.Path) -> None:
+    """
+    Kind: property (conservation / accounting identity).
+    Tolerance: exact.
+    Reason: raw passengers read = kept + international + same-airport +
+    outside-region.  Nothing may vanish without being counted.
+    Cannot catch: two compensating miscounts (kept is also checked against
+    the returned ODs).
+    """
+    p = _write_rows(tmp_path / "m.csv", [
+        ("BOS", "US", "ORD", "US", 5),      # kept
+        ("BOS", "US", "LAX", "US", 7),      # outside region
+        ("BOS", "CA", "ORD", "US", 3),      # international origin
+        ("ORD", "US", "YYZ", "CA", 2),      # international dest
+        ("ORD", "US", "ORD", "US", 13),     # same airport
+    ])
+    od, st = read_market_with_stats(p, {"BOS", "ORD"})
+    assert isinstance(st, MarketStats)
+    assert st.rows_read == 5
+    assert st.raw_passengers_read == 30.0
+    assert st.raw_passengers_kept == 5.0
+    assert st.raw_passengers_international == 5.0
+    assert st.raw_passengers_same_airport == 13.0
+    assert st.raw_passengers_outside_region == 7.0
+    assert (st.raw_passengers_kept + st.raw_passengers_international
+            + st.raw_passengers_same_airport + st.raw_passengers_outside_region
+            == st.raw_passengers_read)
+    assert st.rows_kept == 1 and st.rows_international == 2
+    assert st.rows_same_airport == 1 and st.rows_outside_region == 1
+    assert sum(r.passengers for r in od) == st.raw_passengers_kept * SAMPLE_SCALE
+
+
+def test_same_airport_rows_never_become_ods(tmp_path: pathlib.Path) -> None:
+    """
+    Kind: negative.
+    Reason: an O==D market would become a zero-length 'route' [X, X]; it must
+    be excluded and counted rather than silently routed or dropped.
+    """
+    p = _write_rows(tmp_path / "m.csv", [("ORD", "US", "ORD", "US", 4), ("ORD", "US", "BOS", "US", 1)])
+    od, st = read_market_with_stats(p, ALL_REGION)
+    assert [(r.origin, r.destination) for r in od] == [("ORD", "BOS")]
+    assert st.rows_same_airport == 1
+
+
+def test_stats_identity_on_fixture_all_and_region() -> None:
+    """Kind: property. Identity holds on the committed fixture for ALL and a restricted region."""
+    for region in (ALL_REGION, {"BOS", "ORD"}):
+        od, st = read_market_with_stats(_FIXTURE, region, chunksize=11)
+        assert (st.raw_passengers_kept + st.raw_passengers_international
+                + st.raw_passengers_same_airport + st.raw_passengers_outside_region
+                == st.raw_passengers_read)
+        assert sum(r.passengers for r in od) == st.raw_passengers_kept * SAMPLE_SCALE
+        assert st.rows_read == (st.rows_kept + st.rows_international
+                                + st.rows_same_airport + st.rows_outside_region)
+
+
+def test_cli_region_all_writes_demand_and_summary(tmp_path: pathlib.Path) -> None:
+    """
+    Kind: example (CLI contract).
+    Reason: `--region ALL` (any case) must select the national mode and the
+    --summary JSON must carry the reconciliation numbers.
+    """
+    import json
+    from db1b import main
+    out = tmp_path / "d.csv"
+    summ = tmp_path / "s.json"
+    main(["--market", str(_FIXTURE), "--region", "all", "--out", str(out), "--summary", str(summ)])
+    s = json.loads(summ.read_text())
+    od = load_demand(str(out))
+    assert s["region"] == "ALL"
+    assert s["scale"] == SAMPLE_SCALE
+    assert s["od_pairs"] == len(od)
+    assert s["estimated_passengers_kept"] == sum(r.passengers for r in od)
+    assert s["raw_passengers_read"] == _independent_domestic_total(_FIXTURE)
+
+
+def test_cli_region_all_not_mistaken_for_airport_code(tmp_path: pathlib.Path) -> None:
+    """Kind: negative. 'ALL' must not be interpreted as an IATA code set {'ALL'}."""
+    from db1b import main
+    out = tmp_path / "d.csv"
+    main(["--market", str(_FIXTURE), "--region", "ALL", "--out", str(out)])
+    assert len(load_demand(str(out))) > 1
+
+
+@pytest.mark.skipif(_CACHE_ABSENT, reason=_CACHE_SKIP_REASON)
+def test_real_data_q1_2019_national_total_reconciles_independently() -> None:
+    """
+    Kind: golden + differential (real data, NW-36 acceptance criterion 1).
+    Tolerance: exact (all Passengers in DB1B Market are integer-valued floats).
+    Reason: the national (ALL) OD matrix total must equal SAMPLE_SCALE x the
+    domestic raw Passengers total computed WITHOUT db1b.py:
+      (a) pandas chunked sum over the same zip, and
+      (b) the awk total recorded at development time:
+          awk -F, 'NR>1{p+=$34} END{print p}' on the extracted CSV = 13349402
+          (6,508,753 rows; every row domestic, none with Origin == Dest).
+    Cannot catch: a defect in the shared source file; a later BTS re-issue of
+    the file would change (b) legitimately (then update the constant and the
+    hash in data/bts-manifest.json together).
+    """
+    import zipfile
+
+    import pandas as pd
+
+    od, st = read_market_with_stats(_FULL_ZIP, ALL_REGION)
+    got = sum(r.passengers for r in od)
+
+    indep = 0.0
+    with zipfile.ZipFile(_FULL_ZIP) as z:
+        name = [n for n in z.namelist() if n.lower().endswith(".csv")][0]
+        cols = ["OriginCountry", "DestCountry", "Origin", "Dest", "Passengers"]
+        for ch in pd.read_csv(z.open(name), usecols=cols, chunksize=1_000_000):
+            m = (ch.OriginCountry == "US") & (ch.DestCountry == "US") & (ch.Origin != ch.Dest)
+            indep += float(ch.loc[m, "Passengers"].sum())
+
+    assert got == indep * SAMPLE_SCALE
+    assert indep == 13_349_402.0           # awk total (b)
+    assert st.rows_read == 6_508_753
+    assert st.rows_international == 0 and st.rows_same_airport == 0
+    assert (st.raw_passengers_kept + st.raw_passengers_international
+            + st.raw_passengers_same_airport + st.raw_passengers_outside_region
+            == st.raw_passengers_read)
+    assert len(od) == 65_642

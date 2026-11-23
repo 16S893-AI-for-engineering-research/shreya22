@@ -110,6 +110,49 @@ def hub_of(
     return hubset[0]
 
 
+def make_hub_resolver(
+    hubs: Iterable[str],
+    assign: Optional[Dict[str, str]] = None,
+) -> Callable[[str], str]:
+    """Return ``f(node) -> hub`` equivalent to ``hub_of(node, hubs, assign)``.
+
+    ``hub_of`` re-normalises *hubs* and rebuilds an upper-cased copy of
+    *assign* on every call, which is O(len(assign)) per lookup -- ~40 s of pure
+    string work for a national (~420-airport) assignment over ~65k OD pairs
+    (NW-36).  The resolver normalises once and answers in O(1).  Semantics are
+    identical, including the lazy ``ValueError`` for an assignment to a
+    non-hub (raised at lookup, not at construction).
+
+    Raises
+    ------
+    ValueError
+        If *hubs* is empty.
+    """
+    hubset: Tuple[str, ...] = tuple(h.upper() for h in hubs)
+    if not hubset:
+        raise ValueError("At least one hub must be provided")
+    hub_lookup = frozenset(hubset)
+    first = hubset[0]
+    assign_upper: Dict[str, str] = (
+        {k.upper(): v.upper() for k, v in assign.items()} if assign is not None else {}
+    )
+
+    def resolve(node: str) -> str:
+        node_upper = node.upper()
+        if node_upper in hub_lookup:
+            return node_upper
+        mapped = assign_upper.get(node_upper)
+        if mapped is not None:
+            if mapped not in hub_lookup:
+                raise ValueError(
+                    f"Assigned hub {mapped!r} for {node_upper!r} is not in hubs list {hubset}"
+                )
+            return mapped
+        return first
+
+    return resolve
+
+
 def assign_hubs(
     nodes: Iterable[str],
     hubs: Iterable[str],

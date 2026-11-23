@@ -396,6 +396,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         python -m cli pipeline --demand PATH --hubs ORD,DEN --t100 FILE [FILE ...]
                                 --out DIR [--p2p-rule observed|all]
                                 [--scale 1.0] [--hub-assign nearest|first]
+                                [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
     (rounds distance to nearest 10 nm per cache key).  Falls back to the
@@ -431,6 +432,13 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                         help="Hub assignment mode: 'nearest' (default, by great-circle "
                              "distance) or 'first' (every non-hub to first hub in list).")
 
+    parser.add_argument("--workers", type=int, default=1,
+                        help="Worker processes for the OpenAP pre-computation "
+                             "(default 1 = serial; results are identical).")
+    parser.add_argument("--perf-cache", default=None, dest="perf_cache",
+                        help="Optional JSON file caching OpenAP fuel/NOx per "
+                             "(aircraft, 10 nm); ignored if its fingerprint differs.")
+
     args = parser.parse_args(argv)
 
     hub_codes = [h.strip().upper() for h in args.hubs.split(",") if h.strip()]
@@ -440,33 +448,19 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
 
     # Build the perf function: real OpenAP with (aircraft, dist_10nm) cache.
     # Import here to allow the module to load even without openap installed.
+    # NW-36: perf_cache.CachedPerf keeps the exact (aircraft, 10 nm) caching of
+    # the old inline wrapper and adds parallel prefetch + an optional on-disk
+    # cache; numbers are unchanged.
     try:
-        from openap_perf import flight_fuel_nox as _flight_fuel_nox
-        from fleet import BTS_TO_OPENAP as _BTS_TO_OPENAP
-        _perf_cache: dict = {}
-
-        def _real_perf(bts_code: str, distance_nm_val: float) -> Optional[dict]:
-            openap_code = _BTS_TO_OPENAP.get(bts_code)
-            if openap_code is None:
-                return None
-            dist_rounded = round(distance_nm_val / 10.0) * 10.0
-            key = (openap_code, dist_rounded)
-            if key not in _perf_cache:
-                result = _flight_fuel_nox(openap_code, dist_rounded)
-                _perf_cache[key] = {
-                    "fuel_kg": result["fuel_kg"],
-                    "nox_kg": result["nox_kg"],
-                }
-            return _perf_cache[key]
-
-        perf_fn = _real_perf
+        from perf_cache import CachedPerf as _CachedPerf
+        perf_fn = _CachedPerf(workers=args.workers, path=args.perf_cache)
     except Exception as exc:
         print(f"ERROR: could not initialise OpenAP perf function: {exc}",
               file=sys.stderr)
         return 2
 
     from pipeline import run_pipeline
-    return run_pipeline(
+    rc = run_pipeline(
         demand_path=args.demand,
         hubs=hub_codes,
         t100_paths=args.t100_paths,
@@ -476,6 +470,9 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         scale=args.scale,
         hub_assign=args.hub_assign,
     )
+    if args.perf_cache:
+        perf_fn.save()
+    return rc
 
 
 # ---------------------------------------------------------------------------

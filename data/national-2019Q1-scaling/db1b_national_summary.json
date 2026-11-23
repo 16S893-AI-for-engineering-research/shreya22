@@ -1,0 +1,17 @@
+{
+  "market": "DB1BMarket_2019_1.zip",
+  "region": "ALL",
+  "scale": 10,
+  "od_pairs": 65642,
+  "estimated_passengers_kept": 133494020.0,
+  "rows_read": 6508753,
+  "rows_kept": 6508753,
+  "rows_international": 0,
+  "rows_same_airport": 0,
+  "rows_outside_region": 0,
+  "raw_passengers_read": 13349402.0,
+  "raw_passengers_kept": 13349402.0,
+  "raw_passengers_international": 0.0,
+  "raw_passengers_same_airport": 0.0,
+  "raw_passengers_outside_region": 0.0
+}
