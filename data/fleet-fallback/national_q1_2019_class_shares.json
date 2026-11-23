@@ -1,0 +1,91 @@
+{
+  "size_class": {
+    "total": {
+      "departures": 1995383.0,
+      "fuel_kg": 9299055813.39106,
+      "nox_kg": 128782676.88962743
+    },
+    "by_class": {
+      "exact": {
+        "departure_share": 0.6791894087500996,
+        "fuel_share": 0.7621344055446546,
+        "nox_share": 0.7643281326062931
+      },
+      "proxy": {
+        "departure_share": 0.1988540545850095,
+        "fuel_share": 0.18735831224128172,
+        "nox_share": 0.194291248645617
+      },
+      "fallback": {
+        "departure_share": 0.1219565366648909,
+        "fuel_share": 0.05050728221406363,
+        "nox_share": 0.04138061874808998
+      },
+      "unmapped": {
+        "departure_share": 0.0,
+        "fuel_share": 0.0,
+        "nox_share": 0.0
+      }
+    },
+    "fallback_by_model": {
+      "a320": {
+        "departure_share": 0.007249736015591994,
+        "fuel_share": 0.006817887726822286
+      },
+      "b734": {
+        "departure_share": 0.023279741282751232,
+        "fuel_share": 0.016710710454560393
+      },
+      "c550": {
+        "departure_share": 0.05135755892477785,
+        "fuel_share": 0.00789951188894743
+      },
+      "e145": {
+        "departure_share": 0.004836164285252505,
+        "fuel_share": 0.0009200677774247017
+      },
+      "e170": {
+        "departure_share": 0.009009297964350703,
+        "fuel_share": 0.003190488409625747
+      },
+      "e190": {
+        "departure_share": 0.02510645825889065,
+        "fuel_share": 0.014168365638303265
+      },
+      "glf6": {
+        "departure_share": 0.0011175799332759676,
+        "fuel_share": 0.000800250318379842
+      }
+    }
+  },
+  "exclude": {
+    "total": {
+      "departures": 1995383.0,
+      "fuel_kg": 8829385777.099789,
+      "nox_kg": 123453570.0358993
+    },
+    "by_class": {
+      "exact": {
+        "departure_share": 0.6791894087500996,
+        "fuel_share": 0.8026753562911244,
+        "nox_share": 0.7973218021193331
+      },
+      "proxy": {
+        "departure_share": 0.1988540545850095,
+        "fuel_share": 0.19732464370887542,
+        "nox_share": 0.20267819788066682
+      },
+      "fallback": {
+        "departure_share": 0.0,
+        "fuel_share": 0.0,
+        "nox_share": 0.0
+      },
+      "unmapped": {
+        "departure_share": 0.1219565366648909,
+        "fuel_share": 0.0,
+        "nox_share": 0.0
+      }
+    },
+    "fallback_by_model": {}
+  }
+}

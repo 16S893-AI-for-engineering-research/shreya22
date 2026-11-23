@@ -34,6 +34,17 @@ Unmapped aircraft handling
     To renormalise: pass renormalise=True; the mapped shares are scaled to
     sum to 1.0 before computing fuel.
 
+By-class breakdown (NW-37)
+    Every departure is attributed to exactly one class in
+    {'exact','proxy','fallback','unmapped'} via an optional ``classify(code)``
+    callable (default: any code for which perf returns numbers is 'exact',
+    perf -> None is 'unmapped').  result['by_class'][cls] holds the fluid
+    flights, fuel_kg and nox_kg of that class, and the three always sum to the
+    network totals (flights include the unmapped class, which has fuel = 0).
+    If perf returns None the departures are 'unmapped' whatever classify says
+    (they are counted, never dropped); if perf returns numbers for a code that
+    classify calls 'unmapped' the call raises ValueError (inconsistent layers).
+
 Missing segments
     If a segment appears in routes but is absent from mix, the default
     behaviour is to raise ValueError naming all missing segments (a list is
@@ -58,6 +69,13 @@ _Seg = Tuple[str, str]
 _Mix = Dict[_Seg, Dict]
 _PerfFn = Callable[[str, float], Optional[Dict]]
 _DistFn = Callable[[str, str], float]
+_ClassFn = Callable[[str], str]
+
+CLASSES = ("exact", "proxy", "fallback", "unmapped")
+
+
+def _default_classify(code: str) -> str:
+    return "exact"
 
 
 def segment_loads(routes: Iterable[RouteFlow]) -> Dict[_Seg, float]:
@@ -99,6 +117,7 @@ def network_perf(
     *,
     allow_missing: bool = False,
     renormalise: bool = False,
+    classify: Optional[_ClassFn] = None,
 ) -> Dict:
     """Compute per-segment and network-level fuel and NOx from leg flows.
 
@@ -130,6 +149,9 @@ def network_perf(
         computation but the remaining mapped shares are NOT rescaled.
         If True, the mapped shares are normalised to sum to 1.0 before
         computing fuel, distributing the unmapped capacity to mapped aircraft.
+    classify:
+        Optional callable bts_code -> one of CLASSES, used only for the
+        ``by_class`` breakdown (see module docstring).  Does not change fuel.
 
     Returns
     -------
@@ -145,7 +167,9 @@ def network_perf(
         "total_nox_kg": float
         "total_flights": float
         "unmapped_share": float   # departure-weighted network average
+        "by_class": {cls: {"flights", "fuel_kg", "nox_kg"} for cls in CLASSES}
         "missing_segments": list  # only present when allow_missing=True
+        "missing_segment_passengers": float  # passengers on missing segments
 
     Raises
     ------
@@ -174,6 +198,10 @@ def network_perf(
     # For departure-weighted unmapped_share at network level
     weighted_unmapped = 0.0
     total_dep_weight = 0.0
+    classify_fn = classify if classify is not None else _default_classify
+    by_class: Dict[str, Dict[str, float]] = {
+        c: {"flights": 0.0, "fuel_kg": 0.0, "nox_kg": 0.0} for c in CLASSES
+    }
 
     for seg, pax_load in loads.items():
         if seg in missing_segs:
@@ -216,12 +244,27 @@ def network_perf(
         # Collect mapped shares (for renormalisation if requested)
         mapped_shares: Dict[str, float] = {}
         unmapped_share_total: float = 0.0
+        code_class: Dict[str, str] = {}
         for bts_code, share in shares.items():
             p = perf(bts_code, dist_nm)
             if p is None:
                 unmapped_share_total += share
+                code_class[bts_code] = "unmapped"
             else:
                 mapped_shares[bts_code] = share
+                cls = classify_fn(bts_code)
+                if cls not in CLASSES or cls == "unmapped":
+                    raise ValueError(
+                        f"Segment {seg}: perf returned numbers for code "
+                        f"{bts_code!r} but classify() says {cls!r} "
+                        f"(must be one of exact/proxy/fallback)."
+                    )
+                code_class[bts_code] = cls
+
+        # Flights per class use the ORIGINAL (un-renormalised) shares so the
+        # class flights always sum to the segment flights.
+        for bts_code, share in shares.items():
+            by_class[code_class[bts_code]]["flights"] += share * flights
 
         # Optionally renormalise mapped shares
         if renormalise and unmapped_share_total > 0.0:
@@ -238,6 +281,8 @@ def network_perf(
             assert p is not None  # guaranteed by mapped_shares construction
             seg_fuel += share * p["fuel_kg"]
             seg_nox += share * p["nox_kg"]
+            by_class[code_class[bts_code]]["fuel_kg"] += share * p["fuel_kg"] * flights
+            by_class[code_class[bts_code]]["nox_kg"] += share * p["nox_kg"] * flights
 
         seg_fuel *= flights
         seg_nox *= flights
@@ -267,9 +312,11 @@ def network_perf(
         "total_nox_kg": total_nox,
         "total_flights": total_flights,
         "unmapped_share": net_unmapped,
+        "by_class": by_class,
     }
 
     if allow_missing:
         result["missing_segments"] = missing_segs
+        result["missing_segment_passengers"] = sum(loads[s] for s in missing_segs)
 
     return result

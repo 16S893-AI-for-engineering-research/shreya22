@@ -513,6 +513,105 @@ MAPPING_NOTES: Dict[str, str] = {
 }
 
 
+# ── NW-37: size-class fallback for codes with no OpenAP model ─────────────────
+# MODELLING CHOICE (not covered by an ADR; proposed in the NW-37 backlog
+# comment, conservative and reversible): every BTS code that BTS_TO_OPENAP maps
+# to None is given an explicit *fallback* OpenAP model chosen by size class, so
+# that its departures contribute fuel and NOx instead of being silently dropped
+# from national totals.  BTS_TO_OPENAP itself is NOT changed: NW-21 coverage
+# numbers, fuel_gap, t2_check and the trip tool keep their meaning.
+#
+# Class ladder (nominal seats / MTOW; the OpenAP model is the nearest available
+# one in size, with ties and in-between sizes rounded UP, i.e. towards a mild
+# over-estimate):
+#   <= ~20 seats, light bizjet, piston, helicopter  -> c550  (6.8 t)
+#   large-cabin bizjet (MTOW >= ~15 t)              -> glf6  (45 t)
+#   30-50 seat turboprop / regional jet             -> e145  (22 t)
+#   70-76 seat turboprop                            -> e170  (34 t)
+#   ~110 seat jet (717)                             -> e190  (50 t)
+#   ~150 seat narrow-body, V2500 (MD-90)            -> a320  (78 t)
+#   ~150 seat narrow-body, JT8D (MD-80, 737-200)    -> b734  (68 t)
+#   3-engine widebody (MD-11)                       -> b772  (297 t)
+# Known bias: pistons, helicopters and 9-seat turboprops burn roughly an order
+# of magnitude less fuel per flight than c550 (a light jet), and OpenAP's
+# flight generator has no WRAP kinematics for c550/glf6 (it substitutes the
+# e190 profile).  The fallback therefore *over*-estimates those flights; the
+# 'exclude' treatment (zero fuel) is the matching lower bound.
+UNMAPPED_TREATMENTS: Tuple[str, ...] = ("size_class", "exclude")
+DEFAULT_UNMAPPED_TREATMENT = "size_class"
+
+_FALLBACK_GROUPS: List[Tuple[str, str, Tuple[str, ...]]] = [
+    ("c550", "piston/helicopter/<=20-seat turboprop or bizjet with MTOW < ~15 t -> c550 (Citation, 6.8 t MTOW; "
+             "over-estimates fuel per flight for pistons and helicopters)",
+     ("010", "026", "034", "035", "036", "079", "117", "125", "131", "194", "195",
+      "340", "360", "362", "364", "366", "370", "393",
+      "405", "406", "412", "415", "416", "458", "469", "479", "485",
+      "575", "636", "639", "651", "684", "685", "686")),
+    ("glf6", "large-cabin / super-midsize bizjet (MTOW >= ~15 t) -> glf6 (Gulfstream G650, 45 t MTOW)",
+     ("495", "515", "609", "641", "646", "647", "648", "652", "658", "667", "668", "669", "671",
+      "682", "688", "750", "770", "774", "775", "788")),
+    ("e145", "30-50 seat turboprop/regional jet -> e145 (ERJ-145, 50 seats, 22 t)",
+     ("432", "441", "456", "461", "632")),
+    ("e170", "70-76 seat turboprop -> e170 (E170, 72 seats, 34 t)", ("442", "482")),
+    ("e190", "Boeing 717-200 (~110 seats, 55 t) -> e190 (E190, 100 seats, 50 t)", ("608",)),
+    ("a320", "MD-90 (~158 seats, V2500 engines as on the A320) -> a320", ("656",)),
+    ("b734", "MD-80 series / 737-200 (~147 seats, JT8D) -> b734 (737-400, 68 t); engines differ, "
+             "treat as a size proxy only", ("655", "620")),
+    ("b772", "MD-11 (3-engine widebody, 286 t) -> b772 (777-200, 297 t)", ("740",)),
+]
+
+FALLBACK_OPENAP: Dict[str, str] = {
+    code: model for model, _note, codes in _FALLBACK_GROUPS for code in codes
+}
+FALLBACK_NOTES: Dict[str, str] = {
+    code: f"fallback: {note}"
+    for _model, note, codes in _FALLBACK_GROUPS for code in codes
+}
+
+MAPPING_CLASSES: Tuple[str, ...] = ("exact", "proxy", "fallback", "unmapped")
+
+
+def _check_treatment(treatment: str) -> None:
+    if treatment not in UNMAPPED_TREATMENTS:
+        raise ValueError(
+            f"unmapped treatment must be one of {UNMAPPED_TREATMENTS}, got {treatment!r}"
+        )
+
+
+def mapping_class(code: str, treatment: str = DEFAULT_UNMAPPED_TREATMENT) -> str:
+    """Classify a BTS aircraft code as 'exact', 'proxy', 'fallback' or 'unmapped'.
+
+    * exact / proxy : BTS_TO_OPENAP gives an OpenAP model (proxy if the code is
+      in _PROXY_CODES, i.e. the model is a different type).
+    * fallback      : BTS_TO_OPENAP is None and treatment == 'size_class' and
+      FALLBACK_OPENAP has a size-class model.
+    * unmapped      : no model is used.  Includes codes absent from every table
+      (their size is unknown, so no fallback is invented) and every None code
+      under treatment == 'exclude'.  Unmapped departures are excluded from
+      fuel/NOx but always counted.
+    """
+    _check_treatment(treatment)
+    model = BTS_TO_OPENAP.get(code)
+    if model is not None:
+        return "proxy" if code in _PROXY_CODES else "exact"
+    if treatment == "size_class" and code in FALLBACK_OPENAP:
+        return "fallback"
+    return "unmapped"
+
+
+def openap_code(code: str, treatment: str = DEFAULT_UNMAPPED_TREATMENT) -> Optional[str]:
+    """OpenAP model used for ``code`` under ``treatment``, or None if unmapped.
+
+    Always consistent with ``mapping_class``: None iff the class is 'unmapped'.
+    """
+    cls = mapping_class(code, treatment)
+    if cls == "unmapped":
+        return None
+    if cls == "fallback":
+        return FALLBACK_OPENAP[code]
+    return BTS_TO_OPENAP[code]
+
+
 def load_t100(paths: Iterable[str]) -> "pd.DataFrame":
     """Load and filter T-100 monthly CSV files.
 

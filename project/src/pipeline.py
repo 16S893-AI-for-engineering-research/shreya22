@@ -30,9 +30,15 @@ Outputs in out_dir (no timestamps, no absolute paths, byte-identical across runs
 ----------------------------------------------------------------------------------
 pipeline_totals.json   per structure: passengers, passenger_legs, flights,
                        fuel_kg, nox_kg, unmapped_share, missing_segment_count,
-                       hub_over_p2p_ratio (blank when denominator 0).
-                       Top-level: scaled (bool), scale_factor, p2p_rule.
-pipeline_totals.csv    long-form: structure, metric, value, hub_over_p2p_ratio.
+                       missing_segment_passengers, by_class (NW-37: flights,
+                       fuel_kg, nox_kg and flight/fuel/nox shares for each of
+                       exact, proxy, fallback, unmapped).
+                       Top-level: scaled (bool), scale_factor, p2p_rule,
+                       unmapped_treatment.
+pipeline_totals.csv    long-form: structure, metric, value, hub_over_p2p_ratio
+                       (includes {flight,fuel,nox}_share_<class> rows).
+fleet_mapping.csv      NW-37: per BTS code in the region mix: class, OpenAP
+                       model used, T-100 departures, description of the rule.
 segments.csv           per structure per directed segment:
                        structure, origin, dest, passengers, flights,
                        fuel_kg, nox_kg, unmapped_share.
@@ -57,11 +63,25 @@ incomplete fuel results are clearly labelled via unmapped_share and
 missing_segment_count).  A caller can inspect these fields to decide whether
 to treat the result as incomplete.
 
-Unmapped aircraft
------------------
+Unmapped aircraft (NW-37)
+-------------------------
+BTS aircraft codes fall in four classes (fleet.mapping_class):
+exact / proxy (BTS_TO_OPENAP has an OpenAP model), fallback (no OpenAP model,
+but a size-class fallback model from fleet.FALLBACK_OPENAP), and unmapped
+(no model used).  ``unmapped_treatment`` selects the rule:
+  'size_class' (default): codes mapped to None use their fallback model, so
+                 their departures carry fuel and NOx; 'unmapped' then only
+                 holds codes absent from every table.
+  'exclude'    : the pre-NW-37 behaviour, kept as a lower-bound sensitivity:
+                 codes mapped to None carry no fuel.
 When perf_fn returns None for an aircraft code, that code's departure share
 is excluded from the fuel sum and reported as unmapped_share per segment and
-as a network-level departure-weighted average.
+as a network-level departure-weighted average.  Either way every departure
+is counted: per structure, ``by_class`` gives flights, fuel and NOx (and
+their shares) for each class and sums to the totals.  perf_fn must agree with
+the treatment (use fleet.openap_code(code, treatment)); a mismatch raises.
+Passengers on segments absent from the T-100 mix are reported as
+missing_segment_passengers (their flights cannot be computed).
 
 Scale
 -----
@@ -90,7 +110,10 @@ from networks import (
     build_routes_hub_spoke,
 )
 from invariants import check_endpoints, check_nonnegative
-from fleet import load_t100, aircraft_mix, BTS_TO_OPENAP
+from fleet import (
+    load_t100, aircraft_mix, BTS_TO_OPENAP, FALLBACK_OPENAP, MAPPING_CLASSES,
+    UNMAPPED_TREATMENTS, mapping_class, openap_code,
+)
 from network_perf import network_perf, segment_loads
 from distance import distance_nm as _distance_nm
 
@@ -157,8 +180,27 @@ Limitations to note
 * The T-100 mix reflects what was actually operated, not what would be
   optimally assigned; proxy mappings (e.g., CRJ-200 → crj9) introduce
   known over-estimates of per-flight fuel burn.
-* Unmapped aircraft codes (turboprops, pistons, business jets, MD-80 series)
-  are excluded from fuel sums; unmapped_share quantifies the gap.
+* Aircraft with no OpenAP model (unmapped_treatment, NW-37).  About 12% of
+  national Q1-2019 departures (turboprops, pistons, helicopters, business
+  jets, 717/MD-80/MD-90/MD-11) have no OpenAP model.  Treatment 'size_class'
+  (default) gives each such code an explicit fallback OpenAP model chosen by
+  size class (fleet.FALLBACK_OPENAP, one-line justification per code in
+  fleet.FALLBACK_NOTES), so those departures carry fuel and NOx instead of
+  dropping out of national totals.  Treatment 'exclude' reproduces the older
+  behaviour (fuel and NOx of those departures set to zero) and is the lower
+  bound.  The fallback is a size proxy, not a measurement: it is biased
+  UPWARD for pistons, helicopters and 9-seat turboprops (the smallest OpenAP
+  model, a light jet, burns far more than they do) and approximately right
+  for the 717/MD-80/MD-90 class.  Codes absent from every table keep class
+  'unmapped' (size unknown; no model invented) and carry no fuel.
+  Every departure is counted: pipeline_totals reports flights, fuel and NOx
+  (and shares) for exact / proxy / fallback / unmapped aircraft per
+  structure; they sum to the totals.  Passengers on segments missing from the
+  T-100 mix are reported as missing_segment_passengers.
+  MODELLING CHOICE - not covered by an ADR: the size-class rule is proposed
+  for review (backlog NW-37) and is reversible with unmapped_treatment=exclude;
+  run both for a sensitivity bound.  See fleet_mapping.csv for the per-code
+  class and model used in this run.
 * Results are outputs of a modelled prototype, not research findings.
   No claim is made that hub-and-spoke is better or worse than point-to-point;
   the two scenarios differ by design (routing structure, not efficiency intent).
@@ -271,6 +313,7 @@ def run_pipeline(
     p2p_rule: str = "observed",
     scale: float = 1.0,
     hub_assign: str = "nearest",
+    unmapped_treatment: str = "size_class",
 ) -> int:
     """Run the full P2P vs hub-and-spoke comparison pipeline.
 
@@ -297,6 +340,9 @@ def run_pipeline(
         great-circle distance (distance_nm); ties broken by hub-list order.
         'first': each non-hub maps to the first hub in the list (pre-NW-27
         behaviour, useful for backward-compat comparisons).
+    unmapped_treatment:
+        'size_class' (default) or 'exclude' (NW-37; see module docstring).
+        perf_fn must be consistent with it (fleet.openap_code).
 
     Returns
     -------
@@ -316,6 +362,11 @@ def run_pipeline(
     if p2p_rule not in ("all", "observed"):
         print(f"ERROR: p2p_rule must be 'all' or 'observed', got {p2p_rule!r}",
               file=sys.stderr)
+        return 2
+
+    if unmapped_treatment not in UNMAPPED_TREATMENTS:
+        print(f"ERROR: unmapped_treatment must be one of {UNMAPPED_TREATMENTS}, "
+              f"got {unmapped_treatment!r}", file=sys.stderr)
         return 2
 
     if hub_assign not in ("nearest", "first"):
@@ -412,12 +463,17 @@ def run_pipeline(
             return 3
 
     # ── 7. Compute network_perf ───────────────────────────────────────────
+    def _classify(code: str) -> str:
+        return mapping_class(code, unmapped_treatment)
+
     try:
         p2p_perf = network_perf(
-            p2p_routes, mix, perf_fn, _distance_nm, allow_missing=True
+            p2p_routes, mix, perf_fn, _distance_nm, allow_missing=True,
+            classify=_classify,
         )
         hs_perf = network_perf(
-            hs_routes, mix, perf_fn, _distance_nm, allow_missing=True
+            hs_routes, mix, perf_fn, _distance_nm, allow_missing=True,
+            classify=_classify,
         )
     except Exception as exc:
         print(f"ERROR: network_perf failed: {exc}", file=sys.stderr)
@@ -434,13 +490,23 @@ def run_pipeline(
     hs_missing = [(s[0], s[1]) for s in sorted(hs_perf.get("missing_segments", []))]
     all_missing = sorted(set(p2p_missing) | set(hs_missing))
 
-    # Collect unmapped codes from mix
-    all_unmapped_codes: Set[str] = set()
+    # Per-code class table over the region mix (NW-37)
+    code_deps: Dict[str, float] = defaultdict(float)
     for seg_data in mix.values():
-        for bts_code in seg_data["shares"]:
-            openap_code = BTS_TO_OPENAP.get(bts_code, "ABSENT")
-            if openap_code is None or openap_code == "ABSENT":
-                all_unmapped_codes.add(bts_code)
+        seg_total = seg_data.get("_total_departures", 1.0)
+        for bts_code, share in seg_data["shares"].items():
+            code_deps[bts_code] += share * seg_total
+    fleet_rows = [
+        {
+            "bts_code": c,
+            "class": mapping_class(c, unmapped_treatment),
+            "openap": openap_code(c, unmapped_treatment) or "",
+            "t100_departures": code_deps[c],
+        }
+        for c in sorted(code_deps)
+    ]
+    all_unmapped_codes: List[str] = [r["bts_code"] for r in fleet_rows if r["class"] == "unmapped"]
+    all_fallback_codes: List[str] = [r["bts_code"] for r in fleet_rows if r["class"] == "fallback"]
 
     # ── 10. Build output dicts ────────────────────────────────────────────
     def _ratio_str(num: float, den: float) -> str:
@@ -455,6 +521,27 @@ def run_pipeline(
     hs_total_nox = hs_perf["total_nox_kg"]
     hs_total_flights = hs_perf["total_flights"]
 
+    def _by_class(perf: Dict) -> Dict:
+        bc = perf["by_class"]
+        tot_fl = sum(bc[c]["flights"] for c in MAPPING_CLASSES)
+        tot_fu = sum(bc[c]["fuel_kg"] for c in MAPPING_CLASSES)
+        tot_nx = sum(bc[c]["nox_kg"] for c in MAPPING_CLASSES)
+
+        def _sh(x: float, tot: float) -> float:
+            return x / tot if tot > 0.0 else 0.0
+
+        return {
+            c: {
+                "flights": bc[c]["flights"],
+                "fuel_kg": bc[c]["fuel_kg"],
+                "nox_kg": bc[c]["nox_kg"],
+                "flight_share": _sh(bc[c]["flights"], tot_fl),
+                "fuel_share": _sh(bc[c]["fuel_kg"], tot_fu),
+                "nox_share": _sh(bc[c]["nox_kg"], tot_nx),
+            }
+            for c in MAPPING_CLASSES
+        }
+
     p2p_summary = {
         "passengers": p2p_passengers,
         "passenger_legs": p2p_pax_legs,
@@ -463,6 +550,8 @@ def run_pipeline(
         "nox_kg": p2p_total_nox,
         "unmapped_share": p2p_perf["unmapped_share"],
         "missing_segment_count": len(p2p_missing),
+        "missing_segment_passengers": p2p_perf.get("missing_segment_passengers", 0.0),
+        "by_class": _by_class(p2p_perf),
     }
     hs_summary = {
         "passengers": hs_passengers,
@@ -472,6 +561,8 @@ def run_pipeline(
         "nox_kg": hs_total_nox,
         "unmapped_share": hs_perf["unmapped_share"],
         "missing_segment_count": len(hs_missing),
+        "missing_segment_passengers": hs_perf.get("missing_segment_passengers", 0.0),
+        "by_class": _by_class(hs_perf),
     }
 
     totals_data = {
@@ -479,6 +570,7 @@ def run_pipeline(
         "scale_factor": scale,
         "p2p_rule": p2p_rule,
         "hub_assign": hub_assign,
+        "unmapped_treatment": unmapped_treatment,
         "p2p": p2p_summary,
         "hub_spoke": hs_summary,
     }
@@ -503,6 +595,9 @@ def run_pipeline(
             forced_connections=forced_connections,
             all_missing=all_missing,
             all_unmapped_codes=sorted(all_unmapped_codes),
+            all_fallback_codes=sorted(all_fallback_codes),
+            fleet_rows=fleet_rows,
+            unmapped_treatment=unmapped_treatment,
         )
         # Move files atomically into out_dir
         for fpath in tmpdir.iterdir():
@@ -535,12 +630,16 @@ def _write_outputs(
     forced_connections: int,
     all_missing: List[Tuple[str, str]],
     all_unmapped_codes: List[str],
+    all_fallback_codes: List[str],
+    fleet_rows: List[Dict],
+    unmapped_treatment: str,
 ) -> None:
     """Write all output files into tmpdir.  Called only from run_pipeline()."""
 
     _METRIC_KEYS = (
         "passengers", "passenger_legs", "flights", "fuel_kg",
         "nox_kg", "unmapped_share", "missing_segment_count",
+        "missing_segment_passengers",
     )
 
     # ── pipeline_totals.json ───────────────────────────────────────────────
@@ -565,7 +664,24 @@ def _write_outputs(
         # HS row (ratio is the same hs/p2p for hs row)
         csv_lines.append(f"hub_spoke,{metric},{repr(h_val)},{ratio_str}\n")
 
+    # NW-37: per-class flight/fuel/NOx shares as flat rows
+    for kind in ("flight_share", "fuel_share", "nox_share"):
+        for cls in MAPPING_CLASSES:
+            p_val = p2p_vals["by_class"][cls][kind]
+            h_val = hs_vals["by_class"][cls][kind]
+            ratio_str = repr(h_val / p_val) if p_val != 0.0 else ""
+            csv_lines.append(f"p2p,{kind}_{cls},{repr(p_val)},{ratio_str}\n")
+            csv_lines.append(f"hub_spoke,{kind}_{cls},{repr(h_val)},{ratio_str}\n")
+
     (tmpdir / "pipeline_totals.csv").write_text("".join(csv_lines), encoding="utf-8")
+
+    # ── fleet_mapping.csv (NW-37) ─────────────────────────────────────────
+    fm_lines = ["bts_code,class,openap,t100_departures\n"]
+    for r in fleet_rows:
+        fm_lines.append(
+            f"{r['bts_code']},{r['class']},{r['openap']},{repr(r['t100_departures'])}\n"
+        )
+    (tmpdir / "fleet_mapping.csv").write_text("".join(fm_lines), encoding="utf-8")
 
     # ── segments.csv ──────────────────────────────────────────────────────
     seg_lines = ["structure,origin,dest,passengers,flights,fuel_kg,nox_kg,unmapped_share\n"]
@@ -588,7 +704,7 @@ def _write_outputs(
     # Compute sha256 of all output files written so far (NOT manifest itself)
     output_files = [
         "pipeline_totals.json", "pipeline_totals.csv",
-        "segments.csv", "MODEL.txt",
+        "segments.csv", "fleet_mapping.csv", "MODEL.txt",
     ]
     outputs_dict: Dict[str, Dict] = {}
     for fname in output_files:
@@ -623,10 +739,13 @@ def _write_outputs(
             "scale_factor": scale,
             "p2p_rule": p2p_rule,
             "hub_assign": hub_assign,
+            "unmapped_treatment": unmapped_treatment,
         },
         "forced_connections": forced_connections,
         "missing_segments": [[s[0], s[1]] for s in all_missing],
+        "unmapped_treatment": unmapped_treatment,
         "unmapped_codes": all_unmapped_codes,
+        "fallback_codes": all_fallback_codes,
         "outputs": outputs_dict,
     }
     manifest_bytes = json.dumps(manifest_data, indent=2, sort_keys=False).encode("utf-8")

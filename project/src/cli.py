@@ -396,6 +396,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         python -m cli pipeline --demand PATH --hubs ORD,DEN --t100 FILE [FILE ...]
                                 --out DIR [--p2p-rule observed|all]
                                 [--scale 1.0] [--hub-assign nearest|first]
+                                [--unmapped-treatment size_class|exclude]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
     (rounds distance to nearest 10 nm per cache key).  Falls back to the
@@ -430,6 +431,11 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                         choices=("nearest", "first"),
                         help="Hub assignment mode: 'nearest' (default, by great-circle "
                              "distance) or 'first' (every non-hub to first hub in list).")
+    parser.add_argument("--unmapped-treatment", default="size_class", dest="unmapped_treatment",
+                        choices=("size_class", "exclude"),
+                        help="Aircraft with no OpenAP model (NW-37): 'size_class' (default) "
+                             "uses a size-class fallback model so their departures carry "
+                             "fuel/NOx; 'exclude' gives them zero fuel (lower bound).")
 
     args = parser.parse_args(argv)
 
@@ -442,11 +448,14 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
     # Import here to allow the module to load even without openap installed.
     try:
         from openap_perf import flight_fuel_nox as _flight_fuel_nox
-        from fleet import BTS_TO_OPENAP as _BTS_TO_OPENAP
+        from fleet import openap_code as _openap_code
         _perf_cache: dict = {}
+        _treatment = args.unmapped_treatment
 
         def _real_perf(bts_code: str, distance_nm_val: float) -> Optional[dict]:
-            openap_code = _BTS_TO_OPENAP.get(bts_code)
+            # NW-37: fleet.openap_code applies the exact/proxy table, then the
+            # size-class fallback (or None under 'exclude' / for unknown codes).
+            openap_code = _openap_code(bts_code, _treatment)
             if openap_code is None:
                 return None
             dist_rounded = round(distance_nm_val / 10.0) * 10.0
@@ -475,6 +484,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         p2p_rule=args.p2p_rule,
         scale=args.scale,
         hub_assign=args.hub_assign,
+        unmapped_treatment=args.unmapped_treatment,
     )
 
 
