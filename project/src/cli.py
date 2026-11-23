@@ -388,6 +388,41 @@ def _write_outputs(
 
 
 # ---------------------------------------------------------------------------
+# Species selection (NW-51)
+# ---------------------------------------------------------------------------
+
+_SPECIES_HELP = (
+    "Emission species to compute per flight phase (LTO / CCD) (NW-51): 'all' "
+    "(default: every species in flight_emissions.SPECIES, the registry), 'none' "
+    "(fuel and NOx only, the pre-NW-51 output), or a comma-separated subset "
+    "(e.g. NOx,nvPM).  The species list is provisional until NW-41."
+)
+
+
+def _parse_species(text: str):
+    """--species value -> tuple of registered names, or None for 'none'.
+
+    Raises ValueError naming unknown species.  'all' is resolved against the
+    registry at call time (never a hard-coded list).
+    """
+    import flight_emissions
+
+    t = text.strip()
+    if t.lower() == "none":
+        return None
+    if t.lower() == "all":
+        return tuple(flight_emissions.SPECIES)
+    names = tuple(n.strip() for n in t.split(",") if n.strip())
+    unknown = [n for n in names if n not in flight_emissions.SPECIES]
+    if not names or unknown or len(set(names)) != len(names):
+        raise ValueError(
+            f"--species must be 'all', 'none' or distinct registered names; got {text!r} "
+            f"(unknown: {unknown}; registered: {sorted(flight_emissions.SPECIES)})"
+        )
+    return names
+
+
+# ---------------------------------------------------------------------------
 # Pipeline subcommand
 # ---------------------------------------------------------------------------
 
@@ -400,6 +435,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                                 --out DIR [--p2p-rule observed|all]
                                 [--scale 1.0] [--hub-assign nearest|first]
                                 [--unmapped-treatment size_class|exclude]
+                                [--species all|none|NOx,HC,...]
                                 [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
@@ -441,6 +477,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                              "uses a size-class fallback model so their departures carry "
                              "fuel/NOx; 'exclude' gives them zero fuel (lower bound).")
 
+    parser.add_argument("--species", default="all", help=_SPECIES_HELP)
     parser.add_argument("--workers", type=int, default=1,
                         help="Worker processes for the OpenAP pre-computation "
                              "(default 1 = serial; results are identical).")
@@ -455,6 +492,12 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         print("ERROR: --hubs must be non-empty.", file=sys.stderr)
         return 2
 
+    try:
+        species = _parse_species(args.species)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
     # Build the perf function: real OpenAP with (aircraft, dist_10nm) cache.
     # Import here to allow the module to load even without openap installed.
     # NW-36: perf_cache.CachedPerf keeps the exact (aircraft, 10 nm) caching of
@@ -465,7 +508,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         # treatment (fleet.openap_code); CachedPerf applies it per call.
         from perf_cache import CachedPerf as _CachedPerf
         perf_fn = _CachedPerf(workers=args.workers, path=args.perf_cache,
-                              treatment=args.unmapped_treatment)
+                              treatment=args.unmapped_treatment, species=species)
     except Exception as exc:
         print(f"ERROR: could not initialise OpenAP perf function: {exc}",
               file=sys.stderr)
@@ -482,6 +525,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         scale=args.scale,
         hub_assign=args.hub_assign,
         unmapped_treatment=args.unmapped_treatment,
+        species=species,
     )
     if args.perf_cache:
         perf_fn.save()
@@ -492,14 +536,15 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
 # Annual subcommand (NW-39)
 # ---------------------------------------------------------------------------
 
-def _build_real_perf(treatment: Optional[str] = None):
+def _build_real_perf(treatment: Optional[str] = None, species=None):
     """Cached OpenAP perf function (same rounding/cache as main_pipeline).
 
     NW-36/NW-37: a perf_cache.CachedPerf resolving codes through
-    fleet.openap_code(code, treatment).
+    fleet.openap_code(code, treatment).  NW-51: ``species`` (tuple of registered
+    names or None) switches on per-species LTO/CCD masses.
     """
     from perf_cache import CachedPerf as _CachedPerf
-    return _CachedPerf(treatment=treatment)
+    return _CachedPerf(treatment=treatment, species=species)
 
 
 def main_annual(argv: Optional[List[str]] = None) -> int:
@@ -511,6 +556,7 @@ def main_annual(argv: Optional[List[str]] = None) -> int:
                              --out DIR [--year 2019] [--p2p-rule observed]
                              [--hub-assign nearest]
                              [--unmapped-treatment size_class|exclude]
+                             [--species all|none|NOx,HC,...]
 
     Exit codes: 0 success; non-zero (nothing written) on missing input/failure.
     """
@@ -532,7 +578,13 @@ def main_annual(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--unmapped-treatment", default="size_class", dest="unmapped_treatment",
                         choices=("size_class", "exclude"),
                         help="Aircraft with no OpenAP model (NW-37); see 'pipeline'.")
+    parser.add_argument("--species", default="all", help=_SPECIES_HELP)
     args = parser.parse_args(argv)
+    try:
+        species = _parse_species(args.species)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
     region = [c.strip().upper() for c in args.region.split(",") if c.strip()]
     hubs = [c.strip().upper() for c in args.hubs.split(",") if c.strip()]
@@ -540,7 +592,7 @@ def main_annual(argv: Optional[List[str]] = None) -> int:
         print("ERROR: --region and --hubs must be non-empty.", file=sys.stderr)
         return 2
     try:
-        perf_fn = _build_real_perf(args.unmapped_treatment)
+        perf_fn = _build_real_perf(args.unmapped_treatment, species)
     except Exception as exc:
         print(f"ERROR: could not initialise OpenAP perf function: {exc}", file=sys.stderr)
         return 2
@@ -549,6 +601,7 @@ def main_annual(argv: Optional[List[str]] = None) -> int:
         year=args.year, region=region, hubs=hubs, cache_dir=args.cache,
         out_dir=args.out, perf_fn=perf_fn, p2p_rule=args.p2p_rule,
         hub_assign=args.hub_assign, unmapped_treatment=args.unmapped_treatment,
+        species=species,
     )
 
 

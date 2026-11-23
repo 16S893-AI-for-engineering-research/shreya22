@@ -66,6 +66,8 @@ NVPM_UID = {
     "AE3007A1": "01P06AL028",
     "CF34-8E5": "07P27GE226",
     "CF34-8E6": "01P08GE200",
+    # NW-51: engines of the NW-37 size-class fallback models (fleet.FALLBACK_OPENAP)
+    "BR700-725A1-12": "01P11BR016",   # glf6 (the only non-superseded v32B nvPM row)
 }
 
 _NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
@@ -107,9 +109,12 @@ def read_workbook(xlsx: pathlib.Path):
 def fleet_engines() -> dict[str, str]:
     """{engine name: example aircraft} for every OpenAP default engine behind BTS_TO_OPENAP."""
     from openap import prop
-    from fleet import BTS_TO_OPENAP
+    from fleet import BTS_TO_OPENAP, FALLBACK_OPENAP
     out: dict[str, str] = {}
-    for ac in sorted({v for v in BTS_TO_OPENAP.values() if v}):
+    # NW-51: also the engines of the NW-37 fallback models (c550, glf6, ...), else
+    # per-species emissions fail under the default unmapped_treatment=size_class.
+    models = {v for v in BTS_TO_OPENAP.values() if v} | set(FALLBACK_OPENAP.values())
+    for ac in sorted(models):
         out.setdefault(prop.aircraft(ac, use_synonym=True)["engine"]["default"], ac)
     return out
 
@@ -120,14 +125,20 @@ def build(xlsx: pathlib.Path, out: pathlib.Path = OUT) -> int:
     header = ["name", "uid", "eedb_version"]
     for k in ("ff", "nox", "hc", "co", "sn"):
         header += [f"{k}_{m}" for m in MODES]
-    header += ["nvpm_uid"] + [f"nvpm_mg_kg_{m}" for m in MODES]
+    header += ["nvpm_uid"] + [f"nvpm_mg_kg_{m}" for m in MODES] + ["notes"]
     rows = []
     for name in sorted(fleet_engines()):
         uid = prop.engine(name)["uid"]
         g = gas[uid]
-        row = {"name": name, "uid": uid, "eedb_version": EEDB_VERSION}
+        row = {"name": name, "uid": uid, "eedb_version": EEDB_VERSION, "notes": ""}
         for k, cols in GAS_COLS.items():
             for m, c in zip(MODES, cols):
+                if k == "sn" and c not in g:
+                    # Old certifications (e.g. JT15D-4) report ONE smoke number (the
+                    # maximum, in the T/O column).  Use it for every mode: an upper
+                    # bound for the FOA3 nvPM fallback.  Flagged in `notes`.
+                    g[c] = g[cols[0]]
+                    row["notes"] = "smoke number reported once (max); reused for all modes"
                 row[f"{k}_{m}"] = repr(float(g[c]))
         nv_uid = NVPM_UID.get(name, "")
         row["nvpm_uid"] = nv_uid

@@ -325,11 +325,14 @@ def test_cli_annual_subcommand_dispatches_and_exit_code_propagates(tmp_path):
     from unittest import mock
     cache = _make_cache(tmp_path, _SAME)
     out = tmp_path / "o"; out.mkdir()
-    argv = ["annual", "--cache", str(cache), "--region", "BOS,ORD,SFO", "--hubs", "ORD", "--out", str(out)]
+    # NW-51: the CLI default is --species all; this fake perf reports fuel/NOx only,
+    # so ask for the legacy output explicitly (the mismatch is refused: see test_species_wiring).
+    argv = ["annual", "--cache", str(cache), "--region", "BOS,ORD,SFO", "--hubs", "ORD", "--out", str(out),
+            "--species", "none"]
     with mock.patch("cli._build_real_perf", return_value=_fake_perf):
         assert cli._dispatch(argv) == 0
         assert (out / "annual_totals.json").exists()
         out2 = tmp_path / "o2"; out2.mkdir()
         (cache / "DB1BMarket_2019_4.zip").unlink()
-        assert cli._dispatch(argv[:-1] + [str(out2)]) != 0
+        assert cli._dispatch(argv[:7] + ["--out", str(out2), "--species", "none"]) != 0
         assert list(out2.iterdir()) == []

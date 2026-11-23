@@ -26,8 +26,12 @@ Outputs (out_dir; deterministic, no absolute paths, no timestamps)
 annual_totals.json   quarters{1..4}{p2p,hub_spoke}, annual{p2p,hub_spoke,
                      hub_over_p2p_ratio, ...}
 annual_totals.csv    long form: period, structure, metric, value
+                     (+ <species>_lto_kg / _ccd_kg and fuel_lto_kg / _ccd_kg rows
+                     when species are reported)
 demand_totals.csv    quarter, od_pairs, passengers  (+ an 'annual' row)
 manifest.json        inputs (name + sha256) per quarter, parameters, outputs
+                     (+ 'species': list, per-species mass basis and EI source,
+                     engines, copied from the quarterly runs, when reported)
 MODEL.txt            what the annual aggregation does and does not do
 quarters/Q{q}/       the unchanged per-quarter pipeline outputs + demand CSV
 """
@@ -113,12 +117,31 @@ def aggregate_quarters(quarter_totals: Dict[int, Dict], *, require_all: bool = T
     if require_all and qs != [1, 2, 3, 4]:
         raise ValueError(f"annual aggregate needs all four quarters, got {qs}")
     out: Dict = {}
+    has_species = {("species_kg" in quarter_totals[q][s]) for q in qs for s in _STRUCTURES}
+    if len(has_species) > 1:
+        raise ValueError("species_kg is present in some quarters/structures but not others; "
+                         "refusing a partial species aggregate")
+    species_on = has_species == {True}
     for s in _STRUCTURES:
         agg: Dict = {}
         for q in qs:
             _check_finite(q, s, quarter_totals[q][s])
         for m in ADDITIVE_METRICS:
             agg[m] = math.fsum(quarter_totals[q][s][m] for q in qs)
+        if species_on:
+            names = list(quarter_totals[qs[0]][s]["species_kg"])
+            for q in qs:
+                if list(quarter_totals[q][s]["species_kg"]) != names:
+                    raise ValueError(f"quarter {q} {s}: species set differs between quarters")
+            agg["species_kg"] = {
+                n: {ph: math.fsum(quarter_totals[q][s]["species_kg"][n][ph] for q in qs)
+                    for ph in quarter_totals[qs[0]][s]["species_kg"][n]}
+                for n in names
+            }
+            agg["fuel_phase_kg"] = {
+                ph: math.fsum(quarter_totals[q][s]["fuel_phase_kg"][ph] for q in qs)
+                for ph in quarter_totals[qs[0]][s]["fuel_phase_kg"]
+            }
         agg["unmapped_share_max_quarter"] = max(quarter_totals[q][s]["unmapped_share"] for q in qs)
         agg["missing_segment_count_max_quarter"] = max(
             quarter_totals[q][s]["missing_segment_count"] for q in qs)
@@ -127,6 +150,18 @@ def aggregate_quarters(quarter_totals: Dict[int, Dict], *, require_all: bool = T
         m: (out["hub_spoke"][m] / out["p2p"][m] if out["p2p"][m] != 0.0 else None)
         for m in ADDITIVE_METRICS
     }
+    if species_on:
+        def _ratio(a: float, b: float):
+            return a / b if b != 0.0 else None
+        out["hub_over_p2p_ratio_species_kg"] = {
+            n: {ph: _ratio(out["hub_spoke"]["species_kg"][n][ph], out["p2p"]["species_kg"][n][ph])
+                for ph in out["p2p"]["species_kg"][n]}
+            for n in out["p2p"]["species_kg"]
+        }
+        out["hub_over_p2p_ratio_fuel_phase_kg"] = {
+            ph: _ratio(out["hub_spoke"]["fuel_phase_kg"][ph], out["p2p"]["fuel_phase_kg"][ph])
+            for ph in out["p2p"]["fuel_phase_kg"]
+        }
     out["quarters_included"] = qs
     return out
 
@@ -152,11 +187,13 @@ def run_annual(
     p2p_rule: str = "observed",
     hub_assign: str = "nearest",
     unmapped_treatment: str = "size_class",
+    species=None,
 ) -> int:
     """Run the pipeline for each quarter of *year* and write the annual report.
 
-    Returns 0 on success; non-zero (and writes NOTHING to out_dir) if any input
-    is missing or any quarterly run fails.
+    ``species`` (NW-51) is forwarded to every quarterly run (None = whatever
+    *perf_fn* reports).  Returns 0 on success; non-zero (and writes NOTHING to
+    out_dir) if any input is missing or any quarterly run fails.
     """
     cache = pathlib.Path(cache_dir)
     out = pathlib.Path(out_dir)
@@ -176,6 +213,7 @@ def run_annual(
         qtotals: Dict[int, Dict] = {}
         demand_rows = []
         qmanifest: Dict[str, Dict] = {}
+        qspecies: Dict[int, Optional[Dict]] = {}
         for q in (1, 2, 3, 4):
             zpath, tpaths = inputs[q]
             od = db1b.read_market(zpath, region_set)
@@ -187,11 +225,12 @@ def run_annual(
                 demand_path=str(demand_csv), hubs=hub_codes,
                 t100_paths=[str(p) for p in tpaths], out_dir=str(qdir),
                 perf_fn=perf_fn, p2p_rule=p2p_rule, hub_assign=hub_assign,
-                unmapped_treatment=unmapped_treatment)
+                unmapped_treatment=unmapped_treatment, species=species)
             if rc != 0:
                 print(f"ERROR: pipeline failed for {year} Q{q} (rc={rc})", file=sys.stderr)
                 return rc
             qtotals[q] = json.loads((qdir / "pipeline_totals.json").read_text())
+            qspecies[q] = json.loads((qdir / "manifest.json").read_text()).get("species")
             total = math.fsum(r.passengers for r in od)
             demand_rows.append((str(q), len(od), total))
             qmanifest[str(q)] = {
@@ -219,6 +258,18 @@ def run_annual(
         for s in _STRUCTURES:
             for m in ADDITIVE_METRICS:
                 lines.append(f"annual,{s},{m},{agg[s][m]!r}\n")
+        if "species_kg" in agg["p2p"]:
+            def _sp_metrics(vals: Dict):
+                for ph in vals["fuel_phase_kg"]:
+                    yield f"fuel_{ph.lower()}_kg", vals["fuel_phase_kg"][ph]
+                for n, phases in vals["species_kg"].items():
+                    for ph, v in phases.items():
+                        yield f"{n}_{ph.lower()}_kg", v
+            for q in (1, 2, 3, 4):
+                for s in _STRUCTURES:
+                    lines += [f"Q{q},{s},{m},{v!r}\n" for m, v in _sp_metrics(qtotals[q][s])]
+            for s in _STRUCTURES:
+                lines += [f"annual,{s},{m},{v!r}\n" for m, v in _sp_metrics(agg[s])]
         (tmp / "annual_totals.csv").write_text("".join(lines), encoding="utf-8")
 
         dl = ["quarter,od_pairs,passengers\n"]
@@ -234,6 +285,14 @@ def run_annual(
             "p2p_rule": p2p_rule, "hub_assign": hub_assign,
             "quarters": qmanifest, "outputs": outputs,
         }
+        if any(v is not None for v in qspecies.values()):
+            if any(v is None for v in qspecies.values()):
+                raise ValueError("species block present in some quarterly manifests only")
+            sp = dict(qspecies[1])
+            # the aircraft mix (hence the engines) differs by quarter: report the union
+            eng = {e["openap"]: e for q in (1, 2, 3, 4) for e in qspecies[q]["engines"]}
+            sp["engines"] = [eng[k] for k in sorted(eng)]
+            manifest["species"] = sp
         (tmp / "manifest.json").write_bytes(_dump(manifest))
 
         out.mkdir(parents=True, exist_ok=True)

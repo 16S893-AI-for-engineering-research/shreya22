@@ -41,9 +41,19 @@ fleet_mapping.csv      NW-37: per BTS code in the region mix: class, OpenAP
                        model used, T-100 departures, description of the rule.
 segments.csv           per structure per directed segment:
                        structure, origin, dest, passengers, flights,
-                       fuel_kg, nox_kg, unmapped_share.
+                       fuel_kg, nox_kg, unmapped_share
+                       [+ NW-51, only when species are reported: fuel_lto_kg,
+                       fuel_ccd_kg, then <species>_lto_kg, <species>_ccd_kg for
+                       every species, in registry order].
+segment_species.csv    NW-51 (species runs only): long format
+                       structure, origin, dest, species, phase, kg
+                       (species 'fuel' = fuel; phase LTO | CCD).
 manifest.json          sha256 of inputs and outputs; parameters; p2p_rule;
-                       forced_connections; missing_segments list; scale_factor.
+                       forced_connections; missing_segments list; scale_factor;
+                       NW-51: 'species' block (names, per-species mass basis and
+                       emission-index source, phase definition, fuel-sulfur
+                       assumption, EEDB extract hash, engine + nvPM provenance
+                       per aircraft model in the region mix).
 MODEL.txt              Accurate model description (see _MODEL_TEXT constant).
 
 National-scale accounting (NW-36)
@@ -54,6 +64,22 @@ T-100 segments with zero/NaN load factor are removed from the mix (so they are
 not an "observed" nonstop) and listed; demand airports with no T-100 passenger
 segment and the passenger-legs on segments absent from the mix are measured.
 All of it is written to coverage.json and summarised in manifest['coverage'].
+
+Per-species emissions (NW-51)
+-----------------------------
+If the perf function also returns ``fuel_phase_kg`` and ``species_kg`` (see
+flight_emissions.make_species_perf / perf_cache.CachedPerf(species=...)),
+network_perf aggregates them and this module writes them: per segment
+(segments.csv, segment_species.csv), per structure (pipeline_totals.json/csv:
+``species_kg`` {name: {LTO, CCD}} and ``fuel_phase_kg``) and the provenance in
+manifest.json.  The species SET always comes from the registry
+(flight_emissions.SPECIES) via the perf function; nothing here names a species
+(except 'NOx', cross-checked against the legacy nox_kg when present).  The
+species list is PROVISIONAL until NW-41 documents the adjoint's species.
+``run_pipeline(species=...)``: None = whatever the perf function reports;
+a tuple = assert that exactly this set is reported.  LTO + CCD of fuel and NOx
+must reproduce fuel_kg / nox_kg (rel 1e-9) or the run is refused (exit 3).
+A perf function without species gives the pre-NW-51 outputs byte for byte.
 
 Perf function caching
 ---------------------
@@ -109,7 +135,8 @@ import pathlib
 import shutil
 import tempfile
 from collections import defaultdict
-from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
+import math
+from typing import Callable, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
 from networks import (
     ODDemand,
@@ -124,6 +151,7 @@ from fleet import (
     UNMAPPED_TREATMENTS, mapping_class, openap_code,
 )
 from network_perf import network_perf, segment_loads
+import flight_emissions as _fe
 import distance as _distance_module
 from distance import distance_nm as _distance_nm
 from scaling import (
@@ -318,6 +346,168 @@ def _build_p2p_observed(
     return routes, forced
 
 
+
+# ── NW-51: per-species wiring helpers ────────────────────────────────────────
+
+_PHASE_DESCRIPTION = {
+    "LTO": "trajectory rows at or below flight_emissions.LTO_CEILING_FT (3000 ft): take-off, "
+           "initial climb, final approach and landing; NO taxi/idle/APU (OpenAP trajectories "
+           "start at brake release)",
+    "CCD": "climb, cruise and descent above the LTO ceiling",
+}
+_SPECIES_LIMITATIONS = [
+    "species list is PROVISIONAL until NW-41 documents the GEOS-Chem adjoint's species",
+    "no taxi/idle/APU phase: HC, CO and nvPM at the airport are understated",
+    "nvPM is mass only; at cruise it is the sea-level certification EI at sea-level-equivalent fuel flow",
+    "FOA3 nvPM constants not re-verified against the primary source; fuel sulfur (600 ppm) and "
+    "S(VI) fraction (2 %) are assumptions (NW-46 sensitivity)",
+]
+
+
+class _SpeciesError(Exception):
+    def __init__(self, rc: int, msg: str) -> None:
+        super().__init__(msg)
+        self.rc = rc
+
+
+def _rel_close(a: float, b: float, rel: float = 1e-9, abs_tol: float = 1e-9) -> bool:
+    return math.isclose(a, b, rel_tol=rel, abs_tol=abs_tol)
+
+
+def _resolve_species(
+    requested: Optional[Sequence[str]],
+    perfs: Dict[str, Dict],
+) -> Optional[Tuple[str, ...]]:
+    """Species names of this run, or None for a legacy (fuel/NOx only) run.
+
+    The names are what the perf function reported; they must all be in the
+    registry (flight_emissions.SPECIES: no provenance, no output) and, if
+    *requested* is given, equal to it.  Raises _SpeciesError.
+    """
+    reported: Set[str] = set()
+    for res in perfs.values():
+        reported |= set(res.get("total_species_kg", {}))
+    any_fuel = any(res["total_fuel_kg"] > 0.0 for res in perfs.values())
+    if requested is not None:
+        req = tuple(requested)
+        if len(set(req)) != len(req) or not req:
+            raise _SpeciesError(2, f"species must be non-empty and distinct; got {req!r}")
+        unknown = [n for n in req if n not in _fe.SPECIES]
+        if unknown:
+            raise _SpeciesError(2, f"unknown species {unknown}; registered: {sorted(_fe.SPECIES)}")
+        if reported != set(req) and (reported or any_fuel):
+            raise _SpeciesError(
+                2, f"requested species {sorted(req)} but the perf function reported "
+                   f"{sorted(reported)}")
+        return req
+    if not reported:
+        return None
+    unknown = sorted(reported - set(_fe.SPECIES))
+    if unknown:
+        raise _SpeciesError(
+            2, f"perf function reported species {unknown} that are not in the registry "
+               f"(no emission-index provenance); registered: {sorted(_fe.SPECIES)}")
+    return tuple(n for n in _fe.SPECIES if n in reported)
+
+
+def _check_phase_balance(perfs: Dict[str, Dict], names: Tuple[str, ...]) -> None:
+    """LTO + CCD must reproduce the scalar fuel_kg / nox_kg, per segment and in total."""
+    for label, res in perfs.items():
+        for (o, d), seg in res["segments"].items():
+            fp = seg.get("fuel_phase_kg", {})
+            if not _rel_close(sum(fp.values()), seg["fuel_kg"]):
+                raise _SpeciesError(
+                    3, f"{label} segment {o}->{d}: LTO+CCD fuel {sum(fp.values())!r} != "
+                       f"fuel_kg {seg['fuel_kg']!r}")
+            if "NOx" in names:
+                nx = sum(seg.get("species_kg", {}).get("NOx", {}).values())
+                if not _rel_close(nx, seg["nox_kg"]):
+                    raise _SpeciesError(
+                        3, f"{label} segment {o}->{d}: LTO+CCD NOx {nx!r} != nox_kg {seg['nox_kg']!r}")
+        if not _rel_close(sum(res["total_fuel_phase_kg"].values()), res["total_fuel_kg"]):
+            raise _SpeciesError(3, f"{label}: LTO+CCD fuel total != total_fuel_kg")
+
+
+def _species_totals(res: Dict, names: Tuple[str, ...]) -> Tuple[Dict, Dict]:
+    """(species_kg, fuel_phase_kg) totals of one structure, zero-filled, fixed order."""
+    sp = {n: {ph: float(res["total_species_kg"].get(n, {}).get(ph, 0.0)) for ph in _fe.PHASES}
+          for n in names}
+    fp = {ph: float(res["total_fuel_phase_kg"].get(ph, 0.0)) for ph in _fe.PHASES}
+    return sp, fp
+
+
+def _species_columns(names: Tuple[str, ...]) -> List[str]:
+    cols = [f"fuel_{ph.lower()}_kg" for ph in _fe.PHASES]
+    for n in names:
+        cols += [f"{n}_{ph.lower()}_kg" for ph in _fe.PHASES]
+    return cols
+
+
+def _species_manifest(
+    names: Tuple[str, ...],
+    perf_fn: _PerfFn,
+    fleet_rows: List[Dict],
+) -> Dict:
+    """Species block of manifest.json: list, EI provenance, assumptions, engines."""
+    cfg_fn = getattr(perf_fn, "emission_config", None)
+    cfg = cfg_fn() if callable(cfg_fn) else None
+    params = {k: v for k, v in cfg.items() if k != "species"} if cfg else None
+    engines: List[Dict] = []
+    seen: Set[str] = set()
+    for r in fleet_rows:
+        ac = r["openap"]
+        if not ac or ac in seen or r["t100_departures"] <= 0.0:
+            continue
+        seen.add(ac)
+        try:
+            rec = _fe.engine_record_for(ac)
+            engines.append({"openap": ac, "engine": rec.name, "eedb_uid": rec.uid,
+                            "nvpm_source": rec.nvpm_source, "nvpm_uid": rec.nvpm_uid or None})
+        except KeyError as exc:
+            engines.append({"openap": ac, "engine": None, "eedb_uid": None,
+                            "nvpm_source": None, "nvpm_uid": None, "error": str(exc)})
+    engines.sort(key=lambda e: e["openap"])
+    eedb_csv = pathlib.Path(__file__).resolve().parent.parent / "data" / "eedb_engine_ei.csv"
+    return {
+        "names": list(names),
+        "provisional": True,
+        "provisional_note": "species list is provisional until NW-41 documents the adjoint's species",
+        "registry": {n: {"basis": _fe.SPECIES[n].basis, "source": _fe.SPECIES[n].source}
+                     for n in names},
+        "phases": dict(_PHASE_DESCRIPTION),
+        "lto_ceiling_ft": _fe.LTO_CEILING_FT,
+        "emission_parameters": params,
+        "eedb_extract": {
+            "path": "data/eedb_engine_ei.csv",
+            "sha256": _sha256_file(eedb_csv) if eedb_csv.exists() else None,
+        },
+        "engines": engines,
+        "limitations": list(_SPECIES_LIMITATIONS),
+    }
+
+
+def _species_model_text(names: Tuple[str, ...]) -> str:
+    lines = [
+        "",
+        "PER-SPECIES EMISSIONS (NW-51; flight_emissions.py, eedb.py)",
+        "=============================================================",
+        "Species in this run (from the registry flight_emissions.SPECIES; PROVISIONAL until",
+        "NW-41 documents the GEOS-Chem adjoint's species): " + ", ".join(names) + ".",
+        "Each is integrated over the same synthetic trajectory as fuel/NOx and split into",
+        f"LTO (altitude <= {_fe.LTO_CEILING_FT:g} ft) and CCD (climb/cruise/descent above it).",
+        "Mass basis and emission-index source per species:",
+    ]
+    for n in names:
+        lines.append(f"  * {n}: {_fe.SPECIES[n].basis}; {_fe.SPECIES[n].source}")
+    lines += [
+        "fuel_kg and nox_kg are still the legacy openap_perf.flight_fuel_nox values; LTO+CCD",
+        "of fuel and NOx must equal them (rel 1e-9) or the run is refused.",
+        "Limitations: " + "; ".join(_SPECIES_LIMITATIONS) + ".",
+        "No taxi/idle/APU phase is modelled (OpenAP trajectories start at brake release).",
+        "",
+    ]
+    return "\n".join(lines)
+
 # ── Main pipeline function ────────────────────────────────────────────────────
 
 def run_pipeline(
@@ -331,6 +521,7 @@ def run_pipeline(
     scale: float = 1.0,
     hub_assign: str = "nearest",
     unmapped_treatment: str = "size_class",
+    species: Optional[Sequence[str]] = None,
 ) -> int:
     """Run the full P2P vs hub-and-spoke comparison pipeline.
 
@@ -360,6 +551,10 @@ def run_pipeline(
     unmapped_treatment:
         'size_class' (default) or 'exclude' (NW-37; see module docstring).
         perf_fn must be consistent with it (fleet.openap_code).
+    species:
+        NW-51.  None (default): write per-species output for whatever species
+        the perf function reports (none -> legacy output).  A sequence: assert
+        that exactly these registered species are reported (else exit 2).
 
     Returns
     -------
@@ -528,6 +723,16 @@ def run_pipeline(
         print(f"ERROR: network_perf failed: {exc}", file=sys.stderr)
         return 2
 
+    # NW-51: per-species resolution and consistency checks (refuse, write nothing)
+    perfs = {"p2p": p2p_perf, "hub_spoke": hs_perf}
+    try:
+        species_names = _resolve_species(species, perfs)
+        if species_names is not None:
+            _check_phase_balance(perfs, species_names)
+    except _SpeciesError as exc:
+        print(f"ERROR: species check failed: {exc}", file=sys.stderr)
+        return exc.rc
+
     coverage = {
         "coordinates": coord_report,
         "fleet": fleet_report,
@@ -624,6 +829,12 @@ def run_pipeline(
         "by_class": _by_class(hs_perf),
     }
 
+    if species_names is not None:
+        for summ, res in ((p2p_summary, p2p_perf), (hs_summary, hs_perf)):
+            sp_tot, fp_tot = _species_totals(res, species_names)
+            summ["fuel_phase_kg"] = fp_tot
+            summ["species_kg"] = sp_tot
+
     totals_data = {
         "scaled": scale != 1.0,
         "scale_factor": scale,
@@ -633,6 +844,8 @@ def run_pipeline(
         "p2p": p2p_summary,
         "hub_spoke": hs_summary,
     }
+    if species_names is not None:
+        totals_data["species"] = list(species_names)
 
     # ── 11. Write outputs atomically ──────────────────────────────────────
     tmpdir = pathlib.Path(tempfile.mkdtemp(prefix="pipeline_"))
@@ -658,6 +871,9 @@ def run_pipeline(
             all_fallback_codes=sorted(all_fallback_codes),
             fleet_rows=fleet_rows,
             unmapped_treatment=unmapped_treatment,
+            species_names=species_names,
+            species_manifest=(_species_manifest(species_names, perf_fn, fleet_rows)
+                              if species_names is not None else None),
         )
         # Move files atomically into out_dir
         for fpath in tmpdir.iterdir():
@@ -708,6 +924,8 @@ def _write_outputs(
     all_fallback_codes: List[str],
     fleet_rows: List[Dict],
     unmapped_treatment: str,
+    species_names: Optional[Tuple[str, ...]] = None,
+    species_manifest: Optional[Dict] = None,
 ) -> None:
     """Write all output files into tmpdir.  Called only from run_pipeline()."""
 
@@ -748,6 +966,21 @@ def _write_outputs(
             csv_lines.append(f"p2p,{kind}_{cls},{repr(p_val)},{ratio_str}\n")
             csv_lines.append(f"hub_spoke,{kind}_{cls},{repr(h_val)},{ratio_str}\n")
 
+    # NW-51: per-phase fuel and per-species masses (LTO / CCD) as flat rows
+    if species_names is not None:
+        def _sp_val(vals: Dict, key: Tuple[str, str]) -> float:
+            name, ph = key
+            return vals["fuel_phase_kg"][ph] if name == "fuel" else vals["species_kg"][name][ph]
+
+        for name in ("fuel",) + tuple(species_names):
+            for ph in _fe.PHASES:
+                p_val = _sp_val(p2p_vals, (name, ph))
+                h_val = _sp_val(hs_vals, (name, ph))
+                ratio_str = repr(h_val / p_val) if p_val != 0.0 else ""
+                metric = f"{name}_{ph.lower()}_kg"
+                csv_lines.append(f"p2p,{metric},{repr(p_val)},{ratio_str}\n")
+                csv_lines.append(f"hub_spoke,{metric},{repr(h_val)},{ratio_str}\n")
+
     (tmpdir / "pipeline_totals.csv").write_text("".join(csv_lines), encoding="utf-8")
 
     # ── fleet_mapping.csv (NW-37) ─────────────────────────────────────────
@@ -759,18 +992,38 @@ def _write_outputs(
     (tmpdir / "fleet_mapping.csv").write_text("".join(fm_lines), encoding="utf-8")
 
     # ── segments.csv ──────────────────────────────────────────────────────
-    seg_lines = ["structure,origin,dest,passengers,flights,fuel_kg,nox_kg,unmapped_share\n"]
+    seg_header = "structure,origin,dest,passengers,flights,fuel_kg,nox_kg,unmapped_share"
+    if species_names is not None:
+        seg_header += "," + ",".join(_species_columns(species_names))
+    seg_lines = [seg_header + "\n"]
     for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
         for (orig, dest), seg in sorted(perf_result["segments"].items()):
-            seg_lines.append(
+            line = (
                 f"{struct},{orig},{dest},"
                 f"{repr(seg['passengers'])},"
                 f"{repr(seg['flights'])},"
                 f"{repr(seg['fuel_kg'])},"
                 f"{repr(seg['nox_kg'])},"
-                f"{repr(seg['unmapped_share'])}\n"
+                f"{repr(seg['unmapped_share'])}"
             )
+            if species_names is not None:
+                # NW-51: a segment whose every aircraft is unmapped carries no species
+                # keys: zero (it has zero fuel too), never a missing cell.
+                fp = seg.get("fuel_phase_kg", {})
+                line += "".join(f",{repr(float(fp.get(ph, 0.0)))}" for ph in _fe.PHASES)
+                for n in species_names:
+                    sp = seg.get("species_kg", {}).get(n, {})
+                    line += "".join(f",{repr(float(sp.get(ph, 0.0)))}" for ph in _fe.PHASES)
+            seg_lines.append(line + "\n")
     (tmpdir / "segments.csv").write_text("".join(seg_lines), encoding="utf-8")
+
+    # ── segment_species.csv (NW-51): long format via flight_emissions.species_rows
+    if species_names is not None:
+        ss_lines = ["structure,origin,dest,species,phase,kg\n"]
+        for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
+            for (orig, dest, sp, ph, kg) in _fe.species_rows(perf_result):
+                ss_lines.append(f"{struct},{orig},{dest},{sp},{ph},{repr(float(kg))}\n")
+        (tmpdir / "segment_species.csv").write_text("".join(ss_lines), encoding="utf-8")
 
     # ── coverage.json (NW-36: counted, not silently dropped) ──────────────
     (tmpdir / "coverage.json").write_bytes(
@@ -778,7 +1031,10 @@ def _write_outputs(
     )
 
     # ── MODEL.txt ─────────────────────────────────────────────────────────
-    (tmpdir / "MODEL.txt").write_text(_MODEL_TEXT, encoding="utf-8")
+    model_text = _MODEL_TEXT
+    if species_names is not None:
+        model_text += _species_model_text(species_names)
+    (tmpdir / "MODEL.txt").write_text(model_text, encoding="utf-8")
 
     # ── manifest.json ─────────────────────────────────────────────────────
     # Compute sha256 of all output files written so far (NOT manifest itself)
@@ -786,6 +1042,8 @@ def _write_outputs(
         "pipeline_totals.json", "pipeline_totals.csv",
         "segments.csv", "fleet_mapping.csv", "MODEL.txt", "coverage.json",
     ]
+    if species_names is not None:
+        output_files.insert(3, "segment_species.csv")
     outputs_dict: Dict[str, Dict] = {}
     for fname in output_files:
         fpath = tmpdir / fname
@@ -829,5 +1087,8 @@ def _write_outputs(
         "fallback_codes": all_fallback_codes,
         "outputs": outputs_dict,
     }
+    if species_manifest is not None:
+        manifest_data["parameters"]["species"] = list(species_names or ())
+        manifest_data["species"] = species_manifest
     manifest_bytes = json.dumps(manifest_data, indent=2, sort_keys=False).encode("utf-8")
     (tmpdir / "manifest.json").write_bytes(manifest_bytes)
