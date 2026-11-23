@@ -80,6 +80,7 @@ def build_routes_hub_spoke(
     hub_routing: str = DEFAULT_HUB_ROUTING,
     single_hub_choice: str = DEFAULT_SINGLE_HUB_CHOICE,
     distance_fn: Optional[Callable[[str, str], float]] = None,
+    require_hub_stop: bool = False,
 ) -> List[RouteFlow]:
     """Map each OD to a path through assigned hubs.
 
@@ -106,6 +107,14 @@ def build_routes_hub_spoke(
                 is symmetric in direction, so O->D and D->O use the same hub.
             'origin': always H(O);  'destination': always H(D).
           ``distance_fn`` defaults to distance.distance_nm (loaded lazily).
+    - ``require_hub_stop=True`` (NW-33; used for point-to-point pairs that must
+      connect because the nonstop is infeasible or below the demand floor):
+      the 'O or D is a hub -> nonstop' shortcut is NOT taken when a hub stop
+      is possible.  Hub O (or D) to a spoke connects at the OTHER end's hub;
+      hub to hub connects at the third hub with the least detour; a hub's own
+      spoke has no other hub on its side and stays nonstop (it is a backbone
+      leg that the hub-and-spoke network flies as well).  Spoke-to-spoke is
+      unchanged.  Only meaningful with hub_routing='single'.
     - Routing, ``hub_routing='two'`` (pre-NW-54 rule, kept for sensitivity):
         * If H(O) == H(D): [O, H(O), D] unless O or D already equals H(O), in
           which case the path compresses naturally (e.g., H -> D becomes [H, D]).
@@ -139,6 +148,16 @@ def build_routes_hub_spoke(
             o_up, d_up = rec.origin.upper(), rec.destination.upper()
             if o_up in hub_rank or d_up in hub_rank:
                 path = [rec.origin, rec.destination]
+                if require_hub_stop:
+                    if o_up in hub_rank and d_up in hub_rank:
+                        cands = [h for h in hubset if h != o_up and h != d_up]
+                    else:
+                        cands = [h for h in (ho, hd) if h != o_up and h != d_up]
+                    if cands:
+                        if dist is None:
+                            from distance import distance_nm as dist
+                        best = min(cands, key=lambda h: dist(o_up, h) + dist(h, d_up))
+                        path = [rec.origin, best, rec.destination]
             elif ho == hd or single_hub_choice == "origin":
                 path = [rec.origin, ho, rec.destination]
             elif single_hub_choice == "destination":

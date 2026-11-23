@@ -494,3 +494,55 @@ def test_p2p_connecting_itineraries_follow_the_same_hub_options(tmp_path):
         legs[choice] = {(r[1], r[2]) for r in rows if r[0] == "p2p"}
     assert legs["origin"] == {("BOS", "ORD"), ("ORD", "SFO")}
     assert legs["destination"] == {("BOS", "DEN"), ("DEN", "SFO")}
+
+
+# ---------------------------------------------------------------------------
+# NW-33: itineraries that MUST connect (P2P pairs that fail the range/demand rule)
+# ---------------------------------------------------------------------------
+# The ADR 0010 shortcut 'O or D is a hub -> nonstop' is right for the
+# hub-and-spoke network but wrong for a P2P pair that is connecting BECAUSE the
+# nonstop is infeasible.  require_hub_stop=True forces an interior hub when one
+# can exist.  Geometry as above (H1 at 0, H2 at 100, spokes A10 B30 C40 D70 E90;
+# a third hub H3 is added at x=55 for the hub-hub case).
+
+_X["H3"] = 55.0
+
+
+def _forced(o, d, hubs=("H1", "H2"), **kw):
+    assign = assign_hubs(list(_X), hubs, _d)
+    out = build_routes_hub_spoke(
+        [ODDemand(o, d, 5.0)], hubs=list(hubs), assign=assign, distance_fn=_d,
+        require_hub_stop=True, **kw)
+    return out[0].route
+
+
+def test_forced_stop_hub_origin_connects_at_destination_hub():
+    # H1 -> D(70): D's hub is H2, so H1 -> H2 -> D rather than a nonstop H1 -> D.
+    assert _forced("H1", "D") == ("H1", "H2", "D")
+
+
+def test_forced_stop_hub_destination_connects_at_origin_hub():
+    assert _forced("D", "H1") == ("D", "H2", "H1")
+
+
+def test_forced_stop_hub_to_own_spoke_cannot_connect_and_stays_nonstop():
+    # H1 -> A(10): A's hub is H1 itself; no other hub is on the A-side.
+    assert _forced("H1", "A") == ("H1", "A")
+
+
+def test_forced_stop_hub_to_hub_uses_best_third_hub():
+    # H1(0) -> H2(100) with H3 at 55: only candidate is H3.
+    assert _forced("H1", "H2", hubs=("H1", "H2", "H3")) == ("H1", "H3", "H2")
+
+
+def test_forced_stop_hub_to_hub_with_no_third_hub_stays_nonstop():
+    assert _forced("H1", "H2") == ("H1", "H2")
+
+
+def test_forced_stop_does_not_change_spoke_to_spoke_routes():
+    assert _forced("A", "D") == _route("A", "D") == ("A", "H1", "D")
+    assert _forced("A", "B") == ("A", "H1", "B")
+
+
+def test_forced_stop_default_is_off():
+    assert _route("H1", "D") == ("H1", "D")
