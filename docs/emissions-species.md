@@ -80,15 +80,42 @@ Fuel flow: kg/s per engine. All reported masses: kg.
    secondary sulfate from SO2 is the atmospheric model's job.
 6. Fuel-sulfur and S(VI) fraction are assumptions, not data (see above).
 
-## Wiring status
+## Wiring status (NW-51)
 
-`network_perf` aggregates per-species/phase masses when `perf()` returns them
-(`flight_emissions.make_species_perf()` does). `pipeline.py`, `cli.py`,
-`openap_perf.py` and `emissions.py` are **deliberately untouched** (NW-36 is
-editing the pipeline concurrently); adding species columns to `segments.csv` /
-the manifest and calling `make_species_perf()` from the CLI is a small
-follow-up after NW-36 lands (`flight_emissions.species_rows()` already
-flattens a result to long format).
+Wired. `cli pipeline` and `cli annual` take `--species all|none|NOx,HC,...`
+(default `all` = every species in `flight_emissions.SPECIES`, resolved from the
+registry at run time; `none` reproduces the pre-NW-51 output byte for byte).
+`perf_cache.CachedPerf(species=...)` supplies per-flight LTO/CCD masses; the
+legacy `fuel_kg`/`nox_kg` still come from `openap_perf.flight_fuel_nox`
+(bit-identical), and the pipeline refuses (exit 3, nothing written) any segment
+where LTO+CCD of fuel or NOx differs from them by more than 1e-9 relative.
+`--unmapped-treatment` and `CachedPerf` (cache, prefetch, `--workers`,
+`--perf-cache`) work unchanged; the on-disk cache fingerprint includes the species
+set, sulfur assumptions and the emission code/data hashes.
+
+Outputs (species runs only; a perf function without species gives the old files):
+
+| File | Content |
+|---|---|
+| `segments.csv` | the original 8 columns, then `fuel_lto_kg, fuel_ccd_kg, <species>_lto_kg, <species>_ccd_kg ...` (registry order) |
+| `segment_species.csv` | long format `structure,origin,dest,species,phase,kg` (`species=fuel` for fuel) via `flight_emissions.species_rows` |
+| `pipeline_totals.json` / `.csv` | per structure `species_kg {name: {LTO, CCD}}`, `fuel_phase_kg`; top-level `species` list; CSV rows `<species>_lto_kg` etc. with hub/P2P ratio |
+| `manifest.json` | `species` block: names, per-species mass basis + EI source, phase definitions, LTO ceiling, fuel-sulfur / S(VI) assumption, sha256 of `data/eedb_engine_ei.csv`, per aircraft model in the mix: engine, EEDB uid, nvPM source (measured / FOA3), `provisional: true`, limitations |
+| `MODEL.txt` | appended species section |
+| `annual_totals.*`, annual `manifest.json` | species/phase totals are the sum of the four quarters; hub/P2P ratios of the annual sums |
+
+**EEDB extract extended (NW-51).** The NW-37 size-class fallback models `c550`
+(JT15D-4) and `glf6` (BR700-725A1-12) had no row in `data/eedb_engine_ei.csv`
+(it covered only `BTS_TO_OPENAP`'s engines), so species runs would have raised
+under the default `--unmapped-treatment size_class`. `scripts/build_eedb_extract.py`
+now also covers `FALLBACK_OPENAP`'s models (27 engines; the original 25 rows are
+unchanged). JT15D-4 has no measured nvPM and reports ONE smoke number (14.1, the
+maximum); it is reused for every mode in the FOA3 fallback (upper-bound, flagged in
+the CSV `notes` column). BR700-725A1-12 uses the one non-superseded v32B nvPM row
+(`01P11BR016`).
+
+Adding a species needs no pipeline change: `register_species(...)` and it appears
+in every output, the manifest and `--species all`.
 
 ## Reproduce
 
