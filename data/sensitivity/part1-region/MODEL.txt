@@ -1,0 +1,51 @@
+SENSITIVITY HARNESS - sensitivity.py NW-46
+==========================================
+What it does
+  Reruns pipeline.run_pipeline (public signature only) under declared
+  perturbations of each proxy, one axis at a time, and tabulates for each
+  metric: P2P value, hub-and-spoke value, absolute difference (HS - P2P),
+  relative difference ((HS - P2P) / P2P), its sign, and whether the sign
+  equals the baseline sign ('survives').  A difference that collapses to zero
+  (|relative| <= 1e-9) does NOT survive.  A level whose run fails raises; it
+  is never omitted.
+
+Axes (levels in the table)
+  openap_fuel_bias   +8/+11.5/+15% uniform (proportional); per-departure
+                     (fixed mass = b x fuel of a 1000 nm flight); only on the
+                     five T-2-measured narrowbody models; only on all others.
+                     Range taken from the task (T-2 check: OpenAP 8-15% below
+                     BTS T-2 fuel per nm).  Inverting a shortfall of 8-15%
+                     exactly would give +8.7..+17.6%; T-2 also includes
+                     taxi/APU and non-revenue flying, so the T-2 gap is not
+                     purely an OpenAP bias.  Treated as a declared range.
+  load_factor        T-100 passengers x0.9 / x1.1 (cap at 1.0); hub-tilt +/-10%
+                     (hub-touching segments x(1+t), others x(1-t)).
+  unmapped_treatment size_class (default) vs exclude (zero fuel).
+  quarter            Q1..Q4 and annual (sum of quarters; hubs, rule fixed).
+  hub_assign         nearest (default) vs first.
+  hub_set            alternative hub sets (see the table's hub_set levels).
+  p2p_rule           implemented rules only ('all' vs 'observed').
+  demand_scale       all demand x0.9 / x1.1 (DB1B x10 assumption).
+
+Pending (listed in the table, no numbers fabricated)
+  P2P range-feasibility rule (ADR 0007): NW-32 / NW-33.
+  Exposure and mortality metrics: NW-43 / NW-44.  Plug in as Metric objects.
+
+Flagged modelling choices (not ADRs; reversible)
+  * One-at-a-time perturbations, declared ranges, not distributions.
+  * Fuel-bias levels also scale NOx (the burn model is biased, not only the
+    fuel total) unless nox_follows_fuel=False.
+  * Per-departure bias reference stage length: 1000 nm.
+  * 'annual' sums quarters with the SAME hubs/rule; additive metrics only.
+  * Load-factor perturbation edits the T-100 passengers column; the pipeline
+    then recomputes seats-weighted load factors itself.
+
+Completeness
+  Fuel/NOx of passengers routed on segments absent from the T-100 mix are not
+  computed (pipeline missing_segment_passengers).  Every row carries the
+  missing-passenger share of each structure; compare levels only with that
+  share in view (e.g. p2p_rule 'all' routes thousands of OD pairs on
+  segments no airline flew, so its P2P fuel is a large undercount).
+
+Not a finding: outputs of a modelled prototype.  A sign that survives these
+perturbations on fuel and NOx says nothing yet about exposure or mortality.

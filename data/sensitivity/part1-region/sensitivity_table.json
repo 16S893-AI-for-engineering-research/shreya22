@@ -1,0 +1,4246 @@
+{
+  "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+  "baseline": {
+    "fuel_kg": {
+      "p2p": 140677801.69029,
+      "hub_spoke": 152040990.32195404,
+      "abs_diff": 11363188.631664038,
+      "rel_diff": 0.08077456780765403,
+      "sign": 1
+    },
+    "nox_kg": {
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2233709.9457989386,
+      "abs_diff": 220639.1858546033,
+      "rel_diff": 0.10960329375640245,
+      "sign": 1
+    }
+  },
+  "baseline_completeness": {
+    "p2p_missing_pax_share": 0.0,
+    "hs_missing_pax_share": 0.0
+  },
+  "baseline_config": {
+    "label": "baseline",
+    "demand": {
+      "name": "demand_region_2019Q1.csv",
+      "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+    },
+    "t100": [
+      {
+        "name": "t100_2019_01.csv",
+        "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+      },
+      {
+        "name": "t100_2019_02.csv",
+        "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+      },
+      {
+        "name": "t100_2019_03.csv",
+        "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+      }
+    ],
+    "hubs": [
+      "ORD",
+      "DEN"
+    ],
+    "p2p_rule": "observed",
+    "hub_assign": "nearest",
+    "unmapped_treatment": "size_class",
+    "scale": 1.0,
+    "perf_transforms": [],
+    "extra": {}
+  },
+  "rows": [
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +8.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 151932025.82551318,
+      "hub_spoke": 164204269.54771036,
+      "abs_diff": 12272243.722197175,
+      "rel_diff": 0.08077456780765414,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 1.1102230246251565e-16,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run001"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +8.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2174116.420739882,
+      "hub_spoke": 2412406.7414628533,
+      "abs_diff": 238290.3207229711,
+      "rel_diff": 0.10960329375640224,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -2.0816681711721685e-16,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run001"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +11.5%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 156855748.88467336,
+      "hub_spoke": 169525704.20897877,
+      "abs_diff": 12669955.324305415,
+      "rel_diff": 0.08077456780765412,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 8.326672684688674e-17,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run002"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +11.5%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2244573.897337934,
+      "hub_spoke": 2490586.589565817,
+      "abs_diff": 246012.6922278828,
+      "rel_diff": 0.1096032937564025,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 5.551115123125783e-17,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run002"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +15.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 161779471.9438335,
+      "hub_spoke": 174847138.87024716,
+      "abs_diff": 13067666.926413655,
+      "rel_diff": 0.08077456780765412,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 8.326672684688674e-17,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run003"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +15.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2315031.3739359854,
+      "hub_spoke": 2568766.43766878,
+      "abs_diff": 253735.0637327945,
+      "rel_diff": 0.10960329375640276,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 3.191891195797325e-16,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run003"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "per-departure +8.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 150798760.33399707,
+      "hub_spoke": 169942283.77370763,
+      "abs_diff": 19143523.439710557,
+      "rel_diff": 0.12694748549199256,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.046172917684338524,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run004"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "per-departure +8.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2156556.086107936,
+      "hub_spoke": 2478710.6249177335,
+      "abs_diff": 322154.53880979726,
+      "rel_diff": 0.14938379803105817,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.03978050427465572,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run004"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "per-departure +15.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 159654599.14724076,
+      "hub_spoke": 185605915.543992,
+      "abs_diff": 25951316.396751255,
+      "rel_diff": 0.1625466258746343,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.08177205806698028,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run005"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "per-departure +15.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2282105.746501088,
+      "hub_spoke": 2693086.219146679,
+      "abs_diff": 410980.472645591,
+      "rel_diff": 0.18008826859829086,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.07048497484188841,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run005"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "T-2-measured types only +8.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 146250879.3946948,
+      "hub_spoke": 159320866.78591985,
+      "abs_diff": 13069987.39122504,
+      "rel_diff": 0.08936689779452464,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.008592329986870609,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run006"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "T-2-measured types only +8.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2086166.4349677367,
+      "hub_spoke": 2335116.36591494,
+      "abs_diff": 248949.9309472032,
+      "rel_diff": 0.11933368631302578,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.009730392556623335,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run006"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "T-2-measured types only +15.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 151127322.386049,
+      "hub_spoke": 165690758.69188982,
+      "abs_diff": 14563436.30584082,
+      "rel_diff": 0.09636534331389182,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.015590775506237789,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run007"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "T-2-measured types only +15.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2150125.1506132125,
+      "hub_spoke": 2423846.9835164407,
+      "abs_diff": 273721.83290322823,
+      "rel_diff": 0.12730507004448702,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.017701776288084572,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run007"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "unmeasured types only +8.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 146358948.12110838,
+      "hub_spoke": 156924393.08374462,
+      "abs_diff": 10565444.962636232,
+      "rel_diff": 0.07218858223751096,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.008585985570143076,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run008"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "unmeasured types only +8.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2101020.7457164805,
+      "hub_spoke": 2311000.3213468525,
+      "abs_diff": 209979.57563037192,
+      "rel_diff": 0.09994169551084829,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.009661598245554154,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run008"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "unmeasured types only +15.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 151329951.24807447,
+      "hub_spoke": 161197370.50031134,
+      "abs_diff": 9867419.252236873,
+      "rel_diff": 0.06520466814967289,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.01556989965798114,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run009"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "openap_fuel_bias",
+      "level": "unmeasured types only +15.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2177976.983267109,
+      "hub_spoke": 2378629.3999512773,
+      "abs_diff": 200652.4166841684,
+      "rel_diff": 0.09212788666993925,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.017475407086463196,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run009"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "load_factor",
+      "level": "load factor x0.9",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 156308668.54476663,
+      "hub_spoke": 168934433.69106007,
+      "abs_diff": 12625765.146293432,
+      "rel_diff": 0.08077456780765442,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 3.885780586188048e-16,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run010"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "load_factor",
+      "level": "load factor x0.9",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2236745.288827039,
+      "hub_spoke": 2481899.939776598,
+      "abs_diff": 245154.65094955917,
+      "rel_diff": 0.10960329375640245,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run010"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "load_factor",
+      "level": "load factor x1.1",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 128140431.61033756,
+      "hub_spoke": 138553305.07838082,
+      "abs_diff": 10412873.468043268,
+      "rel_diff": 0.08126142028074161,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.00048685247308757895,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run011"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "load_factor",
+      "level": "load factor x1.1",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 1833564.6925221437,
+      "hub_spoke": 2035441.3065631138,
+      "abs_diff": 201876.6140409701,
+      "rel_diff": 0.11010062250014234,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0004973287437398943,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run011"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "load_factor",
+      "level": "load factor hub tilt +10.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140646229.2419082,
+      "hub_spoke": 138553305.07838082,
+      "abs_diff": -2092924.1635273695,
+      "rel_diff": -0.014880769820907103,
+      "sign": -1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.09565533762856114,
+      "survives": false,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run012"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "load_factor",
+      "level": "load factor hub tilt +10.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 1994559.9030054798,
+      "hub_spoke": 2035441.3065631138,
+      "abs_diff": 40881.40355763398,
+      "rel_diff": 0.020496453125339733,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.08910684063106271,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run012"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "load_factor",
+      "level": "load factor hub tilt -10.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 143802870.91319603,
+      "hub_spoke": 168934433.69106007,
+      "abs_diff": 25131562.77786404,
+      "rel_diff": 0.17476398501831195,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.09398941721065791,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run013"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "load_factor",
+      "level": "load factor hub tilt -10.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2075750.0783437027,
+      "hub_spoke": 2481899.939776598,
+      "abs_diff": 406149.8614328953,
+      "rel_diff": 0.1956641436125939,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.08606084985619146,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run013"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "unmapped_treatment",
+      "level": "exclude",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 137954427.11613202,
+      "hub_spoke": 146291028.91012353,
+      "abs_diff": 8336601.793991506,
+      "rel_diff": 0.060430114265007495,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.020344453542646537,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run014"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "unmapped_treatment",
+      "level": "exclude",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 1974442.5674620608,
+      "hub_spoke": 2155146.9711894603,
+      "abs_diff": 180704.40372739942,
+      "rel_diff": 0.09152173211078811,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.018081561645614336,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run014"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "Q1",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 152040990.32195404,
+      "abs_diff": 11363188.631664038,
+      "rel_diff": 0.08077456780765403,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run000"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "Q1",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2233709.9457989386,
+      "abs_diff": 220639.1858546033,
+      "rel_diff": 0.10960329375640245,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run000"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "Q2",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 179237195.32087553,
+      "hub_spoke": 195768214.88989824,
+      "abs_diff": 16531019.569022715,
+      "rel_diff": 0.0922298496103357,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.011455281802681669,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run015"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "Q2",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2499892.8583010654,
+      "hub_spoke": 3006515.068675401,
+      "abs_diff": 506622.21037433576,
+      "rel_diff": 0.20265756938024845,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.09305427562384601,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run015"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "Q3",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 192971851.28043842,
+      "hub_spoke": 219909302.0939944,
+      "abs_diff": 26937450.813555986,
+      "rel_diff": 0.13959264335609675,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.05881807554844272,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run016"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "Q3",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2712404.513057925,
+      "hub_spoke": 3585245.0123300687,
+      "abs_diff": 872840.4992721439,
+      "rel_diff": 0.32179584389797244,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.21219255014157,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run016"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "Q4",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 175800438.88511425,
+      "hub_spoke": 201155881.81345615,
+      "abs_diff": 25355442.928341895,
+      "rel_diff": 0.1442285530635774,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.06345398525592337,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run017"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "Q4",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2452141.6353171594,
+      "hub_spoke": 3056163.342108444,
+      "abs_diff": 604021.7067912845,
+      "rel_diff": 0.246324151138668,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.13672085738226558,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run017"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "annual",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 688687287.1767182,
+      "hub_spoke": 768874389.1193029,
+      "abs_diff": 80187101.94258463,
+      "rel_diff": 0.11643470619490105,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.03566013838724702,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run000",
+        "run015",
+        "run016",
+        "run017"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "quarter",
+      "level": "annual",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 9677509.766620485,
+      "hub_spoke": 11881633.368912853,
+      "abs_diff": 2204123.602292368,
+      "rel_diff": 0.22775731106929975,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.1181540173128973,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run000",
+        "run015",
+        "run016",
+        "run017"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_assign",
+      "level": "first",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 176189973.00756487,
+      "abs_diff": 35512171.31727487,
+      "rel_diff": 0.25243621161679003,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.171661643809136,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run018"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_assign",
+      "level": "first",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2766630.7620722726,
+      "abs_diff": 753560.0021279373,
+      "rel_diff": 0.37433358882465434,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.2647302950682519,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run018"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 290794396.0371839,
+      "abs_diff": 150116594.34689388,
+      "rel_diff": 1.0670951105518687,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.9863205427442147,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run019"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 3879971.2059101705,
+      "abs_diff": 1866900.4459658351,
+      "rel_diff": 0.9273893809959556,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.8177860872395531,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run019"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 168481408.8774692,
+      "abs_diff": 27803607.187179208,
+      "rel_diff": 0.19764033026610975,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.11686576245845572,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run020"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2422191.0326741594,
+      "abs_diff": 409120.27272982406,
+      "rel_diff": 0.20323193842482562,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.09362864466842317,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run020"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DTW",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 184746810.1042131,
+      "abs_diff": 44069008.413923085,
+      "rel_diff": 0.31326199218653883,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.2324874243788848,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run021"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DTW",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2341551.336740543,
+      "abs_diff": 328480.5767962078,
+      "rel_diff": 0.1631738850577169,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.05357059130131446,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run021"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "MSP",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 161388956.78992826,
+      "abs_diff": 20711155.099638253,
+      "rel_diff": 0.1472240456616959,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.06644947785404186,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run022"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "MSP",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2125883.245840774,
+      "abs_diff": 112812.4858964386,
+      "rel_diff": 0.056040000252926055,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.05356329350347639,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run022"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "ORD",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 176189973.00756487,
+      "abs_diff": 35512171.31727487,
+      "rel_diff": 0.25243621161679003,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.171661643809136,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run023"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "ORD",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2766630.7620722726,
+      "abs_diff": 753560.0021279373,
+      "rel_diff": 0.37433358882465434,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.2647302950682519,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run023"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "SFO",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 332279027.5661949,
+      "abs_diff": 191601225.8759049,
+      "rel_diff": 1.3619862094356978,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 1.2812116416280437,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run024"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "SFO",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 4830044.520592844,
+      "abs_diff": 2816973.7606485086,
+      "rel_diff": 1.3993416509245817,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 1.2897383571681793,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run024"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+DEN",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 205280737.1683615,
+      "abs_diff": 64602935.47807151,
+      "rel_diff": 0.4592262226296261,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.37845165482197207,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run025"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+DEN",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2968791.591893742,
+      "abs_diff": 955720.8319494065,
+      "rel_diff": 0.47475769404938045,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.365154400292978,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run025"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+DTW",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 184746810.1042131,
+      "abs_diff": 44069008.413923085,
+      "rel_diff": 0.31326199218653883,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.2324874243788848,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run026"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+DTW",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2341551.336740543,
+      "abs_diff": 328480.5767962078,
+      "rel_diff": 0.1631738850577169,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.05357059130131446,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run026"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+MSP",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 161388956.78992826,
+      "abs_diff": 20711155.099638253,
+      "rel_diff": 0.1472240456616959,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.06644947785404186,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run027"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+MSP",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2125883.245840774,
+      "abs_diff": 112812.4858964386,
+      "rel_diff": 0.056040000252926055,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.05356329350347639,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run027"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+ORD",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 176189973.00756487,
+      "abs_diff": 35512171.31727487,
+      "rel_diff": 0.25243621161679003,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.171661643809136,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run028"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+ORD",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2766630.7620722726,
+      "abs_diff": 753560.0021279373,
+      "rel_diff": 0.37433358882465434,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.2647302950682519,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run028"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+SFO",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 346669834.5122942,
+      "abs_diff": 205992032.82200417,
+      "rel_diff": 1.4642824265587195,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 1.3835078587510654,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run029"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "BOS+SFO",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 4799241.044574277,
+      "abs_diff": 2786170.284629941,
+      "rel_diff": 1.384039915570073,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 1.2744366218136707,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run029"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN+DTW",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 171007683.03860018,
+      "abs_diff": 30329881.348310173,
+      "rel_diff": 0.21559820372430252,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.13482363591664848,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run030"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN+DTW",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2487486.7808331936,
+      "abs_diff": 474416.02088885824,
+      "rel_diff": 0.23566783161759133,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.12606453786118887,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run030"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN+MSP",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 156782784.76115873,
+      "abs_diff": 16104983.07086873,
+      "rel_diff": 0.11448133875680504,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.033706770949151005,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run031"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN+MSP",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2388626.667635559,
+      "abs_diff": 375555.9076912238,
+      "rel_diff": 0.18655872171210142,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.07695542795569897,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run031"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN+ORD",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 152040990.32195404,
+      "abs_diff": 11363188.631664038,
+      "rel_diff": 0.08077456780765403,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run032"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN+ORD",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2233709.9457989386,
+      "abs_diff": 220639.1858546033,
+      "rel_diff": 0.10960329375640245,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run032"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN+SFO",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 168481408.8774692,
+      "abs_diff": 27803607.187179208,
+      "rel_diff": 0.19764033026610975,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.11686576245845572,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run033"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DEN+SFO",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2422191.0326741594,
+      "abs_diff": 409120.27272982406,
+      "rel_diff": 0.20323193842482562,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.09362864466842317,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run033"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DTW+MSP",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 175074429.05976555,
+      "abs_diff": 34396627.36947554,
+      "rel_diff": 0.24450643211785203,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.16373186431019798,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run034"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DTW+MSP",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2327418.6289867363,
+      "abs_diff": 314347.86904240097,
+      "rel_diff": 0.15615341263567567,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.046550118879273225,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run034"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DTW+ORD",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 186719248.16255414,
+      "abs_diff": 46041446.47226414,
+      "rel_diff": 0.32728295380693356,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.24650838599927954,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run035"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DTW+ORD",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2909850.6406778265,
+      "abs_diff": 896779.8807334912,
+      "rel_diff": 0.44547856865115293,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.3358752748947505,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run035"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DTW+SFO",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 225624771.54307634,
+      "abs_diff": 84946969.85278633,
+      "rel_diff": 0.6038406118955555,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.5230660440879015,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run036"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "DTW+SFO",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 3015252.6036079894,
+      "abs_diff": 1002181.843663654,
+      "rel_diff": 0.4978373654840459,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.38823407172764346,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run036"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "MSP+ORD",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 160321840.29482666,
+      "abs_diff": 19644038.604536653,
+      "rel_diff": 0.13963850990353185,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.05886394209587782,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run037"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "MSP+ORD",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2095264.1211209223,
+      "abs_diff": 82193.36117658694,
+      "rel_diff": 0.04082984205625227,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.06877345170015017,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run037"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "MSP+SFO",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 161388956.78992826,
+      "abs_diff": 20711155.099638253,
+      "rel_diff": 0.1472240456616959,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.06644947785404186,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run038"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "MSP+SFO",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2125883.245840774,
+      "abs_diff": 112812.4858964386,
+      "rel_diff": 0.056040000252926055,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.05356329350347639,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run038"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "ORD+SFO",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 176189973.00756487,
+      "abs_diff": 35512171.31727487,
+      "rel_diff": 0.25243621161679003,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.171661643809136,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run039"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "hub_set",
+      "level": "ORD+SFO",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2766630.7620722726,
+      "abs_diff": 753560.0021279373,
+      "rel_diff": 0.37433358882465434,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.2647302950682519,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run039"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "p2p_rule",
+      "level": "all",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 140677801.69029,
+      "hub_spoke": 152040990.32195404,
+      "abs_diff": 11363188.631664038,
+      "rel_diff": 0.08077456780765403,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run040"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "p2p_rule",
+      "level": "all",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2013070.7599443353,
+      "hub_spoke": 2233709.9457989386,
+      "abs_diff": 220639.1858546033,
+      "rel_diff": 0.10960329375640245,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run040"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "demand_scale",
+      "level": "demand x0.9",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 126610021.521261,
+      "hub_spoke": 136836891.28975865,
+      "abs_diff": 10226869.768497646,
+      "rel_diff": 0.08077456780765413,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 9.71445146547012e-17,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run041"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "demand_scale",
+      "level": "demand x0.9",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 1811763.6839499017,
+      "hub_spoke": 2010338.9512190444,
+      "abs_diff": 198575.26726914267,
+      "rel_diff": 0.10960329375640229,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -1.5265566588595902e-16,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run041"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "demand_scale",
+      "level": "demand x1.1",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 154745581.85931903,
+      "hub_spoke": 167245089.35414946,
+      "abs_diff": 12499507.49483043,
+      "rel_diff": 0.08077456780765395,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -8.326672684688674e-17,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run042"
+      ]
+    },
+    {
+      "scope": "part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)",
+      "axis": "demand_scale",
+      "level": "demand x1.1",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 2214377.835938769,
+      "hub_spoke": 2457080.940378832,
+      "abs_diff": 242703.10444006324,
+      "rel_diff": 0.10960329375640226,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -1.8041124150158794e-16,
+      "survives": true,
+      "p2p_missing_pax_share": 0.0,
+      "hs_missing_pax_share": 0.0,
+      "runs": [
+        "run042"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "axis": "openap_fuel_bias",
+      "metric": "fuel_kg",
+      "levels": 9,
+      "survive": 9,
+      "all_survive": true,
+      "min_rel_diff": 0.06520466814967289,
+      "max_rel_diff": 0.1625466258746343
+    },
+    {
+      "axis": "openap_fuel_bias",
+      "metric": "nox_kg",
+      "levels": 9,
+      "survive": 9,
+      "all_survive": true,
+      "min_rel_diff": 0.09212788666993925,
+      "max_rel_diff": 0.18008826859829086
+    },
+    {
+      "axis": "load_factor",
+      "metric": "fuel_kg",
+      "levels": 4,
+      "survive": 3,
+      "all_survive": false,
+      "min_rel_diff": -0.014880769820907103,
+      "max_rel_diff": 0.17476398501831195
+    },
+    {
+      "axis": "load_factor",
+      "metric": "nox_kg",
+      "levels": 4,
+      "survive": 4,
+      "all_survive": true,
+      "min_rel_diff": 0.020496453125339733,
+      "max_rel_diff": 0.1956641436125939
+    },
+    {
+      "axis": "unmapped_treatment",
+      "metric": "fuel_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.060430114265007495,
+      "max_rel_diff": 0.060430114265007495
+    },
+    {
+      "axis": "unmapped_treatment",
+      "metric": "nox_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.09152173211078811,
+      "max_rel_diff": 0.09152173211078811
+    },
+    {
+      "axis": "quarter",
+      "metric": "fuel_kg",
+      "levels": 5,
+      "survive": 5,
+      "all_survive": true,
+      "min_rel_diff": 0.08077456780765403,
+      "max_rel_diff": 0.1442285530635774
+    },
+    {
+      "axis": "quarter",
+      "metric": "nox_kg",
+      "levels": 5,
+      "survive": 5,
+      "all_survive": true,
+      "min_rel_diff": 0.10960329375640245,
+      "max_rel_diff": 0.32179584389797244
+    },
+    {
+      "axis": "hub_assign",
+      "metric": "fuel_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.25243621161679003,
+      "max_rel_diff": 0.25243621161679003
+    },
+    {
+      "axis": "hub_assign",
+      "metric": "nox_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.37433358882465434,
+      "max_rel_diff": 0.37433358882465434
+    },
+    {
+      "axis": "hub_set",
+      "metric": "fuel_kg",
+      "levels": 21,
+      "survive": 21,
+      "all_survive": true,
+      "min_rel_diff": 0.08077456780765403,
+      "max_rel_diff": 1.4642824265587195
+    },
+    {
+      "axis": "hub_set",
+      "metric": "nox_kg",
+      "levels": 21,
+      "survive": 21,
+      "all_survive": true,
+      "min_rel_diff": 0.04082984205625227,
+      "max_rel_diff": 1.3993416509245817
+    },
+    {
+      "axis": "p2p_rule",
+      "metric": "fuel_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.08077456780765403,
+      "max_rel_diff": 0.08077456780765403
+    },
+    {
+      "axis": "p2p_rule",
+      "metric": "nox_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.10960329375640245,
+      "max_rel_diff": 0.10960329375640245
+    },
+    {
+      "axis": "demand_scale",
+      "metric": "fuel_kg",
+      "levels": 2,
+      "survive": 2,
+      "all_survive": true,
+      "min_rel_diff": 0.08077456780765395,
+      "max_rel_diff": 0.08077456780765413
+    },
+    {
+      "axis": "demand_scale",
+      "metric": "nox_kg",
+      "levels": 2,
+      "survive": 2,
+      "all_survive": true,
+      "min_rel_diff": 0.10960329375640226,
+      "max_rel_diff": 0.10960329375640229
+    }
+  ],
+  "axes": [
+    {
+      "axis": "openap_fuel_bias",
+      "proxy": "OpenAP per-flight fuel/NOx is biased low vs BTS T-2 (8-15%, NW-22 check)",
+      "levels": [
+        {
+          "level": "uniform +8.0%",
+          "note": "fuel and NOx of every departure scaled by (1+b): shared multiplicative bias"
+        },
+        {
+          "level": "uniform +11.5%",
+          "note": "fuel and NOx of every departure scaled by (1+b): shared multiplicative bias"
+        },
+        {
+          "level": "uniform +15.0%",
+          "note": "fuel and NOx of every departure scaled by (1+b): shared multiplicative bias"
+        },
+        {
+          "level": "per-departure +8.0%",
+          "note": "fixed extra fuel/NOx per departure = b x a 1000 nm flight of the same aircraft"
+        },
+        {
+          "level": "per-departure +15.0%",
+          "note": "fixed extra fuel/NOx per departure = b x a 1000 nm flight of the same aircraft"
+        },
+        {
+          "level": "T-2-measured types only +8.0%",
+          "note": "bias on a320/b738/b739/a319/b737 only"
+        },
+        {
+          "level": "T-2-measured types only +15.0%",
+          "note": "bias on a320/b738/b739/a319/b737 only"
+        },
+        {
+          "level": "unmeasured types only +8.0%",
+          "note": "bias on every model except the five T-2-measured narrowbodies"
+        },
+        {
+          "level": "unmeasured types only +15.0%",
+          "note": "bias on every model except the five T-2-measured narrowbodies"
+        }
+      ]
+    },
+    {
+      "axis": "load_factor",
+      "proxy": "load factor from T-100 passengers/seats (flight count = load / (seats x LF))",
+      "levels": [
+        {
+          "level": "load factor x0.9",
+          "note": "every T-100 segment's passengers x factor, load factor capped at 1"
+        },
+        {
+          "level": "load factor x1.1",
+          "note": "every T-100 segment's passengers x factor, load factor capped at 1"
+        },
+        {
+          "level": "load factor hub tilt +10.0%",
+          "note": "hub-touching segments x(1+t), other segments x(1-t)"
+        },
+        {
+          "level": "load factor hub tilt -10.0%",
+          "note": "hub-touching segments x(1+t), other segments x(1-t)"
+        }
+      ]
+    },
+    {
+      "axis": "unmapped_treatment",
+      "proxy": "aircraft with no OpenAP model (~12% of national departures, NW-37)",
+      "levels": [
+        {
+          "level": "exclude",
+          "note": "codes with no OpenAP model carry zero fuel/NOx (lower bound)"
+        }
+      ]
+    },
+    {
+      "axis": "quarter",
+      "proxy": "season: DB1B quarter and T-100 months",
+      "levels": [
+        {
+          "level": "Q1",
+          "note": "that quarter's DB1B demand and T-100 months"
+        },
+        {
+          "level": "Q2",
+          "note": "that quarter's DB1B demand and T-100 months"
+        },
+        {
+          "level": "Q3",
+          "note": "that quarter's DB1B demand and T-100 months"
+        },
+        {
+          "level": "Q4",
+          "note": "that quarter's DB1B demand and T-100 months"
+        },
+        {
+          "level": "annual",
+          "note": "sum of the quarterly runs"
+        }
+      ]
+    },
+    {
+      "axis": "hub_assign",
+      "proxy": "hub assignment rule (nearest vs first; ADR pending, NW-34)",
+      "levels": [
+        {
+          "level": "first",
+          "note": "every non-hub assigned to the first hub in the list"
+        }
+      ]
+    },
+    {
+      "axis": "hub_set",
+      "proxy": "hub set (undecided, NW-34)",
+      "levels": [
+        {
+          "level": "BOS",
+          "note": "hubs: BOS"
+        },
+        {
+          "level": "DEN",
+          "note": "hubs: DEN"
+        },
+        {
+          "level": "DTW",
+          "note": "hubs: DTW"
+        },
+        {
+          "level": "MSP",
+          "note": "hubs: MSP"
+        },
+        {
+          "level": "ORD",
+          "note": "hubs: ORD"
+        },
+        {
+          "level": "SFO",
+          "note": "hubs: SFO"
+        },
+        {
+          "level": "BOS+DEN",
+          "note": "hubs: BOS,DEN"
+        },
+        {
+          "level": "BOS+DTW",
+          "note": "hubs: BOS,DTW"
+        },
+        {
+          "level": "BOS+MSP",
+          "note": "hubs: BOS,MSP"
+        },
+        {
+          "level": "BOS+ORD",
+          "note": "hubs: BOS,ORD"
+        },
+        {
+          "level": "BOS+SFO",
+          "note": "hubs: BOS,SFO"
+        },
+        {
+          "level": "DEN+DTW",
+          "note": "hubs: DEN,DTW"
+        },
+        {
+          "level": "DEN+MSP",
+          "note": "hubs: DEN,MSP"
+        },
+        {
+          "level": "DEN+ORD",
+          "note": "hubs: DEN,ORD"
+        },
+        {
+          "level": "DEN+SFO",
+          "note": "hubs: DEN,SFO"
+        },
+        {
+          "level": "DTW+MSP",
+          "note": "hubs: DTW,MSP"
+        },
+        {
+          "level": "DTW+ORD",
+          "note": "hubs: DTW,ORD"
+        },
+        {
+          "level": "DTW+SFO",
+          "note": "hubs: DTW,SFO"
+        },
+        {
+          "level": "MSP+ORD",
+          "note": "hubs: MSP,ORD"
+        },
+        {
+          "level": "MSP+SFO",
+          "note": "hubs: MSP,SFO"
+        },
+        {
+          "level": "ORD+SFO",
+          "note": "hubs: ORD,SFO"
+        }
+      ]
+    },
+    {
+      "axis": "p2p_rule",
+      "proxy": "P2P nonstop rule among the implemented rules",
+      "levels": [
+        {
+          "level": "all",
+          "note": "p2p_rule=all"
+        }
+      ]
+    },
+    {
+      "axis": "demand_scale",
+      "proxy": "DB1B 10% sample x10 / demand coverage",
+      "levels": [
+        {
+          "level": "demand x0.9",
+          "note": "all OD passengers multiplied by the factor"
+        },
+        {
+          "level": "demand x1.1",
+          "note": "all OD passengers multiplied by the factor"
+        }
+      ]
+    }
+  ],
+  "pending_axes": [
+    {
+      "axis": "p2p_feasibility",
+      "proxy": "P2P range-feasibility rule (ADR 0007)",
+      "depends_on": "NW-32 / NW-33"
+    }
+  ],
+  "pending_metrics": [
+    {
+      "metric": "exposure",
+      "depends_on": "NW-43"
+    },
+    {
+      "metric": "mortality",
+      "depends_on": "NW-44"
+    }
+  ],
+  "runs": {
+    "run000": {
+      "label": "baseline",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run001": {
+      "label": "openap_fuel_bias/uniform +8.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.0800,proportional)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run002": {
+      "label": "openap_fuel_bias/uniform +11.5%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1150,proportional)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run003": {
+      "label": "openap_fuel_bias/uniform +15.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1500,proportional)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run004": {
+      "label": "openap_fuel_bias/per-departure +8.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.0800,per_departure)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run005": {
+      "label": "openap_fuel_bias/per-departure +15.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1500,per_departure)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run006": {
+      "label": "openap_fuel_bias/T-2-measured types only +8.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.0800,proportional,applies_to=a319|a320|b737|b738|b739)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run007": {
+      "label": "openap_fuel_bias/T-2-measured types only +15.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1500,proportional,applies_to=a319|a320|b737|b738|b739)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run008": {
+      "label": "openap_fuel_bias/unmeasured types only +8.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.0800,proportional,excludes=a319|a320|b737|b738|b739)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run009": {
+      "label": "openap_fuel_bias/unmeasured types only +15.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1500,proportional,excludes=a319|a320|b737|b738|b739)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run010": {
+      "label": "load_factor/load factor x0.9",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "473ffbc18f3802547892693ebeb953b7b727477ca1f2e78dd8ba4d7f61a16aa1"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "0920f551ac20b15b87fe0f656c8d9f3b8a5cb8e517a25b6ad84794ba5ae42bf0"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "c54e6c393100fc649ed3b0beb5f8f6256d13eafe3f5a7d1dadfe45f93402e33e"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 20550.82594283284,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 39482.75585915567,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run011": {
+      "label": "load_factor/load factor x1.1",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "a04a4a939081f1d391909e951f44d386127ecec726c6e72473facefb3dfb43dc"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "6ac282fbebc292a150bd8c28e68d78a8d8307d65ec0d95afdf01bcf3c0066e71"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "f8460f62b0487af9755293769e7a842aebc51287d684a9690fd8f1505a518133"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 16849.7127644566,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 32374.525803654582,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run012": {
+      "label": "load_factor/load factor hub tilt +10.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "da635a8a3ded9ae82c0b74c9541d20d61744c9f15583d7238f994f6524ade948"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "e743d85753314f16c9be4b3f39ffb624dbef9c5931ce02dea07ae9df2b43c821"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "31af6f1e7e5cb25f17e77ef886d7406687ff7428082e33f32ae63fd26da9363d"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 17978.62942583226,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 32374.525803654582,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run013": {
+      "label": "load_factor/load factor hub tilt -10.0%",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "516de1d0017fe3e945d4fbbc37db146516621846dbc32d746157591e51cfb102"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "17c98615a5f395c957939a5a0028e368ce1dfeb568eecdddc67eb0b27a987ce4"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "8a7c8abc40b46a9f0dd97d544db392937adcd6d355c14f20eb7367a9d51cbcbb"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 19421.90928145718,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 39482.75585915567,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run014": {
+      "label": "unmapped_treatment/exclude",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "exclude",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0744276039987101,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.10390678546949966,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run015": {
+      "label": "quarter/Q2",
+      "demand": {
+        "name": "demand_region_2019Q2.csv",
+        "sha256": "840d8fd54912d637994900f1261f2aebb85d99294d36e1884cd681c2c5b15820"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_04.csv",
+          "sha256": "38e068d1e9b2228dc0013beeb289e110829f5dfe645f9d9be144b2a03c4785ec"
+        },
+        {
+          "name": "t100_2019_05.csv",
+          "sha256": "5173e7716fb75312197e9b412eb49f3e6445c7b3615b16d282c1aba2c2a508ba"
+        },
+        {
+          "name": "t100_2019_06.csv",
+          "sha256": "e9b316c7a7d98fbf84452a769c6adff467afea2261f4875cafc05d8d222a9a05"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 22966.701261438146,
+          "passengers": 3329540.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 43806.39649693747,
+          "passengers": 3329540.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run016": {
+      "label": "quarter/Q3",
+      "demand": {
+        "name": "demand_region_2019Q3.csv",
+        "sha256": "fa10c989cfe02bab774256a58b8992fbdbcfe27a0ce0f6732ce7bafad4a167ed"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_07.csv",
+          "sha256": "06aa7f7d1f6a010f3d304ff85ffcb3875db6ce8e6108c1d5e67ecb94b2c782fe"
+        },
+        {
+          "name": "t100_2019_08.csv",
+          "sha256": "d43e8dc0d3c0c918e88007a2ef8c39e21c04c811c7b4cc59b2e5986f6c0b71e0"
+        },
+        {
+          "name": "t100_2019_09.csv",
+          "sha256": "f4b55b3b217f8d35f27281b4bc1b0a18ba7a52c8eb73b57443b142d1dbabf2aa"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 24691.478263161982,
+          "passengers": 3622710.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 48436.34013336419,
+          "passengers": 3622710.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run017": {
+      "label": "quarter/Q4",
+      "demand": {
+        "name": "demand_region_2019Q4.csv",
+        "sha256": "e68727fca737cc173614222293940d1a28862cc7fd00e3c602a1203d00a7c75b"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_10.csv",
+          "sha256": "d677491d2aad731416bae020ac35232ebe9696a868e2ce6e641a5362699d4927"
+        },
+        {
+          "name": "t100_2019_11.csv",
+          "sha256": "1a2d5f4f24aa7fb347343a8e89d43cc179d6a00ee7f070ddae2d23b7d255e90e"
+        },
+        {
+          "name": "t100_2019_12.csv",
+          "sha256": "4fb7328980303521fe608e84dea67ad6505cb6f44e3f7bf6b8ce5577fb3b53aa"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 23569.27998870705,
+          "passengers": 3175020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 45547.40728263436,
+          "passengers": 3175020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run018": {
+      "label": "hub_assign/first",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "first",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 32397.43668065794,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run019": {
+      "label": "hub_set/BOS",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "BOS"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 31517.730354549716,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run020": {
+      "label": "hub_set/DEN",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 25449.20561725465,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run021": {
+      "label": "hub_set/DTW",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "DTW"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 41163.08566266886,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run022": {
+      "label": "hub_set/MSP",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "MSP"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35039.24305344982,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run023": {
+      "label": "hub_set/ORD",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 32397.43668065794,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run024": {
+      "label": "hub_set/SFO",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "SFO"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 26711.993615515294,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run025": {
+      "label": "hub_set/BOS+DEN",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "BOS",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 32520.010322555732,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run026": {
+      "label": "hub_set/BOS+DTW",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "BOS",
+        "DTW"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 41163.08566266886,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run027": {
+      "label": "hub_set/BOS+MSP",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "BOS",
+        "MSP"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35039.24305344982,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run028": {
+      "label": "hub_set/BOS+ORD",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "BOS",
+        "ORD"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 32397.43668065794,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run029": {
+      "label": "hub_set/BOS+SFO",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "BOS",
+        "SFO"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 34763.349800814816,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run030": {
+      "label": "hub_set/DEN+DTW",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "DEN",
+        "DTW"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 43386.34554548144,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run031": {
+      "label": "hub_set/DEN+MSP",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "DEN",
+        "MSP"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 36712.05612105323,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run032": {
+      "label": "hub_set/DEN+ORD",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "DEN",
+        "ORD"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run033": {
+      "label": "hub_set/DEN+SFO",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "DEN",
+        "SFO"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 25449.20561725465,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run034": {
+      "label": "hub_set/DTW+MSP",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "DTW",
+        "MSP"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 48385.09201301341,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run035": {
+      "label": "hub_set/DTW+ORD",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "DTW",
+        "ORD"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 43092.269488017475,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run036": {
+      "label": "hub_set/DTW+SFO",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "DTW",
+        "SFO"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 44079.52143582295,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run037": {
+      "label": "hub_set/MSP+ORD",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "MSP",
+        "ORD"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 43235.159960275225,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run038": {
+      "label": "hub_set/MSP+SFO",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "MSP",
+        "SFO"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35039.24305344982,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run039": {
+      "label": "hub_set/ORD+SFO",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "SFO"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 32397.43668065794,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run040": {
+      "label": "p2p_rule/all",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "all",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 18495.74334854955,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 35534.48027324011,
+          "passengers": 2395440.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run041": {
+      "label": "demand_scale/demand x0.9",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 0.9,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 16646.1690136946,
+          "passengers": 2155896.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 31981.032245916093,
+          "passengers": 2155896.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    },
+    "run042": {
+      "label": "demand_scale/demand x1.1",
+      "demand": {
+        "name": "demand_region_2019Q1.csv",
+        "sha256": "3b3e862efeb414641313cd8f02ea3a1ff9f354cf0544925da5d24231b46248e5"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ORD",
+        "DEN"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.1,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 20345.317683404515,
+          "passengers": 2634984.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        },
+        "hub_spoke": {
+          "flights": 39087.92830056411,
+          "passengers": 2634984.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 0,
+          "missing_segment_passengers": 0
+        }
+      }
+    }
+  }
+}
