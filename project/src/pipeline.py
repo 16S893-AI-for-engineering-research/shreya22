@@ -170,6 +170,7 @@ from networks import (
 from invariants import check_endpoints, check_hub_spoke_routes, check_nonnegative
 import p2p_rule as _p2p_rule
 import leg_mix as _leg_mix
+import lf_guard as _lf_guard
 from payload_range import RangeModel as _RangeModel
 from fleet import (
     load_t100, aircraft_mix, BTS_TO_OPENAP, FALLBACK_OPENAP, MAPPING_CLASSES,
@@ -329,6 +330,19 @@ Limitations to note
   earlier outputs byte for byte (those totals are lower bounds for any
   structure with unflown legs).  Why: unfilled legs were 13.2% of national
   hub-and-spoke passenger-legs and flipped the sign of the fuel ratio.
+* Load-factor guard (lf_floor, min_seats_per_departure, NW-57; lf_guard.py).
+  flights = passengers / (seats per departure x load factor) used each
+  segment's observed T-100 LF, so a tiny-sample segment (TTN->PHL, 2019 Q1: 5
+  departures, 2 passengers) needed 205,600 flights for the 82,240 hub-and-spoke
+  passengers routed onto it.  Rule: effective LF = max(observed, lf_floor) and
+  effective seats = max(observed, min_seats_per_departure), defaults 0.5 and 10;
+  hence flights per passenger <= 1/(lf_floor x min seats) = 0.2 on EVERY segment
+  (the realised maximum is in coverage.json lf_guard).  The floored values are
+  also what the ADR 0009 payload-range test sees.  The floors only lower
+  flights and fuel; lf_floor=0 and min seats=0 reproduce the earlier outputs.
+  PROPOSED modelling choice (no ADR), reversible, both parameters varied in the
+  NW-46 sensitivity axis 'lf_guard'.  The floor is not a measurement; the share of
+  passenger-legs it touches is reported per structure so its reach is visible.
 * Aircraft with no OpenAP model (unmapped_treatment, NW-37).  About 12% of
   national Q1-2019 departures (turboprops, pistons, helicopters, business
   jets, 717/MD-80/MD-90/MD-11) have no OpenAP model.  Treatment 'size_class'
@@ -655,6 +669,8 @@ def run_pipeline(
     single_hub_choice: str = "min_detour",
     p2p_params: Optional["_p2p_rule.P2PParams"] = None,
     leg_mix: str = "fill",
+    lf_floor: float = _lf_guard.DEFAULT_LF_FLOOR,
+    min_seats_per_departure: float = _lf_guard.DEFAULT_MIN_SEATS,
 ) -> int:
     """Run the full P2P vs hub-and-spoke comparison pipeline.
 
@@ -703,6 +719,12 @@ def run_pipeline(
         else the network-wide band mix; leg_mix.py), so it is priced.  't100':
         legacy; such legs are left out (missing_segments) and totals are lower
         bounds.  Output files are byte-identical to the pre-NW-56 ones with 't100'.
+    lf_floor, min_seats_per_departure:
+        NW-57 (lf_guard.py).  Flights on a segment = passengers / (max(seats per
+        departure, min_seats_per_departure) x max(load factor, lf_floor)), so
+        flights per passenger <= 1 / (lf_floor x min_seats_per_departure) (0.2 by
+        default) on every segment.  0 and 0 give the pre-NW-57 numbers exactly.
+        Proposed defaults 0.5 and 10, flagged for review, varied in NW-46.
 
     Returns
     -------
@@ -742,6 +764,12 @@ def run_pipeline(
     if hub_assign not in ("nearest", "first"):
         print(f"ERROR: hub_assign must be 'nearest' or 'first', got {hub_assign!r}",
               file=sys.stderr)
+        return 2
+
+    try:
+        _lf_guard.validate_params(lf_floor, min_seats_per_departure)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 
     if leg_mix not in LEG_MIXES:
@@ -797,6 +825,11 @@ def run_pipeline(
     # Segments that cannot define a flight count (load factor NaN/<=0, e.g.
     # zero-passenger ferry flights) are not observed service; report them.
     mix, degenerate_report = drop_degenerate_segments(mix)
+    # NW-57: effective load factor / seats per departure (floors) for every
+    # downstream use (payload-range feasibility, flight counts).
+    obs_lf_floored, obs_seats_floored = _lf_guard.floored_segments(
+        mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
+    mix, lf_params = _lf_guard.floor_mix(mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
     fleet_report = fleet_coverage(demand, mix)
 
     # Observed segments (set of (origin, dest) pairs present in T-100 mix)
@@ -842,7 +875,7 @@ def run_pipeline(
                     demand, mix, t100, region_set, hubs=hub_codes,
                     hub_kwargs=hub_kwargs, distance_fn=_distance_nm, params=p2p_params,
                     model_for_code=lambda c: openap_code(c, "size_class"),
-                    sources_out=p2p_native_sources)
+                    sources_out=p2p_native_sources, lf_floor=lf_floor)
         else:  # 'observed'
             p2p_routes, forced_connections = _build_p2p_observed(
                 demand, hub_codes, observed_segs, hub_kwargs
@@ -883,7 +916,7 @@ def run_pipeline(
             lm_params = p2p_params or _p2p_rule.P2PParams()
             rm = _RangeModel.from_file(params=lm_params.range_params)
             lm_stats = _p2p_rule.type_stats_from_t100(t100, region_set)
-            lm_kw = dict(distance_fn=_distance_nm, range_model=rm, params=lm_params,
+            lm_kw = dict(distance_fn=_distance_nm, range_model=rm, params=lm_params, lf_floor=lf_floor,
                          model_for_code=lambda c: openap_code(c, "size_class"))
             native = {sg: ("origin_band" if src == "origin_band" else "t100")
                       for sg, src in p2p_native_sources.items()}
@@ -896,6 +929,19 @@ def run_pipeline(
             return 2
         leg_sources = {"p2p": p2p_src, "hub_spoke": hs_src}
         leg_mix_report = {"p2p": p2p_lm, "hub_spoke": hs_lm}
+
+    # NW-57: floor again (pooled mixes of legs filled in 6b), then report what the
+    # guard did on the routed legs of each structure.
+    pre_p2p, pre_hs = p2p_mix, hs_mix
+    p2p_mix, _ = _lf_guard.floor_mix(p2p_mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
+    hs_mix, _ = _lf_guard.floor_mix(hs_mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
+    lf_guard_report = {
+        st: _lf_guard.guard_report(
+            rts, pre, post, lf_params,
+            observed_lf_floored=obs_lf_floored, observed_seats_floored=obs_seats_floored)
+        for st, rts, pre, post in (("p2p", p2p_routes, pre_p2p, p2p_mix),
+                                   ("hub_spoke", hs_routes, pre_hs, hs_mix))
+    }
 
     # ── 7. Compute network_perf ───────────────────────────────────────────
     # NW-36: a perf function exposing ``prefetch`` (perf_cache.CachedPerf) is
@@ -947,6 +993,7 @@ def run_pipeline(
             "hub_spoke": leg_coverage(hs_routes, hs_mix),
         },
     }
+    coverage["lf_guard"] = lf_guard_report
     if leg_sources is not None:
         # NW-56: passenger-legs and segments by where the aircraft mix came from.
         for struct, routes_ in (("p2p", p2p_routes), ("hub_spoke", hs_routes)):
@@ -1092,6 +1139,7 @@ def run_pipeline(
             p2p_construction=p2p_construction,
             leg_sources=leg_sources,
             leg_mix=leg_mix,
+            lf_params=lf_params,
             coverage=coverage,
             all_missing=all_missing,
             all_unmapped_codes=sorted(all_unmapped_codes),
@@ -1131,6 +1179,7 @@ def _manifest_coverage(coverage: Dict) -> Dict:
             for st, leg in coverage["legs"].items()
         },
         **({"leg_mix": coverage["leg_mix"]} if "leg_mix" in coverage else {}),
+        **({"lf_guard": coverage["lf_guard"]} if "lf_guard" in coverage else {}),
     }
 
 
@@ -1162,6 +1211,7 @@ def _write_outputs(
     species_manifest: Optional[Dict] = None,
     leg_sources: Optional[Dict[str, Dict]] = None,
     leg_mix: str = "t100",
+    lf_params: Optional[Dict] = None,
 ) -> None:
     """Write all output files into tmpdir.  Called only from run_pipeline()."""
 
@@ -1324,6 +1374,9 @@ def _write_outputs(
             "unmapped_treatment": unmapped_treatment,
             "p2p_params": p2p_construction["params"] if p2p_construction else None,
             **({"leg_mix": leg_mix} if leg_mix != "t100" else {}),
+            **({"lf_floor": lf_params["lf_floor"],
+                "min_seats_per_departure": lf_params["min_seats_per_departure"]}
+               if lf_params and (lf_params["lf_floor"] or lf_params["min_seats_per_departure"]) else {}),
         },
         "forced_connections": forced_connections,
         "p2p_construction": p2p_construction,

@@ -66,12 +66,14 @@ def fill_leg_mixes(
     params: P2PParams,
     model_for_code: Callable[[str], Optional[str]],
     native_source: Optional[Mapping[_Seg, str]] = None,
+    lf_floor: float = 0.0,
 ) -> Tuple[Dict[_Seg, Dict], Dict[_Seg, str], Dict]:
     """Return (mix extended to every fillable leg, source per leg, report).
 
     ``mix``/``stats`` are the T-100 mix and per-type stats (p2p_rule shapes); the
     input is not modified.  ``native_source`` optionally labels legs that are
     already in ``mix`` (default 't100'), e.g. the constructed P2P nonstops.
+    ``lf_floor`` (NW-57, lf_guard) floors the pooled load factor.
     """
     legs = sorted(set(legs))
     edges = params.band_edges_nm
@@ -95,7 +97,7 @@ def fill_leg_mixes(
         for tier, pool in (("origin_band", ob.get(seg[0], {}).get(b)), ("fallback", net.get(b))):
             if not pool:
                 continue
-            lf = _lf_of(pool)
+            lf = max(_lf_of(pool), lf_floor)       # NW-57: effective LF (payload of the range test)
             kept, _, _ = _filter(pool, lf, d, range_model, params, model_for_code)
             if kept:
                 entry = _entry_from(kept, lf)

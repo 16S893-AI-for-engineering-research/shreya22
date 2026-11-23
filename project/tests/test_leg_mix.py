@@ -97,12 +97,12 @@ _STATS = {
 _MIX = {seg: _entry(st) for seg, st in _STATS.items()}
 
 
-def _fill(legs, mix=None, stats=None, params=None):
+def _fill(legs, mix=None, stats=None, params=None, **kw):
     """-> (filled mix, per-leg source dict, report)."""
     return lm.fill_leg_mixes(
         legs, _MIX if mix is None else mix, _STATS if stats is None else stats,
         distance_fn=_dist, range_model=_range_model(),
-        params=params or pr.P2PParams(), model_for_code=_MODEL_OF.get)
+        params=params or pr.P2PParams(), model_for_code=_MODEL_OF.get, **kw)
 
 
 def test_leg_already_in_mix_is_untouched_and_labelled_t100():
@@ -225,3 +225,21 @@ def test_property_filled_entries_are_valid_and_every_type_is_range_feasible():
                 # <= for L), using the type's seat count from the toy world
                 spd_t = {"S": 50.0, "L": 150.0}[code]
                 assert rm.feasible(_MODEL_OF[code], spd_t * e["load_factor"] * rm.params.passenger_kg, d)
+
+
+def test_lf_floor_raises_the_pooled_load_factor_used_as_payload_of_the_range_test():
+    """NW-57.  Pool: S only (50 seats) at LF 0.05 at origin O.  At 1300 nm the toy S is feasible
+    when nearly empty but not at LF 0.8 (range ~1204 nm); both facts are asserted from the range
+    model itself, then the floor must change the verdict from origin_band to unpriced."""
+    rm = _range_model()
+    p_low = 50 * 0.05 * rm.params.passenger_kg
+    p_floor = 50 * 0.8 * rm.params.passenger_kg
+    d = 1300.0                                  # toy S range ~1204 at LF 0.8 (module docstring)
+    assert not rm.feasible("short", p_floor, d)
+    assert rm.feasible("short", p_low, d)
+    stats = {("O", "B"): {"S": _stat(10, 50, 0.05)}}
+    mix = {s: _entry(v) for s, v in stats.items()}
+    f0, src0, _ = _fill([("O", "T1300")], mix=mix, stats=stats)
+    f1, src1, rep1 = _fill([("O", "T1300")], mix=mix, stats=stats, lf_floor=0.8)
+    assert src0[("O", "T1300")] == "origin_band" and f0[("O", "T1300")]["shares"] == {"S": 1.0}
+    assert src1[("O", "T1300")] == "unpriced" and rep1["unpriced_legs"] == [("O", "T1300")]

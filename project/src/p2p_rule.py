@@ -192,6 +192,7 @@ def plan_p2p(
     range_model: RangeModel,
     params: P2PParams,
     model_for_code: Callable[[str], Optional[str]],
+    lf_floor: float = 0.0,
 ) -> P2PPlan:
     """Decide nonstop vs connecting for every demand record (module docstring)."""
     demand = list(demand)
@@ -223,7 +224,7 @@ def plan_p2p(
         else:
             source = "origin_band"
             start = ob.get(r.origin, {}).get(band_index(d, edges))
-            lf = _lf_of(start) if start else float("nan")
+            lf = max(_lf_of(start), lf_floor) if start else float("nan")   # NW-57: effective LF
         if not start:
             connecting.append((r, "no_origin_mix"))
             by_reason["no_origin_mix"]["od_pairs"] += 1
@@ -313,6 +314,7 @@ def build_p2p_adr0009(
     model_for_code: Callable[[str], Optional[str]],
     range_model: Optional[RangeModel] = None,
     sources_out: Optional[Dict] = None,
+    lf_floor: float = 0.0,
 ):
     """Build the constructed P2P network (module docstring) for pipeline.run_pipeline.
 
@@ -327,6 +329,9 @@ def build_p2p_adr0009(
                     range model calls infeasible).
     If ``sources_out`` is a dict it is filled with {(o, d): 'observed'|'origin_band'}
     for every nonstop (NW-56: mix-source labels in segments.csv).
+    ``lf_floor`` (NW-57): floor on the load factor of pooled origin-band mixes, which
+    is the payload convention of their range test; observed segments' load factors
+    arrive already floored in ``mix``.
     """
     from networks import RouteFlow, build_routes_hub_spoke
 
@@ -335,7 +340,7 @@ def build_p2p_adr0009(
     stats_all = type_stats_from_t100(t100, region)
     stats = {s: v for s, v in stats_all.items() if s in mix}
     plan = plan_p2p(demand, mix, stats, distance_fn=distance_fn, range_model=rm,
-                    params=params, model_for_code=model_for_code)
+                    params=params, model_for_code=model_for_code, lf_floor=lf_floor)
     conn_recs = [r for r, _ in plan.connecting]
     conn_routes = iter(build_routes_hub_spoke(
         conn_recs, hubs=list(hubs), require_hub_stop=True, **dict(hub_kwargs)) if conn_recs else [])
