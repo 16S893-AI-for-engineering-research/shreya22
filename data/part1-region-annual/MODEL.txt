@@ -1,0 +1,19 @@
+ANNUAL AGGREGATION — annual.py NW-39
+====================================
+Each calendar quarter is run through pipeline.run_pipeline with that quarter's
+DB1B Market demand (x10 for the 10% ticket sample, applied once in db1b.py) and
+that quarter's three T-100 months.  The annual figure is the SUM of the four
+quarterly values for passengers, passenger_legs, flights, fuel_kg and nox_kg;
+hub_over_p2p_ratio is annual hub_spoke / annual p2p.
+
+Not modelled / caveats
+----------------------
+* Everything in pipeline.py's MODEL.txt still applies (placeholder-grade
+  prototype; no exposure or health metric; fluid flight counts).
+* A quarter is the finest seasonal resolution of DB1B.  Monthly structure inside
+  a quarter enters only through the T-100 fleet mix.
+* Hubs and the P2P rule are the SAME for all quarters (pending decisions are not
+  taken here); only demand and fleet mix vary by quarter.
+* unmapped_share and missing_segment_count are not additive; annual reports the
+  maximum over quarters, not an average.
+* These are outputs of a modelled prototype, not research findings.

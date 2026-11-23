@@ -1,0 +1,132 @@
+{
+  "year": 2019,
+  "p2p_rule": "observed",
+  "hub_assign": "nearest",
+  "hubs": [
+    "ORD",
+    "DEN"
+  ],
+  "region": [
+    "BOS",
+    "DEN",
+    "DTW",
+    "MSP",
+    "ORD",
+    "SFO"
+  ],
+  "quarters": {
+    "1": {
+      "p2p": {
+        "passengers": 2395440.0,
+        "passenger_legs": 2395440.0,
+        "flights": 18495.74334854955,
+        "fuel_kg": 137954427.11613202,
+        "nox_kg": 1974442.5674620608,
+        "unmapped_share": 0.0744276039987101,
+        "missing_segment_count": 0
+      },
+      "hub_spoke": {
+        "passengers": 2395440.0,
+        "passenger_legs": 4281490.0,
+        "flights": 35534.48027324011,
+        "fuel_kg": 146291028.91012353,
+        "nox_kg": 2155146.9711894603,
+        "unmapped_share": 0.10390678546949966,
+        "missing_segment_count": 0
+      }
+    },
+    "2": {
+      "p2p": {
+        "passengers": 3329540.0,
+        "passenger_legs": 3329540.0,
+        "flights": 22966.701261438146,
+        "fuel_kg": 177650735.277157,
+        "nox_kg": 2480762.8966080095,
+        "unmapped_share": 0.05160723599330204,
+        "missing_segment_count": 0
+      },
+      "hub_spoke": {
+        "passengers": 3329540.0,
+        "passenger_legs": 5994870.0,
+        "flights": 43806.39649693747,
+        "fuel_kg": 189730399.50059444,
+        "nox_kg": 2931496.538277978,
+        "unmapped_share": 0.09161398067517595,
+        "missing_segment_count": 0
+      }
+    },
+    "3": {
+      "p2p": {
+        "passengers": 3622710.0,
+        "passenger_legs": 3622710.0,
+        "flights": 24691.478263161982,
+        "fuel_kg": 191700000.77030927,
+        "nox_kg": 2697658.872564358,
+        "unmapped_share": 0.039065224973840254,
+        "missing_segment_count": 0
+      },
+      "hub_spoke": {
+        "passengers": 3622710.0,
+        "passenger_legs": 6506010.0,
+        "flights": 48436.34013336419,
+        "fuel_kg": 214621562.52635533,
+        "nox_kg": 3523183.093802262,
+        "unmapped_share": 0.06960631612868576,
+        "missing_segment_count": 0
+      }
+    },
+    "4": {
+      "p2p": {
+        "passengers": 3175020.0,
+        "passenger_legs": 3175020.0,
+        "flights": 23569.27998870705,
+        "fuel_kg": 174208349.2681717,
+        "nox_kg": 2433754.2762062163,
+        "unmapped_share": 0.04843419325457419,
+        "missing_segment_count": 0
+      },
+      "hub_spoke": {
+        "passengers": 3175020.0,
+        "passenger_legs": 5660030.0,
+        "flights": 45547.40728263436,
+        "fuel_kg": 195580961.94603726,
+        "nox_kg": 2990785.4812513012,
+        "unmapped_share": 0.07752627773761192,
+        "missing_segment_count": 0
+      }
+    }
+  },
+  "annual": {
+    "p2p": {
+      "passengers": 12522710.0,
+      "passenger_legs": 12522710.0,
+      "flights": 89723.20286185673,
+      "fuel_kg": 681513512.43177,
+      "nox_kg": 9586618.612840645,
+      "unmapped_share_max_quarter": 0.0744276039987101,
+      "missing_segment_count_max_quarter": 0
+    },
+    "hub_spoke": {
+      "passengers": 12522710.0,
+      "passenger_legs": 22442400.0,
+      "flights": 173324.62418617614,
+      "fuel_kg": 746223952.8831105,
+      "nox_kg": 11600612.084521001,
+      "unmapped_share_max_quarter": 0.10390678546949966,
+      "missing_segment_count_max_quarter": 0
+    },
+    "hub_over_p2p_ratio": {
+      "passengers": 1.0,
+      "passenger_legs": 1.7921360472293937,
+      "flights": 1.931770363269769,
+      "fuel_kg": 1.0949510747342945,
+      "nox_kg": 1.2100838213155518
+    },
+    "quarters_included": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}

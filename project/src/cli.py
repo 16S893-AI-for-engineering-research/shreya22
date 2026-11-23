@@ -482,6 +482,76 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
 
 
 # ---------------------------------------------------------------------------
+# Annual subcommand (NW-39)
+# ---------------------------------------------------------------------------
+
+def _build_real_perf():
+    """Cached OpenAP perf function (same rounding/cache as main_pipeline)."""
+    from openap_perf import flight_fuel_nox as _flight_fuel_nox
+    from fleet import BTS_TO_OPENAP as _BTS_TO_OPENAP
+    cache: dict = {}
+
+    def _perf(bts_code: str, distance_nm_val: float) -> Optional[dict]:
+        openap_code = _BTS_TO_OPENAP.get(bts_code)
+        if openap_code is None:
+            return None
+        dist_rounded = round(distance_nm_val / 10.0) * 10.0
+        key = (openap_code, dist_rounded)
+        if key not in cache:
+            r = _flight_fuel_nox(openap_code, dist_rounded)
+            cache[key] = {"fuel_kg": r["fuel_kg"], "nox_kg": r["nox_kg"]}
+        return cache[key]
+
+    return _perf
+
+
+def main_annual(argv: Optional[List[str]] = None) -> int:
+    """Per-quarter pipeline runs + annual aggregate (see annual.py).
+
+    Usage::
+
+        python -m cli annual --cache DIR --region BOS,DEN,... --hubs ORD,DEN
+                             --out DIR [--year 2019] [--p2p-rule observed]
+                             [--hub-assign nearest]
+
+    Exit codes: 0 success; non-zero (nothing written) on missing input/failure.
+    """
+    parser = argparse.ArgumentParser(
+        prog="cli annual",
+        description="Per-quarter pipeline runs and an annual aggregate.",
+    )
+    parser.add_argument("--cache", required=True,
+                        help="Directory with DB1BMarket_YYYY_Q.zip and t100_YYYY_MM.csv.")
+    parser.add_argument("--region", required=True,
+                        help="Comma-separated airport codes defining the study region.")
+    parser.add_argument("--hubs", required=True, help="Comma-separated hub codes.")
+    parser.add_argument("--out", required=True, help="Output directory.")
+    parser.add_argument("--year", type=int, default=2019)
+    parser.add_argument("--p2p-rule", default="observed", dest="p2p_rule",
+                        choices=("all", "observed"))
+    parser.add_argument("--hub-assign", default="nearest", dest="hub_assign",
+                        choices=("nearest", "first"))
+    args = parser.parse_args(argv)
+
+    region = [c.strip().upper() for c in args.region.split(",") if c.strip()]
+    hubs = [c.strip().upper() for c in args.hubs.split(",") if c.strip()]
+    if not region or not hubs:
+        print("ERROR: --region and --hubs must be non-empty.", file=sys.stderr)
+        return 2
+    try:
+        perf_fn = _build_real_perf()
+    except Exception as exc:
+        print(f"ERROR: could not initialise OpenAP perf function: {exc}", file=sys.stderr)
+        return 2
+    import annual
+    return annual.run_annual(
+        year=args.year, region=region, hubs=hubs, cache_dir=args.cache,
+        out_dir=args.out, perf_fn=perf_fn, p2p_rule=args.p2p_rule,
+        hub_assign=args.hub_assign,
+    )
+
+
+# ---------------------------------------------------------------------------
 # Entry point
 # ---------------------------------------------------------------------------
 
@@ -497,6 +567,8 @@ def _dispatch(argv: Optional[List[str]] = None) -> int:
         argv = sys.argv[1:]
     if argv and argv[0] == "pipeline":
         return main_pipeline(argv[1:])
+    if argv and argv[0] == "annual":
+        return main_annual(argv[1:])
     return main(argv)
 
 
