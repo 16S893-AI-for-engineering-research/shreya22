@@ -695,6 +695,9 @@ def _dispatch(argv: Optional[List[str]] = None) -> int:
         return main_pipeline(argv[1:])
     if argv and argv[0] == "annual":
         return main_annual(argv[1:])
+    if argv and argv[0] == "exposure-proxy":      # NW-58 / ADR 0013 (post-processing)
+        import exposure_proxy
+        return exposure_proxy.main(argv[1:])
     return main(argv)
 
 

@@ -59,6 +59,9 @@ def main(argv=None) -> int:
     ap.add_argument("--perf-cache", default=None)
     ap.add_argument("--quarters", default=None, help="comma list; default 1,2,3,4 (part1) / 1 (national)")
     ap.add_argument("--hubs", default=None, help="override baseline hubs")
+    ap.add_argument("--proxy", action="store_true",
+                    help="NW-58: add the exposure PROXY metrics (ADR 0013) and the R / origin-share axes; "
+                         "runs the pipeline with species")
     args = ap.parse_args(argv)
 
     cache = pathlib.Path(args.cache)
@@ -101,9 +104,18 @@ def main(argv=None) -> int:
     if len(quarters) > 1:
         axes.insert(3, S.quarter_axis(base, qin))
     metrics = [S.FUEL, S.NOX, S.EXPOSURE, S.MORTALITY]
+    if args.proxy:
+        import exposure_proxy as xp
+        species = tuple(xp.PROXY_SPECIES)
+        metrics += xp.sensitivity_metrics(
+            cache / "population" / "usa_ppp_2019_1km_Aggregated_UNadj.tif",
+            cache_path=cache / "population" / "airport_population_proxy.json", species=species)
+        axes += [xp.proxy_radius_axis(base, species=species), xp.proxy_origin_share_axis(base, species=species)]
 
     from perf_cache import CachedPerf
-    perf = CachedPerf(workers=args.workers, path=args.perf_cache, treatment="size_class")
+    # the proxy reads the LTO columns of segments.csv, so the perf function must report species (NW-51)
+    perf = CachedPerf(workers=args.workers, path=args.perf_cache, treatment="size_class",
+                      species=tuple(xp.PROXY_SPECIES) if args.proxy else None)
 
     scope = ("part1-region (BOS,DEN,DTW,MSP,ORD,SFO; 2019 Q1 baseline)" if args.scope == "part1"
              else "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)")
