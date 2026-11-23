@@ -17,3 +17,7 @@ Numbered oldest first: `NNNN-short-title.md`. Status is `proposed`,
 - [0006](0006-adjoint-raw-sensitivities-not-health-weighted.md) &mdash; health pipeline: adjoint gives raw sensitivities, CRFs applied separately (unconfirmed)
 - [0007](0007-point-to-point-feasibility-cutoff.md) &mdash; point-to-point network: feasibility cutoff by assigned aircraft, not fully connected
 - [0008](0008-db1b-not-t100.md) &mdash; US demand data source: BTS DB1B, not T-100
+- [0009](0009-p2p-aircraft-from-origin-mix-payload-range-demand-floor.md) &mdash; point-to-point nonstops: origin's aircraft mix, payload-range feasibility, minimum demand
+- [0010](0010-national-hubs-2019-carrier-hubs-nearest-single.md) &mdash; national hubs: 2019 carrier hubs, nearest-hub assignment, one hub per itinerary
+- [0011](0011-unmapped-aircraft-size-class-fallback.md) &mdash; unmapped aircraft: size-class fallback model by default
+- [0012](0012-emission-species-scope-taxi-apu-sulfur.md) &mdash; emission scope: taxi/APU in, fuel sulfur 600 ppm with 2% to sulfate

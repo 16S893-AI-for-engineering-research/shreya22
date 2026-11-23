@@ -24,3 +24,6 @@ what counts as "range-feasible" &mdash; nameplate range, range at the
 specific payload/fuel load for that route's demand, or something else) is
 not yet specified and should be recorded here or in a follow-up record once
 decided.
+
+Update: the rule is now decided in
+`0009-p2p-aircraft-from-origin-mix-payload-range-demand-floor.md`.

@@ -25,8 +25,7 @@ network designs &mdash; hub-and-spoke and point-to-point &mdash; built to
 serve the same fixed demand. Not a continuous hub-centricity spectrum, and
 not the output of a fuel-minimizing optimizer.
 _Avoid_: describing this as a "spectrum from hub-consolidated to fully
-point-to-point" (see `docs/adr/0001-binary-network-comparison.md`) &mdash;
-`project-methods.html` currently uses that language and is stale.
+point-to-point" (see `docs/adr/0001-binary-network-comparison.md`).
 
 **Comparison metric**: Air quality and health outcomes are compared as
 population-weighted exposure and health burden, not per-passenger-kilometre
@@ -51,6 +50,18 @@ T-100 (nonstop segment traffic only). See `docs/adr/0008-db1b-not-t100.md`.
 
 **Point-to-point network (construction rule)**: Not fully connected. A
 route is served nonstop only if the aircraft assigned to it is
-range-feasible for that stage length; otherwise it remains connecting even
-in the point-to-point scenario. See
-`docs/adr/0007-point-to-point-feasibility-cutoff.md`.
+range-feasible for that stage length at the route's payload, and its demand
+clears a minimum floor; otherwise it remains connecting even in the
+point-to-point scenario. See
+`docs/adr/0007-point-to-point-feasibility-cutoff.md` and
+`docs/adr/0009-p2p-aircraft-from-origin-mix-payload-range-demand-floor.md`.
+
+**Hub (national scenario)**: An airport that was a real 2019 US carrier hub.
+Size alone does not make an airport a hub. A hub-and-spoke itinerary connects
+through at most one hub. See
+`docs/adr/0010-national-hubs-2019-carrier-hubs-nearest-single.md`.
+
+**Ground emissions**: Taxi, idle and APU emissions at the airport. Included in
+the emission totals, alongside the flight-phase LTO and
+climb/cruise/descent emissions. See
+`docs/adr/0012-emission-species-scope-taxi-apu-sulfur.md`.
