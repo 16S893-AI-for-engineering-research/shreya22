@@ -101,6 +101,7 @@ class P2PPlan:
     nonstop: Dict[_Seg, Dict]                       # (o, d) -> mix entry (network_perf shape)
     connecting: List[Tuple[ODDemand, str]]          # (demand record, reason)
     report: Dict
+    nonstop_source: Dict[_Seg, str] = field(default_factory=dict)   # (o, d) -> 'observed' | 'origin_band'
 
 
 def band_index(d_nm: float, edges: Sequence[float]) -> int:
@@ -202,6 +203,7 @@ def plan_p2p(
     floor_period = params.floor_pax_per_day * params.period_days
 
     nonstop: Dict[_Seg, Dict] = {}
+    nonstop_source: Dict[_Seg, str] = {}
     connecting: List[Tuple[ODDemand, str]] = []
     by_source = {s: {"od_pairs": 0, "passengers": 0.0} for s in ("observed", "origin_band")}
     by_reason = {s: {"od_pairs": 0, "passengers": 0.0}
@@ -238,6 +240,7 @@ def plan_p2p(
             by_reason["no_feasible_type"]["passengers"] += r.passengers
             continue
         nonstop[seg] = _entry_from(kept, lf)
+        nonstop_source[seg] = source
         by_source[source]["od_pairs"] += 1
         by_source[source]["passengers"] += r.passengers
 
@@ -252,7 +255,7 @@ def plan_p2p(
         "dropped_type_departure_share": (w_dropped / w_total) if w_total else 0.0,
         "unverifiable_type_departure_share": (w_unver / w_total) if w_total else 0.0,
     }
-    return P2PPlan(nonstop, connecting, report)
+    return P2PPlan(nonstop, connecting, report, nonstop_source)
 
 
 def validate_against_t100(
@@ -309,6 +312,7 @@ def build_p2p_adr0009(
     params: P2PParams,
     model_for_code: Callable[[str], Optional[str]],
     range_model: Optional[RangeModel] = None,
+    sources_out: Optional[Dict] = None,
 ):
     """Build the constructed P2P network (module docstring) for pipeline.run_pipeline.
 
@@ -321,6 +325,8 @@ def build_p2p_adr0009(
       n_connecting  number of OD pairs left connecting (the manifest's forced_connections);
       report        plan report plus ``validation`` (share of real T-100 departures the
                     range model calls infeasible).
+    If ``sources_out`` is a dict it is filled with {(o, d): 'observed'|'origin_band'}
+    for every nonstop (NW-56: mix-source labels in segments.csv).
     """
     from networks import RouteFlow, build_routes_hub_spoke
 
@@ -342,6 +348,8 @@ def build_p2p_adr0009(
             routes.append(RouteFlow(rec.origin, rec.destination, (rec.origin, rec.destination), rec.passengers))
     p2p_mix = dict(mix)
     p2p_mix.update(plan.nonstop)
+    if sources_out is not None:
+        sources_out.update(plan.nonstop_source)
     report = dict(plan.report)
     report["validation"] = validate_against_t100(
         mix, stats, distance_fn=distance_fn, range_model=rm, params=params, model_for_code=model_for_code)

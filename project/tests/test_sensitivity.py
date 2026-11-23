@@ -661,7 +661,8 @@ def test_run_diagnostics_missing_segment_passengers_hand_value(tmp_path):
     kept = [l for l in p.read_text().splitlines(True) if ",BOS,SFO," not in l]
     p.write_text("".join(kept))
     from dataclasses import replace
-    table = _run(tmp_path, replace(base, p2p_rule="all"), [], metrics=[S.FUEL])
+    table = _run(tmp_path, replace(base, p2p_rule="all", extra=(("leg_mix", "t100"),)),
+                 [], metrics=[S.FUEL])
     assert table["runs"]["run000"]["diagnostics"]["p2p"]["missing_segment_passengers"] == \
         pytest.approx(60.0)
 
@@ -673,7 +674,7 @@ def test_rows_carry_missing_passenger_share_per_structure(tmp_path):
     segment => 0.25 (HS routes via ORD, all present => 0).  A level that is
     a composite (sum of runs) reports missing passengers / passengers."""
     from dataclasses import replace
-    base = replace(_tiny3(tmp_path), p2p_rule="all")
+    base = replace(_tiny3(tmp_path), p2p_rule="all", extra=(("leg_mix", "t100"),))
     p = pathlib.Path(base.t100_paths[0])
     p.write_text("".join(l for l in p.read_text().splitlines(True) if ",BOS,SFO," not in l))
     ax = S.hub_assign_axis(base)

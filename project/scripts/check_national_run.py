@@ -64,8 +64,11 @@ def main(argv=None) -> int:
     # P2P 'observed' routes are rebuilt from the run's own segments.csv: a
     # nonstop OD exists iff its direct segment carries passengers in p2p rows.
     import csv
+    # NW-56: runs with filled leg mixes also write legs that no carrier flies (hub<->spoke
+    # legs of connecting itineraries); only mix_source == 't100' rows are observed nonstops.
     with open(out / "segments.csv", newline="") as f:
-        p2p_segs = {(r["origin"], r["dest"]) for r in csv.DictReader(f) if r["structure"] == "p2p"}
+        p2p_segs = {(r["origin"], r["dest"]) for r in csv.DictReader(f)
+                    if r["structure"] == "p2p" and r.get("mix_source", "t100") == "t100"}
     from networks import RouteFlow
     p2p = []
     hs_by_od = {(r.origin, r.destination): r for r in hs}

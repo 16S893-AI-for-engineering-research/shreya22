@@ -456,6 +456,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                                 [--species all|none|NOx,HC,...]
                                 [--hub-routing single|two]
                                 [--single-hub-choice min_detour|origin|destination]
+                                [--leg-mix fill|t100]
                                 [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
@@ -526,6 +527,10 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                         dest="range_hold_min", help="adr0009: hold minutes in the reserve (45 = 14 CFR 121.639).")
     parser.add_argument("--range-contingency", type=float, default=_p2p.range_params.contingency_frac,
                         dest="range_contingency", help="adr0009: contingency fraction of reserve fuel.")
+    parser.add_argument("--leg-mix", default="fill", dest="leg_mix", choices=("fill", "t100"),
+                        help="NW-56: 'fill' (default) gives every routed leg without a T-100 mix "
+                             "one (origin's mix in the same stage-length band, else the network "
+                             "band mix) so it is priced; 't100' = legacy, such legs carry no fuel.")
     parser.add_argument("--workers", type=int, default=1,
                         help="Worker processes for the OpenAP pre-computation "
                              "(default 1 = serial; results are identical).")
@@ -584,6 +589,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         hub_routing=args.hub_routing,
         single_hub_choice=args.single_hub_choice,
         p2p_params=p2p_params,
+        leg_mix=args.leg_mix,
     )
     if args.perf_cache:
         perf_fn.save()
