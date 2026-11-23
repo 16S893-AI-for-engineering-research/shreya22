@@ -87,6 +87,7 @@ def _run(tmp_path, perf, name="out", **kw):
     d, t = _inputs(tmp_path)
     out = tmp_path / name
     out.mkdir()
+    kw.setdefault("leg_mix", "t100")      # NW-56: these tests pin the legacy column layout
     rc = pipeline.run_pipeline(demand_path=str(d), hubs=["ORD"], t100_paths=[str(t)],
                                out_dir=str(out), perf_fn=perf, p2p_rule="all", **kw)
     return rc, out

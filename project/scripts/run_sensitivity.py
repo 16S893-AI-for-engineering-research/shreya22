@@ -90,6 +90,7 @@ def main(argv=None) -> int:
     axes = [
         S.fuel_bias_axis(base),
         S.load_factor_axis(base, work / "lf"),
+        S.lf_guard_axis(base),
         S.unmapped_axis(base),
         S.hub_assign_axis(base),
         S.hub_set_axis(base, sets),

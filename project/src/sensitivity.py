@@ -466,6 +466,32 @@ def load_factor_axis(
                 tuple(levels))
 
 
+def lf_guard_axis(
+    base: RunConfig,
+    *,
+    lf_floors: Sequence[float] = (0.0, 0.3, 0.7),
+    min_seats: Sequence[float] = (0.0, 5.0, 20.0),
+) -> Axis:
+    """NW-57 flight-count guard: floor on segment load factor / seats per departure.
+
+    Baseline is the pipeline default (lf_floor 0.5, min seats 10).  Levels vary
+    one parameter at a time; (0, 0) is the unguarded pre-NW-57 behaviour.
+    """
+    levels: List[Level] = [Level(
+        "unguarded (lf_floor 0, min seats 0)",
+        (replace(base, extra=base.extra + (("lf_floor", 0.0), ("min_seats_per_departure", 0.0))),),
+        "pre-NW-57: flights use each segment's observed T-100 load factor and seats")]
+    for f in lf_floors:
+        if f != 0.0:
+            levels.append(Level(f"lf_floor {f:g}", (replace(base, extra=base.extra + (("lf_floor", f),)),),
+                                "floor on segment load factor"))
+    for m in min_seats:
+        if m != 0.0:
+            levels.append(Level(f"min seats {m:g}", (replace(base, extra=base.extra + (("min_seats_per_departure", m),)),),
+                                "floor on segment seats per departure"))
+    return Axis("lf_guard", "flight-count guard on degenerate T-100 load factors (NW-57)", tuple(levels))
+
+
 def unmapped_axis(base: RunConfig) -> Axis:
     """Unmapped-aircraft treatment: the other of size_class / exclude."""
     other = "exclude" if base.unmapped_treatment == "size_class" else "size_class"

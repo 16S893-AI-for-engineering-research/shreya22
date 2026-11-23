@@ -456,6 +456,8 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                                 [--species all|none|NOx,HC,...]
                                 [--hub-routing single|two]
                                 [--single-hub-choice min_detour|origin|destination]
+                                [--leg-mix fill|t100]
+                                [--lf-floor 0.5] [--min-seats-per-departure 10]
                                 [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
@@ -526,6 +528,15 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                         dest="range_hold_min", help="adr0009: hold minutes in the reserve (45 = 14 CFR 121.639).")
     parser.add_argument("--range-contingency", type=float, default=_p2p.range_params.contingency_frac,
                         dest="range_contingency", help="adr0009: contingency fraction of reserve fuel.")
+    parser.add_argument("--leg-mix", default="fill", dest="leg_mix", choices=("fill", "t100"),
+                        help="NW-56: 'fill' (default) gives every routed leg without a T-100 mix "
+                             "one (origin's mix in the same stage-length band, else the network "
+                             "band mix) so it is priced; 't100' = legacy, such legs carry no fuel.")
+    parser.add_argument("--lf-floor", type=float, default=0.5, dest="lf_floor",
+                        help="NW-57: floor on a segment's load factor when computing flights "
+                             "(default 0.5; 0 = off).  Flights/passenger <= 1/(lf_floor x min seats).")
+    parser.add_argument("--min-seats-per-departure", type=float, default=10.0, dest="min_seats",
+                        help="NW-57: floor on a segment's seats per departure (default 10; 0 = off).")
     parser.add_argument("--workers", type=int, default=1,
                         help="Worker processes for the OpenAP pre-computation "
                              "(default 1 = serial; results are identical).")
@@ -584,6 +595,9 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         hub_routing=args.hub_routing,
         single_hub_choice=args.single_hub_choice,
         p2p_params=p2p_params,
+        leg_mix=args.leg_mix,
+        lf_floor=args.lf_floor,
+        min_seats_per_departure=args.min_seats,
     )
     if args.perf_cache:
         perf_fn.save()

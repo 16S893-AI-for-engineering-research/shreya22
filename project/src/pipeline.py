@@ -61,7 +61,10 @@ segments.csv           per structure per directed segment:
                        fuel_kg, nox_kg, unmapped_share
                        [+ NW-51, only when species are reported: fuel_lto_kg,
                        fuel_ccd_kg, then <species>_lto_kg, <species>_ccd_kg for
-                       every species, in registry order].
+                       every species, in registry order]
+                       [+ NW-56, leg_mix='fill' (default): last column
+                       mix_source = t100 | origin_band | fallback; legs that
+                       stay unpriced have no row].
 segment_species.csv    NW-51 (species runs only): long format
                        structure, origin, dest, species, phase, kg
                        (species 'fuel' = fuel; phase LTO | CCD).
@@ -166,6 +169,9 @@ from networks import (
 )
 from invariants import check_endpoints, check_hub_spoke_routes, check_nonnegative
 import p2p_rule as _p2p_rule
+import leg_mix as _leg_mix
+import lf_guard as _lf_guard
+from payload_range import RangeModel as _RangeModel
 from fleet import (
     load_t100, aircraft_mix, BTS_TO_OPENAP, FALLBACK_OPENAP, MAPPING_CLASSES,
     UNMAPPED_TREATMENTS, mapping_class, openap_code,
@@ -181,6 +187,8 @@ from scaling import (
     leg_coverage,
     needed_perf_pairs,
 )
+
+LEG_MIXES = ("fill", "t100")
 
 # ── Type aliases ─────────────────────────────────────────────────────────────
 _PerfFn = Callable[[str, float], Optional[Dict]]
@@ -304,6 +312,37 @@ Limitations to note
 * The T-100 mix reflects what was actually operated, not what would be
   optimally assigned; proxy mappings (e.g., CRJ-200 → crj9) introduce
   known over-estimates of per-flight fuel burn.
+* Legs with no T-100 mix (leg_mix, NW-56).  A routed leg that no carrier flew
+  nonstop (typically the hub<->spoke legs that nearest-hub assignment creates,
+  and the connecting legs of the constructed P2P network) has no T-100 mix.
+  Under leg_mix='fill' (default) it gets one by the ADR 0009 aircraft-assignment
+  logic (leg_mix.py, reusing p2p_rule): the origin's T-100 departures in the
+  same stage-length band, pooled by type; types that cannot fly the leg at its
+  payload (payload-range, ADR 0009) are dropped and shares renormalised; if the
+  origin has no feasible type in the band, the same pool over all origins
+  ('fallback': DOCUMENTED FALLBACK, not recorded in an ADR, proposed for
+  review); if that is empty too the leg is 'unpriced' (zero fuel, listed in
+  coverage.json legs.<structure>.unpriced_segments, counted in
+  missing_segment_passengers).  Every leg's source (t100 / origin_band /
+  fallback / unpriced) is the last column of segments.csv and the
+  by_mix_source block of coverage.json.  The pooled load factor and seats per
+  departure describe the pool, not the leg.  leg_mix='t100' reproduces the
+  earlier outputs byte for byte (those totals are lower bounds for any
+  structure with unflown legs).  Why: unfilled legs were 13.2% of national
+  hub-and-spoke passenger-legs and flipped the sign of the fuel ratio.
+* Load-factor guard (lf_floor, min_seats_per_departure, NW-57; lf_guard.py).
+  flights = passengers / (seats per departure x load factor) used each
+  segment's observed T-100 LF, so a tiny-sample segment (TTN->PHL, 2019 Q1: 5
+  departures, 2 passengers) needed 205,600 flights for the 82,240 hub-and-spoke
+  passengers routed onto it.  Rule: effective LF = max(observed, lf_floor) and
+  effective seats = max(observed, min_seats_per_departure), defaults 0.5 and 10;
+  hence flights per passenger <= 1/(lf_floor x min seats) = 0.2 on EVERY segment
+  (the realised maximum is in coverage.json lf_guard).  The floored values are
+  also what the ADR 0009 payload-range test sees.  The floors only lower
+  flights and fuel; lf_floor=0 and min seats=0 reproduce the earlier outputs.
+  PROPOSED modelling choice (no ADR), reversible, both parameters varied in the
+  NW-46 sensitivity axis 'lf_guard'.  The floor is not a measurement; the share of
+  passenger-legs it touches is reported per structure so its reach is visible.
 * Aircraft with no OpenAP model (unmapped_treatment, NW-37).  About 12% of
   national Q1-2019 departures (turboprops, pistons, helicopters, business
   jets, 717/MD-80/MD-90/MD-11) have no OpenAP model.  Treatment 'size_class'
@@ -367,6 +406,30 @@ def _sha256_file(path: pathlib.Path) -> str:
 
 
 # ── Passenger leg counter ──────────────────────────────────────────────────────
+
+def _routed_legs(routes: List[RouteFlow]) -> List[Tuple[str, str]]:
+    """Distinct directed legs traversed by routes (carrying demand)."""
+    segs = set()
+    for rf in routes:
+        p = rf.route
+        for i in range(len(p) - 1):
+            segs.add((p[i], p[i + 1]))
+    return sorted(segs)
+
+
+def _by_mix_source(routes: List[RouteFlow], sources: Dict[Tuple[str, str], str]) -> Dict:
+    """Segments and passenger-legs per mix source (t100 / origin_band / fallback / unpriced)."""
+    loads = segment_loads(routes)
+    out = {s: {"segments": 0, "passenger_legs": 0.0} for s in _leg_mix.SOURCES}
+    for sg, pax in loads.items():
+        o = out[sources[sg]]
+        o["segments"] += 1
+        o["passenger_legs"] += pax
+    tot = sum(v["passenger_legs"] for v in out.values())
+    for v in out.values():
+        v["passenger_leg_share"] = (v["passenger_legs"] / tot) if tot > 0 else 0.0
+    return out
+
 
 def _passenger_legs(routes: List[RouteFlow]) -> float:
     """Total passenger-legs = sum over routes of passengers × (len(route)-1)."""
@@ -605,6 +668,9 @@ def run_pipeline(
     hub_routing: str = "single",
     single_hub_choice: str = "min_detour",
     p2p_params: Optional["_p2p_rule.P2PParams"] = None,
+    leg_mix: str = "fill",
+    lf_floor: float = _lf_guard.DEFAULT_LF_FLOOR,
+    min_seats_per_departure: float = _lf_guard.DEFAULT_MIN_SEATS,
 ) -> int:
     """Run the full P2P vs hub-and-spoke comparison pipeline.
 
@@ -647,6 +713,18 @@ def run_pipeline(
     single_hub_choice:
         'min_detour' (default), 'origin' or 'destination': which of H(O), H(D)
         a single-hub itinerary uses when they differ.
+    leg_mix:
+        NW-56.  'fill' (default): every routed leg that has no T-100 mix gets
+        one (own T-100, else the origin's mix in the same stage-length band,
+        else the network-wide band mix; leg_mix.py), so it is priced.  't100':
+        legacy; such legs are left out (missing_segments) and totals are lower
+        bounds.  Output files are byte-identical to the pre-NW-56 ones with 't100'.
+    lf_floor, min_seats_per_departure:
+        NW-57 (lf_guard.py).  Flights on a segment = passengers / (max(seats per
+        departure, min_seats_per_departure) x max(load factor, lf_floor)), so
+        flights per passenger <= 1 / (lf_floor x min_seats_per_departure) (0.2 by
+        default) on every segment.  0 and 0 give the pre-NW-57 numbers exactly.
+        Proposed defaults 0.5 and 10, flagged for review, varied in NW-46.
 
     Returns
     -------
@@ -686,6 +764,16 @@ def run_pipeline(
     if hub_assign not in ("nearest", "first"):
         print(f"ERROR: hub_assign must be 'nearest' or 'first', got {hub_assign!r}",
               file=sys.stderr)
+        return 2
+
+    try:
+        _lf_guard.validate_params(lf_floor, min_seats_per_departure)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    if leg_mix not in LEG_MIXES:
+        print(f"ERROR: leg_mix must be one of {LEG_MIXES}, got {leg_mix!r}", file=sys.stderr)
         return 2
 
     # ── 1. Load demand ────────────────────────────────────────────────────
@@ -737,6 +825,11 @@ def run_pipeline(
     # Segments that cannot define a flight count (load factor NaN/<=0, e.g.
     # zero-passenger ferry flights) are not observed service; report them.
     mix, degenerate_report = drop_degenerate_segments(mix)
+    # NW-57: effective load factor / seats per departure (floors) for every
+    # downstream use (payload-range feasibility, flight counts).
+    obs_lf_floored, obs_seats_floored = _lf_guard.floored_segments(
+        mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
+    mix, lf_params = _lf_guard.floor_mix(mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
     fleet_report = fleet_coverage(demand, mix)
 
     # Observed segments (set of (origin, dest) pairs present in T-100 mix)
@@ -746,6 +839,7 @@ def run_pipeline(
     forced_connections = 0
     p2p_mix = mix                 # NW-33: 'adr0009' gives P2P legs their own filtered mixes
     p2p_construction = None
+    p2p_native_sources: Dict[Tuple[str, str], str] = {}
 
     # Compute the hub assignment mapping for hub-and-spoke routing.
     # 'nearest': assign each airport to its nearest hub by great-circle distance.
@@ -780,7 +874,8 @@ def run_pipeline(
                 _p2p_rule.build_p2p_adr0009(
                     demand, mix, t100, region_set, hubs=hub_codes,
                     hub_kwargs=hub_kwargs, distance_fn=_distance_nm, params=p2p_params,
-                    model_for_code=lambda c: openap_code(c, "size_class"))
+                    model_for_code=lambda c: openap_code(c, "size_class"),
+                    sources_out=p2p_native_sources, lf_floor=lf_floor)
         else:  # 'observed'
             p2p_routes, forced_connections = _build_p2p_observed(
                 demand, hub_codes, observed_segs, hub_kwargs
@@ -812,6 +907,42 @@ def run_pipeline(
             print(f"ERROR: {label} conservation failed: {msg}", file=sys.stderr)
             return 3
 
+    # ── 6b. NW-56: an aircraft mix for every routed leg ───────────────────
+    hs_mix = mix
+    leg_sources: Optional[Dict[str, Dict]] = None
+    leg_mix_report: Optional[Dict] = None
+    if leg_mix == "fill":
+        try:
+            lm_params = p2p_params or _p2p_rule.P2PParams()
+            rm = _RangeModel.from_file(params=lm_params.range_params)
+            lm_stats = _p2p_rule.type_stats_from_t100(t100, region_set)
+            lm_kw = dict(distance_fn=_distance_nm, range_model=rm, params=lm_params, lf_floor=lf_floor,
+                         model_for_code=lambda c: openap_code(c, "size_class"))
+            native = {sg: ("origin_band" if src == "origin_band" else "t100")
+                      for sg, src in p2p_native_sources.items()}
+            p2p_mix, p2p_src, p2p_lm = _leg_mix.fill_leg_mixes(
+                _routed_legs(p2p_routes), p2p_mix, lm_stats, native_source=native, **lm_kw)
+            hs_mix, hs_src, hs_lm = _leg_mix.fill_leg_mixes(
+                _routed_legs(hs_routes), mix, lm_stats, **lm_kw)
+        except Exception as exc:
+            print(f"ERROR: leg mix fill failed: {exc}", file=sys.stderr)
+            return 2
+        leg_sources = {"p2p": p2p_src, "hub_spoke": hs_src}
+        leg_mix_report = {"p2p": p2p_lm, "hub_spoke": hs_lm}
+
+    # NW-57: floor again (pooled mixes of legs filled in 6b), then report what the
+    # guard did on the routed legs of each structure.
+    pre_p2p, pre_hs = p2p_mix, hs_mix
+    p2p_mix, _ = _lf_guard.floor_mix(p2p_mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
+    hs_mix, _ = _lf_guard.floor_mix(hs_mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
+    lf_guard_report = {
+        st: _lf_guard.guard_report(
+            rts, pre, post, lf_params,
+            observed_lf_floored=obs_lf_floored, observed_seats_floored=obs_seats_floored)
+        for st, rts, pre, post in (("p2p", p2p_routes, pre_p2p, p2p_mix),
+                                   ("hub_spoke", hs_routes, pre_hs, hs_mix))
+    }
+
     # ── 7. Compute network_perf ───────────────────────────────────────────
     # NW-36: a perf function exposing ``prefetch`` (perf_cache.CachedPerf) is
     # handed every (aircraft, distance) it will be asked for, so the expensive
@@ -821,7 +952,7 @@ def run_pipeline(
     if callable(prefetch):
         try:
             pairs = set(needed_perf_pairs(p2p_routes, p2p_mix, _distance_nm))
-            pairs.update(needed_perf_pairs(hs_routes, mix, _distance_nm))
+            pairs.update(needed_perf_pairs(hs_routes, hs_mix, _distance_nm))
             prefetch(sorted(pairs))
         except Exception as exc:
             print(f"ERROR: perf prefetch failed: {exc}", file=sys.stderr)
@@ -836,7 +967,7 @@ def run_pipeline(
             classify=_classify,
         )
         hs_perf = network_perf(
-            hs_routes, mix, perf_fn, _distance_nm, allow_missing=True,
+            hs_routes, hs_mix, perf_fn, _distance_nm, allow_missing=True,
             classify=_classify,
         )
     except Exception as exc:
@@ -859,9 +990,25 @@ def run_pipeline(
         "degenerate_t100_segments": degenerate_report,
         "legs": {
             "p2p": leg_coverage(p2p_routes, p2p_mix),
-            "hub_spoke": leg_coverage(hs_routes, mix),
+            "hub_spoke": leg_coverage(hs_routes, hs_mix),
         },
     }
+    coverage["lf_guard"] = lf_guard_report
+    if leg_sources is not None:
+        # NW-56: passenger-legs and segments by where the aircraft mix came from.
+        for struct, routes_ in (("p2p", p2p_routes), ("hub_spoke", hs_routes)):
+            coverage["legs"][struct]["by_mix_source"] = _by_mix_source(
+                routes_, leg_sources[struct])
+            coverage["legs"][struct]["unpriced_leg_share"] = \
+                coverage["legs"][struct]["missing_leg_share"]
+            coverage["legs"][struct]["unpriced_segments"] = [
+                list(sg) for sg in leg_mix_report[struct]["unpriced_legs"]]
+        coverage["leg_mix"] = {
+            "mode": "fill",
+            "rule": "own T-100 mix, else origin's T-100 mix in the same stage-length band "
+                    "(ADR 0009), else network-wide band mix (documented fallback), else unpriced",
+            "params": leg_mix_report["p2p"]["params"],
+        }
 
     # ── 8. Derive passenger and leg totals ────────────────────────────────
     p2p_passengers = sum(r.passengers for r in p2p_routes)
@@ -990,6 +1137,9 @@ def run_pipeline(
             hs_routes=hs_routes,
             forced_connections=forced_connections,
             p2p_construction=p2p_construction,
+            leg_sources=leg_sources,
+            leg_mix=leg_mix,
+            lf_params=lf_params,
             coverage=coverage,
             all_missing=all_missing,
             all_unmapped_codes=sorted(all_unmapped_codes),
@@ -1024,7 +1174,12 @@ def _manifest_coverage(coverage: Dict) -> Dict:
         "coordinates": coords,
         "fleet": coverage["fleet"],
         "degenerate_t100_segments": deg,
-        "legs": coverage["legs"],
+        "legs": {
+            st: {k: v for k, v in leg.items() if k != "unpriced_segments"}
+            for st, leg in coverage["legs"].items()
+        },
+        **({"leg_mix": coverage["leg_mix"]} if "leg_mix" in coverage else {}),
+        **({"lf_guard": coverage["lf_guard"]} if "lf_guard" in coverage else {}),
     }
 
 
@@ -1054,6 +1209,9 @@ def _write_outputs(
     unmapped_treatment: str,
     species_names: Optional[Tuple[str, ...]] = None,
     species_manifest: Optional[Dict] = None,
+    leg_sources: Optional[Dict[str, Dict]] = None,
+    leg_mix: str = "t100",
+    lf_params: Optional[Dict] = None,
 ) -> None:
     """Write all output files into tmpdir.  Called only from run_pipeline()."""
 
@@ -1123,6 +1281,8 @@ def _write_outputs(
     seg_header = "structure,origin,dest,passengers,flights,fuel_kg,nox_kg,unmapped_share"
     if species_names is not None:
         seg_header += "," + ",".join(_species_columns(species_names))
+    if leg_sources is not None:
+        seg_header += ",mix_source"          # NW-56: always the LAST column
     seg_lines = [seg_header + "\n"]
     for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
         for (orig, dest), seg in sorted(perf_result["segments"].items()):
@@ -1142,6 +1302,8 @@ def _write_outputs(
                 for n in species_names:
                     sp = seg.get("species_kg", {}).get(n, {})
                     line += "".join(f",{repr(float(sp.get(ph, 0.0)))}" for ph in _fe.PHASES)
+            if leg_sources is not None:
+                line += "," + leg_sources[struct][(orig, dest)]
             seg_lines.append(line + "\n")
     (tmpdir / "segments.csv").write_text("".join(seg_lines), encoding="utf-8")
 
@@ -1211,6 +1373,10 @@ def _write_outputs(
             "single_hub_choice": single_hub_choice,
             "unmapped_treatment": unmapped_treatment,
             "p2p_params": p2p_construction["params"] if p2p_construction else None,
+            **({"leg_mix": leg_mix} if leg_mix != "t100" else {}),
+            **({"lf_floor": lf_params["lf_floor"],
+                "min_seats_per_departure": lf_params["min_seats_per_departure"]}
+               if lf_params and (lf_params["lf_floor"] or lf_params["min_seats_per_departure"]) else {}),
         },
         "forced_connections": forced_connections,
         "p2p_construction": p2p_construction,

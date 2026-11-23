@@ -661,7 +661,8 @@ def test_run_diagnostics_missing_segment_passengers_hand_value(tmp_path):
     kept = [l for l in p.read_text().splitlines(True) if ",BOS,SFO," not in l]
     p.write_text("".join(kept))
     from dataclasses import replace
-    table = _run(tmp_path, replace(base, p2p_rule="all"), [], metrics=[S.FUEL])
+    table = _run(tmp_path, replace(base, p2p_rule="all", extra=(("leg_mix", "t100"),)),
+                 [], metrics=[S.FUEL])
     assert table["runs"]["run000"]["diagnostics"]["p2p"]["missing_segment_passengers"] == \
         pytest.approx(60.0)
 
@@ -673,7 +674,7 @@ def test_rows_carry_missing_passenger_share_per_structure(tmp_path):
     segment => 0.25 (HS routes via ORD, all present => 0).  A level that is
     a composite (sum of runs) reports missing passengers / passengers."""
     from dataclasses import replace
-    base = replace(_tiny3(tmp_path), p2p_rule="all")
+    base = replace(_tiny3(tmp_path), p2p_rule="all", extra=(("leg_mix", "t100"),))
     p = pathlib.Path(base.t100_paths[0])
     p.write_text("".join(l for l in p.read_text().splitlines(True) if ",BOS,SFO," not in l))
     ax = S.hub_assign_axis(base)
@@ -691,3 +692,34 @@ def test_markdown_shows_missing_share_column(tmp_path):
     d.mkdir()
     S.write_outputs(t, d)
     assert "missing pax P2P / HS" in (d / "sensitivity_table.md").read_text()
+
+
+def test_lf_guard_axis_levels_and_unguarded_level_never_has_less_fuel(tmp_path):
+    """NW-57: the guard is a sensitivity axis.  Baseline = pipeline default (floor 0.5, 10 seats);
+    the 'unguarded' level (0, 0) can only have >= fuel, since the floors only lower flights."""
+    base = _tiny3(tmp_path)
+    ax = S.lf_guard_axis(base)
+    labels = [lv.label for lv in ax.levels]
+    assert labels[0].startswith("unguarded")
+    assert {"lf_floor 0.3", "lf_floor 0.7", "min seats 5", "min seats 20"} <= set(labels)
+    table = _run(tmp_path, base, [ax])
+    b = table["baseline"]["fuel_kg"]
+    r = _row(table, ax.name, labels[0], "fuel_kg")
+    assert r["p2p"] >= b["p2p"] - 1e-9 and r["hub_spoke"] >= b["hub_spoke"] - 1e-9
+    hi = _row(table, ax.name, "lf_floor 0.7", "fuel_kg")
+    assert hi["p2p"] <= b["p2p"] + 1e-9
+
+
+def test_lf_guard_axis_unguarded_level_is_strictly_higher_when_a_segment_is_degenerate(tmp_path):
+    """NW-57: BOS->ORD at LF 0.1 (floor 0.5 applies): flights unguarded = 5x guarded on that
+    segment, so the unguarded level has strictly more fuel in the P2P structure (rule 'all')."""
+    from dataclasses import replace
+    base = replace(_tiny3(tmp_path), p2p_rule="all")
+    p = pathlib.Path(base.t100_paths[0])
+    p.write_text(p.read_text().replace("10.0,1500.0,1200.0,867.0,120.0,UA,BOS,ORD",
+                                       "10.0,1500.0,150.0,867.0,120.0,UA,BOS,ORD"))
+    ax = S.lf_guard_axis(base)
+    table = _run(tmp_path, base, [ax])
+    b = table["baseline"]["fuel_kg"]
+    r = _row(table, ax.name, ax.levels[0].label, "fuel_kg")
+    assert r["p2p"] > b["p2p"] * (1 + 1e-6)

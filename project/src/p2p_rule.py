@@ -101,6 +101,7 @@ class P2PPlan:
     nonstop: Dict[_Seg, Dict]                       # (o, d) -> mix entry (network_perf shape)
     connecting: List[Tuple[ODDemand, str]]          # (demand record, reason)
     report: Dict
+    nonstop_source: Dict[_Seg, str] = field(default_factory=dict)   # (o, d) -> 'observed' | 'origin_band'
 
 
 def band_index(d_nm: float, edges: Sequence[float]) -> int:
@@ -191,6 +192,7 @@ def plan_p2p(
     range_model: RangeModel,
     params: P2PParams,
     model_for_code: Callable[[str], Optional[str]],
+    lf_floor: float = 0.0,
 ) -> P2PPlan:
     """Decide nonstop vs connecting for every demand record (module docstring)."""
     demand = list(demand)
@@ -202,6 +204,7 @@ def plan_p2p(
     floor_period = params.floor_pax_per_day * params.period_days
 
     nonstop: Dict[_Seg, Dict] = {}
+    nonstop_source: Dict[_Seg, str] = {}
     connecting: List[Tuple[ODDemand, str]] = []
     by_source = {s: {"od_pairs": 0, "passengers": 0.0} for s in ("observed", "origin_band")}
     by_reason = {s: {"od_pairs": 0, "passengers": 0.0}
@@ -221,7 +224,7 @@ def plan_p2p(
         else:
             source = "origin_band"
             start = ob.get(r.origin, {}).get(band_index(d, edges))
-            lf = _lf_of(start) if start else float("nan")
+            lf = max(_lf_of(start), lf_floor) if start else float("nan")   # NW-57: effective LF
         if not start:
             connecting.append((r, "no_origin_mix"))
             by_reason["no_origin_mix"]["od_pairs"] += 1
@@ -238,6 +241,7 @@ def plan_p2p(
             by_reason["no_feasible_type"]["passengers"] += r.passengers
             continue
         nonstop[seg] = _entry_from(kept, lf)
+        nonstop_source[seg] = source
         by_source[source]["od_pairs"] += 1
         by_source[source]["passengers"] += r.passengers
 
@@ -252,7 +256,7 @@ def plan_p2p(
         "dropped_type_departure_share": (w_dropped / w_total) if w_total else 0.0,
         "unverifiable_type_departure_share": (w_unver / w_total) if w_total else 0.0,
     }
-    return P2PPlan(nonstop, connecting, report)
+    return P2PPlan(nonstop, connecting, report, nonstop_source)
 
 
 def validate_against_t100(
@@ -309,6 +313,8 @@ def build_p2p_adr0009(
     params: P2PParams,
     model_for_code: Callable[[str], Optional[str]],
     range_model: Optional[RangeModel] = None,
+    sources_out: Optional[Dict] = None,
+    lf_floor: float = 0.0,
 ):
     """Build the constructed P2P network (module docstring) for pipeline.run_pipeline.
 
@@ -321,6 +327,11 @@ def build_p2p_adr0009(
       n_connecting  number of OD pairs left connecting (the manifest's forced_connections);
       report        plan report plus ``validation`` (share of real T-100 departures the
                     range model calls infeasible).
+    If ``sources_out`` is a dict it is filled with {(o, d): 'observed'|'origin_band'}
+    for every nonstop (NW-56: mix-source labels in segments.csv).
+    ``lf_floor`` (NW-57): floor on the load factor of pooled origin-band mixes, which
+    is the payload convention of their range test; observed segments' load factors
+    arrive already floored in ``mix``.
     """
     from networks import RouteFlow, build_routes_hub_spoke
 
@@ -329,7 +340,7 @@ def build_p2p_adr0009(
     stats_all = type_stats_from_t100(t100, region)
     stats = {s: v for s, v in stats_all.items() if s in mix}
     plan = plan_p2p(demand, mix, stats, distance_fn=distance_fn, range_model=rm,
-                    params=params, model_for_code=model_for_code)
+                    params=params, model_for_code=model_for_code, lf_floor=lf_floor)
     conn_recs = [r for r, _ in plan.connecting]
     conn_routes = iter(build_routes_hub_spoke(
         conn_recs, hubs=list(hubs), require_hub_stop=True, **dict(hub_kwargs)) if conn_recs else [])
@@ -342,6 +353,8 @@ def build_p2p_adr0009(
             routes.append(RouteFlow(rec.origin, rec.destination, (rec.origin, rec.destination), rec.passengers))
     p2p_mix = dict(mix)
     p2p_mix.update(plan.nonstop)
+    if sources_out is not None:
+        sources_out.update(plan.nonstop_source)
     report = dict(plan.report)
     report["validation"] = validate_against_t100(
         mix, stats, distance_fn=distance_fn, range_model=rm, params=params, model_for_code=model_for_code)

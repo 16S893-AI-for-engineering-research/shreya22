@@ -236,15 +236,16 @@ def test_per_quarter_demand_totals_reported_by_hand(tmp_path):
 def test_seasonal_t100_changes_that_quarter_only(tmp_path):
     """Kind: metamorphic (locality + direction). Tolerance: exact equality for
     untouched quarters; strict inequality in Q3.
-    Halving the T-100 load factor in Q3 months (same seats) doubles the flights
-    needed for the same passengers (flights = load / (seats x LF)), in Q3 only;
+    Lowering the T-100 load factor in Q3 months from 0.8 to 0.6 (same seats; still above
+    the NW-57 floor of 0.5, which would otherwise mask a lower value) multiplies the flights
+    needed for the same passengers by 0.8/0.6 = 4/3 (flights = load / (seats x LF)), in Q3 only;
     Q1, Q2, Q4 must be identical to the baseline run.
     Cannot catch: a Q3 effect of the right sign but wrong size (hand value below
     is checked on the p2p flights ratio)."""
     for d in ("a", "b"):
         (tmp_path / d).mkdir()
     cache1 = _make_cache(tmp_path / "a", _SAME)
-    cache2 = _make_cache(tmp_path / "b", _SAME, lf_by_month={7: 0.4, 8: 0.4, 9: 0.4})
+    cache2 = _make_cache(tmp_path / "b", _SAME, lf_by_month={7: 0.6, 8: 0.6, 9: 0.6})
     rc1, out1 = _run(tmp_path / "a", cache1)
     rc2, out2 = _run(tmp_path / "b", cache2)
     assert rc1 == rc2 == 0
@@ -252,7 +253,7 @@ def test_seasonal_t100_changes_that_quarter_only(tmp_path):
     t2 = json.loads((out2 / "annual_totals.json").read_text())["quarters"]
     for q in ("1", "2", "4"):
         assert t1[q] == t2[q]
-    assert math.isclose(t2["3"]["p2p"]["flights"], 2 * t1["3"]["p2p"]["flights"], rel_tol=1e-9)
+    assert math.isclose(t2["3"]["p2p"]["flights"], t1["3"]["p2p"]["flights"] * 4.0 / 3.0, rel_tol=1e-9)
     assert t2["3"]["p2p"]["passengers"] == t1["3"]["p2p"]["passengers"]
 
 
