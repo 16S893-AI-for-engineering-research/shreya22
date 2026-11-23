@@ -40,6 +40,15 @@ manifest.json          sha256 of inputs and outputs; parameters; p2p_rule;
                        forced_connections; missing_segments list; scale_factor.
 MODEL.txt              Accurate model description (see _MODEL_TEXT constant).
 
+National-scale accounting (NW-36)
+---------------------------------
+Nothing is dropped silently.  Demand OD pairs with an endpoint that has no
+airport coordinates are excluded (they cannot be routed) and counted;
+T-100 segments with zero/NaN load factor are removed from the mix (so they are
+not an "observed" nonstop) and listed; demand airports with no T-100 passenger
+segment and the passenger-legs on segments absent from the mix are measured.
+All of it is written to coverage.json and summarised in manifest['coverage'].
+
 Perf function caching
 ---------------------
 The caller is responsible for wrapping perf_fn with their desired cache.
@@ -92,7 +101,15 @@ from networks import (
 from invariants import check_endpoints, check_hub_spoke_routes, check_nonnegative
 from fleet import load_t100, aircraft_mix, BTS_TO_OPENAP
 from network_perf import network_perf, segment_loads
+import distance as _distance_module
 from distance import distance_nm as _distance_nm
+from scaling import (
+    split_by_coordinates,
+    drop_degenerate_segments,
+    fleet_coverage,
+    leg_coverage,
+    needed_perf_pairs,
+)
 
 # ── Type aliases ─────────────────────────────────────────────────────────────
 _PerfFn = Callable[[str, float], Optional[Dict]]
@@ -342,6 +359,15 @@ def run_pipeline(
     else:
         demand = demand_raw
 
+    # ── 1b. Exclude (and count) OD pairs with endpoints lacking coordinates ──
+    for h in hub_codes:
+        if h not in _distance_module.AIRPORT_COORDS:
+            print(f"ERROR: hub {h!r} has no airport coordinates", file=sys.stderr)
+            return 2
+    demand, coord_report = split_by_coordinates(
+        demand, _distance_module.AIRPORT_COORDS
+    )
+
     # ── 2. Load T-100 data ────────────────────────────────────────────────
     try:
         t100 = load_t100(t100_paths)
@@ -360,6 +386,10 @@ def run_pipeline(
 
     # ── 3. Build aircraft mix ─────────────────────────────────────────────
     mix = aircraft_mix(t100, region_set)
+    # Segments that cannot define a flight count (load factor NaN/<=0, e.g.
+    # zero-passenger ferry flights) are not observed service; report them.
+    mix, degenerate_report = drop_degenerate_segments(mix)
+    fleet_report = fleet_coverage(demand, mix)
 
     # Observed segments (set of (origin, dest) pairs present in T-100 mix)
     observed_segs: Set[Tuple[str, str]] = set(mix.keys())
@@ -417,6 +447,19 @@ def run_pipeline(
             return 3
 
     # ── 7. Compute network_perf ───────────────────────────────────────────
+    # NW-36: a perf function exposing ``prefetch`` (perf_cache.CachedPerf) is
+    # handed every (aircraft, distance) it will be asked for, so the expensive
+    # OpenAP evaluations can run in parallel.  Pure optimisation: values are
+    # identical to lazy evaluation.
+    prefetch = getattr(perf_fn, "prefetch", None)
+    if callable(prefetch):
+        try:
+            pairs = set(needed_perf_pairs(p2p_routes, mix, _distance_nm))
+            pairs.update(needed_perf_pairs(hs_routes, mix, _distance_nm))
+            prefetch(sorted(pairs))
+        except Exception as exc:
+            print(f"ERROR: perf prefetch failed: {exc}", file=sys.stderr)
+            return 2
     try:
         p2p_perf = network_perf(
             p2p_routes, mix, perf_fn, _distance_nm, allow_missing=True
@@ -427,6 +470,16 @@ def run_pipeline(
     except Exception as exc:
         print(f"ERROR: network_perf failed: {exc}", file=sys.stderr)
         return 2
+
+    coverage = {
+        "coordinates": coord_report,
+        "fleet": fleet_report,
+        "degenerate_t100_segments": degenerate_report,
+        "legs": {
+            "p2p": leg_coverage(p2p_routes, mix),
+            "hub_spoke": leg_coverage(hs_routes, mix),
+        },
+    }
 
     # ── 8. Derive passenger and leg totals ────────────────────────────────
     p2p_passengers = sum(r.passengers for r in p2p_routes)
@@ -506,6 +559,7 @@ def run_pipeline(
             p2p_routes=p2p_routes,
             hs_routes=hs_routes,
             forced_connections=forced_connections,
+            coverage=coverage,
             all_missing=all_missing,
             all_unmapped_codes=sorted(all_unmapped_codes),
         )
@@ -523,6 +577,20 @@ def run_pipeline(
     return 0
 
 
+def _manifest_coverage(coverage: Dict) -> Dict:
+    """Compact copy of coverage for manifest.json (full lists stay in coverage.json)."""
+    deg = dict(coverage["degenerate_t100_segments"])
+    deg.pop("degenerate_segments", None)
+    coords = dict(coverage["coordinates"])
+    coords.pop("by_airport", None)
+    return {
+        "coordinates": coords,
+        "fleet": coverage["fleet"],
+        "degenerate_t100_segments": deg,
+        "legs": coverage["legs"],
+    }
+
+
 def _write_outputs(
     tmpdir: pathlib.Path,
     out_path: pathlib.Path,
@@ -538,6 +606,7 @@ def _write_outputs(
     p2p_routes: List[RouteFlow],
     hs_routes: List[RouteFlow],
     forced_connections: int,
+    coverage: Dict,
     all_missing: List[Tuple[str, str]],
     all_unmapped_codes: List[str],
 ) -> None:
@@ -586,6 +655,11 @@ def _write_outputs(
             )
     (tmpdir / "segments.csv").write_text("".join(seg_lines), encoding="utf-8")
 
+    # ── coverage.json (NW-36: counted, not silently dropped) ──────────────
+    (tmpdir / "coverage.json").write_bytes(
+        json.dumps(coverage, indent=2, sort_keys=False).encode("utf-8")
+    )
+
     # ── MODEL.txt ─────────────────────────────────────────────────────────
     (tmpdir / "MODEL.txt").write_text(_MODEL_TEXT, encoding="utf-8")
 
@@ -593,7 +667,7 @@ def _write_outputs(
     # Compute sha256 of all output files written so far (NOT manifest itself)
     output_files = [
         "pipeline_totals.json", "pipeline_totals.csv",
-        "segments.csv", "MODEL.txt",
+        "segments.csv", "MODEL.txt", "coverage.json",
     ]
     outputs_dict: Dict[str, Dict] = {}
     for fname in output_files:
@@ -630,6 +704,7 @@ def _write_outputs(
             "hub_assign": hub_assign,
         },
         "forced_connections": forced_connections,
+        "coverage": _manifest_coverage(coverage),
         "missing_segments": [[s[0], s[1]] for s in all_missing],
         "unmapped_codes": all_unmapped_codes,
         "outputs": outputs_dict,

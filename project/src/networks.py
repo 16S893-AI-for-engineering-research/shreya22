@@ -71,8 +71,9 @@ def build_routes_hub_spoke(
 ) -> List[RouteFlow]:
     """Map each OD to a path through assigned hubs.
 
-    Hub assignment is delegated exclusively to ``_hubs_module.hub_of`` — there
-    is no duplicated rule inside this function.
+    Hub assignment is delegated exclusively to the ``hubs`` module
+    (``make_hub_resolver``, a pre-normalised ``hub_of``) — there is no
+    duplicated rule inside this function.
 
     Rules:
     - Airports in ``hubs`` are their own hub (Rule 1 of hubs.hub_of).
@@ -92,10 +93,13 @@ def build_routes_hub_spoke(
     if not hubset:
         raise ValueError("At least one hub must be provided")
 
+    # Normalise hubs/assign once (NW-36): hub_of() rebuilds them per call,
+    # which is quadratic for a national assignment map.  Same semantics.
+    resolve = _hubs_module.make_hub_resolver(hubset, assign)
     routes: List[RouteFlow] = []
     for rec in demand:
-        ho = _hubs_module.hub_of(rec.origin, hubset, assign)
-        hd = _hubs_module.hub_of(rec.destination, hubset, assign)
+        ho = resolve(rec.origin)
+        hd = resolve(rec.destination)
         path: List[str]
         if ho == hd:
             # collapse repeated nodes naturally

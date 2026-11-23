@@ -140,7 +140,8 @@ def test_build_routes_hub_spoke_uses_hub_of_via_delegation():
     networks module and checking the patch is actually invoked.
 
     networks.py imports hubs as ``_hubs_module`` and calls
-    ``_hubs_module.hub_of(...)``; patching ``networks_mod._hubs_module.hub_of``
+    ``_hubs_module.make_hub_resolver(...)`` (NW-36; formerly ``hub_of`` per
+    node); patching ``networks_mod._hubs_module.make_hub_resolver``
     intercepts those calls.  If networks.py contained its own closure, there
     would be no such attribute to patch and the recording function would not
     be called.
@@ -159,25 +160,37 @@ def test_build_routes_hub_spoke_uses_hub_of_via_delegation():
         "_hubs_module.hub_of(...)."
     )
 
-    calls: List[Tuple] = []
-    original = networks_mod._hubs_module.hub_of
+    # NW-36: networks.py now delegates through hubs.make_hub_resolver (a
+    # pre-normalised hub_of; equivalence is property-tested in
+    # test_scaling.py).  Spy on that single entry point and on the resolver
+    # it returns, so the test still proves the rule lives only in hubs.py.
+    resolver_calls: List[Tuple] = []
+    lookups: List[str] = []
+    original = networks_mod._hubs_module.make_hub_resolver
 
-    def recording_hub_of(node, h, assign=None):
-        calls.append((node, tuple(h) if hasattr(h, "__iter__") else h, assign))
-        return original(node, h, assign)
+    def recording_factory(h, assign=None):
+        resolver_calls.append((tuple(h), assign))
+        inner = original(h, assign)
 
-    # Patch the hub_of that networks.py will see
-    networks_mod._hubs_module.hub_of = recording_hub_of
+        def recording_resolver(node):
+            lookups.append(node)
+            return inner(node)
+
+        return recording_resolver
+
+    networks_mod._hubs_module.make_hub_resolver = recording_factory
     try:
         demand = [ODDemand("BOS", "SFO", 10.0)]
         build_routes_hub_spoke(demand, hubs=["JFK", "ORD"])
-        assert len(calls) >= 2, (
-            f"Expected _hubs_module.hub_of to be called at least twice (once per endpoint), "
-            f"but got {len(calls)} calls. "
-            "This means build_routes_hub_spoke is NOT delegating to hubs.hub_of."
+        assert len(resolver_calls) == 1, (
+            f"Expected one make_hub_resolver call per build, got {len(resolver_calls)}. "
+            "build_routes_hub_spoke is NOT delegating to hubs.make_hub_resolver."
+        )
+        assert lookups == ["BOS", "SFO"], (
+            f"Expected one resolver lookup per endpoint, got {lookups}"
         )
     finally:
-        networks_mod._hubs_module.hub_of = original
+        networks_mod._hubs_module.make_hub_resolver = original
 
 
 # ---------------------------------------------------------------------------

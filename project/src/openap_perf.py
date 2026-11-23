@@ -79,6 +79,7 @@ closure state.  They now accept an optional *use_synonym* parameter.
 """
 from __future__ import annotations
 
+import functools
 import glob
 import os
 import warnings
@@ -169,6 +170,55 @@ def _resolve_drag_model(ac: str) -> tuple[str, bool]:
 # Trajectory wrappers (exposed for monkeypatching in tests).
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# Per-aircraft model cache (NW-36).  Building FlightGenerator / FuelFlow /
+# Emission parses several YAML files each time (~40 ms per flight, dominating a
+# national run).  The models are pure functions of the aircraft code, so they
+# are built once per (aircraft, synonym flag).  clear_model_cache() is exposed
+# for tests.
+# ---------------------------------------------------------------------------
+
+@functools.lru_cache(maxsize=None)
+def _flight_generator(ac: str, use_synonym: bool) -> FlightGenerator:
+    return FlightGenerator(ac, use_synonym=use_synonym)
+
+
+@functools.lru_cache(maxsize=None)
+def _climb_descent_cached(ac: str, use_synonym: bool) -> tuple[float, float]:
+    gen = _flight_generator(ac, use_synonym)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        df_cl = gen.climb(dt=_DT, random=False)
+        df_de = gen.descent(dt=_DT, random=False)
+    return float(df_cl["s"].max()), float(df_de["s"].max())
+
+
+@functools.lru_cache(maxsize=None)
+def _fuelflow_model(ac: str, use_synonym: bool) -> FuelFlow:
+    return FuelFlow(ac, use_synonym=use_synonym)
+
+
+@functools.lru_cache(maxsize=None)
+def _emission_model(ac: str) -> Emission:
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        return Emission(ac, use_synonym=True)
+
+
+@functools.lru_cache(maxsize=None)
+def _mtow(ac: str) -> float:
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        return float(prop.aircraft(ac, use_synonym=True)["limits"]["MTOW"])
+
+
+def clear_model_cache() -> None:
+    """Drop all cached OpenAP model objects (tests / long-lived processes)."""
+    for fn in (_flight_generator, _climb_descent_cached, _fuelflow_model,
+               _emission_model, _mtow):
+        fn.cache_clear()
+
+
 def _get_trajectory(ac: str, cruise_m: float, use_synonym: bool = False) -> pd.DataFrame:
     """Generate a complete trajectory DataFrame for *ac* with cruise_m metres of cruise.
 
@@ -188,7 +238,7 @@ def _get_trajectory(ac: str, cruise_m: float, use_synonym: bool = False) -> pd.D
     pd.DataFrame
         Columns: t (s), altitude (ft), groundspeed (kt), vertical_rate (ft/min).
     """
-    gen = FlightGenerator(ac, use_synonym=use_synonym)
+    gen = _flight_generator(ac, use_synonym)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         df = gen.complete(dt=_DT, range_cr=float(cruise_m), random=False)
@@ -197,12 +247,7 @@ def _get_trajectory(ac: str, cruise_m: float, use_synonym: bool = False) -> pd.D
 
 def _climb_descent_distances(ac: str, use_synonym: bool = False) -> tuple[float, float]:
     """Return (climb_m, descent_m) for *ac* with default WRAP parameters."""
-    gen = FlightGenerator(ac, use_synonym=use_synonym)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", RuntimeWarning)
-        df_cl = gen.climb(dt=_DT, random=False)
-        df_de = gen.descent(dt=_DT, random=False)
-    return float(df_cl["s"].max()), float(df_de["s"].max())
+    return _climb_descent_cached(ac, use_synonym)
 
 
 def flight_fuel_nox(
@@ -283,10 +328,7 @@ def flight_fuel_nox(
     # -- Aircraft properties -----------------------------------------------
     # prop.aircraft also uses a synonym table; pass use_synonym=True to handle
     # types whose YAML file may be absent (belt-and-suspenders).
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UserWarning)
-        acdict = prop.aircraft(ac_lc, use_synonym=True)
-    mtow: float = float(acdict["limits"]["MTOW"])
+    mtow: float = _mtow(ac_lc)
     mass: float = mass_fraction * mtow
 
     # -- Compute cruise distance that achieves the target total -------------
@@ -321,11 +363,11 @@ def flight_fuel_nox(
 
     # -- Fuel flow (kg/s) -- try native FuelFlow, fall back to synonym -----
     try:
-        ff_model = FuelFlow(ac_lc, use_synonym=False)
+        ff_model = _fuelflow_model(ac_lc, False)
     except (ValueError, FileNotFoundError):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", UserWarning)
-            ff_model = FuelFlow(ac_lc, use_synonym=True)
+            ff_model = _fuelflow_model(ac_lc, True)
         used_synonym = True
 
     with warnings.catch_warnings():
@@ -355,9 +397,7 @@ def flight_fuel_nox(
     # Substitute tas=1 kt where tas=0 to avoid divide-by-zero in _fl2sl.
     # These are ground-roll rows that contribute ~0 to the emission integral.
     tas_safe: np.ndarray = np.where(tas == 0.0, 1.0, tas)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", UserWarning)
-        em_model = Emission(ac_lc, use_synonym=True)
+    em_model = _emission_model(ac_lc)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         nox_rate: np.ndarray = em_model.nox(
