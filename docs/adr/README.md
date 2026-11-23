@@ -21,3 +21,6 @@ Numbered oldest first: `NNNN-short-title.md`. Status is `proposed`,
 - [0010](0010-national-hubs-2019-carrier-hubs-nearest-single.md) &mdash; national hubs: 2019 carrier hubs, nearest-hub assignment, one hub per itinerary
 - [0011](0011-unmapped-aircraft-size-class-fallback.md) &mdash; unmapped aircraft: size-class fallback model by default
 - [0012](0012-emission-species-scope-taxi-apu-sulfur.md) &mdash; emission scope: taxi/APU in, fuel sulfur 600 ppm with 2% to sulfate
+- [0013](0013-tradeoff-reporting-and-interim-exposure-proxy.md) &mdash; report fuel vs air-quality as a trade-off; interim population-proximity exposure proxy
+- [0014](0014-market-level-conditions-hybrid-allowed.md) &mdash; "under what conditions" answered at market level; hybrid network allowed
+- [0015](0015-demand-responsive-aircraft-size.md) &mdash; aircraft size responds to leg demand in both structures

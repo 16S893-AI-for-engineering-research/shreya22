@@ -22,3 +22,6 @@ than an optimizer, at the cost of not showing how the AQ outcome varies
 continuously with hub-centricity. Reversing this later (introducing a
 spectrum or an optimizer) would require re-deriving the point-to-point
 network construction, so it is a real trade-off, not a formality.
+
+Update: `0014-market-level-conditions-hybrid-allowed.md` allows a hybrid network built from a
+market-level rule as a result, without introducing a spectrum or an optimiser.

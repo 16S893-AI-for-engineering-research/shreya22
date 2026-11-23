@@ -65,3 +65,23 @@ through at most one hub. See
 the emission totals, alongside the flight-phase LTO and
 climb/cruise/descent emissions. See
 `docs/adr/0012-emission-species-scope-taxi-apu-sulfur.md`.
+
+**Market**: A directed origin&ndash;destination pair with nonzero fixed demand.
+The unit at which "under what conditions is one structure better" is
+answered. See `docs/adr/0014-market-level-conditions-hybrid-allowed.md`.
+
+**Hybrid network**: A network built from an explicit market-level rule (e.g.
+nonstop if the market meets condition X, otherwise connect via a hub),
+evaluated with the same pipeline as the two pure structures. It is not a
+point on a hub-centricity spectrum and not an optimiser's output. See
+`docs/adr/0014-market-level-conditions-hybrid-allowed.md`.
+
+**Exposure proxy (interim)**: Airport-level (near-ground) emissions times the
+population living within a fixed radius of the airport. A stand-in for
+population-weighted exposure until adjoint sensitivities are connected. Never
+reported as exposure or health burden. See
+`docs/adr/0013-tradeoff-reporting-and-interim-exposure-proxy.md`.
+_Avoid_: calling proxy results "exposure" or "health impact".
+
+**Trade-off**: Results shown on two separate axes, fuel (climate) and
+air-quality burden, with no assumed exchange rate between them.
