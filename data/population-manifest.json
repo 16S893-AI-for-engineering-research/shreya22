@@ -1,0 +1,39 @@
+{
+  "base_dir": "bts-cache/population",
+  "common": {
+    "citation": "WorldPop (www.worldpop.org - School of Geography and Environmental Science, University of Southampton; Department of Geography and Geosciences, University of Louisville; Departement de Geographie, Universite de Namur) and Center for International Earth Science Information Network (CIESIN), Columbia University (2018). Global High Resolution Population Denominators Project - Funded by The Bill and Melinda Gates Foundation (OPP1134076). https://dx.doi.org/10.5258/SOTON/WP00670",
+    "coverage": "United States only; no population in Canada/Mexico.",
+    "crs": "EPSG:4326 (WGS84)",
+    "dataset": "WorldPop Unconstrained individual countries 2000-2020 (1 km), United States",
+    "doi": "10.5258/SOTON/WP00670",
+    "gpw_v4_not_used_because": "SEDAC downloads require a NASA Earthdata login (not reproducible unauthenticated).",
+    "licence": "CC-BY-4.0",
+    "licence_url": "https://hub.worldpop.org/data/licence.txt",
+    "population_year": 2019,
+    "units": "persons per grid cell (30 arc-second, ~1 km)"
+  },
+  "datasets": {
+    "usa_ppp_2019_1km_Aggregated.tif": {
+      "note": "Not UN-adjusted (sums to ~339.4 M for the US, ~3% above Census/UN).",
+      "role": "sensitivity-alternative"
+    },
+    "usa_ppp_2019_1km_Aggregated_UNadj.tif": {
+      "note": "Country totals adjusted to UN World Population Prospects (sums to ~329.1 M for the US).",
+      "role": "primary"
+    }
+  },
+  "files": {
+    "usa_ppp_2019_1km_Aggregated.tif": {
+      "byte_size": 52712668,
+      "retrieval_date": "2026-11-23",
+      "sha256": "1a1862bbdcb73c3df67b3d9fc3b021d6f176cf4a9dbaa18a8c58068917214d36",
+      "source_url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km/2019/USA/usa_ppp_2019_1km_Aggregated.tif"
+    },
+    "usa_ppp_2019_1km_Aggregated_UNadj.tif": {
+      "byte_size": 51814105,
+      "retrieval_date": "2026-11-23",
+      "sha256": "a1d74307804fef42962ff43e27755bd3e984b0e8910324d077844dd2e6ba2631",
+      "source_url": "https://data.worldpop.org/GIS/Population/Global_2000_2020_1km_UNadj/2019/USA/usa_ppp_2019_1km_Aggregated_UNadj.tif"
+    }
+  }
+}
