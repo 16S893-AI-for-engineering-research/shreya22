@@ -117,6 +117,12 @@ def network_perf(
     perf:
         Callable (bts_code: str, distance_nm: float) -> dict or None.
         Return dict must have keys 'fuel_kg' and 'nox_kg' (per flight).
+        Optionally (NW-40) also 'fuel_phase_kg' {"LTO","CCD"} and
+        'species_kg' {species: {"LTO","CCD"}} (kg per flight); when present,
+        every species/phase is aggregated exactly like fuel and NOx
+        (flights x departure-share weighted, additive over segments).  All
+        mapped aircraft on a segment must report the same species set
+        (ValueError otherwise: a silent partial sum would understate it).
         Return None if the aircraft is unmapped; the share will be excluded
         from fuel and reported as unmapped_share.
     distance_fn:
@@ -140,9 +146,14 @@ def network_perf(
             "fuel_kg": float,
             "nox_kg": float,
             "unmapped_share": float,  # 0..1; share of departures unmapped
+            # present only if perf() returns them (NW-40):
+            "fuel_phase_kg": {"LTO": float, "CCD": float},
+            "species_kg": {species: {"LTO": float, "CCD": float}},
           }, ...}
         "total_fuel_kg": float
         "total_nox_kg": float
+        "total_species_kg": {species: {"LTO": float, "CCD": float}}   # NW-40
+        "total_fuel_phase_kg": {"LTO": float, "CCD": float}           # NW-40
         "total_flights": float
         "unmapped_share": float   # departure-weighted network average
         "missing_segments": list  # only present when allow_missing=True
@@ -171,6 +182,8 @@ def network_perf(
     total_fuel = 0.0
     total_nox = 0.0
     total_flights = 0.0
+    total_species: Dict[str, Dict[str, float]] = {}
+    total_fuel_phase: Dict[str, float] = {}
     # For departure-weighted unmapped_share at network level
     weighted_unmapped = 0.0
     total_dep_weight = 0.0
@@ -233,14 +246,40 @@ def network_perf(
                 }
 
         # Compute fuel and NOx using (possibly renormalised) mapped shares
+        seg_species: Dict[str, Dict[str, float]] = {}
+        seg_fuel_phase: Dict[str, float] = {}
+        species_sets = set()
         for bts_code, share in mapped_shares.items():
             p = perf(bts_code, dist_nm)
             assert p is not None  # guaranteed by mapped_shares construction
             seg_fuel += share * p["fuel_kg"]
             seg_nox += share * p["nox_kg"]
+            # NW-40: optional per-species / per-phase masses
+            sp_kg = p.get("species_kg")
+            species_sets.add(frozenset(sp_kg) if sp_kg else frozenset())
+            if sp_kg:
+                for sp, phases in sp_kg.items():
+                    acc = seg_species.setdefault(sp, {})
+                    for ph, kg in phases.items():
+                        acc[ph] = acc.get(ph, 0.0) + share * kg
+            fp = p.get("fuel_phase_kg")
+            if fp:
+                for ph, kg in fp.items():
+                    seg_fuel_phase[ph] = seg_fuel_phase.get(ph, 0.0) + share * kg
+        if len(species_sets) > 1:
+            raise ValueError(
+                f"Segment {seg}: aircraft report inconsistent species sets "
+                f"{sorted(sorted(x) for x in species_sets)}; every aircraft must "
+                "report the same species."
+            )
 
         seg_fuel *= flights
         seg_nox *= flights
+        for acc in seg_species.values():
+            for ph in acc:
+                acc[ph] *= flights
+        for ph in seg_fuel_phase:
+            seg_fuel_phase[ph] *= flights
         seg_unmapped = unmapped_share_total
 
         seg_results[seg] = {
@@ -250,6 +289,16 @@ def network_perf(
             "nox_kg": seg_nox,
             "unmapped_share": seg_unmapped,
         }
+        if seg_species:
+            seg_results[seg]["species_kg"] = seg_species
+            for sp, acc in seg_species.items():
+                tacc = total_species.setdefault(sp, {})
+                for ph, kg in acc.items():
+                    tacc[ph] = tacc.get(ph, 0.0) + kg
+        if seg_fuel_phase:
+            seg_results[seg]["fuel_phase_kg"] = seg_fuel_phase
+            for ph, kg in seg_fuel_phase.items():
+                total_fuel_phase[ph] = total_fuel_phase.get(ph, 0.0) + kg
 
         total_fuel += seg_fuel
         total_nox += seg_nox
@@ -267,6 +316,8 @@ def network_perf(
         "total_nox_kg": total_nox,
         "total_flights": total_flights,
         "unmapped_share": net_unmapped,
+        "total_species_kg": total_species,
+        "total_fuel_phase_kg": total_fuel_phase,
     }
 
     if allow_missing:
