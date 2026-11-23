@@ -13,71 +13,101 @@
   <main>
     <h1>Methods</h1>
     <p class="lede">
-      The four tasks from the proposal, expanded into what actually has to
-      be built and in what order.
+      Two discrete network designs, hub-and-spoke and point-to-point, are
+      built to serve the same fixed demand and pushed through an
+      eight-stage pipeline to population-weighted exposure and health burden.
     </p>
 
-    <h2>Task 1 &mdash; Demand and network baseline</h2>
+    <h2>The comparison: two networks, one demand</h2>
     <div class="card">
       <p>
-        Construct a present-day US baseline: origin&ndash;destination
-        passenger demand, scheduled operations by route, and aircraft/engine
-        assignment per flight. This is the reference case every alternative
-        network is compared against.
-      </p>
-      <p><strong>Output:</strong> a reproducible baseline network with fuel burn attributed per flight leg.</p>
-    </div>
-
-    <h2>Task 2 &mdash; Re-optimise network structure</h2>
-    <div class="card">
-      <p>
-        Hold total demand fixed and re-allocate it across a spectrum of
-        network structures, from hub-consolidated to fully point-to-point.
-        For each structure, solve for the fuel-minimising assignment of
-        aircraft and frequencies subject to capacity and connectivity
-        constraints.
-      </p>
-      <p><strong>Output:</strong> a family of candidate networks indexed by how hub-centric they are.</p>
-    </div>
-
-    <h2>Task 3 &mdash; Emissions to impacts</h2>
-    <div class="card">
-      <p>
-        Two parallel translations from fuel burn:
+        The comparison is binary. A <strong>hub-and-spoke</strong> network and a
+        <strong>point-to-point</strong> network are each constructed to carry
+        the same origin&ndash;destination passenger volumes. There is no
+        continuous hub-centricity parameter and no fuel-minimising optimiser
+        (ADR&nbsp;0001).
       </p>
       <p>
-        <strong>Climate:</strong> CO&#8322; from fuel burn, plus a note on
-        non-CO&#8322; forcing where the network change affects cruise
-        altitude or routing.
+        <strong>Fixed demand:</strong> the origin&ndash;destination passenger
+        volume is identical in both scenarios. Routing and aircraft assignment
+        respond to demand; demand itself does not respond to fares or
+        itinerary quality. US demand is taken from the BTS DB1B 10% ticket
+        sample (not T-100, which has no itinerary information), scaled by
+        &times;10 (ADR&nbsp;0008).
       </p>
       <p>
-        <strong>Air quality:</strong> spatially resolved NO&#8339; and nvPM
-        emissions, separated into landing/takeoff and cruise phases, mapped
-        to PM&#8322;.&#8325; and ozone exposure and then to health burden
-        weighted by the population actually exposed.
+        <strong>Point-to-point is not fully connected:</strong> a route is
+        served nonstop only if the aircraft assigned to it can fly that stage
+        length. Pairs that fail this cutoff stay connecting even in the
+        point-to-point scenario, which limits how far the two scenarios can
+        differ on thin, long-haul pairs by construction (ADR&nbsp;0007). The
+        aircraft-range cutoff is still in progress; the current prototype
+        uses a proxy, a nonstop wherever T-100 shows one.
+      </p>
+      <p>
+        <strong>Comparison metric:</strong> population-weighted exposure and
+        health burden, not fuel burn or emissions per passenger-kilometre
+        (ADR&nbsp;0003). The hypothesis is contradicted if the two networks
+        give statistically indistinguishable exposure and burden for the same
+        demand.
       </p>
     </div>
 
-    <h2>Task 4 &mdash; Map the trade-off</h2>
+    <h2>The eight pipeline stages</h2>
+    <div class="card">
+      <ol>
+        <li><strong>BTS DB1B demand.</strong> Stream the quarterly itinerary sample and apply the &times;10 sample correction.</li>
+        <li><strong>Network builder.</strong> Route the same demand through a hub-and-spoke and a point-to-point network, conserving passengers for every origin&ndash;destination pair.</li>
+        <li><strong>Invariant checks.</strong> Verify endpoints, absence of loops, and that hub-and-spoke interiors pass only through hubs.</li>
+        <li><strong>Fleet.</strong> Assign real aircraft per route from BTS T-100 (passenger-configured flights) and map them to OpenAP models.</li>
+        <li><strong>Fuel and NO<sub>x</sub>.</strong> Estimate fuel burn and NO<sub>x</sub> per flight leg with OpenAP.</li>
+        <li><strong>Network totals.</strong> Sum leg-level quantities over each network.</li>
+        <li><strong>Exposure.</strong> Apply GEOS-Chem adjoint sensitivities to emissions by location to obtain changes in ozone and PM<sub>2.5</sub> exposure.</li>
+        <li><strong>Health burden.</strong> Apply the Turner et al. ozone and GEMM PM<sub>2.5</sub> concentration-response functions, weighted by the population exposed.</li>
+      </ol>
+      <p>
+        Stages 1&ndash;6 are built and tested; stages 7&ndash;8 are not started.
+        Per-stage checks and current status are on the
+        <a href="project-progress.html">Progress page</a>. Fuel and NO<sub>x</sub>
+        totals from stages 1&ndash;6 are intermediate prototype outputs, not
+        results.
+      </p>
+    </div>
+
+    <h2>What is prior art and what is new</h2>
     <div class="card">
       <p>
-        Place every candidate network on a climate-versus-health plane and
-        identify where the two objectives disagree, how large the
-        disagreement is, and which network structures are Pareto-efficient.
+        The emissions-to-mortality pipeline in stages 7&ndash;8 (GEOS-Chem
+        adjoint sensitivities, Turner et al. ozone and GEMM PM<sub>2.5</sub>
+        concentration-response functions) is established prior art, for
+        example Barrett, Britter and Waitz (2010), and is adopted here rather
+        than re-derived (ADR&nbsp;0004). The GEOS-Chem adjoint runs are
+        already complete.
       </p>
       <p>
-        Then stress-test it: re-run the comparison under alternative
-        assumptions for every proxy used in place of restricted data, and
-        report which conclusions survive and which do not.
+        The contribution is applying that pipeline to compare how
+        hub-and-spoke and point-to-point structures spread emissions
+        differently in space for the same fixed demand. The adjoint run is
+        assumed to output raw sensitivities, with the concentration-response
+        functions applied separately; this is not yet confirmed
+        (ADR&nbsp;0006).
+      </p>
+      <p>
+        Development and validation may use proprietary data, but results
+        published on this site must be reproduced on open data only, and the
+        two runs are not assumed to agree (ADR&nbsp;0004).
       </p>
     </div>
 
     <h2>Deliberate scope limits</h2>
     <p>
-      US domestic only. Passenger operations only. Relative comparisons
-      between network structures rather than absolute fuel accounting.
-      Demand is treated as fixed rather than responding to changes in fares
-      or itinerary quality.
+      US only, using BTS DB1B demand; the EU is a possible stretch region.
+      Route-level origin&ndash;destination demand is not freely available as
+      a single global dataset, so no further region is added without a
+      verified source (ADR&nbsp;0005). Passenger operations only. Relative
+      comparison between the two network structures rather than absolute fuel
+      accounting. Demand is fixed rather than responding to fares or
+      itinerary quality.
     </p>
 
     <nav class="next-up">
