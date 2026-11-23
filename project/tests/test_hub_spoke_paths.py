@@ -37,12 +37,18 @@ sys.path.insert(0, str(_SRC_DIR))
 
 from hubs import hub_of  # noqa: E402
 from invariants import check_endpoints, check_nonnegative  # noqa: E402
+import functools  # noqa: E402
 from networks import (  # noqa: E402
     ODDemand,
     RouteFlow,
-    build_routes_hub_spoke,
+    build_routes_hub_spoke as _build_routes_hub_spoke,
     load_demand,
 )
+
+# NW-54: the default routing is now one hub per itinerary.  This file tests the
+# original spoke-hub-hub-spoke rule (and its independent reference below), which
+# is kept as hub_routing='two'; test_single_hub_routing.py covers 'single'.
+build_routes_hub_spoke = functools.partial(_build_routes_hub_spoke, hub_routing="two")
 
 _FIXTURE = _THIS_DIR / "fixtures" / "tiny_demand.csv"
 

@@ -101,7 +101,11 @@ def test_hub_spoke_routing_scales_linearly_with_national_assign_map() -> None:
     demand = [ODDemand(rng.choice(airports), rng.choice(airports), 1.0) for _ in range(30000)]
     demand = [d for d in demand if d.origin != d.destination]
     t = time.perf_counter()
-    routes = build_routes_hub_spoke(demand, hubs=hubs, assign=assign)
+    # NW-54: single-hub 'min_detour' needs distances; synthetic airports have no
+    # coordinates, so supply a cheap deterministic one (the cost under test is
+    # the routing loop, not haversine).
+    routes = build_routes_hub_spoke(demand, hubs=hubs, assign=assign,
+                                    distance_fn=lambda a, b: float(hash((a, b)) % 1000))
     elapsed = time.perf_counter() - t
     assert len(routes) == len(demand)
     assert elapsed < 5.0, f"hub-spoke routing took {elapsed:.1f}s for 30000 ODs"
@@ -115,7 +119,8 @@ def test_hub_spoke_routes_unchanged_after_speedup_golden() -> None:
     """
     d = [ODDemand("BOS", "SFO", 1), ODDemand("BOS", "ORD", 2), ODDemand("ORD", "DEN", 3),
          ODDemand("SFO", "BOS", 4), ODDemand("BOS", "DTW", 5)]
-    r = build_routes_hub_spoke(d, hubs=["ORD", "DEN"], assign={"BOS": "ORD", "SFO": "DEN"})
+    r = build_routes_hub_spoke(d, hubs=["ORD", "DEN"], assign={"BOS": "ORD", "SFO": "DEN"},
+                               hub_routing="two")  # NW-54: golden of the legacy two-hub rule
     assert [x.route for x in r] == [
         ("BOS", "ORD", "DEN", "SFO"), ("BOS", "ORD"), ("ORD", "DEN"),
         ("SFO", "DEN", "ORD", "BOS"), ("BOS", "ORD", "DTW")]

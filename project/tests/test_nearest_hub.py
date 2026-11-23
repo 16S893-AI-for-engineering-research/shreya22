@@ -1184,10 +1184,15 @@ def test_cache_nearest_vs_first_assignment_differ(tmp_path: pathlib.Path) -> Non
         d_n["hub_spoke"]["passengers"], d_f["hub_spoke"]["passengers"], rel_tol=1e-9
     ), "Passenger totals must be equal regardless of hub assignment mode"
 
-    # Routes must differ
+    # Routes must differ.  NW-54: with one hub per itinerary every spoke trip
+    # is two legs whichever hub it uses, so passenger_legs can coincide; the
+    # hub choice shows up in flights/fuel (different legs carry the load).
     legs_n = d_n["hub_spoke"]["passenger_legs"]
     legs_f = d_f["hub_spoke"]["passenger_legs"]
-    assert not math.isclose(legs_n, legs_f, rel_tol=1e-6), (
+    fuel_n = d_n["hub_spoke"]["fuel_kg"]
+    fuel_f = d_f["hub_spoke"]["fuel_kg"]
+    assert (not math.isclose(legs_n, legs_f, rel_tol=1e-6)) or \
+        (not math.isclose(fuel_n, fuel_f, rel_tol=1e-6)), (
         f"nearest and first should differ on real data with ORD,DEN:\n"
-        f"  nearest legs={legs_n}, first legs={legs_f}"
+        f"  nearest legs={legs_n}, fuel={fuel_n}; first legs={legs_f}, fuel={fuel_f}"
     )

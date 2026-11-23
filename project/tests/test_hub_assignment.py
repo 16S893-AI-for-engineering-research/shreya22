@@ -210,7 +210,7 @@ def test_hub_of_matches_hub_spoke_routing():
     requires them to agree on every OD in the fixture.
     """
     demand = load_demand(str(_FIXTURE))
-    routes = build_routes_hub_spoke(demand, hubs=list(_HUBS), assign=None)
+    routes = build_routes_hub_spoke(demand, hubs=list(_HUBS), assign=None, hub_routing="two")  # NW-54: legacy rule under test
 
     # Index routes by (origin, destination) for easy lookup
     route_map = {(r.origin, r.destination): r.route for r in routes}

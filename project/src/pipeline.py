@@ -18,6 +18,13 @@ run_pipeline(demand_path, hubs, t100_paths, out_dir, perf_fn, *,
 
 p2p_rule options
 ----------------
+'adr0009'  : (NW-33, ADRs 0007/0009) P2P is CONSTRUCTED from demand, not copied from
+             T-100: a directed OD is nonstop only if its demand clears
+             ``p2p_params.floor_pax_per_day`` and at least one aircraft type of its
+             mix (own T-100 mix, else the origin's mix in the same stage-length
+             band) can fly the stage at the payload it carries plus reserves
+             (payload_range); infeasible types are dropped and shares renormalised;
+             otherwise the OD connects through ONE hub.  See p2p_rule.py.
 'all'      : every OD pair gets a nonstop in the P2P scenario (existing behaviour).
 'observed' : a nonstop is only built if that *directional* segment appears in
              the T-100 mix (both (O,D) and (D,O) must exist; one-way is enough for
@@ -25,6 +32,16 @@ p2p_rule options
              nearest hub in the P2P scenario.  forced_connections counts the number
              of OD pairs forced to connect.
 Default: 'observed' (per ADR 0007).
+
+hub_routing options (NW-54, ADR 0010)
+-------------------------------------
+'single' (default): every hub-and-spoke itinerary connects through at most
+           ONE hub; if O or D is a hub the leg is nonstop.  When H(O) != H(D)
+           the single hub is chosen by ``single_hub_choice`` ('min_detour'
+           default: the one of the two minimising d(O,h)+d(h,D); 'origin';
+           'destination').  Also used for the connecting itineraries of the
+           P2P scenario.
+'two':     the pre-NW-54 rule O -> H(O) -> H(D) -> D, kept for sensitivity.
 
 Outputs in out_dir (no timestamps, no absolute paths, byte-identical across runs)
 ----------------------------------------------------------------------------------
@@ -144,8 +161,11 @@ from networks import (
     load_demand,
     build_routes_point_to_point,
     build_routes_hub_spoke,
+    HUB_ROUTINGS,
+    SINGLE_HUB_CHOICES,
 )
 from invariants import check_endpoints, check_hub_spoke_routes, check_nonnegative
+import p2p_rule as _p2p_rule
 from fleet import (
     load_t100, aircraft_mix, BTS_TO_OPENAP, FALLBACK_OPENAP, MAPPING_CLASSES,
     UNMAPPED_TREATMENTS, mapping_class, openap_code,
@@ -206,6 +226,65 @@ What is modelled
   slot availability, alliance membership, and directional traffic flows are
   not considered.  This choice is a prototype modelling decision and should
   not be interpreted as a research finding.
+* Point-to-point construction (p2p_rule 'adr0009'; ADRs 0007 and 0009, NW-33):
+  P2P is a CONSTRUCTED scenario, not a copy of today's T-100 nonstops.  For each
+  directed OD pair:
+    1. demand below the floor (default 1 passenger/day each way = 90 per Q1
+       period) stays CONNECTING;
+    2. the aircraft mix is the OD's own T-100 mix if that segment is flown, else
+       the origin's T-100 mix in the same stage-length band (great-circle nm,
+       bands <250, 250-500, 500-750, 750-1000, 1000-1500, 1500-2000, 2000-2500,
+       2500-3500, >=3500); no mix -> connecting;
+    3. each type is kept only if it can fly the stage at the payload the route
+       carries plus reserves (below); the other types are dropped and shares
+       renormalised; none left -> connecting (the Eugene-Bangor case);
+    4. connecting pairs use ONE hub (hub_routing/single_hub_choice).  Unlike
+       hub-and-spoke, a P2P pair that touches a hub is forced through a hub
+       stop where one exists (otherwise the nonstop that failed the test would
+       return); a hub's own spoke has no other hub and stays nonstop.
+  Payload range (payload_range.py; nameplate cruise.range is NOT used).  OpenAP
+  gives MTOW, OEW, MFC, MLW and a per-flight fuel model but no payload-range
+  diagram, so data/payload-range/openap_fuel_grid.json tabulates the pipeline's
+  OWN fuel model (openap_perf.flight_fuel_nox) over a grid of stage length and
+  mass.  A type flies stage R at payload P iff OEW+P+reserve+trip <= MTOW,
+  trip+reserve <= MFC and OEW+P+reserve <= MLW, with trip fuel at the mean mass
+  (OpenAP burns at constant mass).  Reserve = 200 nm alternate + 45 min hold
+  (14 CFR 121.639 domestic; the alternate distance is an assumption).  Payload
+  = seats x load factor x 92.5 kg per passenger with bags (174 lb passenger +
+  30 lb bag, FAA AC 120-27F Appendix E; passengers only, no belly cargo).
+  Error: table interpolation is within 3.6 % worst case and 0.1 % median of
+  direct OpenAP fuel (interpolation_validation in the table); the range model
+  is a documented estimate, not a performance-manual diagram.  The share of
+  REAL T-100 departures it calls infeasible is reported in
+  manifest p2p_construction.validation (lower = less restrictive).
+  MODELLING CHOICES not covered by an ADR (parameters of p2p_params, flagged
+  for review in backlog NW-33; NW-46 varies them): band edges, floor value and
+  period, payload per passenger, alternate distance, contingency, the use of
+  the segment load factor as payload load factor, and the demand floor
+  applied per directed OD.  Consequence stated by ADR 0009: thin and long
+  pairs stay connecting in both scenarios, so the two scenarios differ less
+  for them by construction.
+* Hub routing (hub_routing option, default 'single'; ADR 0010, NW-54): every
+  hub-and-spoke itinerary connects through AT MOST ONE hub.
+    - O or D is itself a hub: nonstop (no hub stop).  A hub-to-spoke leg can
+      therefore serve a spoke assigned to a different hub; the nearest-hub map
+      alone would not contain that leg.
+    - H(O) == H(D): O -> H -> D.
+    - H(O) != H(D): the itinerary connects at ONE of the two hubs, chosen by
+      single_hub_choice (default 'min_detour').
+  The ADR left open which of the two hubs is used.  MODELLING CHOICE - not
+  covered by an ADR (proposed in backlog NW-54, reversible by option):
+  'min_detour' picks the hub h in {H(O), H(D)} minimising the great-circle
+  path d(O,h) + d(h,D), exact ties to the hub earlier in the hub list.  It is
+  the choice that keeps passenger-distance closest to direct, it does not
+  depend on direction (O->D and D->O use the same hub) and it needs no
+  traffic data.  Alternatives 'origin' and 'destination' (always H(O) or
+  always H(D)) are available for the sensitivity analysis, as is
+  hub_routing='two' (the earlier spoke-hub-hub-spoke chaining).  The same
+  routing is used for the connecting itineraries of the P2P scenario.
+  The recorded choice is in manifest.json / pipeline_totals.json (hub_routing,
+  single_hub_choice).  Hub list: pass --hubs national2019 for the 2019 US
+  carrier hubs (data/national-hubs-2019, sources in sources.csv).
 
 What is NOT modelled
 --------------------
@@ -304,6 +383,7 @@ def _build_p2p_observed(
     demand: List[ODDemand],
     hubs: List[str],
     observed_segs: Set[Tuple[str, str]],
+    hub_kwargs: Optional[Dict] = None,
 ) -> Tuple[List[RouteFlow], int]:
     """Build P2P routes, falling back to hub routing when nonstop is absent.
 
@@ -340,7 +420,7 @@ def _build_p2p_observed(
             # Force through hub: re-use hub-and-spoke routing for this OD
             forced += 1
             # build_routes_hub_spoke for a single OD record
-            single_hs = build_routes_hub_spoke([rec], hubs=hubs)
+            single_hs = build_routes_hub_spoke([rec], hubs=hubs, **(hub_kwargs or {}))
             routes.extend(single_hs)
 
     return routes, forced
@@ -522,6 +602,9 @@ def run_pipeline(
     hub_assign: str = "nearest",
     unmapped_treatment: str = "size_class",
     species: Optional[Sequence[str]] = None,
+    hub_routing: str = "single",
+    single_hub_choice: str = "min_detour",
+    p2p_params: Optional["_p2p_rule.P2PParams"] = None,
 ) -> int:
     """Run the full P2P vs hub-and-spoke comparison pipeline.
 
@@ -539,7 +622,10 @@ def run_pipeline(
         Callable (bts_code, distance_nm) → {fuel_kg, nox_kg} or None.
         Must be deterministic.  The pipeline does not add caching.
     p2p_rule:
-        'all' or 'observed' (default 'observed').
+        'adr0009', 'all' or 'observed' (default 'observed').
+    p2p_params:
+        p2p_rule.P2PParams for 'adr0009' (stage-length bands, demand floor,
+        period length, payload and reserve assumptions); default P2PParams().
     scale:
         Passenger multiplier applied to demand (default 1.0).
     hub_assign:
@@ -555,6 +641,12 @@ def run_pipeline(
         NW-51.  None (default): write per-species output for whatever species
         the perf function reports (none -> legacy output).  A sequence: assert
         that exactly these registered species are reported (else exit 2).
+    hub_routing:
+        'single' (default, ADR 0010) or 'two' (pre-NW-54 two-hub chains); see
+        the module docstring.
+    single_hub_choice:
+        'min_detour' (default), 'origin' or 'destination': which of H(O), H(D)
+        a single-hub itinerary uses when they differ.
 
     Returns
     -------
@@ -571,14 +663,24 @@ def run_pipeline(
         print("ERROR: hubs must be non-empty", file=sys.stderr)
         return 2
 
-    if p2p_rule not in ("all", "observed"):
-        print(f"ERROR: p2p_rule must be 'all' or 'observed', got {p2p_rule!r}",
+    if p2p_rule not in ("all", "observed", "adr0009"):
+        print(f"ERROR: p2p_rule must be 'all', 'observed' or 'adr0009', got {p2p_rule!r}",
               file=sys.stderr)
         return 2
 
     if unmapped_treatment not in UNMAPPED_TREATMENTS:
         print(f"ERROR: unmapped_treatment must be one of {UNMAPPED_TREATMENTS}, "
               f"got {unmapped_treatment!r}", file=sys.stderr)
+        return 2
+
+    if hub_routing not in HUB_ROUTINGS:
+        print(f"ERROR: hub_routing must be one of {HUB_ROUTINGS}, got {hub_routing!r}",
+              file=sys.stderr)
+        return 2
+
+    if single_hub_choice not in SINGLE_HUB_CHOICES:
+        print(f"ERROR: single_hub_choice must be one of {SINGLE_HUB_CHOICES}, "
+              f"got {single_hub_choice!r}", file=sys.stderr)
         return 2
 
     if hub_assign not in ("nearest", "first"):
@@ -642,6 +744,8 @@ def run_pipeline(
 
     # ── 4. Build routes ───────────────────────────────────────────────────
     forced_connections = 0
+    p2p_mix = mix                 # NW-33: 'adr0009' gives P2P legs their own filtered mixes
+    p2p_construction = None
 
     # Compute the hub assignment mapping for hub-and-spoke routing.
     # 'nearest': assign each airport to its nearest hub by great-circle distance.
@@ -658,14 +762,30 @@ def run_pipeline(
         print(f"ERROR: hub assignment failed: {exc}", file=sys.stderr)
         return 2
 
+    # NW-54: one options bundle for every hub-routed itinerary (the hub-and-
+    # spoke network and the connecting pairs of the P2P network).
+    hub_kwargs = {
+        "assign": assign_map,
+        "hub_routing": hub_routing,
+        "single_hub_choice": single_hub_choice,
+        "distance_fn": _distance_nm,
+    }
+    max_hub_stops = 1 if hub_routing == "single" else 2
     try:
         if p2p_rule == "all":
             p2p_routes = build_routes_point_to_point(demand)
+        elif p2p_rule == "adr0009":
+            p2p_params = p2p_params or _p2p_rule.P2PParams()
+            p2p_routes, p2p_mix, forced_connections, p2p_construction = \
+                _p2p_rule.build_p2p_adr0009(
+                    demand, mix, t100, region_set, hubs=hub_codes,
+                    hub_kwargs=hub_kwargs, distance_fn=_distance_nm, params=p2p_params,
+                    model_for_code=lambda c: openap_code(c, "size_class"))
         else:  # 'observed'
             p2p_routes, forced_connections = _build_p2p_observed(
-                demand, hub_codes, observed_segs
+                demand, hub_codes, observed_segs, hub_kwargs
             )
-        hs_routes = build_routes_hub_spoke(demand, hubs=hub_codes, assign=assign_map)
+        hs_routes = build_routes_hub_spoke(demand, hubs=hub_codes, **hub_kwargs)
     except Exception as exc:
         print(f"ERROR: route building failed: {exc}", file=sys.stderr)
         return 2
@@ -679,8 +799,8 @@ def run_pipeline(
         # NW-35: multi-hub routes must be simple paths with hub interiors and
         # at most MAX_HUB_STOPS hub stops.  The P2P set is checked too because
         # 'observed' routes forced pairs through hubs.
-        check_hub_spoke_routes(hs_routes, hub_codes)
-        check_hub_spoke_routes(p2p_routes, hub_codes)
+        check_hub_spoke_routes(hs_routes, hub_codes, max_hub_stops)
+        check_hub_spoke_routes(p2p_routes, hub_codes, max_hub_stops)
     except ValueError as exc:
         print(f"ERROR: invariant check failed: {exc}", file=sys.stderr)
         return 3
@@ -700,7 +820,7 @@ def run_pipeline(
     prefetch = getattr(perf_fn, "prefetch", None)
     if callable(prefetch):
         try:
-            pairs = set(needed_perf_pairs(p2p_routes, mix, _distance_nm))
+            pairs = set(needed_perf_pairs(p2p_routes, p2p_mix, _distance_nm))
             pairs.update(needed_perf_pairs(hs_routes, mix, _distance_nm))
             prefetch(sorted(pairs))
         except Exception as exc:
@@ -712,7 +832,7 @@ def run_pipeline(
 
     try:
         p2p_perf = network_perf(
-            p2p_routes, mix, perf_fn, _distance_nm, allow_missing=True,
+            p2p_routes, p2p_mix, perf_fn, _distance_nm, allow_missing=True,
             classify=_classify,
         )
         hs_perf = network_perf(
@@ -738,7 +858,7 @@ def run_pipeline(
         "fleet": fleet_report,
         "degenerate_t100_segments": degenerate_report,
         "legs": {
-            "p2p": leg_coverage(p2p_routes, mix),
+            "p2p": leg_coverage(p2p_routes, p2p_mix),
             "hub_spoke": leg_coverage(hs_routes, mix),
         },
     }
@@ -840,6 +960,8 @@ def run_pipeline(
         "scale_factor": scale,
         "p2p_rule": p2p_rule,
         "hub_assign": hub_assign,
+        "hub_routing": hub_routing,
+        "single_hub_choice": single_hub_choice,
         "unmapped_treatment": unmapped_treatment,
         "p2p": p2p_summary,
         "hub_spoke": hs_summary,
@@ -858,6 +980,8 @@ def run_pipeline(
             hub_codes=hub_codes,
             p2p_rule=p2p_rule,
             hub_assign=hub_assign,
+            hub_routing=hub_routing,
+            single_hub_choice=single_hub_choice,
             scale=scale,
             totals_data=totals_data,
             p2p_perf=p2p_perf,
@@ -865,6 +989,7 @@ def run_pipeline(
             p2p_routes=p2p_routes,
             hs_routes=hs_routes,
             forced_connections=forced_connections,
+            p2p_construction=p2p_construction,
             coverage=coverage,
             all_missing=all_missing,
             all_unmapped_codes=sorted(all_unmapped_codes),
@@ -911,6 +1036,8 @@ def _write_outputs(
     hub_codes: List[str],
     p2p_rule: str,
     hub_assign: str,
+    hub_routing: str,
+    single_hub_choice: str,
     scale: float,
     totals_data: Dict,
     p2p_perf: Dict,
@@ -918,6 +1045,7 @@ def _write_outputs(
     p2p_routes: List[RouteFlow],
     hs_routes: List[RouteFlow],
     forced_connections: int,
+    p2p_construction: Optional[Dict],
     coverage: Dict,
     all_missing: List[Tuple[str, str]],
     all_unmapped_codes: List[str],
@@ -1071,15 +1199,21 @@ def _write_outputs(
         "hubs": hub_codes,
         "p2p_rule": p2p_rule,
         "hub_assign": hub_assign,
+        "hub_routing": hub_routing,
+        "single_hub_choice": single_hub_choice,
         "scale_factor": scale,
         "scaled": scale != 1.0,
         "parameters": {
             "scale_factor": scale,
             "p2p_rule": p2p_rule,
             "hub_assign": hub_assign,
+            "hub_routing": hub_routing,
+            "single_hub_choice": single_hub_choice,
             "unmapped_treatment": unmapped_treatment,
+            "p2p_params": p2p_construction["params"] if p2p_construction else None,
         },
         "forced_connections": forced_connections,
+        "p2p_construction": p2p_construction,
         "coverage": _manifest_coverage(coverage),
         "missing_segments": [[s[0], s[1]] for s in all_missing],
         "unmapped_treatment": unmapped_treatment,

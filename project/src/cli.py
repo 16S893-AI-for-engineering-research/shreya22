@@ -426,16 +426,36 @@ def _parse_species(text: str):
 # Pipeline subcommand
 # ---------------------------------------------------------------------------
 
+def _p2p_defaults():
+    from p2p_rule import P2PParams
+    return P2PParams()
+
+
+def _p2p_params_from_args(args):
+    """NW-33: P2PParams from the --p2p-* / --range-* options (ValueError if invalid)."""
+    from p2p_rule import P2PParams
+    from payload_range import RangeParams
+    edges = tuple(float(x) for x in args.p2p_bands.split(",") if x.strip())
+    return P2PParams(
+        band_edges_nm=edges, floor_pax_per_day=args.p2p_floor, period_days=args.p2p_period,
+        payload_load_factor=args.p2p_lf,
+        range_params=RangeParams(
+            passenger_kg=args.range_pax_kg, reserve_alternate_nm=args.range_alt_nm,
+            reserve_hold_min=args.range_hold_min, contingency_frac=args.range_contingency))
+
+
 def main_pipeline(argv: Optional[List[str]] = None) -> int:
     """Run the real data-driven pipeline subcommand.
 
     Usage (as subcommand)::
 
         python -m cli pipeline --demand PATH --hubs ORD,DEN --t100 FILE [FILE ...]
-                                --out DIR [--p2p-rule observed|all]
+                                --out DIR [--p2p-rule observed|all|adr0009]
                                 [--scale 1.0] [--hub-assign nearest|first]
                                 [--unmapped-treatment size_class|exclude]
                                 [--species all|none|NOx,HC,...]
+                                [--hub-routing single|two]
+                                [--single-hub-choice min_detour|origin|destination]
                                 [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
@@ -456,14 +476,17 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--demand", required=True,
                         help="Path to demand CSV (origin,destination,passengers).")
     parser.add_argument("--hubs", required=True,
-                        help="Comma-separated hub airport codes, e.g. ORD,DEN.")
+                        help="Comma-separated hub airport codes, e.g. ORD,DEN, or "
+                             "'national2019' for the 2019 US carrier hubs (NW-54).")
     parser.add_argument("--t100", required=True, nargs="+", dest="t100_paths",
                         help="One or more T-100 CSV files.")
     parser.add_argument("--out", required=True,
                         help="Output directory (must already exist).")
     parser.add_argument("--p2p-rule", default="observed", dest="p2p_rule",
-                        choices=("all", "observed"),
-                        help="P2P nonstop rule: 'all' or 'observed' (default).")
+                        choices=("all", "observed", "adr0009"),
+                        help="P2P nonstop rule: 'observed' (default; today's T-100 nonstops), "
+                             "'all', or 'adr0009' (constructed: payload-range + demand floor, "
+                             "ADRs 0007/0009).")
     parser.add_argument("--scale", type=float, default=1.0,
                         help="Extra passenger multiplier for sensitivity runs (default 1.0). "
                              "Do NOT use 10 for DB1B: db1b.py already applies x10.")
@@ -478,6 +501,31 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                              "fuel/NOx; 'exclude' gives them zero fuel (lower bound).")
 
     parser.add_argument("--species", default="all", help=_SPECIES_HELP)
+    parser.add_argument("--hub-routing", default="single", dest="hub_routing",
+                        choices=("single", "two"),
+                        help="NW-54 / ADR 0010: 'single' (default) = at most one hub per "
+                             "itinerary; 'two' = spoke-hub-hub-spoke chaining (sensitivity).")
+    parser.add_argument("--single-hub-choice", default="min_detour", dest="single_hub_choice",
+                        choices=("min_detour", "origin", "destination"),
+                        help="Which of H(O)/H(D) a single-hub itinerary uses when they "
+                             "differ (default min_detour).")
+    _p2p = _p2p_defaults()
+    parser.add_argument("--p2p-floor-pax-per-day", type=float, default=_p2p.floor_pax_per_day,
+                        dest="p2p_floor", help="adr0009: demand floor, passengers/day each way.")
+    parser.add_argument("--p2p-period-days", type=float, default=_p2p.period_days, dest="p2p_period",
+                        help="adr0009: days in the demand period (Q1 = 90).")
+    parser.add_argument("--p2p-band-edges", default=",".join(f"{e:g}" for e in _p2p.band_edges_nm),
+                        dest="p2p_bands", help="adr0009: stage-length band edges, nm, comma-separated.")
+    parser.add_argument("--p2p-payload-load-factor", type=float, default=None, dest="p2p_lf",
+                        help="adr0009: payload load factor override (default: the segment's T-100 load factor).")
+    parser.add_argument("--range-passenger-kg", type=float, default=_p2p.range_params.passenger_kg,
+                        dest="range_pax_kg", help="adr0009: kg per passenger incl. bags (AC 120-27F).")
+    parser.add_argument("--range-alternate-nm", type=float, default=_p2p.range_params.reserve_alternate_nm,
+                        dest="range_alt_nm", help="adr0009: alternate distance in the reserve (nm).")
+    parser.add_argument("--range-hold-min", type=float, default=_p2p.range_params.reserve_hold_min,
+                        dest="range_hold_min", help="adr0009: hold minutes in the reserve (45 = 14 CFR 121.639).")
+    parser.add_argument("--range-contingency", type=float, default=_p2p.range_params.contingency_frac,
+                        dest="range_contingency", help="adr0009: contingency fraction of reserve fuel.")
     parser.add_argument("--workers", type=int, default=1,
                         help="Worker processes for the OpenAP pre-computation "
                              "(default 1 = serial; results are identical).")
@@ -487,7 +535,8 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
 
     args = parser.parse_args(argv)
 
-    hub_codes = [h.strip().upper() for h in args.hubs.split(",") if h.strip()]
+    from national_hubs import expand_hubs_arg
+    hub_codes = expand_hubs_arg(args.hubs)
     if not hub_codes:
         print("ERROR: --hubs must be non-empty.", file=sys.stderr)
         return 2
@@ -514,6 +563,12 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
               file=sys.stderr)
         return 2
 
+    try:
+        p2p_params = _p2p_params_from_args(args)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
     from pipeline import run_pipeline
     rc = run_pipeline(
         demand_path=args.demand,
@@ -526,6 +581,9 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         hub_assign=args.hub_assign,
         unmapped_treatment=args.unmapped_treatment,
         species=species,
+        hub_routing=args.hub_routing,
+        single_hub_choice=args.single_hub_choice,
+        p2p_params=p2p_params,
     )
     if args.perf_cache:
         perf_fn.save()
