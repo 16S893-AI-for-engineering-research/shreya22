@@ -89,7 +89,7 @@ from networks import (
     build_routes_point_to_point,
     build_routes_hub_spoke,
 )
-from invariants import check_endpoints, check_nonnegative
+from invariants import check_endpoints, check_hub_spoke_routes, check_nonnegative
 from fleet import load_t100, aircraft_mix, BTS_TO_OPENAP
 from network_perf import network_perf, segment_loads
 from distance import distance_nm as _distance_nm
@@ -400,6 +400,11 @@ def run_pipeline(
         check_nonnegative(p2p_routes)
         check_endpoints(hs_routes)
         check_nonnegative(hs_routes)
+        # NW-35: multi-hub routes must be simple paths with hub interiors and
+        # at most MAX_HUB_STOPS hub stops.  The P2P set is checked too because
+        # 'observed' routes forced pairs through hubs.
+        check_hub_spoke_routes(hs_routes, hub_codes)
+        check_hub_spoke_routes(p2p_routes, hub_codes)
     except ValueError as exc:
         print(f"ERROR: invariant check failed: {exc}", file=sys.stderr)
         return 3

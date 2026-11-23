@@ -956,12 +956,11 @@ def test_nearest_hub_interior_nodes_are_hubs() -> None:
 
     NOTE: This test uses the existing check_hub_intermediates invariant which
     validates interior nodes against the hub set. Multi-hub paths with up to
-    2 intermediate hub nodes (spoke→H_A→H_B→spoke) are legal because both
-    intermediate nodes are hubs. The check_simple_path invariant (no repeated
-    nodes) is NOT applied here because a spoke could appear on both sides:
-    spoke_X → H_A → H_B → spoke_X is structurally possible but means the
-    passenger has taken a round trip — in practice the network builder prevents
-    this by construction (unique OD pairs). We document this limit.
+    2 intermediate hub nodes (spoke_X→H_A→H_B→spoke_Y, X≠Y) are legal because
+    both intermediate nodes are hubs. As of NW-35 the full multi-hub contract (simple path, hub interiors,
+    at most MAX_HUB_STOPS hub stops) is enforced by check_hub_spoke_routes in
+    the pipeline and CLI and tested in test_multihub_paths.py; this test keeps
+    the narrower interior-nodes-are-hubs check.
     """
     from hubs import assign_hubs
     from networks import load_demand, build_routes_hub_spoke
