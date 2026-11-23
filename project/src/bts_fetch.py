@@ -8,6 +8,10 @@ fetch_db1b_market(year, quarter, dest_dir) -> pathlib.Path
     from the BTS PREZIP server, extract the LARGEST member (the data CSV),
     and save it to dest_dir.  Returns the Path to the saved file.
 
+fetch_db1b_market_zip(year, quarter, dest_dir) -> pathlib.Path
+    Download the same PREZIP zip but keep it UNEXTRACTED as
+    DB1BMarket_{year}_{quarter}.zip (cache + manifest convention; NW-39).
+
 fetch_t100_segment(year, month, dest_dir) -> pathlib.Path
     Download a T-100 Domestic Segment CSV via the BTS TranStats ASP.NET
     download form.  Scrapes __VIEWSTATE/__VIEWSTATEGENERATOR/__EVENTVALIDATION
@@ -24,6 +28,9 @@ fetch_t2(year, quarter, dest_dir) -> pathlib.Path
 
 fetch_aircraft_lookup(dest_dir) -> pathlib.Path
     Download the L_AIRCRAFT_TYPE lookup CSV from BTS and save to dest_dir.
+
+update_manifest(paths_with_urls, out_json)
+    Merge new files into an existing manifest, never rewriting existing entries.
 
 write_manifest(paths_with_urls, out_json)
     Record source URL, retrieval date (date only, YYYY-MM-DD), byte size,
@@ -303,6 +310,7 @@ def fetch_t100_segment(
     year: int,
     month: int,
     dest_dir: pathlib.Path | str,
+    _opener_factory=None,
 ) -> pathlib.Path:
     """Download and extract T-100 Domestic Segment data for *year* / *month*.
 
@@ -312,18 +320,25 @@ def fetch_t100_segment(
     3. POST with cboGeography=All, cboYear, cboPeriod=month,
        btnDownload=Download, chkDownloadZip=on, and only the field
        checkboxes in _T100_WANTED_FIELDS.
-    4. The response is a zip; extract the LARGEST member (the data CSV;
-       the zip also contains Documentation.csv — real reviewer bug).
-    5. Write the CSV to dest_dir.
+    4. The response must be a zip (ZIP magic checked; HTML raises ValueError);
+       extract the LARGEST member (the data CSV; the zip also contains
+       Documentation.csv — real reviewer bug).
+    5. Write the CSV to dest_dir as t100_{year}_{month:02d}.csv.
+
+    GET and POST share one cookie-jar opener (required by BTS; see NW-39).
 
     Each HTTP call is retried independently via _retry().
     Returns the Path to the saved CSV file.
     """
     dest_dir = pathlib.Path(dest_dir)
 
+    # One opener (hence one CookieJar) for BOTH requests.  Verified live
+    # (NW-39): a cookie-less POST gets the HTML form page back, not a zip.
+    opener = (_opener_factory or _make_t2_opener)()
+
     # Step 1: GET the form page
     def _get_form():
-        resp = _open_url(_T100_FORM_URL)
+        resp = _open_url(_T100_FORM_URL, opener=opener)
         return resp.read()
 
     html = _retry(_get_form)
@@ -349,15 +364,58 @@ def fetch_t100_segment(
     post_body = urllib.parse.urlencode(form).encode("utf-8")
 
     def _do_post():
-        resp = _open_url(_T100_FORM_URL, data=post_body)
-        return resp.read()
+        resp = _open_url(_T100_FORM_URL, data=post_body, opener=opener)
+        body = resp.read()
+        ct: Optional[str] = None
+        headers = getattr(resp, "headers", None)
+        if headers is not None and hasattr(headers, "get"):
+            ct = headers.get("Content-Type")
+        _check_zip_magic(body, ct)
+        return body
 
     zip_bytes = _retry(_do_post)
     csv_bytes = _extract_largest_member(zip_bytes)
 
-    out_name = f"T_T100_SEGMENT_ALL_CARRIER_{year}_{month:02d}.csv"
+    out_name = f"t100_{year}_{month:02d}.csv"
     out_path = dest_dir / out_name
     out_path.write_bytes(csv_bytes)
+    return out_path
+
+
+def fetch_db1b_market_zip(
+    year: int,
+    quarter: int,
+    dest_dir: pathlib.Path | str,
+) -> pathlib.Path:
+    """Download the DB1B Market PREZIP zip for *year* / *quarter* UNCHANGED.
+
+    Saves the bytes BTS served as ``DB1BMarket_{year}_{quarter}.zip`` (the
+    naming used by the Q1 cache entry and the manifest).  The zip is NOT
+    extracted: the CSV inside is ~1.6 GB and ``db1b.read_market`` reads zips
+    directly, so the hash recorded in the manifest is of exactly what BTS
+    served.  The body is checked for ZIP magic and a readable central
+    directory before anything is written, so a truncated download or an HTML
+    error page raises ValueError and leaves *dest_dir* untouched.
+    """
+    dest_dir = pathlib.Path(dest_dir)
+    url = _DB1B_URL_TEMPLATE.format(year=year, quarter=quarter)
+
+    def _do_fetch():
+        resp = _open_url(url)
+        return resp.read()
+
+    body = _retry(_do_fetch)
+    _check_zip_magic(body)
+    try:
+        with zipfile.ZipFile(io.BytesIO(body)) as zf:
+            bad = zf.testzip()
+    except zipfile.BadZipFile as exc:
+        raise ValueError(f"DB1B {year} Q{quarter}: downloaded zip is corrupt/truncated: {exc}") from exc
+    if bad is not None:
+        raise ValueError(f"DB1B {year} Q{quarter}: zip member {bad!r} fails its CRC check")
+
+    out_path = dest_dir / f"DB1BMarket_{year}_{quarter}.zip"
+    out_path.write_bytes(body)
     return out_path
 
 
@@ -531,34 +589,91 @@ def write_manifest(
     date (UTC calendar date from date.today()).
     """
     out_json = pathlib.Path(out_json)
-    today = date.today().isoformat()
+    files_dict, base_dir = _hash_files(paths_with_urls, out_json)
+    manifest = {"base_dir": base_dir, "files": files_dict}
+    out_json.write_text(
+        json.dumps(manifest, indent=2, sort_keys=True),
+        encoding="utf-8",
+    )
 
+
+def _hash_files(
+    paths_with_urls: dict[str, str],
+    out_json: pathlib.Path,
+) -> tuple[dict[str, dict], str]:
+    """Return ({basename: entry}, base_dir) for the given files.
+
+    base_dir is where the files live, relative to the manifest's own
+    directory, so the manifest can be committed while the files stay in an
+    ignored cache.  Symlinks are kept (absolute(), not resolve()).
+    """
+    today = date.today().isoformat()
     files_dict: dict[str, dict] = {}
-    # absolute() not resolve(): keep symlinks, so the cache may be a symlink
     parents = {pathlib.Path(os.path.abspath(p)).parent for p in paths_with_urls}
     if len(parents) > 1:
         raise ValueError(f"all manifest files must share one directory, got {sorted(map(str, parents))}")
     for path_str, source_url in sorted(paths_with_urls.items()):
         p = pathlib.Path(path_str)
         raw = p.read_bytes()
-        sha = hashlib.sha256(raw).hexdigest()
-        size = len(raw)
         files_dict[p.name] = {
             "source_url": source_url,
             "retrieval_date": today,
-            "byte_size": size,
-            "sha256": sha,
+            "byte_size": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest(),
         }
-
-    # base_dir: where the files live, relative to the manifest's own directory,
-    # so the manifest can be committed while the files stay in an ignored cache.
     base_dir = "."
     if parents:
         files_dir = next(iter(parents))
         base_dir = pathlib.Path(os.path.relpath(files_dir, os.path.abspath(out_json.parent))).as_posix()
-    manifest = {"base_dir": base_dir, "files": files_dict}
+    return files_dict, base_dir
+
+
+def update_manifest(
+    paths_with_urls: dict[str, str],
+    out_json: pathlib.Path | str,
+) -> None:
+    """Add files to a manifest WITHOUT rewriting entries that already exist.
+
+    * If *out_json* does not exist, behaves like write_manifest.
+    * Entries already in the manifest are kept exactly as recorded (including
+      their original retrieval_date).  If such a file is passed again and its
+      current bytes no longer match the recorded size/sha256,
+      ManifestMismatchError is raised and nothing is written: a changed file
+      is a loud error, never a silent re-hash.
+    * New files are hashed and added; the result is sorted/deterministic.
+    * base_dir must agree with the existing manifest's base_dir.
+    """
+    out_json = pathlib.Path(out_json)
+    if not out_json.exists():
+        write_manifest(paths_with_urls, out_json)
+        return
+
+    existing = json.loads(out_json.read_text(encoding="utf-8"))
+    files: dict[str, dict] = dict(existing.get("files", {}))
+    base_dir = existing.get("base_dir", ".")
+
+    fresh_files, fresh_base = _hash_files(paths_with_urls, out_json)
+    if files and fresh_base != base_dir:
+        raise ValueError(
+            f"base_dir mismatch: manifest has {base_dir!r}, new files are in {fresh_base!r}"
+        )
+    if not files:
+        base_dir = fresh_base
+
+    for name, entry in fresh_files.items():
+        if name in files:
+            old = files[name]
+            if old["sha256"] != entry["sha256"] or old["byte_size"] != entry["byte_size"]:
+                raise ManifestMismatchError(
+                    f"'{name}' is already in the manifest with a different hash/size; "
+                    f"refusing to rewrite (manifest={old['sha256']!r}, actual={entry['sha256']!r})"
+                )
+            continue  # keep the original entry (and its retrieval_date)
+        files[name] = entry
+
     out_json.write_text(
-        json.dumps(manifest, indent=2, sort_keys=True),
+        json.dumps({"base_dir": base_dir, "files": files},
+                   indent=2, sort_keys=True),
         encoding="utf-8",
     )
 
@@ -602,19 +717,32 @@ def verify_manifest(manifest_path: pathlib.Path | str) -> None:
 # CLI entry point
 # ---------------------------------------------------------------------------
 
+POLITE_DELAY_S = 2.0  # pause between BTS requests (all requests are sequential)
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     """CLI: python -m bts_fetch --all --dest DIR [--year Y] [--quarter Q] [--month M]
 
     Options
     -------
-    --all           Fetch all supported datasets (DB1B Q1-Q4, T-100 months 1-12,
-                    and aircraft lookup) for the configured year.
+    --all           Fetch all supported datasets (DB1B Q1-Q4 zips, T-100 months
+                    1-12, and aircraft lookup) for the configured year.
     --dest DIR      Directory to save downloaded files (default: ../../data/bts-cache
                     relative to this script).
     --year Y        Year to fetch (default: 2019).
     --quarter Q     If --all is not given, fetch DB1B for this quarter only.
     --month M       If --all is not given, fetch T-100 for this month only.
-    --manifest PATH Write (or overwrite) a manifest JSON to this path.
+    --manifest PATH Merge the fetched/cached files into this manifest JSON
+                    (default: <dest>/../bts-manifest.json).
+
+    Behaviour (NW-39)
+    -----------------
+    * Requests are strictly sequential with POLITE_DELAY_S between downloads.
+    * A file already present in DEST is NEVER re-downloaded or modified; it is
+      only hashed into the manifest (which must agree with any existing entry).
+    * DB1B is cached as the raw PREZIP zip (DB1BMarket_YYYY_Q.zip).
+    * The manifest is merged (update_manifest), never overwritten.
+    * Exit code is 0 only if every requested download succeeded.
     """
     parser = argparse.ArgumentParser(
         prog="bts_fetch",
@@ -628,75 +756,78 @@ def main(argv: Optional[list[str]] = None) -> int:
                         help="Fetch all supported datasets for the year.")
     parser.add_argument("--quarter", type=int, choices=[1, 2, 3, 4],
                         help="DB1B quarter to fetch (1–4).")
-    parser.add_argument("--month", type=int,
+    parser.add_argument("--month", type=int, choices=range(1, 13), metavar="{1..12}",
                         help="T-100 month to fetch (1–12).")
     parser.add_argument("--manifest", default=None,
-                        help="Path to write the manifest JSON.")
+                        help="Path of the manifest JSON to merge into.")
 
     args = parser.parse_args(argv)
 
-    # Resolve dest_dir
     if args.dest is not None:
         dest_dir = pathlib.Path(args.dest)
     else:
-        # default: two levels up from project/src → root, then data/bts-cache
         dest_dir = pathlib.Path(__file__).resolve().parent.parent.parent / "data" / "bts-cache"
     dest_dir.mkdir(parents=True, exist_ok=True)
 
-    fetched: dict[str, str] = {}  # path -> source_url
+    if not args.fetch_all and args.quarter is None and args.month is None:
+        parser.print_help()
+        return 1
 
+    y = args.year
+    # (label, expected cache file name, source url, fetch callable)
+    jobs: list[tuple[str, str, str, Callable[[], pathlib.Path]]] = []
+    if args.fetch_all or args.quarter is not None:
+        quarters = range(1, 5) if args.fetch_all else [args.quarter]
+        for q in quarters:
+            jobs.append((
+                f"DB1B Market {y} Q{q}", f"DB1BMarket_{y}_{q}.zip",
+                _DB1B_URL_TEMPLATE.format(year=y, quarter=q),
+                lambda q=q: fetch_db1b_market_zip(y, q, dest_dir),
+            ))
+    if args.fetch_all or args.month is not None:
+        months = range(1, 13) if args.fetch_all else [args.month]
+        for m in months:
+            jobs.append((
+                f"T-100 Segment {y}-{m:02d}", f"t100_{y}_{m:02d}.csv", _T100_FORM_URL,
+                lambda m=m: fetch_t100_segment(y, m, dest_dir),
+            ))
     if args.fetch_all:
-        for q in range(1, 5):
-            print(f"Fetching DB1B Market {args.year} Q{q} …", flush=True)
-            try:
-                p = fetch_db1b_market(args.year, q, dest_dir)
-                fetched[str(p)] = _DB1B_URL_TEMPLATE.format(year=args.year, quarter=q)
-                print(f"  → {p}", flush=True)
-            except Exception as exc:
-                print(f"  ERROR: {exc}", file=sys.stderr)
+        jobs.append((
+            "Aircraft Lookup", "L_AIRCRAFT_TYPE.csv", _AIRCRAFT_LOOKUP_URL,
+            lambda: fetch_aircraft_lookup(dest_dir),
+        ))
 
-        for m in range(1, 13):
-            print(f"Fetching T-100 Segment {args.year}-{m:02d} …", flush=True)
-            try:
-                p = fetch_t100_segment(args.year, m, dest_dir)
-                fetched[str(p)] = _T100_FORM_URL
-                print(f"  → {p}", flush=True)
-            except Exception as exc:
-                print(f"  ERROR: {exc}", file=sys.stderr)
-
-        print("Fetching Aircraft Lookup …", flush=True)
+    fetched: dict[str, str] = {}  # path -> source_url
+    failures: list[str] = []
+    downloaded_any = False
+    for label, fname, url, fn in jobs:
+        target = dest_dir / fname
+        if target.exists():
+            print(f"Cached, not re-downloading: {label} -> {target}", flush=True)
+            fetched[str(target)] = url
+            continue
+        if downloaded_any:
+            time.sleep(POLITE_DELAY_S)
+        print(f"Fetching {label} …", flush=True)
+        downloaded_any = True
         try:
-            p = fetch_aircraft_lookup(dest_dir)
-            fetched[str(p)] = _AIRCRAFT_LOOKUP_URL
+            p = fn()
+            fetched[str(p)] = url
             print(f"  → {p}", flush=True)
         except Exception as exc:
-            print(f"  ERROR: {exc}", file=sys.stderr)
-
-    else:
-        if args.quarter is not None:
-            print(f"Fetching DB1B Market {args.year} Q{args.quarter} …", flush=True)
-            p = fetch_db1b_market(args.year, args.quarter, dest_dir)
-            fetched[str(p)] = _DB1B_URL_TEMPLATE.format(year=args.year, quarter=args.quarter)
-            print(f"  → {p}", flush=True)
-
-        if args.month is not None:
-            print(f"Fetching T-100 Segment {args.year}-{args.month:02d} …", flush=True)
-            p = fetch_t100_segment(args.year, args.month, dest_dir)
-            fetched[str(p)] = _T100_FORM_URL
-            print(f"  → {p}", flush=True)
-
-        if args.quarter is None and args.month is None and not args.fetch_all:
-            parser.print_help()
-            return 1
+            failures.append(label)
+            print(f"  ERROR: {label}: {exc}", file=sys.stderr, flush=True)
 
     if fetched:
-        manifest_path_str = args.manifest
-        if manifest_path_str is None:
-            manifest_path_str = str(dest_dir.parent / "bts-manifest.json")
-        manifest_path = pathlib.Path(manifest_path_str)
-        write_manifest(fetched, manifest_path)
-        print(f"Manifest written to {manifest_path}", flush=True)
+        manifest_path = pathlib.Path(
+            args.manifest if args.manifest is not None else dest_dir.parent / "bts-manifest.json"
+        )
+        update_manifest(fetched, manifest_path)
+        print(f"Manifest merged into {manifest_path}", flush=True)
 
+    if failures:
+        print(f"FAILED downloads ({len(failures)}): {', '.join(failures)}", file=sys.stderr)
+        return 1
     return 0
 
 
