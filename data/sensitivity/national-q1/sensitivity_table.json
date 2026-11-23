@@ -1,0 +1,2652 @@
+{
+  "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+  "baseline": {
+    "fuel_kg": {
+      "p2p": 7932368902.180426,
+      "hub_spoke": 11494836857.794369,
+      "abs_diff": 3562467955.613943,
+      "rel_diff": 0.4491051789881712,
+      "sign": 1
+    },
+    "nox_kg": {
+      "p2p": 105537134.09269474,
+      "hub_spoke": 165671667.6917841,
+      "abs_diff": 60134533.59908937,
+      "rel_diff": 0.5697950215918538,
+      "sign": 1
+    }
+  },
+  "baseline_completeness": {
+    "p2p_missing_pax_share": 0.044696833610973735,
+    "hs_missing_pax_share": 0.0982682220521938
+  },
+  "baseline_config": {
+    "label": "baseline",
+    "demand": {
+      "name": "demand_national_2019Q1.csv",
+      "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+    },
+    "t100": [
+      {
+        "name": "t100_2019_01.csv",
+        "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+      },
+      {
+        "name": "t100_2019_02.csv",
+        "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+      },
+      {
+        "name": "t100_2019_03.csv",
+        "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+      }
+    ],
+    "hubs": [
+      "ATL",
+      "ORD",
+      "DFW",
+      "DEN",
+      "CLT",
+      "LAX",
+      "PHX",
+      "IAH",
+      "SEA",
+      "EWR"
+    ],
+    "p2p_rule": "observed",
+    "hub_assign": "nearest",
+    "unmapped_treatment": "size_class",
+    "scale": 1.0,
+    "perf_transforms": [],
+    "extra": {}
+  },
+  "rows": [
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +8.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8566958414.354845,
+      "hub_spoke": 12414423806.417917,
+      "abs_diff": 3847465392.063072,
+      "rel_diff": 0.44910517898817354,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 2.3314683517128287e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run001"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +8.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 113980104.82011048,
+      "hub_spoke": 178925401.10712665,
+      "abs_diff": 64945296.28701617,
+      "rel_diff": 0.5697950215918499,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -3.885780586188048e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run001"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +11.5%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8844591325.931168,
+      "hub_spoke": 12816743096.440733,
+      "abs_diff": 3972151770.5095654,
+      "rel_diff": 0.44910517898817365,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 2.4424906541753444e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run002"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +11.5%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 117673904.51335484,
+      "hub_spoke": 184723909.47633904,
+      "abs_diff": 67050004.962984204,
+      "rel_diff": 0.569795021591849,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -4.773959005888173e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run002"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +15.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 9122224237.507505,
+      "hub_spoke": 13219062386.463533,
+      "abs_diff": 4096838148.956028,
+      "rel_diff": 0.4491051789881697,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -1.4988010832439613e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run003"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "uniform +15.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 121367704.20659955,
+      "hub_spoke": 190522417.84555155,
+      "abs_diff": 69154713.638952,
+      "rel_diff": 0.5697950215918446,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -9.2148511043888e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run003"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "per-departure +8.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8611815893.917862,
+      "hub_spoke": 13007770599.686085,
+      "abs_diff": 4395954705.768223,
+      "rel_diff": 0.5104561871640669,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.06135100817589573,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run004"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "per-departure +8.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 114269196.5149751,
+      "hub_spoke": 184954352.63829482,
+      "abs_diff": 70685156.12331972,
+      "rel_diff": 0.6185845204053426,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.04878949881348882,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run004"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "per-departure +15.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 9206332011.688143,
+      "hub_spoke": 14331587623.841333,
+      "abs_diff": 5125255612.153191,
+      "rel_diff": 0.5567098390158303,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.10760466002765906,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run005"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "per-departure +15.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 121909751.13447131,
+      "hub_spoke": 201826701.9664911,
+      "abs_diff": 79916950.83201979,
+      "rel_diff": 0.6555419077500061,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.08574688615815229,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run005"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "T-2-measured types only +8.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8254294514.207726,
+      "hub_spoke": 11834478610.671026,
+      "abs_diff": 3580184096.4633007,
+      "rel_diff": 0.4337359286491292,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.015369250339042018,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run006"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "T-2-measured types only +8.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 109986866.61690578,
+      "hub_spoke": 170608346.23008695,
+      "abs_diff": 60621479.613181174,
+      "rel_diff": 0.551170166746647,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.018624854845206817,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run006"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "T-2-measured types only +15.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8535979424.731637,
+      "hub_spoke": 12131665144.4381,
+      "abs_diff": 3595685719.706464,
+      "rel_diff": 0.42123879882940424,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.027866380158766968,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run007"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "T-2-measured types only +15.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 113880382.57559085,
+      "hub_spoke": 174927939.9511019,
+      "abs_diff": 61047557.37551105,
+      "rel_diff": 0.5360673717002071,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.03372764989164667,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run007"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "unmeasured types only +8.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8245032802.327559,
+      "hub_spoke": 12074782053.541252,
+      "abs_diff": 3829749251.2136927,
+      "rel_diff": 0.46449169373014026,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.01538651474196906,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run008"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "unmeasured types only +8.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 109530372.2958993,
+      "hub_spoke": 173988722.5688239,
+      "abs_diff": 64458350.2729246,
+      "rel_diff": 0.5884975000248205,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.018702478432966685,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run008"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "unmeasured types only +15.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8518613714.956287,
+      "hub_spoke": 12582234099.81979,
+      "abs_diff": 4063620384.8635025,
+      "rel_diff": 0.47702836644992236,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.027923187461751153,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run009"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "openap_fuel_bias",
+      "level": "unmeasured types only +15.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 113024455.72370392,
+      "hub_spoke": 181266145.5862335,
+      "abs_diff": 68241689.86252958,
+      "rel_diff": 0.6037780887824056,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.033983067190551774,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run009"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "load_factor",
+      "level": "load factor x0.9",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8813743224.644936,
+      "hub_spoke": 12772040953.104868,
+      "abs_diff": 3958297728.4599323,
+      "rel_diff": 0.44910517898816976,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -1.4432899320127035e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run010"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "load_factor",
+      "level": "load factor x0.9",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 117263482.32521693,
+      "hub_spoke": 184079630.76864907,
+      "abs_diff": 66816148.44343214,
+      "rel_diff": 0.5697950215918469,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -6.8833827526759706e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run010"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "load_factor",
+      "level": "load factor x1.1",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7251448966.6973,
+      "hub_spoke": 10511076004.690685,
+      "abs_diff": 3259627037.9933853,
+      "rel_diff": 0.44951389066701175,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0004087116788405454,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run011"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "load_factor",
+      "level": "load factor x1.1",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 96496370.18477109,
+      "hub_spoke": 151543254.83026162,
+      "abs_diff": 55046884.64549053,
+      "rel_diff": 0.5704554952697893,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0006604736779355358,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run011"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "load_factor",
+      "level": "load factor hub tilt +10.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7928620071.892679,
+      "hub_spoke": 10511076004.690685,
+      "abs_diff": 2582455932.798006,
+      "rel_diff": 0.32571316438189923,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.12339201460627197,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run012"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "load_factor",
+      "level": "load factor hub tilt +10.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 105115275.49458888,
+      "hub_spoke": 151543254.83026162,
+      "abs_diff": 46427979.335672736,
+      "rel_diff": 0.44168632120516826,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.12810870038668554,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run012"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "load_factor",
+      "level": "load factor hub tilt -10.0%",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8136572119.449542,
+      "hub_spoke": 12772040953.104868,
+      "abs_diff": 4635468833.655326,
+      "rel_diff": 0.5697078285061555,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.12060264951798433,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run013"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "load_factor",
+      "level": "load factor hub tilt -10.0%",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 108644577.01539901,
+      "hub_spoke": 184079630.76864907,
+      "abs_diff": 75435053.75325006,
+      "rel_diff": 0.6943287536805274,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.12453373208867358,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run013"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "unmapped_treatment",
+      "level": "exclude",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 6917808091.734226,
+      "hub_spoke": 10572588125.323812,
+      "abs_diff": 3654780033.5895863,
+      "rel_diff": 0.5283147472617109,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0792095682735397,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run014"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "unmapped_treatment",
+      "level": "exclude",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 95440514.24917847,
+      "hub_spoke": 154657205.53080308,
+      "abs_diff": 59216691.281624615,
+      "rel_diff": 0.6204565403641917,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.05066151877233793,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run014"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_assign",
+      "level": "first",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7932368902.180426,
+      "hub_spoke": 13233718425.280039,
+      "abs_diff": 5301349523.099613,
+      "rel_diff": 0.6683185802972923,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.2192134013091211,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.13264182170856792,
+      "runs": [
+        "run015"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_assign",
+      "level": "first",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 105537134.09269474,
+      "hub_spoke": 178776973.20514342,
+      "abs_diff": 73239839.11244868,
+      "rel_diff": 0.6939722188032992,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.12417719721144538,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.13264182170856792,
+      "runs": [
+        "run015"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top3-by-demand",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7967941098.696722,
+      "hub_spoke": 11294469834.668268,
+      "abs_diff": 3326528735.971546,
+      "rel_diff": 0.41748912231738894,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.03161605667078227,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11142821228995875,
+      "hs_missing_pax_share": 0.11188164084054102,
+      "runs": [
+        "run016"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top3-by-demand",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 106183536.56919631,
+      "hub_spoke": 159671881.97882795,
+      "abs_diff": 53488345.40963164,
+      "rel_diff": 0.5037348268653215,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.06606019472653235,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11142821228995875,
+      "hs_missing_pax_share": 0.11188164084054102,
+      "runs": [
+        "run016"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top5-by-demand",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7967941098.696722,
+      "hub_spoke": 11388655263.991608,
+      "abs_diff": 3420714165.2948856,
+      "rel_diff": 0.4293096702050666,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.0197955087831046,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11142821228995875,
+      "hs_missing_pax_share": 0.09241125557534338,
+      "runs": [
+        "run017"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top5-by-demand",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 106183536.56919631,
+      "hub_spoke": 158855251.19865963,
+      "abs_diff": 52671714.629463315,
+      "rel_diff": 0.4960440792545923,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.07375094233726148,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11142821228995875,
+      "hs_missing_pax_share": 0.09241125557534338,
+      "runs": [
+        "run017"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top10-by-demand",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7967941098.696722,
+      "hub_spoke": 11937251291.615728,
+      "abs_diff": 3969310192.9190063,
+      "rel_diff": 0.4981600822285505,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.04905490324037931,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11142821228995875,
+      "hs_missing_pax_share": 0.09932796989707854,
+      "runs": [
+        "run018"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top10-by-demand",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 106183536.56919631,
+      "hub_spoke": 171097808.56234083,
+      "abs_diff": 64914271.99314451,
+      "rel_diff": 0.6113402707287116,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.041545249136857754,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11142821228995875,
+      "hs_missing_pax_share": 0.09932796989707854,
+      "runs": [
+        "run018"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top15-by-demand",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7966653552.177011,
+      "hub_spoke": 11006884818.690145,
+      "abs_diff": 3040231266.513135,
+      "rel_diff": 0.381619615639285,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.06748556334888622,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11142821228995875,
+      "hs_missing_pax_share": 0.12579065339406215,
+      "runs": [
+        "run019"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top15-by-demand",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 106163880.30082843,
+      "hub_spoke": 160226495.2742721,
+      "abs_diff": 54062614.97344369,
+      "rel_diff": 0.5092373679282503,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.06055765366360355,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11142821228995875,
+      "hs_missing_pax_share": 0.12579065339406215,
+      "runs": [
+        "run019"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top20-by-demand",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7961718959.601689,
+      "hub_spoke": 10233197862.238358,
+      "abs_diff": 2271478902.636668,
+      "rel_diff": 0.28530006072335745,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.16380511826481375,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11174126002048632,
+      "hs_missing_pax_share": 0.1402459825541249,
+      "runs": [
+        "run020"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "top20-by-demand",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 106104928.08274403,
+      "hub_spoke": 146390469.91742232,
+      "abs_diff": 40285541.83467829,
+      "rel_diff": 0.37967644446507076,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -0.19011857712678304,
+      "survives": true,
+      "p2p_missing_pax_share": 0.11174126002048632,
+      "hs_missing_pax_share": 0.1402459825541249,
+      "runs": [
+        "run020"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "placeholder-10 (baseline)",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7932368902.180426,
+      "hub_spoke": 11494836857.794369,
+      "abs_diff": 3562467955.613943,
+      "rel_diff": 0.4491051789881712,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run000"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "hub_set",
+      "level": "placeholder-10 (baseline)",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 105537134.09269474,
+      "hub_spoke": 165671667.6917841,
+      "abs_diff": 60134533.59908937,
+      "rel_diff": 0.5697950215918538,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.0,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run000"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "p2p_rule",
+      "level": "all",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 6288500487.053966,
+      "hub_spoke": 11494836857.794369,
+      "abs_diff": 5206336370.740403,
+      "rel_diff": 0.8279138057568102,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.37880862676863897,
+      "survives": true,
+      "p2p_missing_pax_share": 0.14256825886283145,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run021"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "p2p_rule",
+      "level": "all",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 84093365.94952509,
+      "hub_spoke": 165671667.6917841,
+      "abs_diff": 81578301.74225903,
+      "rel_diff": 0.9700920021589376,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 0.40029698056708385,
+      "survives": true,
+      "p2p_missing_pax_share": 0.14256825886283145,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run021"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "demand_scale",
+      "level": "demand x0.9",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 7139132011.962408,
+      "hub_spoke": 10345353172.014938,
+      "abs_diff": 3206221160.0525303,
+      "rel_diff": 0.44910517898816704,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -4.163336342344337e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run022"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "demand_scale",
+      "level": "demand x0.9",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 94983420.68342537,
+      "hub_spoke": 149104500.92260587,
+      "abs_diff": 54121080.239180505,
+      "rel_diff": 0.5697950215918539,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 1.1102230246251565e-16,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run022"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "demand_scale",
+      "level": "demand x1.1",
+      "metric": "fuel_kg",
+      "unit": "kg",
+      "p2p": 8725605792.398489,
+      "hub_spoke": 12644320543.573816,
+      "abs_diff": 3918714751.1753273,
+      "rel_diff": 0.449105178988169,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": -2.220446049250313e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run023"
+      ]
+    },
+    {
+      "scope": "national (all US domestic airports; 2019 Q1; PLACEHOLDER hubs, NW-34 undecided)",
+      "axis": "demand_scale",
+      "level": "demand x1.1",
+      "metric": "nox_kg",
+      "unit": "kg",
+      "p2p": 116090847.50196415,
+      "hub_spoke": 182238834.46096262,
+      "abs_diff": 66147986.95899847,
+      "rel_diff": 0.5697950215918556,
+      "sign": 1,
+      "baseline_sign": 1,
+      "rel_diff_shift": 1.7763568394002505e-15,
+      "survives": true,
+      "p2p_missing_pax_share": 0.044696833610973735,
+      "hs_missing_pax_share": 0.0982682220521938,
+      "runs": [
+        "run023"
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "axis": "openap_fuel_bias",
+      "metric": "fuel_kg",
+      "levels": 9,
+      "survive": 9,
+      "all_survive": true,
+      "min_rel_diff": 0.42123879882940424,
+      "max_rel_diff": 0.5567098390158303
+    },
+    {
+      "axis": "openap_fuel_bias",
+      "metric": "nox_kg",
+      "levels": 9,
+      "survive": 9,
+      "all_survive": true,
+      "min_rel_diff": 0.5360673717002071,
+      "max_rel_diff": 0.6555419077500061
+    },
+    {
+      "axis": "load_factor",
+      "metric": "fuel_kg",
+      "levels": 4,
+      "survive": 4,
+      "all_survive": true,
+      "min_rel_diff": 0.32571316438189923,
+      "max_rel_diff": 0.5697078285061555
+    },
+    {
+      "axis": "load_factor",
+      "metric": "nox_kg",
+      "levels": 4,
+      "survive": 4,
+      "all_survive": true,
+      "min_rel_diff": 0.44168632120516826,
+      "max_rel_diff": 0.6943287536805274
+    },
+    {
+      "axis": "unmapped_treatment",
+      "metric": "fuel_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.5283147472617109,
+      "max_rel_diff": 0.5283147472617109
+    },
+    {
+      "axis": "unmapped_treatment",
+      "metric": "nox_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.6204565403641917,
+      "max_rel_diff": 0.6204565403641917
+    },
+    {
+      "axis": "hub_assign",
+      "metric": "fuel_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.6683185802972923,
+      "max_rel_diff": 0.6683185802972923
+    },
+    {
+      "axis": "hub_assign",
+      "metric": "nox_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.6939722188032992,
+      "max_rel_diff": 0.6939722188032992
+    },
+    {
+      "axis": "hub_set",
+      "metric": "fuel_kg",
+      "levels": 6,
+      "survive": 6,
+      "all_survive": true,
+      "min_rel_diff": 0.28530006072335745,
+      "max_rel_diff": 0.4981600822285505
+    },
+    {
+      "axis": "hub_set",
+      "metric": "nox_kg",
+      "levels": 6,
+      "survive": 6,
+      "all_survive": true,
+      "min_rel_diff": 0.37967644446507076,
+      "max_rel_diff": 0.6113402707287116
+    },
+    {
+      "axis": "p2p_rule",
+      "metric": "fuel_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.8279138057568102,
+      "max_rel_diff": 0.8279138057568102
+    },
+    {
+      "axis": "p2p_rule",
+      "metric": "nox_kg",
+      "levels": 1,
+      "survive": 1,
+      "all_survive": true,
+      "min_rel_diff": 0.9700920021589376,
+      "max_rel_diff": 0.9700920021589376
+    },
+    {
+      "axis": "demand_scale",
+      "metric": "fuel_kg",
+      "levels": 2,
+      "survive": 2,
+      "all_survive": true,
+      "min_rel_diff": 0.44910517898816704,
+      "max_rel_diff": 0.449105178988169
+    },
+    {
+      "axis": "demand_scale",
+      "metric": "nox_kg",
+      "levels": 2,
+      "survive": 2,
+      "all_survive": true,
+      "min_rel_diff": 0.5697950215918539,
+      "max_rel_diff": 0.5697950215918556
+    }
+  ],
+  "axes": [
+    {
+      "axis": "openap_fuel_bias",
+      "proxy": "OpenAP per-flight fuel/NOx is biased low vs BTS T-2 (8-15%, NW-22 check)",
+      "levels": [
+        {
+          "level": "uniform +8.0%",
+          "note": "fuel and NOx of every departure scaled by (1+b): shared multiplicative bias"
+        },
+        {
+          "level": "uniform +11.5%",
+          "note": "fuel and NOx of every departure scaled by (1+b): shared multiplicative bias"
+        },
+        {
+          "level": "uniform +15.0%",
+          "note": "fuel and NOx of every departure scaled by (1+b): shared multiplicative bias"
+        },
+        {
+          "level": "per-departure +8.0%",
+          "note": "fixed extra fuel/NOx per departure = b x a 1000 nm flight of the same aircraft"
+        },
+        {
+          "level": "per-departure +15.0%",
+          "note": "fixed extra fuel/NOx per departure = b x a 1000 nm flight of the same aircraft"
+        },
+        {
+          "level": "T-2-measured types only +8.0%",
+          "note": "bias on a320/b738/b739/a319/b737 only"
+        },
+        {
+          "level": "T-2-measured types only +15.0%",
+          "note": "bias on a320/b738/b739/a319/b737 only"
+        },
+        {
+          "level": "unmeasured types only +8.0%",
+          "note": "bias on every model except the five T-2-measured narrowbodies"
+        },
+        {
+          "level": "unmeasured types only +15.0%",
+          "note": "bias on every model except the five T-2-measured narrowbodies"
+        }
+      ]
+    },
+    {
+      "axis": "load_factor",
+      "proxy": "load factor from T-100 passengers/seats (flight count = load / (seats x LF))",
+      "levels": [
+        {
+          "level": "load factor x0.9",
+          "note": "every T-100 segment's passengers x factor, load factor capped at 1"
+        },
+        {
+          "level": "load factor x1.1",
+          "note": "every T-100 segment's passengers x factor, load factor capped at 1"
+        },
+        {
+          "level": "load factor hub tilt +10.0%",
+          "note": "hub-touching segments x(1+t), other segments x(1-t)"
+        },
+        {
+          "level": "load factor hub tilt -10.0%",
+          "note": "hub-touching segments x(1+t), other segments x(1-t)"
+        }
+      ]
+    },
+    {
+      "axis": "unmapped_treatment",
+      "proxy": "aircraft with no OpenAP model (~12% of national departures, NW-37)",
+      "levels": [
+        {
+          "level": "exclude",
+          "note": "codes with no OpenAP model carry zero fuel/NOx (lower bound)"
+        }
+      ]
+    },
+    {
+      "axis": "hub_assign",
+      "proxy": "hub assignment rule (nearest vs first; ADR pending, NW-34)",
+      "levels": [
+        {
+          "level": "first",
+          "note": "every non-hub assigned to the first hub in the list"
+        }
+      ]
+    },
+    {
+      "axis": "hub_set",
+      "proxy": "hub set (undecided, NW-34)",
+      "levels": [
+        {
+          "level": "top3-by-demand",
+          "note": "hubs: LAX,MCO,LAS"
+        },
+        {
+          "level": "top5-by-demand",
+          "note": "hubs: LAX,MCO,LAS,DEN,ORD"
+        },
+        {
+          "level": "top10-by-demand",
+          "note": "hubs: LAX,MCO,LAS,DEN,ORD,ATL,PHX,SFO,BOS,FLL"
+        },
+        {
+          "level": "top15-by-demand",
+          "note": "hubs: LAX,MCO,LAS,DEN,ORD,ATL,PHX,SFO,BOS,FLL,SEA,DFW,EWR,LGA,JFK"
+        },
+        {
+          "level": "top20-by-demand",
+          "note": "hubs: LAX,MCO,LAS,DEN,ORD,ATL,PHX,SFO,BOS,FLL,SEA,DFW,EWR,LGA,JFK,TPA,SAN,MSP,DCA,DTW"
+        },
+        {
+          "level": "placeholder-10 (baseline)",
+          "note": "hubs: ATL,ORD,DFW,DEN,CLT,LAX,PHX,IAH,SEA,EWR"
+        }
+      ]
+    },
+    {
+      "axis": "p2p_rule",
+      "proxy": "P2P nonstop rule among the implemented rules",
+      "levels": [
+        {
+          "level": "all",
+          "note": "p2p_rule=all"
+        }
+      ]
+    },
+    {
+      "axis": "demand_scale",
+      "proxy": "DB1B 10% sample x10 / demand coverage",
+      "levels": [
+        {
+          "level": "demand x0.9",
+          "note": "all OD passengers multiplied by the factor"
+        },
+        {
+          "level": "demand x1.1",
+          "note": "all OD passengers multiplied by the factor"
+        }
+      ]
+    }
+  ],
+  "pending_axes": [
+    {
+      "axis": "p2p_feasibility",
+      "proxy": "P2P range-feasibility rule (ADR 0007)",
+      "depends_on": "NW-32 / NW-33"
+    }
+  ],
+  "pending_metrics": [
+    {
+      "metric": "exposure",
+      "depends_on": "NW-43"
+    },
+    {
+      "metric": "mortality",
+      "depends_on": "NW-44"
+    }
+  ],
+  "runs": {
+    "run000": {
+      "label": "baseline",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run001": {
+      "label": "openap_fuel_bias/uniform +8.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.0800,proportional)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run002": {
+      "label": "openap_fuel_bias/uniform +11.5%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1150,proportional)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run003": {
+      "label": "openap_fuel_bias/uniform +15.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1500,proportional)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run004": {
+      "label": "openap_fuel_bias/per-departure +8.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.0800,per_departure)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run005": {
+      "label": "openap_fuel_bias/per-departure +15.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1500,per_departure)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run006": {
+      "label": "openap_fuel_bias/T-2-measured types only +8.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.0800,proportional,applies_to=a319|a320|b737|b738|b739)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run007": {
+      "label": "openap_fuel_bias/T-2-measured types only +15.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1500,proportional,applies_to=a319|a320|b737|b738|b739)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run008": {
+      "label": "openap_fuel_bias/unmeasured types only +8.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.0800,proportional,excludes=a319|a320|b737|b738|b739)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run009": {
+      "label": "openap_fuel_bias/unmeasured types only +15.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [
+        "FuelBias(+0.1500,proportional,excludes=a319|a320|b737|b738|b739)"
+      ],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run010": {
+      "label": "load_factor/load factor x0.9",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "473ffbc18f3802547892693ebeb953b7b727477ca1f2e78dd8ba4d7f61a16aa1"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "0920f551ac20b15b87fe0f656c8d9f3b8a5cb8e517a25b6ad84794ba5ae42bf0"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "c54e6c393100fc649ed3b0beb5f8f6256d13eafe3f5a7d1dadfe45f93402e33e"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1760369.3862168207,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3813264.0672175195,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run011": {
+      "label": "load_factor/load factor x1.1",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "a04a4a939081f1d391909e951f44d386127ecec726c6e72473facefb3dfb43dc"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "6ac282fbebc292a150bd8c28e68d78a8d8307d65ec0d95afdf01bcf3c0066e71"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "f8460f62b0487af9755293769e7a842aebc51287d684a9690fd8f1505a518133"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1445425.232117619,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3133336.62218463,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run012": {
+      "label": "load_factor/load factor hub tilt +10.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "81aaefeb6d30684534aa50c900bcb8b21339715253934b26b7917a87dcaec016"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "8d34da9aef8b6fd633a581e40cbd2093b1c3c67dd67a4decd95ef59d2831041a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "313118c05f24738a48104951ea6848f5d7a3f563a3cf081fa47734e42237d687"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1598323.407949985,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3133336.62218463,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run013": {
+      "label": "load_factor/load factor hub tilt -10.0%",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "053b74e26afaacc9e97ada5add9ce458fefb20c20755d66d065f3211fa0229f8"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c3234ee31045511009d2e2b9c4c986d8fa902145ddb129895e995ca081acd59f"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "5e3e42b1162e2bdc3d80e8be7d29eb0b62a83c62c01a073c26873ac5b06b0d96"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1607471.2103844536,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3813264.0672175195,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run014": {
+      "label": "unmapped_treatment/exclude",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "exclude",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.08414363355790187,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.11886017945271592,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run015": {
+      "label": "hub_assign/first",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "first",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1584332.447595137,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5966760.0
+        },
+        "hub_spoke": {
+          "flights": 2081260.5639428652,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 510,
+          "missing_segment_passengers": 17706890.0
+        }
+      }
+    },
+    "run016": {
+      "label": "hub_set/top3-by-demand",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "LAX",
+        "MCO",
+        "LAS"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1555925.044813256,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 595,
+          "missing_segment_passengers": 14875000.0
+        },
+        "hub_spoke": {
+          "flights": 2371526.0473785405,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 526,
+          "missing_segment_passengers": 14935530.0
+        }
+      }
+    },
+    "run017": {
+      "label": "hub_set/top5-by-demand",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "LAX",
+        "MCO",
+        "LAS",
+        "DEN",
+        "ORD"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1555925.044813256,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 595,
+          "missing_segment_passengers": 14875000.0
+        },
+        "hub_spoke": {
+          "flights": 3197477.847244585,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 378,
+          "missing_segment_passengers": 12336350.0
+        }
+      }
+    },
+    "run018": {
+      "label": "hub_set/top10-by-demand",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "LAX",
+        "MCO",
+        "LAS",
+        "DEN",
+        "ORD",
+        "ATL",
+        "PHX",
+        "SFO",
+        "BOS",
+        "FLL"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1555925.044813256,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 595,
+          "missing_segment_passengers": 14875000.0
+        },
+        "hub_spoke": {
+          "flights": 3512442.30962817,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 316,
+          "missing_segment_passengers": 13259690.0
+        }
+      }
+    },
+    "run019": {
+      "label": "hub_set/top15-by-demand",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "LAX",
+        "MCO",
+        "LAS",
+        "DEN",
+        "ORD",
+        "ATL",
+        "PHX",
+        "SFO",
+        "BOS",
+        "FLL",
+        "SEA",
+        "DFW",
+        "EWR",
+        "LGA",
+        "JFK"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1555402.344192666,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 603,
+          "missing_segment_passengers": 14875000.0
+        },
+        "hub_spoke": {
+          "flights": 3228301.304373418,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 268,
+          "missing_segment_passengers": 16792300.0
+        }
+      }
+    },
+    "run020": {
+      "label": "hub_set/top20-by-demand",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "LAX",
+        "MCO",
+        "LAS",
+        "DEN",
+        "ORD",
+        "ATL",
+        "PHX",
+        "SFO",
+        "BOS",
+        "FLL",
+        "SEA",
+        "DFW",
+        "EWR",
+        "LGA",
+        "JFK",
+        "TPA",
+        "SAN",
+        "MSP",
+        "DCA",
+        "DTW"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1554178.037854648,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 607,
+          "missing_segment_passengers": 14916790.0
+        },
+        "hub_spoke": {
+          "flights": 2865343.952149401,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 277,
+          "missing_segment_passengers": 18722000.0
+        }
+      }
+    },
+    "run021": {
+      "label": "p2p_rule/all",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "all",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.0,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1269365.3459432302,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 58165,
+          "missing_segment_passengers": 19032010.0
+        },
+        "hub_spoke": {
+          "flights": 3431937.6604957706,
+          "passengers": 133494020.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 13118220.0
+        }
+      }
+    },
+    "run022": {
+      "label": "demand_scale/demand x0.9",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 0.9,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1425899.2028356243,
+          "passengers": 120144618.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 5370084.0
+        },
+        "hub_spoke": {
+          "flights": 3088743.8944461923,
+          "passengers": 120144618.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 11806398.0
+        }
+      }
+    },
+    "run023": {
+      "label": "demand_scale/demand x1.1",
+      "demand": {
+        "name": "demand_national_2019Q1.csv",
+        "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+      },
+      "t100": [
+        {
+          "name": "t100_2019_01.csv",
+          "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+        },
+        {
+          "name": "t100_2019_02.csv",
+          "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+        },
+        {
+          "name": "t100_2019_03.csv",
+          "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+        }
+      ],
+      "hubs": [
+        "ATL",
+        "ORD",
+        "DFW",
+        "DEN",
+        "CLT",
+        "LAX",
+        "PHX",
+        "IAH",
+        "SEA",
+        "EWR"
+      ],
+      "p2p_rule": "observed",
+      "hub_assign": "nearest",
+      "unmapped_treatment": "size_class",
+      "scale": 1.1,
+      "perf_transforms": [],
+      "extra": {},
+      "diagnostics": {
+        "p2p": {
+          "flights": 1742765.6923546335,
+          "passengers": 146843422.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 484,
+          "missing_segment_passengers": 6563436.0
+        },
+        "hub_spoke": {
+          "flights": 3775131.4265453443,
+          "passengers": 146843422.0,
+          "unmapped_share": 0.0,
+          "missing_segment_count": 262,
+          "missing_segment_passengers": 14430042.0
+        }
+      }
+    }
+  }
+}

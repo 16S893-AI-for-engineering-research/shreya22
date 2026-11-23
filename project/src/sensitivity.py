@@ -542,8 +542,15 @@ def _describe(cfg: RunConfig) -> Dict[str, Any]:
     }
 
 
+#: Per-structure completeness fields copied into each run record so a level
+#: whose run is incomplete (unmapped aircraft, segments absent from the T-100
+#: mix) is visible next to its numbers.
+_DIAG_KEYS = ("flights", "passengers", "unmapped_share", "missing_segment_count",
+              "missing_segment_passengers")
+
+
 def _execute(cfg: RunConfig, metrics: Sequence[Metric], base_perf: Callable,
-             run_dir: pathlib.Path, label: str) -> Dict[str, Tuple[float, float]]:
+             run_dir: pathlib.Path, label: str):
     perf: Callable = _treatment_mask(base_perf, cfg.unmapped_treatment)
     for t in cfg.perf_transforms:
         perf = t.wrap(perf)
@@ -566,7 +573,9 @@ def _execute(cfg: RunConfig, metrics: Sequence[Metric], base_perf: Callable,
             continue
         p, h = m.extract(run)
         vals[m.name] = (float(p), float(h))
-    return vals
+    diag = {s: {k: totals[s][k] for k in _DIAG_KEYS if k in totals[s]}
+            for s in ("p2p", "hub_spoke")}
+    return vals, diag
 
 
 def run_sensitivity(
@@ -601,24 +610,33 @@ def run_sensitivity(
         if log:
             log(f"[run {rid}] {label}")
         rd = workdir / "runs" / f"run{rid:03d}"
-        vals = _execute(cfg, live, base_perf, rd, label)
+        vals, diag = _execute(cfg, live, base_perf, rd, label)
         if not keep_runs:
             shutil.rmtree(rd, ignore_errors=True)
         memo[cfg] = (rid, vals)
-        runs_meta[f"run{rid:03d}"] = {"label": label, **_describe(cfg)}
+        runs_meta[f"run{rid:03d}"] = {"label": label, **_describe(cfg), "diagnostics": diag}
         return memo[cfg]
 
     def level_values(configs: Sequence[RunConfig], label: str):
         ids, acc = [], {m.name: ([], []) for m in live}
+        miss = {"p2p": [0.0, 0.0], "hub_spoke": [0.0, 0.0]}  # missing pax, pax
         for c in configs:
             rid, vals = run_cfg(c, label)
             ids.append(f"run{rid:03d}")
+            for st in miss:
+                d = runs_meta[f"run{rid:03d}"]["diagnostics"][st]
+                miss[st][0] += float(d.get("missing_segment_passengers", 0.0))
+                miss[st][1] += float(d.get("passengers", 0.0))
             for name, (p, h) in vals.items():
                 acc[name][0].append(p)
                 acc[name][1].append(h)
-        return ids, {n: (math.fsum(p), math.fsum(h)) for n, (p, h) in acc.items()}
+        comp = {
+            "p2p_missing_pax_share": miss["p2p"][0] / miss["p2p"][1] if miss["p2p"][1] else None,
+            "hs_missing_pax_share": miss["hub_spoke"][0] / miss["hub_spoke"][1] if miss["hub_spoke"][1] else None,
+        }
+        return ids, {n: (math.fsum(p), math.fsum(h)) for n, (p, h) in acc.items()}, comp
 
-    base_ids, base_vals = level_values([baseline], "baseline")
+    base_ids, base_vals, base_comp = level_values([baseline], "baseline")
     baseline_stats = {n: diff_stats(*v) for n, v in base_vals.items()}
 
     rows: List[Dict[str, Any]] = []
@@ -633,7 +651,7 @@ def run_sensitivity(
                           "levels": [{"level": l.label, "note": l.note} for l in ax.levels]})
         ax_rows: List[Dict[str, Any]] = []
         for lvl in ax.levels:
-            ids, vals = level_values(lvl.configs, f"{ax.name}/{lvl.label}")
+            ids, vals, comp = level_values(lvl.configs, f"{ax.name}/{lvl.label}")
             for m in live:
                 st = diff_stats(*vals[m.name])
                 b = baseline_stats[m.name]
@@ -646,6 +664,7 @@ def run_sensitivity(
                     "rel_diff_shift": (None if st["rel_diff"] is None or b["rel_diff"] is None
                                        else st["rel_diff"] - b["rel_diff"]),
                     "survives": sign_survives(b["sign"], st["sign"]),
+                    **comp,
                     "runs": ids,
                 })
         rows.extend(ax_rows)
@@ -663,6 +682,7 @@ def run_sensitivity(
     return {
         "scope": scope,
         "baseline": baseline_stats,
+        "baseline_completeness": base_comp,
         "baseline_config": {"label": "baseline", **_describe(baseline)},
         "rows": rows,
         "summary": summary,
@@ -719,6 +739,13 @@ Flagged modelling choices (not ADRs; reversible)
   * Load-factor perturbation edits the T-100 passengers column; the pipeline
     then recomputes seats-weighted load factors itself.
 
+Completeness
+  Fuel/NOx of passengers routed on segments absent from the T-100 mix are not
+  computed (pipeline missing_segment_passengers).  Every row carries the
+  missing-passenger share of each structure; compare levels only with that
+  share in view (e.g. p2p_rule 'all' routes thousands of OD pairs on
+  segments no airline flew, so its P2P fuel is a large undercount).
+
 Not a finding: outputs of a modelled prototype.  A sign that survives these
 perturbations on fuel and NOx says nothing yet about exposure or mortality.
 """
@@ -747,21 +774,28 @@ def write_outputs(table: Dict[str, Any], out_dir) -> None:
         json.dumps(table, indent=2, sort_keys=False) + "\n", encoding="utf-8")
 
     cols = ["scope", "axis", "level", "metric", "unit", "p2p", "hub_spoke", "abs_diff",
-            "rel_diff", "rel_diff_shift", "sign", "baseline_sign", "survives"]
+            "rel_diff", "rel_diff_shift", "sign", "baseline_sign", "survives",
+            "p2p_missing_pax_share", "hs_missing_pax_share"]
     with open(out / "sensitivity_table.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(cols)
         for m, st in table["baseline"].items():
             w.writerow([table["scope"], "baseline", "baseline", m, "", repr(st["p2p"]),
                         repr(st["hub_spoke"]), repr(st["abs_diff"]), _fmt(st["rel_diff"]), "",
-                        st["sign"], st["sign"], "yes"])
+                        st["sign"], st["sign"], "yes",
+                        _fmt(table["baseline_completeness"]["p2p_missing_pax_share"]),
+                        _fmt(table["baseline_completeness"]["hs_missing_pax_share"])])
         for r in table["rows"]:
             w.writerow([_fmt(r[c]) for c in cols])
 
     L: List[str] = [f"# Sensitivity of the hub-and-spoke vs point-to-point difference: {table['scope']}", ""]
     L += ["Difference = hub-and-spoke minus point-to-point; relative to point-to-point. "
           "'Survives' = sign equals the baseline sign. Outputs of a modelled prototype, not findings.", ""]
-    L += ["## Baseline", "", "| metric | P2P | hub-and-spoke | HS - P2P | relative | sign |", "|---|---|---|---|---|---|"]
+    bc = table.get("baseline_completeness", {})
+    L += ["## Baseline", "", f"Share of passengers on segments absent from the T-100 mix (their fuel is NOT computed): "
+          f"P2P {_md_num(bc.get('p2p_missing_pax_share'), True)}, hub-and-spoke {_md_num(bc.get('hs_missing_pax_share'), True)}.",
+          "A level with a different missing share is not like-for-like.", "",
+          "| metric | P2P | hub-and-spoke | HS - P2P | relative | sign |", "|---|---|---|---|---|---|"]
     for m, st in table["baseline"].items():
         L.append(f"| {m} | {_md_num(st['p2p'])} | {_md_num(st['hub_spoke'])} | "
                  f"{_md_num(st['abs_diff'])} | {_md_num(st['rel_diff'], True)} | {st['sign']:+d} |")
@@ -776,13 +810,15 @@ def write_outputs(table: Dict[str, Any], out_dir) -> None:
     L.append("")
     for ax in table["axes"]:
         L += [f"## {ax['axis']}", "", f"Proxy: {ax['proxy']}", ""]
-        L += ["| level | metric | P2P | hub-and-spoke | relative | shift vs baseline | sign survives |",
-              "|---|---|---|---|---|---|---|"]
+        L += ["| level | metric | P2P | hub-and-spoke | relative | shift vs baseline | sign survives | missing pax P2P / HS |",
+              "|---|---|---|---|---|---|---|---|"]
         for r in table["rows"]:
             if r["axis"] == ax["axis"]:
                 L.append(f"| {r['level']} | {r['metric']} | {_md_num(r['p2p'])} | {_md_num(r['hub_spoke'])} | "
                          f"{_md_num(r['rel_diff'], True)} | {_md_num(r['rel_diff_shift'], True)} | "
-                         f"{'yes' if r['survives'] else 'NO'} |")
+                         f"{'yes' if r['survives'] else 'NO'} | "
+                         f"{_md_num(r.get('p2p_missing_pax_share'), True)} / "
+                         f"{_md_num(r.get('hs_missing_pax_share'), True)} |")
         L.append("")
     L += ["## Pending (not computed)", ""]
     for p in table["pending_axes"]:

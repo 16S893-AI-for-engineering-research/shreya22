@@ -637,3 +637,57 @@ def test_baseline_with_every_departure_unmapped_has_zero_sign_and_survives_vacuo
     table = _run(tmp_path, base, [S.hub_assign_axis(base)], metrics=[S.FUEL])
     assert table["baseline"]["fuel_kg"]["sign"] == 0
     assert _row(table, "hub_assign", "first", "fuel_kg")["survives"] is True
+
+
+def test_run_diagnostics_carry_missing_segments_and_unmapped_share(tmp_path):
+    """A level whose pipeline run is incomplete (segments absent from the
+    T-100 mix, unmapped aircraft) is not comparable like-for-like; the table's
+    run records must expose that.  Fixture: demand BOS->DEN but T-100 has no
+    BOS->DEN segment and every departure uses unmapped code 000."""
+    base = _tiny3(tmp_path, code="000")
+    table = _run(tmp_path, base, [], metrics=[S.FUEL])
+    diag = table["runs"]["run000"]["diagnostics"]
+    assert diag["p2p"]["unmapped_share"] == pytest.approx(1.0)
+    assert diag["hub_spoke"]["unmapped_share"] == pytest.approx(1.0)
+    assert set(diag["p2p"]) >= {"missing_segment_count", "missing_segment_passengers",
+                                "unmapped_share", "flights"}
+
+
+def test_run_diagnostics_missing_segment_passengers_hand_value(tmp_path):
+    """Drop BOS->SFO from the T-100 under rule 'all': P2P routes BOS->SFO
+    nonstop (60 pax) on a segment absent from the mix => 60 missing pax."""
+    base = _tiny3(tmp_path)
+    p = pathlib.Path(base.t100_paths[0])
+    kept = [l for l in p.read_text().splitlines(True) if ",BOS,SFO," not in l]
+    p.write_text("".join(kept))
+    from dataclasses import replace
+    table = _run(tmp_path, replace(base, p2p_rule="all"), [], metrics=[S.FUEL])
+    assert table["runs"]["run000"]["diagnostics"]["p2p"]["missing_segment_passengers"] == \
+        pytest.approx(60.0)
+
+
+def test_rows_carry_missing_passenger_share_per_structure(tmp_path):
+    """Fuel on segments absent from the T-100 mix is not computed, so a level
+    with a larger missing share is not comparable.  Hand value: BOS->SFO
+    removed from T-100, rule 'all': P2P routes 60 of 240 pax on that absent
+    segment => 0.25 (HS routes via ORD, all present => 0).  A level that is
+    a composite (sum of runs) reports missing passengers / passengers."""
+    from dataclasses import replace
+    base = replace(_tiny3(tmp_path), p2p_rule="all")
+    p = pathlib.Path(base.t100_paths[0])
+    p.write_text("".join(l for l in p.read_text().splitlines(True) if ",BOS,SFO," not in l))
+    ax = S.hub_assign_axis(base)
+    table = _run(tmp_path, base, [ax], metrics=[S.FUEL])
+    r = _row(table, "hub_assign", "first", "fuel_kg")
+    assert r["p2p_missing_pax_share"] == pytest.approx(0.25)
+    assert r["hs_missing_pax_share"] == pytest.approx(0.0)
+    assert table["baseline_completeness"]["p2p_missing_pax_share"] == pytest.approx(0.25)
+
+
+def test_markdown_shows_missing_share_column(tmp_path):
+    base = _tiny3(tmp_path)
+    t = _run(tmp_path, base, [S.hub_assign_axis(base)], metrics=[S.FUEL])
+    d = tmp_path / "o"
+    d.mkdir()
+    S.write_outputs(t, d)
+    assert "missing pax P2P / HS" in (d / "sensitivity_table.md").read_text()
