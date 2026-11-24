@@ -62,9 +62,15 @@ segments.csv           per structure per directed segment:
                        [+ NW-51, only when species are reported: fuel_lto_kg,
                        fuel_ccd_kg, then <species>_lto_kg, <species>_ccd_kg for
                        every species, in registry order]
+                       [+ NW-55, ground runs: fuel_gnd_kg, <species>_gnd_kg after the species
+                       columns: ground emissions of the flights on the segment, departure side
+                       at the origin + arrival side at the destination]
                        [+ NW-56, leg_mix='fill' (default): last column
                        mix_source = t100 | origin_band | fallback; legs that
                        stay unpriced have no row].
+airport_ground.csv     NW-55 (ground runs only): per structure and airport the movements and the
+                       ground (taxi/idle + APU, phase GND) fuel and species masses, with the
+                       taxi / APU split and the taxi-time source.
 segment_species.csv    NW-51 (species runs only): long format
                        structure, origin, dest, species, phase, kg
                        (species 'fuel' = fuel; phase LTO | CCD).
@@ -171,6 +177,7 @@ from invariants import check_endpoints, check_hub_spoke_routes, check_nonnegativ
 import p2p_rule as _p2p_rule
 import leg_mix as _leg_mix
 import lf_guard as _lf_guard
+import ground_emissions as _ground
 from payload_range import RangeModel as _RangeModel
 from fleet import (
     load_t100, aircraft_mix, BTS_TO_OPENAP, FALLBACK_OPENAP, MAPPING_CLASSES,
@@ -498,6 +505,11 @@ _PHASE_DESCRIPTION = {
            "start at brake release)",
     "CCD": "climb, cruise and descent above the LTO ceiling",
 }
+_GND_DESCRIPTION = (
+    "GND (NW-55, ADR 0012; ground runs only): taxi/idle (all engines at the EEDB idle point for the "
+    "airport's BTS mean taxi-out / taxi-in time, ICAO default 19.0 / 7.0 min where unobserved) plus "
+    "APU (ICAO Doc 9889 App. 1 to Ch. 3 Tables 3-A1-5..10 by aircraft size group), departure side "
+    "at the origin airport, arrival side at the destination airport; reported separately from LTO and CCD")
 _SPECIES_LIMITATIONS = [
     "species list is PROVISIONAL until NW-41 documents the GEOS-Chem adjoint's species",
     "no taxi/idle/APU phase: HC, CO and nvPM at the airport are understated",
@@ -586,10 +598,44 @@ def _species_columns(names: Tuple[str, ...]) -> List[str]:
     return cols
 
 
+def _ground_columns(names: Tuple[str, ...]) -> List[str]:
+    return ["fuel_gnd_kg"] + [f"{n}_gnd_kg" for n in names]
+
+
+def _ground_totals(res: Dict, names: Tuple[str, ...]) -> Dict:
+    """Zero-filled, fixed-order ground totals of one structure: total, taxi and APU."""
+    tg = res["total_ground"]
+
+    def part(d: Dict) -> Dict:
+        return {"fuel_kg": float(d["fuel_kg"]),
+                "species_kg": {n: float(d["species_kg"].get(n, 0.0)) for n in names}}
+    out = part(tg)
+    out["taxi"] = part(tg["taxi"])
+    out["apu"] = part(tg["apu"])
+    return out
+
+
+def _check_ground(perfs: Dict[str, Dict], names: Optional[Tuple[str, ...]], ground) -> None:
+    """Ground species must equal the run's species; segments, airports and totals must agree."""
+    if names is None:
+        raise _SpeciesError(2, "ground emissions need a species run (the perf function reported no species)")
+    gsp = getattr(ground, "species", None)
+    if gsp is not None and tuple(gsp) != tuple(names):
+        raise _SpeciesError(2, f"ground species {tuple(gsp)} differ from the run's species {tuple(names)}")
+    for label, res in perfs.items():
+        tg = res["total_ground"]["fuel_kg"]
+        seg = math.fsum(s_["ground"][k]["fuel_kg"] for s_ in res["segments"].values() for k in ("dep", "arr"))
+        apt = math.fsum(a["fuel_kg"] for a in res["ground_by_airport"].values())
+        if not (_rel_close(seg, tg) and _rel_close(apt, tg)):
+            raise _SpeciesError(3, f"{label}: ground fuel not additive (segments {seg!r}, airports {apt!r}, "
+                                   f"total {tg!r})")
+
+
 def _species_manifest(
     names: Tuple[str, ...],
     perf_fn: _PerfFn,
     fleet_rows: List[Dict],
+    ground=None,
 ) -> Dict:
     """Species block of manifest.json: list, EI provenance, assumptions, engines."""
     cfg_fn = getattr(perf_fn, "emission_config", None)
@@ -617,7 +663,7 @@ def _species_manifest(
         "provisional_note": "species list is provisional until NW-41 documents the adjoint's species",
         "registry": {n: {"basis": _fe.SPECIES[n].basis, "source": _fe.SPECIES[n].source}
                      for n in names},
-        "phases": dict(_PHASE_DESCRIPTION),
+        "phases": {**_PHASE_DESCRIPTION, **({"GND": _GND_DESCRIPTION} if ground is not None else {})},
         "lto_ceiling_ft": _fe.LTO_CEILING_FT,
         "emission_parameters": params,
         "eedb_extract": {
@@ -625,11 +671,43 @@ def _species_manifest(
             "sha256": _sha256_file(eedb_csv) if eedb_csv.exists() else None,
         },
         "engines": engines,
-        "limitations": list(_SPECIES_LIMITATIONS),
+        "limitations": [l for l in _SPECIES_LIMITATIONS
+                        if ground is None or not l.startswith("no taxi/idle/APU phase")],
     }
 
 
-def _species_model_text(names: Tuple[str, ...]) -> str:
+def _ground_model_text(names: Tuple[str, ...], ground) -> str:
+    cfg = ground.config() if hasattr(ground, "config") else {}
+    prm = cfg.get("params", {})
+    lines = [
+        "",
+        "GROUND EMISSIONS: TAXI / IDLE AND APU (NW-55, ADR 0012; ground_emissions.py)",
+        "================================================================================",
+        "Phase GND, reported separately from LTO and CCD (the flight-phase numbers are unchanged;",
+        "fuel_kg / nox_kg and the LTO+CCD balance do not include it).  Per flight, one DEPARTURE",
+        "movement is placed at the segment's origin airport and one ARRIVAL movement at its",
+        "destination; unmapped aircraft carry no ground, like they carry no fuel.",
+        "Taxi/idle: all engines (x taxi_engine_fraction) at the ICAO EEDB v32B idle point (7 % thrust)",
+        "for the airport's mean BTS On-Time Performance TaxiOut (departures) / TaxiIn (arrivals), Q1",
+        "2019 (Doc 9889 App. 1 Ch. 3 para 6.24 option A), or the ICAO default 19.0 min out / 7.0 min in",
+        "(Doc 9889 Table 3-A1-1) for airports with fewer than min_taxi_obs observations; emission indices",
+        "are those of the species registry at the idle fuel flow (NOx/HC/CO/nvPM from EEDB, SO2/SO4 from",
+        "the fuel-sulfur assumption).",
+        "APU: ICAO Doc 9889 App. 1 to Ch. 3, advanced approach: rates by aircraft size group (Tables",
+        "3-A1-6..3-A1-10, kg/h) x times at load (Table 3-A1-5: start-up 3 min, pre-departure running",
+        "3.6/5.3 min, main-engine start 35/140 s for two/four-engine aircraft, 15 min after arrival).",
+        "nvPM from the APU = the tables' tPMmass (upper bound: includes volatile PM).",
+        "Limits: Doc 9889 notes APU data are proprietary averages ('large order of uncertainty'); the BTS taxi",
+        "times include pushback and queueing; no gate electrification or single-engine taxi by default;",
+        "ground masses sit at the airport coordinates at the surface.",
+        "Parameters (every one a sensitivity knob): " + ", ".join(f"{k}={v}" for k, v in sorted(prm.items())),
+        "Species covered: " + ", ".join(names) + ".",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def _species_model_text(names: Tuple[str, ...], ground: bool = False) -> str:
     lines = [
         "",
         "PER-SPECIES EMISSIONS (NW-51; flight_emissions.py, eedb.py)",
@@ -645,10 +723,14 @@ def _species_model_text(names: Tuple[str, ...]) -> str:
     lines += [
         "fuel_kg and nox_kg are still the legacy openap_perf.flight_fuel_nox values; LTO+CCD",
         "of fuel and NOx must equal them (rel 1e-9) or the run is refused.",
-        "Limitations: " + "; ".join(_SPECIES_LIMITATIONS) + ".",
-        "No taxi/idle/APU phase is modelled (OpenAP trajectories start at brake release).",
-        "",
+        "Limitations: " + "; ".join(
+            l for l in _SPECIES_LIMITATIONS if not (ground and l.startswith("no taxi/idle/APU phase"))) + ".",
     ]
+    if not ground:
+        lines += [
+            "No taxi/idle/APU phase is modelled (OpenAP trajectories start at brake release).",
+        ]
+    lines.append("")
     return "\n".join(lines)
 
 # ── Main pipeline function ────────────────────────────────────────────────────
@@ -671,6 +753,7 @@ def run_pipeline(
     leg_mix: str = "fill",
     lf_floor: float = _lf_guard.DEFAULT_LF_FLOOR,
     min_seats_per_departure: float = _lf_guard.DEFAULT_MIN_SEATS,
+    ground: Optional[Callable[[str, str, str], Optional[Dict]]] = None,
 ) -> int:
     """Run the full P2P vs hub-and-spoke comparison pipeline.
 
@@ -725,6 +808,13 @@ def run_pipeline(
         flights per passenger <= 1 / (lf_floor x min_seats_per_departure) (0.2 by
         default) on every segment.  0 and 0 give the pre-NW-57 numbers exactly.
         Proposed defaults 0.5 and 10, flagged for review, varied in NW-46.
+    ground:
+        NW-55 (ADR 0012).  None (default): no ground emissions, outputs byte-identical to
+        before.  A callable ``(bts_code, airport, 'dep'|'arr') -> movement dict`` (normally a
+        ground_emissions.GroundPerf) adds taxi/idle + APU as a separate phase GND: a
+        departure movement at each segment's origin and an arrival movement at its
+        destination, per flight.  Needs a species run (exit 2 otherwise).  Flight-phase
+        numbers are unchanged.
 
     Returns
     -------
@@ -964,11 +1054,11 @@ def run_pipeline(
     try:
         p2p_perf = network_perf(
             p2p_routes, p2p_mix, perf_fn, _distance_nm, allow_missing=True,
-            classify=_classify,
+            classify=_classify, ground=ground,
         )
         hs_perf = network_perf(
             hs_routes, hs_mix, perf_fn, _distance_nm, allow_missing=True,
-            classify=_classify,
+            classify=_classify, ground=ground,
         )
     except Exception as exc:
         print(f"ERROR: network_perf failed: {exc}", file=sys.stderr)
@@ -980,6 +1070,8 @@ def run_pipeline(
         species_names = _resolve_species(species, perfs)
         if species_names is not None:
             _check_phase_balance(perfs, species_names)
+        if ground is not None:
+            _check_ground(perfs, species_names, ground)
     except _SpeciesError as exc:
         print(f"ERROR: species check failed: {exc}", file=sys.stderr)
         return exc.rc
@@ -1101,6 +1193,15 @@ def run_pipeline(
             sp_tot, fp_tot = _species_totals(res, species_names)
             summ["fuel_phase_kg"] = fp_tot
             summ["species_kg"] = sp_tot
+            if ground is not None:
+                g_tot = _ground_totals(res, species_names)
+                summ["ground"] = g_tot
+                # flight (LTO + CCD) + ground, reported explicitly: ground is NOT inside fuel_kg
+                summ["all_in"] = {
+                    "fuel_kg": summ["fuel_kg"] + g_tot["fuel_kg"],
+                    "species_kg": {n: sum(sp_tot[n].values()) + g_tot["species_kg"][n]
+                                   for n in species_names},
+                }
 
     totals_data = {
         "scaled": scale != 1.0,
@@ -1140,6 +1241,7 @@ def run_pipeline(
             leg_sources=leg_sources,
             leg_mix=leg_mix,
             lf_params=lf_params,
+            ground=ground,
             coverage=coverage,
             all_missing=all_missing,
             all_unmapped_codes=sorted(all_unmapped_codes),
@@ -1147,7 +1249,7 @@ def run_pipeline(
             fleet_rows=fleet_rows,
             unmapped_treatment=unmapped_treatment,
             species_names=species_names,
-            species_manifest=(_species_manifest(species_names, perf_fn, fleet_rows)
+            species_manifest=(_species_manifest(species_names, perf_fn, fleet_rows, ground=ground)
                               if species_names is not None else None),
         )
         # Move files atomically into out_dir
@@ -1212,6 +1314,7 @@ def _write_outputs(
     leg_sources: Optional[Dict[str, Dict]] = None,
     leg_mix: str = "t100",
     lf_params: Optional[Dict] = None,
+    ground=None,
 ) -> None:
     """Write all output files into tmpdir.  Called only from run_pipeline()."""
 
@@ -1267,6 +1370,15 @@ def _write_outputs(
                 csv_lines.append(f"p2p,{metric},{repr(p_val)},{ratio_str}\n")
                 csv_lines.append(f"hub_spoke,{metric},{repr(h_val)},{ratio_str}\n")
 
+    # NW-55: ground (taxi/idle + APU) totals as flat rows, species in registry order
+    if ground is not None:
+        for name in ("fuel",) + tuple(species_names):
+            gp = p2p_vals["ground"]["fuel_kg"] if name == "fuel" else p2p_vals["ground"]["species_kg"][name]
+            gh = hs_vals["ground"]["fuel_kg"] if name == "fuel" else hs_vals["ground"]["species_kg"][name]
+            ratio_str = repr(gh / gp) if gp != 0.0 else ""
+            csv_lines.append(f"p2p,{name}_gnd_kg,{repr(gp)},{ratio_str}\n")
+            csv_lines.append(f"hub_spoke,{name}_gnd_kg,{repr(gh)},{ratio_str}\n")
+
     (tmpdir / "pipeline_totals.csv").write_text("".join(csv_lines), encoding="utf-8")
 
     # ── fleet_mapping.csv (NW-37) ─────────────────────────────────────────
@@ -1281,6 +1393,8 @@ def _write_outputs(
     seg_header = "structure,origin,dest,passengers,flights,fuel_kg,nox_kg,unmapped_share"
     if species_names is not None:
         seg_header += "," + ",".join(_species_columns(species_names))
+    if ground is not None:
+        seg_header += "," + ",".join(_ground_columns(species_names))        # NW-55
     if leg_sources is not None:
         seg_header += ",mix_source"          # NW-56: always the LAST column
     seg_lines = [seg_header + "\n"]
@@ -1302,6 +1416,12 @@ def _write_outputs(
                 for n in species_names:
                     sp = seg.get("species_kg", {}).get(n, {})
                     line += "".join(f",{repr(float(sp.get(ph, 0.0)))}" for ph in _fe.PHASES)
+            if ground is not None:
+                gd, ga = seg["ground"]["dep"], seg["ground"]["arr"]
+                line += f",{repr(float(gd['fuel_kg'] + ga['fuel_kg']))}"
+                line += "".join(
+                    f",{repr(float(gd['species_kg'].get(n, 0.0) + ga['species_kg'].get(n, 0.0)))}"
+                    for n in species_names)
             if leg_sources is not None:
                 line += "," + leg_sources[struct][(orig, dest)]
             seg_lines.append(line + "\n")
@@ -1313,7 +1433,34 @@ def _write_outputs(
         for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
             for (orig, dest, sp, ph, kg) in _fe.species_rows(perf_result):
                 ss_lines.append(f"{struct},{orig},{dest},{sp},{ph},{repr(float(kg))}\n")
+        if ground is not None:
+            # NW-55: phase GND rows appended after every flight-phase row, same long format
+            for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
+                for (orig, dest), seg in sorted(perf_result["segments"].items()):
+                    gd, ga = seg["ground"]["dep"], seg["ground"]["arr"]
+                    ss_lines.append(f"{struct},{orig},{dest},fuel,GND,"
+                                    f"{repr(float(gd['fuel_kg'] + ga['fuel_kg']))}\n")
+                    for n in species_names:
+                        kg = gd["species_kg"].get(n, 0.0) + ga["species_kg"].get(n, 0.0)
+                        ss_lines.append(f"{struct},{orig},{dest},{n},GND,{repr(float(kg))}\n")
         (tmpdir / "segment_species.csv").write_text("".join(ss_lines), encoding="utf-8")
+
+    # ── airport_ground.csv (NW-55): where the ground emissions are placed ────
+    if ground is not None:
+        ag = ["structure,airport,departures,arrivals,fuel_kg,"
+              + ",".join(f"{n}_kg" for n in species_names)
+              + ",taxi_fuel_kg,apu_fuel_kg,taxi_minutes_dep,taxi_source_dep,taxi_minutes_arr,taxi_source_arr\n"]
+        for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
+            for ap_code, a in sorted(perf_result["ground_by_airport"].items()):
+                md, sd = ground.taxi_minutes(ap_code, "dep")
+                ma, sa = ground.taxi_minutes(ap_code, "arr")
+                ag.append(
+                    f"{struct},{ap_code},{repr(float(a['departures']))},{repr(float(a['arrivals']))},"
+                    f"{repr(float(a['fuel_kg']))},"
+                    + ",".join(repr(float(a['species_kg'].get(n, 0.0))) for n in species_names)
+                    + f",{repr(float(a['taxi']['fuel_kg']))},{repr(float(a['apu']['fuel_kg']))},"
+                    f"{repr(float(md))},{sd},{repr(float(ma))},{sa}\n")
+        (tmpdir / "airport_ground.csv").write_text("".join(ag), encoding="utf-8")
 
     # ── coverage.json (NW-36: counted, not silently dropped) ──────────────
     (tmpdir / "coverage.json").write_bytes(
@@ -1323,7 +1470,9 @@ def _write_outputs(
     # ── MODEL.txt ─────────────────────────────────────────────────────────
     model_text = _MODEL_TEXT
     if species_names is not None:
-        model_text += _species_model_text(species_names)
+        model_text += _species_model_text(species_names, ground=ground is not None)
+        if ground is not None:
+            model_text += _ground_model_text(species_names, ground)
     (tmpdir / "MODEL.txt").write_text(model_text, encoding="utf-8")
 
     # ── manifest.json ─────────────────────────────────────────────────────
@@ -1334,6 +1483,8 @@ def _write_outputs(
     ]
     if species_names is not None:
         output_files.insert(3, "segment_species.csv")
+    if ground is not None:
+        output_files.insert(4, "airport_ground.csv")
     outputs_dict: Dict[str, Dict] = {}
     for fname in output_files:
         fpath = tmpdir / fname
@@ -1390,5 +1541,8 @@ def _write_outputs(
     if species_manifest is not None:
         manifest_data["parameters"]["species"] = list(species_names or ())
         manifest_data["species"] = species_manifest
+    if ground is not None:
+        manifest_data["ground"] = ground.config() if hasattr(ground, "config") else {}
+        manifest_data["parameters"]["ground"] = True
     manifest_bytes = json.dumps(manifest_data, indent=2, sort_keys=False).encode("utf-8")
     (tmpdir / "manifest.json").write_bytes(manifest_bytes)

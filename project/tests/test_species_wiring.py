@@ -610,7 +610,10 @@ def test_cli_pipeline_species_default_follows_registry(monkeypatch, tmp_path):
     try:
         got = {}
         monkeypatch.setattr(pipeline, "run_pipeline", lambda **kw: got.update(kw) or 0)
-        cli.main_pipeline(["--demand", "d.csv", "--hubs", "ORD", "--t100", "t.csv", "--out", str(tmp_path)])
+        # NW-55: a registered species with no APU rule is refused under the default --ground auto
+        # (tested in test_ground_pipeline); this test is about the species forwarding only.
+        cli.main_pipeline(["--demand", "d.csv", "--hubs", "ORD", "--t100", "t.csv", "--out", str(tmp_path),
+                           "--ground", "off"])
         assert "TESTSPEC" in got["species"]
     finally:
         fe.unregister_species("TESTSPEC")

@@ -458,6 +458,9 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                                 [--single-hub-choice min_detour|origin|destination]
                                 [--leg-mix fill|t100]
                                 [--lf-floor 0.5] [--min-seats-per-departure 10]
+                                [--ground auto|on|off] [--taxi-source bts|icao]
+                                [--taxi-min-obs 30] [--taxi-engine-fraction 1.0]
+                                [--apu on|off] [--apu-vintage mean|newer|older]
                                 [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
@@ -537,6 +540,21 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                              "(default 0.5; 0 = off).  Flights/passenger <= 1/(lf_floor x min seats).")
     parser.add_argument("--min-seats-per-departure", type=float, default=10.0, dest="min_seats",
                         help="NW-57: floor on a segment's seats per departure (default 10; 0 = off).")
+    parser.add_argument("--ground", default="auto", choices=("auto", "on", "off"),
+                        help="NW-55 / ADR 0012: taxi/idle + APU emissions as a separate GND phase. "
+                             "'auto' (default) = on for species runs, off with --species none; "
+                             "'off' = the pre-NW-55 outputs; 'on' needs a species run.")
+    parser.add_argument("--taxi-source", default="bts", choices=("bts", "icao"), dest="taxi_source",
+                        help="ground: airport-specific BTS On-Time taxi times (default) or the ICAO "
+                             "Doc 9889 defaults (19.0 out / 7.0 in min) everywhere.")
+    parser.add_argument("--taxi-min-obs", type=int, default=30, dest="taxi_min_obs",
+                        help="ground: observations needed to trust an airport's BTS mean taxi time.")
+    parser.add_argument("--taxi-engine-fraction", type=float, default=1.0, dest="taxi_engine_fraction",
+                        help="ground: share of engines running while taxiing (1.0 = all, ICAO cycle).")
+    parser.add_argument("--apu", default="on", choices=("on", "off"),
+                        help="ground: include APU (Doc 9889 Section 7) in the ground phase.")
+    parser.add_argument("--apu-vintage", default="mean", choices=("mean", "newer", "older"), dest="apu_vintage",
+                        help="ground: Doc 9889 APU 'newer'/'older' type groups (mean of both by default).")
     parser.add_argument("--workers", type=int, default=1,
                         help="Worker processes for the OpenAP pre-computation "
                              "(default 1 = serial; results are identical).")
@@ -580,6 +598,23 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 
+    ground = None
+    if args.ground == "on" and not species:
+        print("ERROR: --ground on needs a species run (not --species none).", file=sys.stderr)
+        return 2
+    if args.ground != "off" and species:
+        try:
+            import ground_emissions
+            ground = ground_emissions.GroundPerf(
+                species, ground_emissions.GroundParams(
+                    taxi_source=args.taxi_source, min_taxi_obs=args.taxi_min_obs,
+                    taxi_engine_fraction=args.taxi_engine_fraction, apu=args.apu == "on",
+                    apu_vintage=args.apu_vintage),
+                treatment=args.unmapped_treatment)
+        except Exception as exc:
+            print(f"ERROR: could not initialise ground emissions: {exc}", file=sys.stderr)
+            return 2
+
     from pipeline import run_pipeline
     rc = run_pipeline(
         demand_path=args.demand,
@@ -598,6 +633,7 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         leg_mix=args.leg_mix,
         lf_floor=args.lf_floor,
         min_seats_per_departure=args.min_seats,
+        ground=ground,
     )
     if args.perf_cache:
         perf_fn.save()
