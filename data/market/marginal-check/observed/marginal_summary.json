@@ -1,0 +1,330 @@
+{
+  "label": "average vs marginal attribution (NW-59)",
+  "meta": {
+    "n_markets": 33,
+    "metrics": [
+      "flights",
+      "fuel_kg",
+      "nox_kg",
+      "nox_lto_kg",
+      "nox_gnd_kg",
+      "proxy_NOx_R25"
+    ],
+    "attribution_default": "average cost per passenger",
+    "marginal": "whole-pipeline rerun without the market",
+    "sample": [
+      [
+        "ABE",
+        "JFK"
+      ],
+      [
+        "BGR",
+        "JFK"
+      ],
+      [
+        "WRG",
+        "LAX"
+      ],
+      [
+        "ABI",
+        "ANC"
+      ],
+      [
+        "OGG",
+        "PVD"
+      ],
+      [
+        "VLD",
+        "LAX"
+      ],
+      [
+        "AEX",
+        "CLT"
+      ],
+      [
+        "CRP",
+        "SEA"
+      ],
+      [
+        "LGA",
+        "LAX"
+      ],
+      [
+        "ABE",
+        "AEX"
+      ],
+      [
+        "SYR",
+        "EAT"
+      ],
+      [
+        "YUM",
+        "TYS"
+      ],
+      [
+        "ABE",
+        "BIS"
+      ],
+      [
+        "MLU",
+        "PSC"
+      ],
+      [
+        "YUM",
+        "OMA"
+      ],
+      [
+        "ABE",
+        "OKC"
+      ],
+      [
+        "FAT",
+        "KOA"
+      ],
+      [
+        "ORF",
+        "SAN"
+      ],
+      [
+        "ALB",
+        "LGA"
+      ],
+      [
+        "MIA",
+        "MAZ"
+      ],
+      [
+        "TBN",
+        "ORD"
+      ],
+      [
+        "DEN",
+        "TEX"
+      ],
+      [
+        "DTW",
+        "INL"
+      ],
+      [
+        "TYR",
+        "DFW"
+      ],
+      [
+        "ABE",
+        "CLT"
+      ],
+      [
+        "ABI",
+        "PHX"
+      ],
+      [
+        "LAX",
+        "JFK"
+      ],
+      [
+        "ABE",
+        "TLH"
+      ],
+      [
+        "MDT",
+        "HHH"
+      ],
+      [
+        "XNA",
+        "HPN"
+      ],
+      [
+        "ABQ",
+        "LFT"
+      ],
+      [
+        "LAS",
+        "ABE"
+      ],
+      [
+        "SAN",
+        "SJC"
+      ]
+    ],
+    "run": "base-observed",
+    "gauge": "observed",
+    "sampling": "stratified: routing case x demand tercile, 3 per stratum, markets whose endpoint appears in no other market skipped"
+  },
+  "by_structure": {
+    "hub_spoke": {
+      "flights": {
+        "n_markets": 33,
+        "sum_average": 7263.275458869861,
+        "sum_marginal": 7263.275458873017,
+        "sum_marginal_over_sum_average": 1.0000000000004345,
+        "median_abs_rel_diff": 4.849909014167125e-11,
+        "max_abs_rel_diff": 2.170857348654846e-09,
+        "share_within_1e-6": 1.0
+      },
+      "fuel_kg": {
+        "n_markets": 33,
+        "sum_average": 58827279.96755934,
+        "sum_marginal": 58827279.96756363,
+        "sum_marginal_over_sum_average": 1.000000000000073,
+        "median_abs_rel_diff": 3.701927786828998e-11,
+        "max_abs_rel_diff": 3.287766298300306e-09,
+        "share_within_1e-6": 1.0
+      },
+      "nox_gnd_kg": {
+        "n_markets": 33,
+        "sum_average": 12793.674801042054,
+        "sum_marginal": 12793.674801036716,
+        "sum_marginal_over_sum_average": 0.9999999999995827,
+        "median_abs_rel_diff": 3.621617393266433e-11,
+        "max_abs_rel_diff": 1.3688280528273132e-09,
+        "share_within_1e-6": 1.0
+      },
+      "nox_kg": {
+        "n_markets": 33,
+        "sum_average": 867697.2062974639,
+        "sum_marginal": 867697.2062973082,
+        "sum_marginal_over_sum_average": 0.9999999999998206,
+        "median_abs_rel_diff": 6.79958070217645e-11,
+        "max_abs_rel_diff": 4.864260184531465e-09,
+        "share_within_1e-6": 1.0
+      },
+      "nox_lto_kg": {
+        "n_markets": 33,
+        "sum_average": 49016.97731838424,
+        "sum_marginal": 49016.977318378165,
+        "sum_marginal_over_sum_average": 0.9999999999998761,
+        "median_abs_rel_diff": 5.862985112743805e-11,
+        "max_abs_rel_diff": 1.3051884041377504e-09,
+        "share_within_1e-6": 1.0
+      },
+      "proxy_NOx_R25": {
+        "n_markets": 33,
+        "sum_average": 309221558806.84283,
+        "sum_marginal": 309221558806.7578,
+        "sum_marginal_over_sum_average": 0.999999999999725,
+        "median_abs_rel_diff": 1.1554914816323782e-10,
+        "max_abs_rel_diff": 2.449413885067529e-09,
+        "share_within_1e-6": 1.0
+      }
+    },
+    "p2p": {
+      "flights": {
+        "n_markets": 33,
+        "sum_average": 4996.574370506943,
+        "sum_marginal": 4996.571979728062,
+        "sum_marginal_over_sum_average": 0.9999995215164024,
+        "median_abs_rel_diff": 2.2031798314843337e-11,
+        "max_abs_rel_diff": 0.0005617978877178178,
+        "share_within_1e-6": 0.9696969696969697
+      },
+      "fuel_kg": {
+        "n_markets": 33,
+        "sum_average": 56329271.27334371,
+        "sum_marginal": 56329169.800561905,
+        "sum_marginal_over_sum_average": 0.9999981985781191,
+        "median_abs_rel_diff": 3.345949007205158e-11,
+        "max_abs_rel_diff": 0.00037913867226403334,
+        "share_within_1e-6": 0.9393939393939394
+      },
+      "nox_gnd_kg": {
+        "n_markets": 33,
+        "sum_average": 10120.27634719187,
+        "sum_marginal": 10120.264085055329,
+        "sum_marginal_over_sum_average": 0.9999987883595151,
+        "median_abs_rel_diff": 3.7066202244301816e-11,
+        "max_abs_rel_diff": 0.0004120252701489436,
+        "share_within_1e-6": 0.9393939393939394
+      },
+      "nox_kg": {
+        "n_markets": 33,
+        "sum_average": 853328.7457208983,
+        "sum_marginal": 853327.2425996363,
+        "sum_marginal_over_sum_average": 0.9999982385203012,
+        "median_abs_rel_diff": 5.972523592883436e-11,
+        "max_abs_rel_diff": 0.0002921505657178048,
+        "share_within_1e-6": 0.9393939393939394
+      },
+      "nox_lto_kg": {
+        "n_markets": 33,
+        "sum_average": 44039.80790871688,
+        "sum_marginal": 44039.74846783187,
+        "sum_marginal_over_sum_average": 0.9999986502919102,
+        "median_abs_rel_diff": 4.4994675614821825e-11,
+        "max_abs_rel_diff": 0.0002628098442747136,
+        "share_within_1e-6": 0.9393939393939394
+      },
+      "proxy_NOx_R25": {
+        "n_markets": 33,
+        "sum_average": 277796431184.9881,
+        "sum_marginal": 277796013844.20703,
+        "sum_marginal_over_sum_average": 0.9999984976740728,
+        "median_abs_rel_diff": 8.17897411919213e-11,
+        "max_abs_rel_diff": 0.0002967646887785717,
+        "share_within_1e-6": 0.9393939393939394
+      }
+    }
+  },
+  "sign_agreement": {
+    "flights": {
+      "n_markets": 33,
+      "share_same_winner": 0.9696969696969697,
+      "flipped": [
+        [
+          "DTW",
+          "INL"
+        ]
+      ]
+    },
+    "fuel_kg": {
+      "n_markets": 33,
+      "share_same_winner": 0.9696969696969697,
+      "flipped": [
+        [
+          "DTW",
+          "INL"
+        ]
+      ]
+    },
+    "nox_gnd_kg": {
+      "n_markets": 33,
+      "share_same_winner": 0.9696969696969697,
+      "flipped": [
+        [
+          "DTW",
+          "INL"
+        ]
+      ]
+    },
+    "nox_kg": {
+      "n_markets": 33,
+      "share_same_winner": 0.9696969696969697,
+      "flipped": [
+        [
+          "DTW",
+          "INL"
+        ]
+      ]
+    },
+    "nox_lto_kg": {
+      "n_markets": 33,
+      "share_same_winner": 0.9696969696969697,
+      "flipped": [
+        [
+          "DTW",
+          "INL"
+        ]
+      ]
+    },
+    "proxy_NOx_R25": {
+      "n_markets": 33,
+      "share_same_winner": 0.9696969696969697,
+      "flipped": [
+        [
+          "DTW",
+          "INL"
+        ]
+      ]
+    }
+  },
+  "tie_rule": "|HS - P2P| <= 1e-06 x the larger value counts as a tie (sign 0)"
+}
