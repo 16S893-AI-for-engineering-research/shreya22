@@ -747,6 +747,9 @@ def _dispatch(argv: Optional[List[str]] = None) -> int:
     if argv and argv[0] == "exposure-proxy":      # NW-58 / ADR 0013 (post-processing)
         import exposure_proxy
         return exposure_proxy.main(argv[1:])
+    if argv and argv[0] in ("market-table", "market-marginal"):   # NW-59 / ADR 0014 (post-processing)
+        import market
+        return market.main_table(argv[1:]) if argv[0] == "market-table" else market.main_marginal(argv[1:])
     return main(argv)
 
 
