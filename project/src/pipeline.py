@@ -178,6 +178,7 @@ import p2p_rule as _p2p_rule
 import leg_mix as _leg_mix
 import lf_guard as _lf_guard
 import ground_emissions as _ground
+import gauge as _gauge
 from payload_range import RangeModel as _RangeModel
 from fleet import (
     load_t100, aircraft_mix, BTS_TO_OPENAP, FALLBACK_OPENAP, MAPPING_CLASSES,
@@ -196,6 +197,10 @@ from scaling import (
 )
 
 LEG_MIXES = ("fill", "t100")
+GAUGES = _gauge.GAUGES
+# NW-60: default stays 'observed' (the pre-NW-60 outputs) until the responsive rule is reviewed;
+# switching the default is this one constant.
+DEFAULT_GAUGE = "observed"
 
 # ── Type aliases ─────────────────────────────────────────────────────────────
 _PerfFn = Callable[[str, float], Optional[Dict]]
@@ -754,6 +759,9 @@ def run_pipeline(
     lf_floor: float = _lf_guard.DEFAULT_LF_FLOOR,
     min_seats_per_departure: float = _lf_guard.DEFAULT_MIN_SEATS,
     ground: Optional[Callable[[str, str, str], Optional[Dict]]] = None,
+    gauge: str = DEFAULT_GAUGE,
+    gauge_params: Optional["_gauge.GaugeParams"] = None,
+    gauge_scale: Optional[float] = None,
 ) -> int:
     """Run the full P2P vs hub-and-spoke comparison pipeline.
 
@@ -815,6 +823,14 @@ def run_pipeline(
         departure movement at each segment's origin and an arrival movement at its
         destination, per flight.  Needs a species run (exit 2 otherwise).  Flight-phase
         numbers are unchanged.
+    gauge, gauge_params, gauge_scale:
+        NW-60 (gauge.py, ADR 0015).  'observed' (default for now): every leg keeps the
+        aircraft mix, seats per departure and load factor of its T-100 segment or pool.
+        'responsive': they respond to the passengers routed onto the leg through the
+        calibrated elasticities (data/gauge-response/gauge_params_2019.json, or
+        ``gauge_params``); ``gauge_scale`` multiplies both elasticities (0 = observed).
+        A leg whose routed traffic equals its observed traffic is unchanged.  Applied after
+        the leg fill and before the NW-57 floors.
 
     Returns
     -------
@@ -865,6 +881,21 @@ def run_pipeline(
     if leg_mix not in LEG_MIXES:
         print(f"ERROR: leg_mix must be one of {LEG_MIXES}, got {leg_mix!r}", file=sys.stderr)
         return 2
+
+    if gauge not in GAUGES:
+        print(f"ERROR: gauge must be one of {GAUGES}, got {gauge!r}", file=sys.stderr)
+        return 2
+    gauge_ctx_params: Optional[_gauge.GaugeParams] = None
+    if gauge == "responsive":
+        try:
+            gauge_ctx_params = gauge_params or _gauge.GaugeParams.from_file()
+            if gauge_scale is not None:
+                gauge_ctx_params = _gauge.GaugeParams(
+                    gauge_ctx_params.band_edges_nm, gauge_ctx_params.seats_elasticity,
+                    gauge_ctx_params.lf_elasticity, gauge_ctx_params.lf_range, gauge_scale)
+        except (ValueError, OSError, KeyError) as exc:
+            print(f"ERROR: gauge parameters: {exc}", file=sys.stderr)
+            return 2
 
     # ── 1. Load demand ────────────────────────────────────────────────────
     try:
@@ -1020,6 +1051,31 @@ def run_pipeline(
         leg_sources = {"p2p": p2p_src, "hub_spoke": hs_src}
         leg_mix_report = {"p2p": p2p_lm, "hub_spoke": hs_lm}
 
+    # ── 6c. NW-60: demand-responsive aircraft size ────────────────────────
+    gauge_report: Optional[Dict] = None
+    if gauge == "responsive":
+        try:
+            gp = p2p_params or _p2p_rule.P2PParams()
+            g_stats = _p2p_rule.type_stats_from_t100(t100, region_set)
+            g_stats = {sg: v for sg, v in g_stats.items() if sg in mix}
+            g_ctx = _gauge.GaugeContext(
+                range_model=_RangeModel.from_file(params=gp.range_params), p2p_params=gp,
+                model_for_code=lambda c: openap_code(c, "size_class"), params=gauge_ctx_params)
+            src_p2p = dict(p2p_native_sources)
+            src_hs: Dict[Tuple[str, str], str] = {}
+            if leg_sources is not None:
+                src_p2p, src_hs = dict(leg_sources["p2p"]), dict(leg_sources["hub_spoke"])
+            ref_traffic = _gauge.pool_reference_traffic(mix, g_stats, _distance_nm, gp.band_edges_nm)
+            p2p_mix, g_p2p = _gauge.respond_mix(p2p_routes, p2p_mix, g_stats, src_p2p,
+                                                distance_fn=_distance_nm, ctx=g_ctx, ref=ref_traffic)
+            hs_mix, g_hs = _gauge.respond_mix(hs_routes, hs_mix, g_stats, src_hs,
+                                              distance_fn=_distance_nm, ctx=g_ctx, ref=ref_traffic)
+        except Exception as exc:
+            print(f"ERROR: gauge response failed: {exc}", file=sys.stderr)
+            return 2
+        gauge_report = {"mode": "responsive", "params": gauge_ctx_params.as_dict(),
+                        "p2p": g_p2p, "hub_spoke": g_hs}
+
     # NW-57: floor again (pooled mixes of legs filled in 6b), then report what the
     # guard did on the routed legs of each structure.
     pre_p2p, pre_hs = p2p_mix, hs_mix
@@ -1101,6 +1157,9 @@ def run_pipeline(
                     "(ADR 0009), else network-wide band mix (documented fallback), else unpriced",
             "params": leg_mix_report["p2p"]["params"],
         }
+
+    if gauge_report is not None:
+        coverage["gauge"] = gauge_report
 
     # ── 8. Derive passenger and leg totals ────────────────────────────────
     p2p_passengers = sum(r.passengers for r in p2p_routes)
@@ -1242,6 +1301,7 @@ def run_pipeline(
             leg_mix=leg_mix,
             lf_params=lf_params,
             ground=ground,
+            gauge_report=gauge_report,
             coverage=coverage,
             all_missing=all_missing,
             all_unmapped_codes=sorted(all_unmapped_codes),
@@ -1282,6 +1342,7 @@ def _manifest_coverage(coverage: Dict) -> Dict:
         },
         **({"leg_mix": coverage["leg_mix"]} if "leg_mix" in coverage else {}),
         **({"lf_guard": coverage["lf_guard"]} if "lf_guard" in coverage else {}),
+        **({"gauge": coverage["gauge"]} if "gauge" in coverage else {}),
     }
 
 
@@ -1315,6 +1376,7 @@ def _write_outputs(
     leg_mix: str = "t100",
     lf_params: Optional[Dict] = None,
     ground=None,
+    gauge_report: Optional[Dict] = None,
 ) -> None:
     """Write all output files into tmpdir.  Called only from run_pipeline()."""
 
@@ -1525,6 +1587,7 @@ def _write_outputs(
             "unmapped_treatment": unmapped_treatment,
             "p2p_params": p2p_construction["params"] if p2p_construction else None,
             **({"leg_mix": leg_mix} if leg_mix != "t100" else {}),
+            **({"gauge": "responsive", "gauge_params": gauge_report["params"]} if gauge_report else {}),
             **({"lf_floor": lf_params["lf_floor"],
                 "min_seats_per_departure": lf_params["min_seats_per_departure"]}
                if lf_params and (lf_params["lf_floor"] or lf_params["min_seats_per_departure"]) else {}),

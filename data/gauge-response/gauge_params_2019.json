@@ -1,0 +1,580 @@
+{
+ "what": "NW-60 calibration of seats per departure and load factor vs segment traffic (ADR 0015)",
+ "data": {
+  "files": [
+   "t100_2019_01.csv",
+   "t100_2019_02.csv",
+   "t100_2019_03.csv",
+   "t100_2019_04.csv",
+   "t100_2019_05.csv",
+   "t100_2019_06.csv",
+   "t100_2019_07.csv",
+   "t100_2019_08.csv",
+   "t100_2019_09.csv",
+   "t100_2019_10.csv",
+   "t100_2019_11.csv",
+   "t100_2019_12.csv"
+  ],
+  "period_days": 365.0,
+  "min_departures": 12.0,
+  "t100_segments": 23821,
+  "with_coordinates": 23092,
+  "used": 8020,
+  "departures_used_share": 0.993210679995577
+ },
+ "model": "within-(origin, band) weighted (weights = departures) regression of ln(seats/dep) and ln(load factor) on ln(pax/day); SE: bootstrap over origins; see gauge_fit.py",
+ "min_segments_per_fit_group": 250,
+ "fit_groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6,
+   7,
+   8
+  ]
+ ],
+ "bands": [
+  {
+   "band": 0,
+   "lower_nm": 0.0,
+   "upper_nm": 250.0,
+   "n_segments_own": 1744,
+   "merged_with": [
+    0
+   ],
+   "seats_elasticity": 0.3884743450376249,
+   "lf_elasticity": 0.0914299697547292,
+   "freq_elasticity": 0.5200956852076459,
+   "seats_within_r2": 0.6375570123524839,
+   "lf_within_r2": 0.3215172989900472,
+   "seats_se": 0.02172822039804834,
+   "lf_se": 0.008083932723578695,
+   "n_segments": 1744,
+   "n_origins": 360,
+   "n_groups": 360,
+   "n_boot": 300,
+   "param_seats_elasticity": 0.3884743450376249,
+   "param_lf_elasticity": 0.0914299697547292,
+   "clamp_notes": [],
+   "lf_range": [
+    0.37410192147034255,
+    0.8502159218926023
+   ]
+  },
+  {
+   "band": 1,
+   "lower_nm": 250.0,
+   "upper_nm": 500.0,
+   "n_segments_own": 1572,
+   "merged_with": [
+    1
+   ],
+   "seats_elasticity": 0.2694675116605161,
+   "lf_elasticity": 0.03773696496630813,
+   "freq_elasticity": 0.6927955233731757,
+   "seats_within_r2": 0.5065068888083777,
+   "lf_within_r2": 0.16883713345297469,
+   "seats_se": 0.017445788840434736,
+   "lf_se": 0.004063267515072135,
+   "n_segments": 1572,
+   "n_origins": 204,
+   "n_groups": 204,
+   "n_boot": 300,
+   "param_seats_elasticity": 0.2694675116605161,
+   "param_lf_elasticity": 0.03773696496630813,
+   "clamp_notes": [],
+   "lf_range": [
+    0.6539380738955717,
+    0.8661610401459854
+   ]
+  },
+  {
+   "band": 2,
+   "lower_nm": 500.0,
+   "upper_nm": 750.0,
+   "n_segments_own": 1409,
+   "merged_with": [
+    2
+   ],
+   "seats_elasticity": 0.20760011988933377,
+   "lf_elasticity": 0.029311792091325735,
+   "freq_elasticity": 0.7630880880193405,
+   "seats_within_r2": 0.4287019809329028,
+   "lf_within_r2": 0.2348081575214036,
+   "seats_se": 0.016477802037846264,
+   "lf_se": 0.003324363452521391,
+   "n_segments": 1409,
+   "n_origins": 167,
+   "n_groups": 167,
+   "n_boot": 300,
+   "param_seats_elasticity": 0.20760011988933377,
+   "param_lf_elasticity": 0.029311792091325735,
+   "clamp_notes": [],
+   "lf_range": [
+    0.7260227547809247,
+    0.8871644780795592
+   ]
+  },
+  {
+   "band": 3,
+   "lower_nm": 750.0,
+   "upper_nm": 1000.0,
+   "n_segments_own": 1191,
+   "merged_with": [
+    3
+   ],
+   "seats_elasticity": 0.18002677007605586,
+   "lf_elasticity": 0.028595606734128982,
+   "freq_elasticity": 0.7913776231898152,
+   "seats_within_r2": 0.37784165418553983,
+   "lf_within_r2": 0.21769781547121936,
+   "seats_se": 0.01721428690938297,
+   "lf_se": 0.0036192026710703384,
+   "n_segments": 1191,
+   "n_origins": 149,
+   "n_groups": 149,
+   "n_boot": 300,
+   "param_seats_elasticity": 0.18002677007605586,
+   "param_lf_elasticity": 0.028595606734128982,
+   "clamp_notes": [],
+   "lf_range": [
+    0.7665863602668643,
+    0.8966437571592211
+   ]
+  },
+  {
+   "band": 4,
+   "lower_nm": 1000.0,
+   "upper_nm": 1500.0,
+   "n_segments_own": 943,
+   "merged_with": [
+    4
+   ],
+   "seats_elasticity": 0.14757951319395562,
+   "lf_elasticity": 0.026483424193326482,
+   "freq_elasticity": 0.8259370626127178,
+   "seats_within_r2": 0.2982840079339659,
+   "lf_within_r2": 0.19541099352626357,
+   "seats_se": 0.022160606069997472,
+   "lf_se": 0.0035618873189468153,
+   "n_segments": 943,
+   "n_origins": 125,
+   "n_groups": 125,
+   "n_boot": 300,
+   "param_seats_elasticity": 0.14757951319395562,
+   "param_lf_elasticity": 0.026483424193326482,
+   "clamp_notes": [],
+   "lf_range": [
+    0.797453310696095,
+    0.9125864293006792
+   ]
+  },
+  {
+   "band": 5,
+   "lower_nm": 1500.0,
+   "upper_nm": 2000.0,
+   "n_segments_own": 351,
+   "merged_with": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "seats_elasticity": 0.042221927914830565,
+   "lf_elasticity": 0.01355704637841154,
+   "freq_elasticity": 0.9442210257067579,
+   "seats_within_r2": 0.13993208029514648,
+   "lf_within_r2": 0.09755424893257392,
+   "seats_se": 0.007577061656900261,
+   "lf_se": 0.0023138045260161057,
+   "n_segments": 632,
+   "n_origins": 62,
+   "n_groups": 99,
+   "n_boot": 300,
+   "param_seats_elasticity": 0.042221927914830565,
+   "param_lf_elasticity": 0.01355704637841154,
+   "clamp_notes": [],
+   "lf_range": [
+    0.8067861530678615,
+    0.9233390752375271
+   ]
+  },
+  {
+   "band": 6,
+   "lower_nm": 2000.0,
+   "upper_nm": 2500.0,
+   "n_segments_own": 238,
+   "merged_with": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "seats_elasticity": 0.042221927914830565,
+   "lf_elasticity": 0.01355704637841154,
+   "freq_elasticity": 0.9442210257067579,
+   "seats_within_r2": 0.13993208029514648,
+   "lf_within_r2": 0.09755424893257392,
+   "seats_se": 0.007577061656900261,
+   "lf_se": 0.0023138045260161057,
+   "n_segments": 632,
+   "n_origins": 62,
+   "n_groups": 99,
+   "n_boot": 300,
+   "param_seats_elasticity": 0.042221927914830565,
+   "param_lf_elasticity": 0.01355704637841154,
+   "clamp_notes": [],
+   "lf_range": [
+    0.8067861530678615,
+    0.9233390752375271
+   ]
+  },
+  {
+   "band": 7,
+   "lower_nm": 2500.0,
+   "upper_nm": 3500.0,
+   "n_segments_own": 34,
+   "merged_with": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "seats_elasticity": 0.042221927914830565,
+   "lf_elasticity": 0.01355704637841154,
+   "freq_elasticity": 0.9442210257067579,
+   "seats_within_r2": 0.13993208029514648,
+   "lf_within_r2": 0.09755424893257392,
+   "seats_se": 0.007577061656900261,
+   "lf_se": 0.0023138045260161057,
+   "n_segments": 632,
+   "n_origins": 62,
+   "n_groups": 99,
+   "n_boot": 300,
+   "param_seats_elasticity": 0.042221927914830565,
+   "param_lf_elasticity": 0.01355704637841154,
+   "clamp_notes": [],
+   "lf_range": [
+    0.8067861530678615,
+    0.9233390752375271
+   ]
+  },
+  {
+   "band": 8,
+   "lower_nm": 3500.0,
+   "upper_nm": null,
+   "n_segments_own": 9,
+   "merged_with": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "seats_elasticity": 0.042221927914830565,
+   "lf_elasticity": 0.01355704637841154,
+   "freq_elasticity": 0.9442210257067579,
+   "seats_within_r2": 0.13993208029514648,
+   "lf_within_r2": 0.09755424893257392,
+   "seats_se": 0.007577061656900261,
+   "lf_se": 0.0023138045260161057,
+   "n_segments": 632,
+   "n_origins": 62,
+   "n_groups": 99,
+   "n_boot": 300,
+   "param_seats_elasticity": 0.042221927914830565,
+   "param_lf_elasticity": 0.01355704637841154,
+   "clamp_notes": [],
+   "lf_range": [
+    0.8067861530678615,
+    0.9233390752375271
+   ]
+  }
+ ],
+ "all_bands_pooled_fit": {
+  "seats_elasticity": 0.28047271140019314,
+  "lf_elasticity": 0.052368662590516105,
+  "freq_elasticity": 0.6671586260092908,
+  "seats_within_r2": 0.4103762720585401,
+  "lf_within_r2": 0.2095175291512772,
+  "seats_se": 0.01690918619112,
+  "lf_se": 0.0040076031603487805,
+  "n_segments": 7875,
+  "n_origins": 506,
+  "n_groups": 506,
+  "n_boot": 300
+ },
+ "skill_in_sample_leave_one_out": {
+  "seats_skill": 0.3507759445495712,
+  "lf_skill": 0.2872518535823395,
+  "n": 7491,
+  "by_band": {
+   "0": {
+    "seats_skill": 0.3356360816180133,
+    "lf_skill": 0.3476485196958472,
+    "n": 1744
+   },
+   "1": {
+    "seats_skill": 0.35849540821880577,
+    "lf_skill": 0.14026524536999618,
+    "n": 1572
+   },
+   "2": {
+    "seats_skill": 0.37825236524054373,
+    "lf_skill": 0.27503335266462514,
+    "n": 1409
+   },
+   "3": {
+    "seats_skill": 0.3726436188203309,
+    "lf_skill": 0.13471073923779642,
+    "n": 1191
+   },
+   "4": {
+    "seats_skill": 0.372315257496883,
+    "lf_skill": 0.30562529182319187,
+    "n": 943
+   },
+   "5": {
+    "seats_skill": 0.26085406212121687,
+    "lf_skill": 0.15017361136435303,
+    "n": 351
+   },
+   "6": {
+    "seats_skill": 0.014494522809665122,
+    "lf_skill": 0.018568016627001915,
+    "n": 238
+   },
+   "7": {
+    "seats_skill": 0.10160821782165541,
+    "lf_skill": -0.0019068185305928242,
+    "n": 34
+   },
+   "8": {
+    "seats_skill": 0.09324846778182161,
+    "lf_skill": 0.0012194105858585047,
+    "n": 9
+   }
+  }
+ },
+ "skill_cross_validated_by_origin_5fold": {
+  "seats_skill": 0.3455411025933316,
+  "lf_skill": 0.28299134999104114,
+  "n": 7491,
+  "by_band": {
+   "0": {
+    "seats_skill": 0.3325942981396809,
+    "lf_skill": 0.3426279030638594,
+    "n": 1744
+   },
+   "1": {
+    "seats_skill": 0.35348591331370605,
+    "lf_skill": 0.1365064327598331,
+    "n": 1572
+   },
+   "2": {
+    "seats_skill": 0.36953236116389143,
+    "lf_skill": 0.27311685311198597,
+    "n": 1409
+   },
+   "3": {
+    "seats_skill": 0.3559569373441738,
+    "lf_skill": 0.1336235088914054,
+    "n": 1191
+   },
+   "4": {
+    "seats_skill": 0.36933580946491373,
+    "lf_skill": 0.30621380093965,
+    "n": 943
+   },
+   "5": {
+    "seats_skill": 0.24317792967676533,
+    "lf_skill": 0.14390652438716556,
+    "n": 351
+   },
+   "6": {
+    "seats_skill": -0.02510508964739877,
+    "lf_skill": 0.016851455246407743,
+    "n": 238
+   },
+   "7": {
+    "seats_skill": 0.09098669381440838,
+    "lf_skill": -0.003055102799906617,
+    "n": 34
+   },
+   "8": {
+    "seats_skill": 0.1031744951651592,
+    "lf_skill": 0.0037128994114837832,
+    "n": 9
+   }
+  },
+  "folds": 5
+ },
+ "monthly_within_segment_cross_check": {
+  "0": {
+   "seats_elasticity": 0.13928686071957244,
+   "lf_elasticity": 0.27760243499763,
+   "freq_elasticity": 0.5831107042827977,
+   "seats_within_r2": 0.12363174094095575,
+   "lf_within_r2": 0.3166498213018407,
+   "n_segments": 16383,
+   "n_origins": 1397
+  },
+  "1": {
+   "seats_elasticity": 0.12948042119132927,
+   "lf_elasticity": 0.3029467840349987,
+   "freq_elasticity": 0.567572794773672,
+   "seats_within_r2": 0.10875377718148727,
+   "lf_within_r2": 0.3185186825619334,
+   "n_segments": 16805,
+   "n_origins": 1422
+  },
+  "2": {
+   "seats_elasticity": 0.15067732911815146,
+   "lf_elasticity": 0.22642524293930044,
+   "freq_elasticity": 0.6228974279425481,
+   "seats_within_r2": 0.17102139377628456,
+   "lf_within_r2": 0.2794020328117368,
+   "n_segments": 13730,
+   "n_origins": 1172
+  },
+  "3": {
+   "seats_elasticity": 0.12481865075144061,
+   "lf_elasticity": 0.13049144469745177,
+   "freq_elasticity": 0.7446899045511076,
+   "seats_within_r2": 0.15486397218856596,
+   "lf_within_r2": 0.13405038136304914,
+   "n_segments": 11533,
+   "n_origins": 988
+  },
+  "4": {
+   "seats_elasticity": 0.06886927191113161,
+   "lf_elasticity": 0.12014924207823428,
+   "freq_elasticity": 0.8109814860106341,
+   "seats_within_r2": 0.06193778923087678,
+   "lf_within_r2": 0.14696801968314355,
+   "n_segments": 8568,
+   "n_origins": 736
+  },
+  "5": {
+   "seats_elasticity": 0.04293920976347423,
+   "lf_elasticity": 0.13479148186263865,
+   "freq_elasticity": 0.8222693083738871,
+   "seats_within_r2": 0.045944754979965086,
+   "lf_within_r2": 0.19605532128098424,
+   "n_segments": 3289,
+   "n_origins": 281
+  },
+  "6": {
+   "seats_elasticity": 0.024016302585262047,
+   "lf_elasticity": 0.18599085783480704,
+   "freq_elasticity": 0.7899928395799309,
+   "seats_within_r2": 0.012618209426812133,
+   "lf_within_r2": 0.30009716387596297,
+   "n_segments": 2546,
+   "n_origins": 218
+  },
+  "7": {
+   "seats_elasticity": 0.24960451414654472,
+   "lf_elasticity": 0.21605095525964624,
+   "freq_elasticity": 0.534344530593809,
+   "seats_within_r2": 0.14928236546347473,
+   "lf_within_r2": 0.18865548777851593,
+   "n_segments": 306,
+   "n_origins": 26
+  },
+  "8": {
+   "seats_elasticity": -0.012286932943988405,
+   "lf_elasticity": 0.24186454161008414,
+   "freq_elasticity": 0.7704223913339041,
+   "seats_within_r2": 0.003791819412954034,
+   "lf_within_r2": 0.31506343030658135,
+   "n_segments": 185,
+   "n_origins": 16
+  }
+ },
+ "params": {
+  "band_edges_nm": [
+   250.0,
+   500.0,
+   750.0,
+   1000.0,
+   1500.0,
+   2000.0,
+   2500.0,
+   3500.0
+  ],
+  "seats_elasticity": [
+   0.3884743450376249,
+   0.2694675116605161,
+   0.20760011988933377,
+   0.18002677007605586,
+   0.14757951319395562,
+   0.042221927914830565,
+   0.042221927914830565,
+   0.042221927914830565,
+   0.042221927914830565
+  ],
+  "lf_elasticity": [
+   0.0914299697547292,
+   0.03773696496630813,
+   0.029311792091325735,
+   0.028595606734128982,
+   0.026483424193326482,
+   0.01355704637841154,
+   0.01355704637841154,
+   0.01355704637841154,
+   0.01355704637841154
+  ],
+  "lf_range": [
+   [
+    0.37410192147034255,
+    0.8502159218926023
+   ],
+   [
+    0.6539380738955717,
+    0.8661610401459854
+   ],
+   [
+    0.7260227547809247,
+    0.8871644780795592
+   ],
+   [
+    0.7665863602668643,
+    0.8966437571592211
+   ],
+   [
+    0.797453310696095,
+    0.9125864293006792
+   ],
+   [
+    0.8067861530678615,
+    0.9233390752375271
+   ],
+   [
+    0.8067861530678615,
+    0.9233390752375271
+   ],
+   [
+    0.8067861530678615,
+    0.9233390752375271
+   ],
+   [
+    0.8067861530678615,
+    0.9233390752375271
+   ]
+  ]
+ }
+}
