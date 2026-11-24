@@ -1,0 +1,73 @@
+{
+ "label": "Candidate market-level hybrid rules for NW-62 (ADR 0014). Fitted to average-cost attribution; the responsive-gauge attribution differs from marginal by a median 3-13 % (max about 50 %) per market (NW-59), so each rule is a CANDIDATE to be evaluated with the full pipeline, not a result. 'proxy' = interim NOx population-proximity proxy (ADR 0013).",
+ "format": "each file in hybrid_rules/ has features, leaves[{if:[{feature,op,threshold}], nonstop}]; a market with routing_case p2p_nonstop_hs_connecting is built nonstop when its leaf says nonstop=true, otherwise it takes its hub-and-spoke routing. Evaluate with conditions.apply_rules_json.",
+ "intent": "gauge responsive is the ADR 0015 intent; observed is shown alongside.",
+ "candidates": [
+  {
+   "file": "hybrid_rules/observed_fuel_led.json",
+   "gauge": "observed",
+   "name": "fuel_led",
+   "description": "connect via hub where the fuel-stake-weighted tree says hub-and-spoke burns less fuel",
+   "connect_pax_share_of_decision_set": 0.0338604786691567,
+   "fuel_vs_all_nonstop": -0.029100872466111816,
+   "proxy_vs_all_nonstop": 0.059411085516454465,
+   "fuel_vs_all_nonstop_cv": -0.005619672185552704,
+   "proxy_vs_all_nonstop_cv": 0.050607294654397394
+  },
+  {
+   "file": "hybrid_rules/observed_proxy_led.json",
+   "gauge": "observed",
+   "name": "proxy_led",
+   "description": "connect via hub where the proxy-stake-weighted tree says hub-and-spoke has lower NOx proxy",
+   "connect_pax_share_of_decision_set": 0.0,
+   "fuel_vs_all_nonstop": 0.0,
+   "proxy_vs_all_nonstop": 0.0,
+   "fuel_vs_all_nonstop_cv": 0.0,
+   "proxy_vs_all_nonstop_cv": 0.0
+  },
+  {
+   "file": "hybrid_rules/observed_both_axes.json",
+   "gauge": "observed",
+   "name": "both_axes",
+   "description": "connect via hub only where hub-and-spoke is lower on fuel AND on the proxy (market level, average attribution)",
+   "connect_pax_share_of_decision_set": 0.030187679633382338,
+   "fuel_vs_all_nonstop": -0.028964163507726792,
+   "proxy_vs_all_nonstop": 0.051422711785324315,
+   "fuel_vs_all_nonstop_cv": -0.002573661938016225,
+   "proxy_vs_all_nonstop_cv": 0.04589890218794279
+  },
+  {
+   "file": "hybrid_rules/responsive_fuel_led.json",
+   "gauge": "responsive",
+   "name": "fuel_led",
+   "description": "connect via hub where the fuel-stake-weighted tree says hub-and-spoke burns less fuel",
+   "connect_pax_share_of_decision_set": 0.043343531873750014,
+   "fuel_vs_all_nonstop": -0.02584498969614868,
+   "proxy_vs_all_nonstop": 0.0760650726727552,
+   "fuel_vs_all_nonstop_cv": -0.022054216895055156,
+   "proxy_vs_all_nonstop_cv": 0.07638544923626145
+  },
+  {
+   "file": "hybrid_rules/responsive_proxy_led.json",
+   "gauge": "responsive",
+   "name": "proxy_led",
+   "description": "connect via hub where the proxy-stake-weighted tree says hub-and-spoke has lower NOx proxy",
+   "connect_pax_share_of_decision_set": 0.0,
+   "fuel_vs_all_nonstop": 0.0,
+   "proxy_vs_all_nonstop": 0.0,
+   "fuel_vs_all_nonstop_cv": 0.0,
+   "proxy_vs_all_nonstop_cv": 0.0
+  },
+  {
+   "file": "hybrid_rules/responsive_both_axes.json",
+   "gauge": "responsive",
+   "name": "both_axes",
+   "description": "connect via hub only where hub-and-spoke is lower on fuel AND on the proxy (market level, average attribution)",
+   "connect_pax_share_of_decision_set": 0.00044794108687302157,
+   "fuel_vs_all_nonstop": -0.008093513102630512,
+   "proxy_vs_all_nonstop": -9.933440006559824e-05,
+   "fuel_vs_all_nonstop_cv": -0.004789408531182593,
+   "proxy_vs_all_nonstop_cv": 0.04544983176132655
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "kind": "market-level hybrid rule candidate (NW-61, ADR 0014)",
+ "decision": "nonstop: route the market point-to-point nonstop when a leaf says nonstop=true; otherwise connect it through its hub-and-spoke routing",
+ "applies_to": "markets with routing_case == 'p2p_nonstop_hs_connecting' (nonstop in point-to-point, via hub in hub-and-spoke); every other market keeps its routing",
+ "metric": "proxy_NOx_R25",
+ "metric_label": "NOx population-proximity proxy, R=25 km",
+ "is_proxy": true,
+ "label_note": "PROXY (ADR 0013): near-ground NOx x population within R km; not exposure, not health burden",
+ "gauge": "responsive",
+ "fit_weighting": "proxy_led",
+ "features": [
+  "distance_nm",
+  "passengers_per_day",
+  "hs_detour",
+  "n_small_endpoints"
+ ],
+ "feature_definitions": {
+  "distance_nm": "great-circle stage length, nm",
+  "passengers_per_day": "market Q1 2019 passengers / 90",
+  "hs_detour": "hub-and-spoke path length / great-circle distance (>= 1)",
+  "n_small_endpoints": "number of the two endpoints that are 'small' airports (not a 2019 hub, under 0.25 % of originating passengers)"
+ },
+ "inequalities": "'<=' sends a market left; '>' sends it right; all conditions in 'if' must hold",
+ "leaves": [
+  {
+   "if": [],
+   "nonstop": true,
+   "n_markets": 17814,
+   "weight": 8175173165458.783,
+   "weight_nonstop_lower": 8129265785538.054
+  }
+ ],
+ "caveat": "fitted to average-cost attribution (ADR 0014); median 3-13 % (max about 50 %) per-market error vs marginal under the responsive gauge (NW-59). Evaluate with the full pipeline (NW-62).",
+ "candidate": "proxy_led",
+ "description": "connect via hub where the proxy-stake-weighted tree says hub-and-spoke has lower NOx proxy",
+ "scores_on_fit_data": {
+  "fuel": {
+   "accuracy_pax_weighted": 0.9287678308896571,
+   "baseline_pax_weighted": 0.9287678308896571,
+   "attributed": {
+    "rule": 1859626505.30682,
+    "oracle": 1732291726.09613,
+    "all_p2p": 1859626505.30682,
+    "all_hs": 2548930209.47021
+   },
+   "attributed_cv_rule": 1859626505.30682,
+   "rule_vs_all_p2p": 0.0,
+   "rule_vs_all_p2p_cv": 0.0,
+   "oracle_vs_all_p2p": -0.06847330840215204,
+   "oracle_gain_captured": 0.0,
+   "oracle_gain_captured_cv": 0.0
+  },
+  "proxy": {
+   "accuracy_pax_weighted": 0.9914173322207653,
+   "baseline_pax_weighted": 0.9914173322207653,
+   "attributed": {
+    "rule": 3782230359489.4707,
+    "oracle": 3736322979568.74,
+    "all_p2p": 3782230359489.4707,
+    "all_hs": 11865588765106.793
+   },
+   "attributed_cv_rule": 3782230359489.4707,
+   "rule_vs_all_p2p": 0.0,
+   "rule_vs_all_p2p_cv": 0.0,
+   "oracle_vs_all_p2p": -0.012137647778525884,
+   "oracle_gain_captured": 0.0,
+   "oracle_gain_captured_cv": 0.0
+  },
+  "connect_pax_share": 0.0,
+  "connect_pax_share_cv": 0.0,
+  "connect_market_share": 0.0
+ },
+ "tree_text": "-> nonstop   (n=17814, 99.4% of passengers here have nonstop lower)"
+}
