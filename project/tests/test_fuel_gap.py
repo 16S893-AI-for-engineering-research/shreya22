@@ -883,3 +883,115 @@ class TestRealData:
             f"Control flights {ctrl['model_flights']:.1f} != T-100 {ctrl['t100_departures']:.0f} "
             f"(rel diff {rel:.2e})"
         )
+
+
+# ── NW-38: national T-100 contains ORIGIN == DEST rows (distance 0) ──────────
+
+class TestSelfSegmentsExcluded:
+    """Contract: a T-100 row whose origin equals its destination (BTS reports
+    373 of them in 2019 Q1, distance 0) is not a segment: it must not enter the
+    region reference, and must not make build/compute fail on distance 0.
+
+    KIND: example + differential (adding self rows changes nothing)
+    CANNOT CATCH: other malformed T-100 rows.
+    """
+
+    def _with_self_rows(self):
+        base = _make_synthetic_t100(origin="AAA", dest="BBB", departures=10.0,
+                                    passengers=800.0, seats=1500.0, distance_sm=500.0)
+        selfrow = _make_synthetic_t100(origin="AAA", dest="AAA", departures=7.0,
+                                       passengers=90.0, seats=700.0, distance_sm=0.0)
+        return base, pd.concat([base, selfrow], ignore_index=True)
+
+    def test_region_filter_drops_self_rows(self):
+        from fuel_gap import _prepare_t100, _region_filter
+        _, both = self._with_self_rows()
+        out = _region_filter(_prepare_t100(both), ["AAA", "BBB"])
+        assert len(out) == 1 and (out["ORIGIN"] != out["DEST"]).all()
+
+    def test_decomposition_unchanged_by_self_rows(self):
+        from fuel_gap import compute_decomposition
+        base, both = self._with_self_rows()
+        t2 = _make_synthetic_t2(aircraft_type="614", fuel_gal=500_000.0,
+                                miles_sm=50_000.0, departures=50.0)
+        demand = pd.DataFrame([{"origin": "AAA", "dest": "BBB", "passengers": 600.0}])
+        kw = dict(t2_df=t2, airports=["AAA", "BBB"], perf_fn=_fake_perf(),
+                  distance_fn=_fake_distance_fn)
+        a = compute_decomposition(demand_df=demand, t100_df=base, **kw)
+        b = compute_decomposition(demand_df=demand, t100_df=both, **kw)
+        for k in ("f1_pax_coverage", "f2_flights_per_pax", "f3_nm_per_flight",
+                  "f4_kg_per_nm", "t100_departures", "t100_pax"):
+            assert b[k] == pytest.approx(a[k], rel=1e-12), k
+
+
+class TestDegenerateAndUnpricedSegments:
+    """Contract (NW-38): a T-100 segment with zero passengers (load factor 0, ferry
+    flights) is not observed service: it is dropped from the model mix exactly as
+    pipeline.drop_degenerate_segments does, while the T-100 REFERENCE still counts
+    its departures.  Demand on OD pairs with no mix is not silently ignored: its
+    share is reported as model_unpriced_demand_share.
+
+    KIND: example (hand-computed).  CANNOT CATCH: wrong mix on healthy segments.
+    """
+
+    def _data(self):
+        good = _make_synthetic_t100(origin="AAA", dest="BBB", departures=10.0,
+                                    passengers=800.0, seats=1500.0, distance_sm=500.0)
+        ferry = _make_synthetic_t100(origin="BBB", dest="AAA", departures=4.0,
+                                     passengers=0.0, seats=600.0, distance_sm=500.0)
+        t100 = pd.concat([good, ferry], ignore_index=True)
+        t2 = _make_synthetic_t2(aircraft_type="614", fuel_gal=500_000.0,
+                                miles_sm=50_000.0, departures=50.0)
+        demand = pd.DataFrame([
+            {"origin": "AAA", "dest": "BBB", "passengers": 600.0},
+            {"origin": "BBB", "dest": "AAA", "passengers": 200.0},   # only a ferry segment
+        ])
+        return t100, t2, demand
+
+    def test_decomposition_runs_and_reports_unpriced_share(self):
+        from fuel_gap import compute_decomposition
+        t100, t2, demand = self._data()
+        r = compute_decomposition(demand_df=demand, t100_df=t100, t2_df=t2,
+                                  airports=["AAA", "BBB"], perf_fn=_fake_perf(),
+                                  distance_fn=_fake_distance_fn)
+        assert r["model_unpriced_demand_share"] == pytest.approx(200.0 / 800.0)
+        assert r["t100_departures"] == pytest.approx(14.0)      # reference keeps the ferry flights
+        prod = (r["f1_pax_coverage"] * r["f2_flights_per_pax"]
+                * r["f3_nm_per_flight"] * r["f4_kg_per_nm"])
+        assert prod == pytest.approx(r["fuel_model"] / r["fuel_reference"], rel=1e-9)
+
+    def test_control_runs_with_degenerate_segment(self):
+        from fuel_gap import run_control
+        t100, _, _ = self._data()
+        r = run_control(t100_df=t100, airports=["AAA", "BBB"], perf_fn=_fake_perf(),
+                        distance_fn=_fake_distance_fn)
+        assert r["model_flights"] == pytest.approx(10.0)         # the 4 ferry departures are not modelled
+        assert r["t100_departures"] == pytest.approx(14.0)
+
+
+class TestConclusionTextFollowsData:
+    """Contract (NW-38): the report's CONCLUSION quotes the run's own factors, not
+    the 6-airport numbers (61 %, 4 %) that were hard-coded in NW-26.
+
+    KIND: example.  CANNOT CATCH: wrong wording; only that stale constants are gone.
+    """
+
+    def _args(self):
+        d = dict(f1_pax_coverage=0.72, f2_flights_per_pax=0.91, f3_nm_per_flight=1.32,
+                 f4_kg_per_nm=0.78, fuel_model=5.0e9, fuel_reference=8.0e9,
+                 t100_aircraft_nm=1e9, t100_pax=1e8, t100_departures=1e6,
+                 demand_pax=7.2e7, model_flights=9e5, model_aircraft_nm=1.3e9,
+                 t2_kg_per_nm=6.5, unmapped_share=0.084, model_unpriced_demand_share=0.0)
+        c = dict(model_flights=1e6, t100_departures=1e6, model_aircraft_nm=1e9,
+                 t100_aircraft_nm=1e9, model_fuel_kg=7e9, unmapped_share=0.097,
+                 flight_ratio=1.0, nm_ratio=1.0)
+        return d, c
+
+    def test_text_report_has_run_numbers_not_stale_constants(self, tmp_path):
+        from fuel_gap import write_report
+        d, c = self._args()
+        write_report(out_dir=tmp_path, decomposition=d, control=c)
+        txt = (tmp_path / "gap_analysis.txt").read_text()
+        assert "61%" not in txt and "~4%" not in txt
+        assert "72.0%" in txt          # f1 quoted from the data
+        assert "8.4%" in txt           # unmapped share quoted from the data
