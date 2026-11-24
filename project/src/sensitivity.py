@@ -133,6 +133,9 @@ class Metric:
     unit: str
     extract: Optional[Callable[[RunOutput], Tuple[float, float]]] = None
     pending_reason: Optional[str] = None  # set => listed as pending, not computed
+    hidden: bool = False   # computed and kept in the baseline, but no rows of its own:
+    #                        an Axis level reports it under another metric's name (Level.alias)
+    model_note: str = ""   # text printed in the output MODEL.txt whenever this metric is used
 
 
 def totals_metric(name: str, key: str, unit: str) -> Metric:
@@ -301,6 +304,10 @@ class Level:
     label: str
     configs: Tuple[RunConfig, ...]
     note: str = ""
+    #: ((reported_metric, source_metric), ...): if set, this level yields rows ONLY
+    #: for these pairs, the value of ``source_metric`` reported as ``reported_metric``
+    #: and compared with its baseline (e.g. the exposure proxy at another radius R).
+    alias: Tuple[Tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -624,6 +631,7 @@ def run_sensitivity(
     workdir = pathlib.Path(workdir)
     workdir.mkdir(parents=True, exist_ok=True)
     live = [m for m in metrics if m.extract is not None]
+    shown = [m for m in live if not m.hidden]
     pending_metrics = [{"metric": m.name, "depends_on": m.pending_reason}
                        for m in metrics if m.extract is None]
     memo: Dict[RunConfig, Tuple[int, Dict[str, Tuple[float, float]]]] = {}
@@ -678,9 +686,12 @@ def run_sensitivity(
         ax_rows: List[Dict[str, Any]] = []
         for lvl in ax.levels:
             ids, vals, comp = level_values(lvl.configs, f"{ax.name}/{lvl.label}")
-            for m in live:
-                st = diff_stats(*vals[m.name])
-                b = baseline_stats[m.name]
+            pairs = list(lvl.alias) if lvl.alias else [(m.name, m.name) for m in shown]
+            by_name = {m.name: m for m in live}
+            for rep, src in pairs:
+                m = by_name[rep]
+                st = diff_stats(*vals[src])
+                b = baseline_stats[rep]
                 ax_rows.append({
                     "scope": scope, "axis": ax.name, "level": lvl.label, "metric": m.name,
                     "unit": m.unit,
@@ -694,7 +705,9 @@ def run_sensitivity(
                     "runs": ids,
                 })
         rows.extend(ax_rows)
-        for m in live:
+        ax_metrics = shown if not any(l.alias for l in ax.levels) else \
+            [m for m in shown if any(r["metric"] == m.name for r in ax_rows)]
+        for m in ax_metrics:
             mr = [r for r in ax_rows if r["metric"] == m.name]
             rels = [r["rel_diff"] for r in mr if r["rel_diff"] is not None]
             summary.append({
@@ -715,6 +728,7 @@ def run_sensitivity(
         "axes": axes_meta,
         "pending_axes": pending_axes,
         "pending_metrics": pending_metrics,
+        "model_notes": sorted({m.model_note for m in live if m.model_note}),
         "runs": runs_meta,
     }
 
@@ -855,4 +869,7 @@ def write_outputs(table: Dict[str, Any], out_dir) -> None:
         L.append("- none")
     L.append("")
     (out / "sensitivity_table.md").write_text("\n".join(L), encoding="utf-8")
-    (out / "MODEL.txt").write_text(_MODEL_TEXT, encoding="utf-8")
+    model = _MODEL_TEXT
+    for note in table.get("model_notes", []):   # e.g. NW-58: ADR 0013 proxy limitations
+        model += "\n" + note.rstrip("\n") + "\n"
+    (out / "MODEL.txt").write_text(model, encoding="utf-8")
