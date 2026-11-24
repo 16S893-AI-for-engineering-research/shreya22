@@ -243,3 +243,33 @@ def test_lf_floor_raises_the_pooled_load_factor_used_as_payload_of_the_range_tes
     f1, src1, rep1 = _fill([("O", "T1300")], mix=mix, stats=stats, lf_floor=0.8)
     assert src0[("O", "T1300")] == "origin_band" and f0[("O", "T1300")]["shares"] == {"S": 1.0}
     assert src1[("O", "T1300")] == "unpriced" and rep1["unpriced_legs"] == [("O", "T1300")]
+
+
+# ── NW-46 v2: the network-band fallback can be switched off (sensitivity 'exclude') ──────────
+def test_no_network_fallback_leaves_origin_without_band_data_unpriced():
+    # H flies nothing: with the fallback it is priced from the network pool (see above); without, unpriced.
+    filled, src, rep = _fill([("H", "T600")], network_fallback=False)
+    assert ("H", "T600") not in filled and src[("H", "T600")] == "unpriced"
+    assert rep["unpriced_legs"] == [("H", "T600")]
+
+
+def test_no_network_fallback_leaves_origin_with_only_infeasible_types_unpriced():
+    # O flies S only at 1300 nm: origin tier infeasible; the network tier (Z's L) is switched off.
+    filled, src, _ = _fill([("O", "T1300")], network_fallback=False)
+    assert src[("O", "T1300")] == "unpriced" and ("O", "T1300") not in filled
+
+
+def test_no_network_fallback_leaves_origin_band_legs_identical():
+    legs = [("O", "T300"), ("O", "T600"), ("H", "T600"), ("O", "T1300")]
+    on, s_on, _ = _fill(legs)
+    off, s_off, _ = _fill(legs, network_fallback=False)
+    for seg in [("O", "T300"), ("O", "T600")]:
+        assert s_on[seg] == s_off[seg] == "origin_band" and on[seg] == off[seg]
+    assert {s for s in s_on if s_on[s] == "fallback"} == {("H", "T600"), ("O", "T1300")}
+    assert set(off) == set(on) - {("H", "T600"), ("O", "T1300")}
+
+
+def test_network_fallback_default_is_on():
+    a, sa, _ = _fill([("H", "T600")])
+    b, sb, _ = _fill([("H", "T600")], network_fallback=True)
+    assert a == b and sa == sb and sa[("H", "T600")] == "fallback"

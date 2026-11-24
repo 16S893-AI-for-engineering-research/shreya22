@@ -197,6 +197,7 @@ from scaling import (
 )
 
 LEG_MIXES = ("fill", "t100")
+LEG_MIX_FALLBACKS = ("network", "exclude")   # NW-46: 'exclude' drops the network-band tier of the fill
 GAUGES = _gauge.GAUGES
 # NW-60: default stays 'observed' (the pre-NW-60 outputs) until the responsive rule is reviewed;
 # switching the default is this one constant.
@@ -756,6 +757,7 @@ def run_pipeline(
     single_hub_choice: str = "min_detour",
     p2p_params: Optional["_p2p_rule.P2PParams"] = None,
     leg_mix: str = "fill",
+    leg_mix_fallback: str = "network",
     lf_floor: float = _lf_guard.DEFAULT_LF_FLOOR,
     min_seats_per_departure: float = _lf_guard.DEFAULT_MIN_SEATS,
     ground: Optional[Callable[[str, str, str], Optional[Dict]]] = None,
@@ -810,6 +812,11 @@ def run_pipeline(
         else the network-wide band mix; leg_mix.py), so it is priced.  't100':
         legacy; such legs are left out (missing_segments) and totals are lower
         bounds.  Output files are byte-identical to the pre-NW-56 ones with 't100'.
+    leg_mix_fallback:
+        NW-46 sensitivity.  'network' (default, NW-56): a leg the origin's band pool cannot price
+        is priced from the network-wide band pool.  'exclude': that tier is off; such legs stay
+        unpriced (listed, missing_segment_passengers) so totals are lower bounds.  Only with
+        leg_mix='fill'.  Default output unchanged.
     lf_floor, min_seats_per_departure:
         NW-57 (lf_guard.py).  Flights on a segment = passengers / (max(seats per
         departure, min_seats_per_departure) x max(load factor, lf_floor)), so
@@ -880,6 +887,11 @@ def run_pipeline(
 
     if leg_mix not in LEG_MIXES:
         print(f"ERROR: leg_mix must be one of {LEG_MIXES}, got {leg_mix!r}", file=sys.stderr)
+        return 2
+
+    if leg_mix_fallback not in LEG_MIX_FALLBACKS:
+        print(f"ERROR: leg_mix_fallback must be one of {LEG_MIX_FALLBACKS}, got {leg_mix_fallback!r}",
+              file=sys.stderr)
         return 2
 
     if gauge not in GAUGES:
@@ -1038,6 +1050,7 @@ def run_pipeline(
             rm = _RangeModel.from_file(params=lm_params.range_params)
             lm_stats = _p2p_rule.type_stats_from_t100(t100, region_set)
             lm_kw = dict(distance_fn=_distance_nm, range_model=rm, params=lm_params, lf_floor=lf_floor,
+                         network_fallback=leg_mix_fallback == "network",
                          model_for_code=lambda c: openap_code(c, "size_class"))
             native = {sg: ("origin_band" if src == "origin_band" else "t100")
                       for sg, src in p2p_native_sources.items()}

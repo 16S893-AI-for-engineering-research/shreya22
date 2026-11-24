@@ -297,6 +297,21 @@ class RunConfig:
     scale: float = 1.0
     perf_transforms: Tuple[Any, ...] = ()
     extra: Tuple[Tuple[str, Any], ...] = ()  # extra kwargs for run_pipeline (future rules)
+    #: NW-46 v2: ground_emissions.GroundParams (None = no ground phase).  The ground callable
+    #: is built per run from these, the run's ``species`` (in ``extra``) and its unmapped treatment.
+    ground_params: Optional[Any] = None
+
+
+def with_extra(cfg: "RunConfig", **kw: Any) -> "RunConfig":
+    """cfg with run_pipeline keywords set (existing keys replaced, None removes a key, order canonical), so two levels
+    that end up with the same options are the same RunConfig and run once."""
+    d = dict(cfg.extra)
+    for k, v in kw.items():
+        if v is None:
+            d.pop(k, None)       # None = back to the pipeline default (so equal options are equal configs)
+        else:
+            d[k] = v
+    return replace(cfg, extra=tuple(sorted(d.items())))
 
 
 @dataclass(frozen=True)
@@ -486,15 +501,15 @@ def lf_guard_axis(
     """
     levels: List[Level] = [Level(
         "unguarded (lf_floor 0, min seats 0)",
-        (replace(base, extra=base.extra + (("lf_floor", 0.0), ("min_seats_per_departure", 0.0))),),
+        (with_extra(base, lf_floor=0.0, min_seats_per_departure=0.0),),
         "pre-NW-57: flights use each segment's observed T-100 load factor and seats")]
     for f in lf_floors:
         if f != 0.0:
-            levels.append(Level(f"lf_floor {f:g}", (replace(base, extra=base.extra + (("lf_floor", f),)),),
+            levels.append(Level(f"lf_floor {f:g}", (with_extra(base, lf_floor=f),),
                                 "floor on segment load factor"))
     for m in min_seats:
         if m != 0.0:
-            levels.append(Level(f"min seats {m:g}", (replace(base, extra=base.extra + (("min_seats_per_departure", m),)),),
+            levels.append(Level(f"min seats {m:g}", (with_extra(base, min_seats_per_departure=m),),
                                 "floor on segment seats per departure"))
     return Axis("lf_guard", "flight-count guard on degenerate T-100 load factors (NW-57)", tuple(levels))
 
@@ -548,6 +563,79 @@ def demand_scale_axis(base: RunConfig, scales: Sequence[float] = (0.9, 1.1)) -> 
                             "all OD passengers multiplied by the factor") for s in scales))
 
 
+# ── NW-46 v2 axes ───────────────────────────────────────────────────────────
+def gauge_axis(base: RunConfig, *, scales: Sequence[float] = (0.5, 1.5)) -> Axis:
+    """Aircraft-size response to routed demand (ADR 0015, NW-60): the other gauge mode, and the
+    responsive rule with both calibrated elasticities scaled (0.5 / 1.5).
+
+    The baseline's own mode is read from ``base.extra['gauge']`` (default 'observed'); the level for
+    the OTHER mode is added, plus 'responsive x<s>' for every scale (the scale-1 level is the
+    responsive baseline itself).  ``gauge_scale`` multiplies the seats and load-factor elasticities.
+    """
+    mode = dict(base.extra).get("gauge", _pipeline.DEFAULT_GAUGE)
+    levels: List[Level] = []
+    if mode != "observed":
+        levels.append(Level("gauge observed", (with_extra(base, gauge="observed", gauge_scale=None),),
+                            "each leg keeps its T-100 (or origin-band) mix, seats per departure and load factor"))
+    elif mode != "responsive":
+        levels.append(Level("gauge responsive", (with_extra(base, gauge="responsive", gauge_scale=None),),
+                            "aircraft size and load factor respond to routed passengers (calibrated, scale 1)"))
+    for sc in scales:
+        levels.append(Level(f"gauge responsive x{sc:g}",
+                            (with_extra(base, gauge="responsive", gauge_scale=float(sc)),),
+                            f"responsive rule with both elasticities x{sc:g}"))
+    return Axis("gauge", "aircraft size responds to leg demand (ADR 0015, NW-60)", tuple(levels))
+
+
+def ground_axis(base: RunConfig) -> Axis:
+    """Ground (taxi/idle + APU, ADR 0012, NW-55): ground off; ICAO default taxi times instead of BTS
+    airport means; APU off.  The baseline must have ``ground_params`` set.  Flight-phase fuel and NOx
+    (the two mass metrics) do not change; the near-ground proxy does."""
+    gp = base.ground_params
+    if gp is None:
+        raise ValueError("ground_axis needs a baseline with ground_params set")
+    return Axis("ground", "taxi/idle and APU emissions at the airport (ADR 0012, NW-55)", (
+        Level("ground off", (replace(base, ground_params=None),),
+              "no GND phase: the proxy then sees LTO only"),
+        Level("taxi source icao", (replace(base, ground_params=replace(gp, taxi_source="icao")),),
+              "ICAO Doc 9889 default taxi times (19 min out, 7 min in) at every airport"),
+        Level("APU off", (replace(base, ground_params=replace(gp, apu=False)),),
+              "taxi/idle only"),
+    ))
+
+
+def p2p_params_axis(base: RunConfig, *, floors: Sequence[float] = (0.0, 5.0),
+                    alternates_nm: Sequence[float] = (100.0,)) -> Axis:
+    """ADR 0009 parameters of the constructed P2P network: demand floor (passengers per day each way;
+    baseline P2PParams default 1) and the alternate distance in the payload-range reserve (baseline 200 nm).
+    The parameters also set the leg-fill (NW-56) and gauge rules, which share them."""
+    import p2p_rule as _p2p
+    from payload_range import RangeParams
+    p0 = dict(base.extra).get("p2p_params") or _p2p.P2PParams()
+    levels: List[Level] = []
+    for f in floors:
+        if f != p0.floor_pax_per_day:
+            levels.append(Level(f"demand floor {f:g} pax/day",
+                                (with_extra(base, p2p_params=replace(p0, floor_pax_per_day=float(f))),),
+                                "a pair below this demand per day stays connecting"))
+    for a in alternates_nm:
+        if a != p0.range_params.reserve_alternate_nm:
+            rp = replace(p0.range_params, reserve_alternate_nm=float(a))
+            levels.append(Level(f"alternate {a:g} nm",
+                                (with_extra(base, p2p_params=replace(p0, range_params=rp)),),
+                                "alternate-airport distance in the reserve of the payload-range test"))
+    return Axis("p2p_adr0009_params", "ADR 0009 P2P construction parameters (demand floor, reserve alternate)",
+                tuple(levels))
+
+
+def leg_fallback_axis(base: RunConfig) -> Axis:
+    """Leg-fill fallback tier (NW-56): network-wide band pool (baseline) vs excluded (such legs are
+    left unpriced, so both structures' totals become lower bounds; their share is on each row)."""
+    return Axis("leg_fill_fallback", "aircraft mix of a leg the origin's band pool cannot price (NW-56)",
+                (Level("exclude network band", (with_extra(base, leg_mix_fallback="exclude"),),
+                       "legs priced only by the origin's own band pool; others unpriced (lower bound)"),))
+
+
 # ═══════════════════════════════════════════════════════════════════════════
 # runner
 # ═══════════════════════════════════════════════════════════════════════════
@@ -572,6 +660,7 @@ def _describe(cfg: RunConfig) -> Dict[str, Any]:
         "perf_transforms": [t.describe() if hasattr(t, "describe") else type(t).__name__
                             for t in cfg.perf_transforms],
         "extra": {k: repr(v) for k, v in cfg.extra},
+        "ground": (cfg.ground_params.as_dict() if cfg.ground_params is not None else None),
     }
 
 
@@ -582,6 +671,12 @@ _DIAG_KEYS = ("flights", "passengers", "unmapped_share", "missing_segment_count"
               "missing_segment_passengers")
 
 
+def _make_ground(params: Any, species: Sequence[str], treatment: str) -> Callable:
+    """The ground callable of one run (ground_emissions.GroundPerf).  Module-level so tests can replace it."""
+    import ground_emissions
+    return ground_emissions.GroundPerf(tuple(species), params, treatment=treatment)
+
+
 def _execute(cfg: RunConfig, metrics: Sequence[Metric], base_perf: Callable,
              run_dir: pathlib.Path, label: str):
     perf: Callable = _treatment_mask(base_perf, cfg.unmapped_treatment)
@@ -590,10 +685,16 @@ def _execute(cfg: RunConfig, metrics: Sequence[Metric], base_perf: Callable,
     if run_dir.exists():
         shutil.rmtree(run_dir)
     run_dir.mkdir(parents=True)
+    kw = dict(cfg.extra)
+    if cfg.ground_params is not None:
+        sp = kw.get("species")
+        if not sp:
+            raise ValueError(f"{label!r}: ground emissions need a species run (RunConfig.extra 'species')")
+        kw["ground"] = _make_ground(cfg.ground_params, sp, cfg.unmapped_treatment)
     rc = _pipeline.run_pipeline(
         cfg.demand_path, list(cfg.hubs), list(cfg.t100_paths), str(run_dir), perf,
         p2p_rule=cfg.p2p_rule, scale=cfg.scale, hub_assign=cfg.hub_assign,
-        unmapped_treatment=cfg.unmapped_treatment, **dict(cfg.extra),
+        unmapped_treatment=cfg.unmapped_treatment, **kw,
     )
     if rc != 0:
         raise RuntimeError(f"pipeline run failed (rc={rc}) for {label!r}; "
