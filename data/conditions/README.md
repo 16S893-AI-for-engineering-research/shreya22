@@ -40,7 +40,7 @@ still `observed`, pending review); both are shown. Code: `project/src/conditions
 | `results_tables.md` | all of the above as tables |
 
 Figure encoding: colour is log2(sum of HS / sum of P2P) of the cell (cells with fewer than 10 markets are blank; the printed number is
-the ratio). Orange/purple split at 1: ratio above 1 = P2P lower. Truth tests check the plotted QuadMesh values, scatter offsets and
+the ratio). Purple = ratio below 1 (HS lower), orange = ratio above 1 (P2P lower). Truth tests check the plotted QuadMesh values, scatter offsets and
 quadrant labels against the market tables. Figures use Matplotlib with fixed rc and no timestamps; SVG and PNG are byte-stable.
 
 ## What the data say (model outputs, not findings)
@@ -53,12 +53,12 @@ Decision set, passenger shares by which structure is lower (fuel / proxy):
 | responsive | 92.9 % | 6.3 % | 0.0 % | 0.8 % |
 
 * **Proxy: P2P is lower for 99.3 % (observed) / 99.1 % (responsive) of decision-set passengers.** The proxy heatmap has no cell with HS lower in
-  the observed gauge and one thin cell (15 markets, 0.99) in the responsive one. The cause is not decomposed here; the mechanism the numbers
-  allow is that a hub connection adds a second landing/take-off and ground phase at a large-population airport. No tree, weighted any way, beats "always nonstop" on the proxy.
+  the observed gauge and one thin cell (15 markets, 0.99) in the responsive one. The cause is not decomposed here; one mechanism
+  not excluded by this analysis is that a hub connection adds a second landing/take-off and ground phase at a populous airport (untested). No tree, weighted any way, beats "always nonstop" on the proxy.
 * **Fuel: HS is lower mainly at long stage lengths and thin demand.** HS/P2P cell ratios below 1 (observed gauge) at 1,500-2,000 nm (0.78-0.94
   for demand under 8/day, 0.80 at 32-64/day), 2,000-3,000 nm (0.64-0.90 under 8/day) and over 3,000 nm (0.30-0.50); above ~2,000 nm demand
-  above 16/day is P2P. Under the responsive gauge the same cells plus most short thin markets under 250 nm (0.85, 0.98) turn below 1
-  (smaller aircraft on thin P2P legs are not available to the hub route's larger ones). Short and dense markets are P2P in both.
+  above 16/day is P2P. Under the responsive gauge the same cells plus the thinnest short markets under 250 nm (0.85 at under 2/day, 0.98 at 2-4/day) are also below 1; the cause is not decomposed.
+  Short and dense markets are P2P in both.
 * **Trade-off:** where fuel prefers HS the proxy prefers P2P for 2.1 % / 6.3 % of decision-set passengers (the "HS lower fuel, P2P lower proxy" column). The reverse never happens
   in this data. That is the part of the market set where the two axes disagree and where a hybrid that connects trades proxy for fuel.
 
@@ -85,8 +85,8 @@ construction: it gives up accuracy to capture fuel where the differences are lar
 
 Fuel boundary (responsive, `hybrid_rules/responsive_fuel_led.json`): market demand <= 76.7 passengers/day **and** distance > 1,329 nm **and** HS
 detour <= 1.046 -> connect through the hub; everything else nonstop. Observed: distance > 1,501 nm and demand <= 86.2/day and detour <= 1.046.
-The distance threshold sits on a feature of the data (the ADR 0009 stage-length band edge at 1,500 nm: the P2P aircraft and range-filter change there), so the
-threshold may be partly a model artefact rather than a market property. Not tested here.
+Several fitted distance thresholds (1,501, 1,489, 1,500 nm) sit on the 1,500 nm stage-length band edge used by the ADR 0009 construction and the
+gauge calibration (edges 1,000 / 1,500 / 2,000 nm), so part of the boundary may be a model artefact rather than a market property. Not tested here.
 
 ## Candidate hybrids for NW-62 (`hybrid_rules/`)
 
@@ -113,13 +113,14 @@ the committed NW-59 tables exactly (max relative difference 0). Not committed: t
 (columns of the same tables). Variants: LF/seats guard off; fuel and NOx +15 % per departure (NW-46 per-departure bias); hub set = top-26 and
 top-10 airports by demand; gauge elasticity x0.5 and x1.5 (responsive only).
 
-* **Network ratio** (HS/P2P fuel; proxy): 1.08-1.21 and 1.18-1.59 across all 12 runs: HS higher on both axes in every run (signs robust, as NW-60 saw).
-* **Proxy: P2P lower for 98-99.5 % of decision-set passengers in every variant and radius** (R = 10: 95.6-98.8 %; R = 50: 98.8-99.6 %).
+* **Network ratio** (HS/P2P fuel; proxy): 1.07-1.21 and 1.18-1.59 across all 12 runs: HS higher on both axes in every run (signs robust, as NW-60 saw).
+* **Proxy: P2P lower for 95.6-99.6 % of decision-set passengers in every variant and radius** (R = 10: 95.6-98.8 %; R = 25: 98.2-99.5 %; R = 50: 98.8-99.6 %).
   "P2P wins the proxy" is robust to everything tried; so is "no rule beats always-nonstop on the proxy" (one refit, LF guard off + responsive, finds a small
   demand < 38.7/day, large-endpoint, low-detour region; it does not hold out of sample here and was not examined further).
 * **Fuel: the share of passengers for whom P2P is lower** ranges 88.0 % (top-10 hubs, responsive) to 98.1 % (+15 % per-departure bias, observed). Per-departure bias
-  makes P2P look better (more flights penalise HS more); fewer hubs makes HS better; LF guard off makes the boundary demand-driven (root split moves to demand/day).
-  The **root split** is stable in kind: `distance` (about 1,260-1,500 nm) in 8 of 12 fits, `demand/day` (38.7-91.9) in 4. The detour <= 1.03-1.05 leaf appears in every refit.
+  raises it (98.1 % vs 97.3 % observed); the top-26 and top-10 hub sets lower it (95.2 / 93.8 % observed, 89.4 / 88.0 % responsive); mechanisms not decomposed.
+  The **root split** is not stable: `distance` in 6 of 12 fits (1,020-1,500 nm), `demand/day` (38.7-91.9) in the other 6; the same boundary can be written either way
+  because long markets are thin. A `hs_detour <= 1.01-1.05` condition appears in every refit tree (15 occurrences).
 * **Transfer of the base `fuel_led` rule to each variant's own totals:** fuel change -1.8 % to -4.9 %, proxy change +3.5 % to +14.1 % (always positive, largest with top-26 hubs).
   The sign of the trade-off (fuel down, proxy up) holds in all 12 runs. The responsive `both_axes` rule connects 0.04-0.5 % in the base-case-fitted form and is
   near zero everywhere.
