@@ -1,0 +1,950 @@
+{
+  "inputs": {
+    "demand": {
+      "path": "demand_national_2019Q1.csv",
+      "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+    },
+    "t100": [
+      {
+        "path": "t100_2019_01.csv",
+        "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+      },
+      {
+        "path": "t100_2019_02.csv",
+        "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+      },
+      {
+        "path": "t100_2019_03.csv",
+        "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+      }
+    ],
+    "airports_csv_sha256": "43c9dafa242f7dbccc9512ace8193002f079ec18b5c890d2fb8c47f68e877fb3"
+  },
+  "hubs": [
+    "ANC",
+    "ATL",
+    "BOS",
+    "CLT",
+    "DCA",
+    "DEN",
+    "DFW",
+    "DTW",
+    "EWR",
+    "GUM",
+    "HNL",
+    "IAD",
+    "IAH",
+    "JFK",
+    "LAX",
+    "LGA",
+    "MIA",
+    "MSP",
+    "OGG",
+    "ORD",
+    "PDX",
+    "PHL",
+    "PHX",
+    "SEA",
+    "SFO",
+    "SLC"
+  ],
+  "p2p_rule": "adr0009",
+  "hub_assign": "nearest",
+  "hub_routing": "single",
+  "single_hub_choice": "min_detour",
+  "scale_factor": 1.0,
+  "scaled": false,
+  "parameters": {
+    "scale_factor": 1.0,
+    "p2p_rule": "adr0009",
+    "hub_assign": "nearest",
+    "hub_routing": "single",
+    "single_hub_choice": "min_detour",
+    "unmapped_treatment": "size_class",
+    "p2p_params": {
+      "band_edges_nm": [
+        250.0,
+        500.0,
+        750.0,
+        1000.0,
+        1500.0,
+        2000.0,
+        2500.0,
+        3500.0
+      ],
+      "floor_pax_per_day": 1.0,
+      "period_days": 90.0,
+      "payload_load_factor": null,
+      "range_params": {
+        "passenger_kg": 92.53284348000001,
+        "reserve_alternate_nm": 200.0,
+        "reserve_hold_min": 45.0,
+        "contingency_frac": 0.0
+      }
+    },
+    "leg_mix": "fill",
+    "gauge": "responsive",
+    "gauge_params": {
+      "band_edges_nm": [
+        250.0,
+        500.0,
+        750.0,
+        1000.0,
+        1500.0,
+        2000.0,
+        2500.0,
+        3500.0
+      ],
+      "seats_elasticity": [
+        0.3884743450376249,
+        0.2694675116605161,
+        0.20760011988933377,
+        0.18002677007605586,
+        0.14757951319395562,
+        0.042221927914830565,
+        0.042221927914830565,
+        0.042221927914830565,
+        0.042221927914830565
+      ],
+      "lf_elasticity": [
+        0.0914299697547292,
+        0.03773696496630813,
+        0.029311792091325735,
+        0.028595606734128982,
+        0.026483424193326482,
+        0.01355704637841154,
+        0.01355704637841154,
+        0.01355704637841154,
+        0.01355704637841154
+      ],
+      "lf_range": [
+        [
+          0.37410192147034255,
+          0.8502159218926023
+        ],
+        [
+          0.6539380738955717,
+          0.8661610401459854
+        ],
+        [
+          0.7260227547809247,
+          0.8871644780795592
+        ],
+        [
+          0.7665863602668643,
+          0.8966437571592211
+        ],
+        [
+          0.797453310696095,
+          0.9125864293006792
+        ],
+        [
+          0.8067861530678615,
+          0.9233390752375271
+        ],
+        [
+          0.8067861530678615,
+          0.9233390752375271
+        ],
+        [
+          0.8067861530678615,
+          0.9233390752375271
+        ],
+        [
+          0.8067861530678615,
+          0.9233390752375271
+        ]
+      ],
+      "scale": 1.0
+    },
+    "lf_floor": 0.5,
+    "min_seats_per_departure": 10.0,
+    "species": [
+      "NOx",
+      "HC",
+      "CO",
+      "nvPM",
+      "SO2",
+      "SO4"
+    ],
+    "ground": true
+  },
+  "forced_connections": 38451,
+  "p2p_construction": {
+    "params": {
+      "band_edges_nm": [
+        250.0,
+        500.0,
+        750.0,
+        1000.0,
+        1500.0,
+        2000.0,
+        2500.0,
+        3500.0
+      ],
+      "floor_pax_per_day": 1.0,
+      "period_days": 90.0,
+      "payload_load_factor": null,
+      "range_params": {
+        "passenger_kg": 92.53284348000001,
+        "reserve_alternate_nm": 200.0,
+        "reserve_hold_min": 45.0,
+        "contingency_frac": 0.0
+      }
+    },
+    "od_pairs": {
+      "total": 65642,
+      "nonstop": 27191,
+      "connecting": 38451
+    },
+    "passengers": {
+      "nonstop": 129404650.0,
+      "connecting": 4089370.0
+    },
+    "by_source": {
+      "observed": {
+        "od_pairs": 7095,
+        "passengers": 114372700.0
+      },
+      "origin_band": {
+        "od_pairs": 20096,
+        "passengers": 15031950.0
+      }
+    },
+    "connecting_by_reason": {
+      "below_floor": {
+        "od_pairs": 32193,
+        "passengers": 953070.0
+      },
+      "no_origin_mix": {
+        "od_pairs": 6208,
+        "passengers": 3037050.0
+      },
+      "no_feasible_type": {
+        "od_pairs": 50,
+        "passengers": 99250.0
+      }
+    },
+    "dropped_type_departure_share": 0.0020641770905297633,
+    "unverifiable_type_departure_share": 7.704648592258257e-05,
+    "validation": {
+      "departures_checked": 1935227.0,
+      "departures_infeasible": 1555.0,
+      "share_infeasible": 0.0008035233076016406,
+      "departures_unverifiable": 366.0,
+      "infeasible_departures_by_model": {
+        "e170": 689.0,
+        "c550": 609.0,
+        "b763": 256.0,
+        "b772": 1.0
+      }
+    }
+  },
+  "coverage": {
+    "coordinates": {
+      "airports_without_coordinates": [],
+      "input_od_pairs": 65642,
+      "input_passengers": 133494020.0,
+      "kept_od_pairs": 65642,
+      "kept_passengers": 133494020.0,
+      "excluded_od_pairs": 0,
+      "excluded_passengers": 0.0
+    },
+    "fleet": {
+      "demand_airports": 423,
+      "airports_with_fleet_data": 422,
+      "airports_without_fleet_data": [
+        "SSB"
+      ],
+      "od_pairs": 65642,
+      "od_pairs_touching_no_fleet_airports": 1,
+      "passengers_total": 133494020.0,
+      "passengers_touching_no_fleet_airports": 10.0
+    },
+    "degenerate_t100_segments": {
+      "degenerate_segment_count": 769,
+      "degenerate_departures": 1534.0,
+      "degenerate_departure_share": 0.0007918943879260369,
+      "segments_before": 9079,
+      "segments_after": 8310
+    },
+    "legs": {
+      "p2p": {
+        "segments_total": 31390,
+        "segments_missing": 0,
+        "passenger_legs_total": 137581020.0,
+        "passenger_legs_on_missing_segments": 0,
+        "missing_leg_share": 0.0,
+        "by_mix_source": {
+          "t100": {
+            "segments": 7278,
+            "passenger_legs": 120720100.0,
+            "passenger_leg_share": 0.877447339756603
+          },
+          "origin_band": {
+            "segments": 21341,
+            "passenger_legs": 15983220.0,
+            "passenger_leg_share": 0.11617314655757022
+          },
+          "fallback": {
+            "segments": 2771,
+            "passenger_legs": 877700.0,
+            "passenger_leg_share": 0.0063795136858267225
+          },
+          "unpriced": {
+            "segments": 0,
+            "passenger_legs": 0.0,
+            "passenger_leg_share": 0.0
+          }
+        },
+        "unpriced_leg_share": 0.0
+      },
+      "hub_spoke": {
+        "segments_total": 16751,
+        "segments_missing": 0,
+        "passenger_legs_total": 173389530.0,
+        "passenger_legs_on_missing_segments": 0,
+        "missing_leg_share": 0.0,
+        "by_mix_source": {
+          "t100": {
+            "segments": 4613,
+            "passenger_legs": 150518810.0,
+            "passenger_leg_share": 0.868096303162019
+          },
+          "origin_band": {
+            "segments": 7408,
+            "passenger_legs": 20126270.0,
+            "passenger_leg_share": 0.11607546314936086
+          },
+          "fallback": {
+            "segments": 4730,
+            "passenger_legs": 2744450.0,
+            "passenger_leg_share": 0.015828233688620068
+          },
+          "unpriced": {
+            "segments": 0,
+            "passenger_legs": 0.0,
+            "passenger_leg_share": 0.0
+          }
+        },
+        "unpriced_leg_share": 0.0
+      }
+    },
+    "leg_mix": {
+      "mode": "fill",
+      "rule": "own T-100 mix, else origin's T-100 mix in the same stage-length band (ADR 0009), else network-wide band mix (documented fallback), else unpriced",
+      "params": {
+        "band_edges_nm": [
+          250.0,
+          500.0,
+          750.0,
+          1000.0,
+          1500.0,
+          2000.0,
+          2500.0,
+          3500.0
+        ],
+        "floor_pax_per_day": 1.0,
+        "period_days": 90.0,
+        "payload_load_factor": null,
+        "range_params": {
+          "passenger_kg": 92.53284348000001,
+          "reserve_alternate_nm": 200.0,
+          "reserve_hold_min": 45.0,
+          "contingency_frac": 0.0
+        }
+      }
+    },
+    "lf_guard": {
+      "p2p": {
+        "lf_floor": 0.5,
+        "min_seats_per_departure": 10.0,
+        "bound_flights_per_passenger": 0.2,
+        "segments_total": 31390,
+        "segments_lf_floored": 1000,
+        "segments_seats_floored": 250,
+        "segments_floored": 1076,
+        "passenger_legs_floored": 1397010.0,
+        "passenger_leg_share_floored": 0.01015408956845937,
+        "max_flights_per_passenger": 0.2
+      },
+      "hub_spoke": {
+        "lf_floor": 0.5,
+        "min_seats_per_departure": 10.0,
+        "bound_flights_per_passenger": 0.2,
+        "segments_total": 16751,
+        "segments_lf_floored": 470,
+        "segments_seats_floored": 199,
+        "segments_floored": 516,
+        "passenger_legs_floored": 1943070.0,
+        "passenger_leg_share_floored": 0.011206385991126454,
+        "max_flights_per_passenger": 0.2
+      }
+    },
+    "gauge": {
+      "mode": "responsive",
+      "params": {
+        "band_edges_nm": [
+          250.0,
+          500.0,
+          750.0,
+          1000.0,
+          1500.0,
+          2000.0,
+          2500.0,
+          3500.0
+        ],
+        "seats_elasticity": [
+          0.3884743450376249,
+          0.2694675116605161,
+          0.20760011988933377,
+          0.18002677007605586,
+          0.14757951319395562,
+          0.042221927914830565,
+          0.042221927914830565,
+          0.042221927914830565,
+          0.042221927914830565
+        ],
+        "lf_elasticity": [
+          0.0914299697547292,
+          0.03773696496630813,
+          0.029311792091325735,
+          0.028595606734128982,
+          0.026483424193326482,
+          0.01355704637841154,
+          0.01355704637841154,
+          0.01355704637841154,
+          0.01355704637841154
+        ],
+        "lf_range": [
+          [
+            0.37410192147034255,
+            0.8502159218926023
+          ],
+          [
+            0.6539380738955717,
+            0.8661610401459854
+          ],
+          [
+            0.7260227547809247,
+            0.8871644780795592
+          ],
+          [
+            0.7665863602668643,
+            0.8966437571592211
+          ],
+          [
+            0.797453310696095,
+            0.9125864293006792
+          ],
+          [
+            0.8067861530678615,
+            0.9233390752375271
+          ],
+          [
+            0.8067861530678615,
+            0.9233390752375271
+          ],
+          [
+            0.8067861530678615,
+            0.9233390752375271
+          ],
+          [
+            0.8067861530678615,
+            0.9233390752375271
+          ]
+        ],
+        "scale": 1.0
+      },
+      "p2p": {
+        "legs": 31390,
+        "passenger_legs": 137581020.0,
+        "by_action": {
+          "identity": {
+            "legs": 6,
+            "passenger_legs": 13970.0
+          },
+          "up": {
+            "legs": 4364,
+            "passenger_legs": 26630180.0
+          },
+          "down": {
+            "legs": 26959,
+            "passenger_legs": 110934130.0
+          },
+          "lf_only": {
+            "legs": 0,
+            "passenger_legs": 0.0
+          },
+          "no_type_stats": {
+            "legs": 61,
+            "passenger_legs": 2740.0
+          },
+          "no_reference": {
+            "legs": 0,
+            "passenger_legs": 0.0
+          }
+        },
+        "limited_by_types": {
+          "legs": 9816,
+          "passenger_legs": 8204660.0
+        },
+        "limited_by_range": {
+          "legs": 4,
+          "passenger_legs": 480.0
+        },
+        "lf_clipped": {
+          "legs": 17347,
+          "passenger_legs": 24232370.0
+        },
+        "passenger_weighted_geomean_ratio": 0.6171121776440975,
+        "passenger_weighted_seats_before": 146.28064573274628,
+        "passenger_weighted_seats_after": 136.15809779905524
+      },
+      "hub_spoke": {
+        "legs": 16751,
+        "passenger_legs": 173389530.0,
+        "by_action": {
+          "identity": {
+            "legs": 0,
+            "passenger_legs": 0.0
+          },
+          "up": {
+            "legs": 2366,
+            "passenger_legs": 91926900.0
+          },
+          "down": {
+            "legs": 14367,
+            "passenger_legs": 79542430.0
+          },
+          "lf_only": {
+            "legs": 0,
+            "passenger_legs": 0.0
+          },
+          "no_type_stats": {
+            "legs": 18,
+            "passenger_legs": 1920200.0
+          },
+          "no_reference": {
+            "legs": 0,
+            "passenger_legs": 0.0
+          }
+        },
+        "limited_by_types": {
+          "legs": 2627,
+          "passenger_legs": 23375050.0
+        },
+        "limited_by_range": {
+          "legs": 10,
+          "passenger_legs": 210.0
+        },
+        "lf_clipped": {
+          "legs": 9644,
+          "passenger_legs": 48945480.0
+        },
+        "passenger_weighted_geomean_ratio": 1.8194223786458787,
+        "passenger_weighted_seats_before": 135.3144838862649,
+        "passenger_weighted_seats_after": 153.2108533294561
+      }
+    }
+  },
+  "missing_segments": [],
+  "unmapped_treatment": "size_class",
+  "unmapped_codes": [],
+  "fallback_codes": [
+    "026",
+    "034",
+    "035",
+    "079",
+    "125",
+    "131",
+    "194",
+    "340",
+    "360",
+    "364",
+    "366",
+    "370",
+    "405",
+    "406",
+    "412",
+    "415",
+    "416",
+    "432",
+    "441",
+    "442",
+    "456",
+    "458",
+    "461",
+    "469",
+    "479",
+    "482",
+    "495",
+    "515",
+    "575",
+    "608",
+    "609",
+    "620",
+    "632",
+    "639",
+    "641",
+    "646",
+    "647",
+    "648",
+    "651",
+    "652",
+    "655",
+    "656",
+    "658",
+    "667",
+    "669",
+    "671",
+    "682",
+    "684",
+    "685",
+    "686",
+    "688",
+    "750",
+    "770",
+    "774",
+    "775",
+    "788"
+  ],
+  "outputs": {
+    "pipeline_totals.json": {
+      "sha256": "c3704e9d0d8134d3c5694790ceeed545a398cb952e77d20c9f5ad2ec308de74e"
+    },
+    "pipeline_totals.csv": {
+      "sha256": "ddb11005be0826d0c5d20886ead41f2e180a2fd81778761e03350f931e1ba0b0"
+    },
+    "segments.csv": {
+      "sha256": "f34fe9600e1f4d784c0fb937ff67a2306c15c481f9ab14e4745897f79220bb00"
+    },
+    "segment_species.csv": {
+      "sha256": "dc1331580a38aee02cf3991d92c783b5bfdea287ddeed7654e1ae1ce951b51c4"
+    },
+    "airport_ground.csv": {
+      "sha256": "de9c405b8411a95cef857842887bf2fd02eeb0861029c2af968446c88e685661"
+    },
+    "fleet_mapping.csv": {
+      "sha256": "c5c1605607851325b583cd28e77e3edbc4b695aa13fbde4456fdea54231cd76a"
+    },
+    "MODEL.txt": {
+      "sha256": "ec4d6c0cecb3037cb37ad0916f5b6ccb57195151eddbd806565846409ed4c096"
+    },
+    "coverage.json": {
+      "sha256": "afd71ecc1e46185e8b801347c37acc4adefda971d30db0b8958550ed1f732b6d"
+    }
+  },
+  "species": {
+    "names": [
+      "NOx",
+      "HC",
+      "CO",
+      "nvPM",
+      "SO2",
+      "SO4"
+    ],
+    "provisional": true,
+    "provisional_note": "species list is provisional until NW-41 documents the adjoint's species",
+    "registry": {
+      "NOx": {
+        "basis": "NOx as NO2-equivalent (ICAO EEDB convention)",
+        "source": "ICAO EEDB v32B gaseous EI via OpenAP BFFM2 (DuBois & Paynter 2006)"
+      },
+      "HC": {
+        "basis": "total hydrocarbons, mass of HC",
+        "source": "ICAO EEDB v32B gaseous EI via OpenAP BFFM2"
+      },
+      "CO": {
+        "basis": "mass of CO",
+        "source": "ICAO EEDB v32B gaseous EI via OpenAP BFFM2"
+      },
+      "nvPM": {
+        "basis": "non-volatile PM mass (black-carbon proxy), not number",
+        "source": "ICAO EEDB v32B measured nvPM EImass_SL, else FOA3 from smoke number (Wayson et al. 2009); flow-interpolated at sea-level-equivalent fuel flow, no altitude correction"
+      },
+      "SO2": {
+        "basis": "SO2",
+        "source": "fuel-sulfur assumption (default 600 ppm, ASSUMPTION; Barrett et al. 2010)"
+      },
+      "SO4": {
+        "basis": "particulate sulfate as SO4",
+        "source": "fuel-sulfur assumption (default 600 ppm, 2 % S(VI), ASSUMPTIONS)"
+      }
+    },
+    "phases": {
+      "LTO": "trajectory rows at or below flight_emissions.LTO_CEILING_FT (3000 ft): take-off, initial climb, final approach and landing; NO taxi/idle/APU (OpenAP trajectories start at brake release)",
+      "CCD": "climb, cruise and descent above the LTO ceiling",
+      "GND": "GND (NW-55, ADR 0012; ground runs only): taxi/idle (all engines at the EEDB idle point for the airport's BTS mean taxi-out / taxi-in time, ICAO default 19.0 / 7.0 min where unobserved) plus APU (ICAO Doc 9889 App. 1 to Ch. 3 Tables 3-A1-5..10 by aircraft size group), departure side at the origin airport, arrival side at the destination airport; reported separately from LTO and CCD"
+    },
+    "lto_ceiling_ft": 3000.0,
+    "emission_parameters": {
+      "fuel_sulfur_ppm": 600.0,
+      "s6_fraction": 0.02
+    },
+    "eedb_extract": {
+      "path": "data/eedb_engine_ei.csv",
+      "sha256": "df9da34202fd1920f2c02a47355cbb8573813f93ca6b2def43f8ecf365c6dd1f"
+    },
+    "engines": [
+      {
+        "openap": "a20n",
+        "engine": "PW1127G-JM",
+        "eedb_uid": "18PW122",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P29PW233"
+      },
+      {
+        "openap": "a21n",
+        "engine": "PW1133G-JM",
+        "eedb_uid": "18PW126",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P29PW240"
+      },
+      {
+        "openap": "a319",
+        "engine": "V2524-A5",
+        "eedb_uid": "10IA012",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P10IA020"
+      },
+      {
+        "openap": "a320",
+        "engine": "CFM56-5B4",
+        "eedb_uid": "2CM014",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P08CM105"
+      },
+      {
+        "openap": "a321",
+        "engine": "CFM56-5B1",
+        "eedb_uid": "2CM012",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P08CM102"
+      },
+      {
+        "openap": "a332",
+        "engine": "Trent 772",
+        "eedb_uid": "14RR071",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P14RR102"
+      },
+      {
+        "openap": "a333",
+        "engine": "Trent 772",
+        "eedb_uid": "14RR071",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P14RR102"
+      },
+      {
+        "openap": "a343",
+        "engine": "CFM56-5C3",
+        "eedb_uid": "1CM011",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "a359",
+        "engine": "Trent XWB-84",
+        "eedb_uid": "18RR079",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P18RR124"
+      },
+      {
+        "openap": "b38m",
+        "engine": "LEAP-1B",
+        "eedb_uid": "20CM094",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "08P28CM143"
+      },
+      {
+        "openap": "b39m",
+        "engine": "LEAP-1B",
+        "eedb_uid": "20CM094",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "08P28CM143"
+      },
+      {
+        "openap": "b734",
+        "engine": "CFM56-3B-2",
+        "eedb_uid": "1CM005",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "b737",
+        "engine": "CFM56-7B26",
+        "eedb_uid": "8CM051",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P11CM116"
+      },
+      {
+        "openap": "b738",
+        "engine": "CFM56-7B26",
+        "eedb_uid": "8CM051",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P11CM116"
+      },
+      {
+        "openap": "b739",
+        "engine": "CFM56-7B27E",
+        "eedb_uid": "11CM077",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P11CM121"
+      },
+      {
+        "openap": "b744",
+        "engine": "CF6-80C2B1F",
+        "eedb_uid": "2GE045",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "07P27GE218"
+      },
+      {
+        "openap": "b748",
+        "engine": "GEnx-2B67",
+        "eedb_uid": "11GE139",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "07P27GE238"
+      },
+      {
+        "openap": "b752",
+        "engine": "RB211-535E4",
+        "eedb_uid": "5RR038",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "b763",
+        "engine": "CF6-80C2B2",
+        "eedb_uid": "2GE042",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "b772",
+        "engine": "PW4090",
+        "eedb_uid": "10PW099",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "b773",
+        "engine": "Trent 892",
+        "eedb_uid": "2RR027",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "b788",
+        "engine": "Trent 1000-E2",
+        "eedb_uid": "12RR064",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "b789",
+        "engine": "Trent 1000-K2",
+        "eedb_uid": "12RR068",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "c550",
+        "engine": "JT15D-4",
+        "eedb_uid": "1PW036",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "crj9",
+        "engine": "CF34-8C5",
+        "eedb_uid": "8GE110",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "07P27GE221"
+      },
+      {
+        "openap": "e145",
+        "engine": "AE3007A1",
+        "eedb_uid": "6AL007",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P06AL028"
+      },
+      {
+        "openap": "e170",
+        "engine": "CF34-8E5",
+        "eedb_uid": "8GE108",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "07P27GE226"
+      },
+      {
+        "openap": "e190",
+        "engine": "CF34-10E5",
+        "eedb_uid": "8GE115",
+        "nvpm_source": "FOA3-from-SN",
+        "nvpm_uid": null
+      },
+      {
+        "openap": "e75l",
+        "engine": "CF34-8E6",
+        "eedb_uid": "8GE109",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P08GE200"
+      },
+      {
+        "openap": "glf6",
+        "engine": "BR700-725A1-12",
+        "eedb_uid": "11BR011",
+        "nvpm_source": "EEDB-measured",
+        "nvpm_uid": "01P11BR016"
+      }
+    ],
+    "limitations": [
+      "species list is PROVISIONAL until NW-41 documents the GEOS-Chem adjoint's species",
+      "nvPM is mass only; at cruise it is the sea-level certification EI at sea-level-equivalent fuel flow",
+      "FOA3 nvPM constants not re-verified against the primary source; fuel sulfur (600 ppm) and S(VI) fraction (2 %) are assumptions (NW-46 sensitivity)"
+    ]
+  },
+  "ground": {
+    "params": {
+      "taxi_source": "bts",
+      "min_taxi_obs": 30,
+      "taxi_out_default_min": 19.0,
+      "taxi_in_default_min": 7.0,
+      "taxi_engine_fraction": 1.0,
+      "apu": true,
+      "apu_vintage": "mean",
+      "apu_startup_min": 3.0,
+      "apu_predep_min_2eng": 3.6,
+      "apu_predep_min_4eng": 5.3,
+      "apu_mes_s_2eng": 35.0,
+      "apu_mes_s_4eng": 140.0,
+      "apu_postarrival_min": 15.0,
+      "apu_nvpm_fraction": 1.0,
+      "no_apu_models": [
+        "c550"
+      ],
+      "fuel_sulfur_ppm": 600.0,
+      "s6_fraction": 0.02
+    },
+    "species": [
+      "NOx",
+      "HC",
+      "CO",
+      "nvPM",
+      "SO2",
+      "SO4"
+    ],
+    "taxi_times": {
+      "path": "data/taxi_times_2019Q1.csv",
+      "sha256": "6fb29759e48d7d4d0abadf26b507fafe5443eff963a5b0f1f66125031026a773",
+      "source": "BTS On-Time Performance (Reporting Carrier) TaxiOut/TaxiIn, 2019 Q1; see data/taxi_times_2019Q1.sources.json for input sha256"
+    },
+    "apu_table": {
+      "path": "data/apu_doc9889.csv",
+      "sha256": "6d655afd9012e5de36fc42a2c2c0d85f6b5e04c3219dbbe02224e4d241603809",
+      "source": "ICAO Doc 9889 Airport Air Quality Manual, 2nd ed. (2020), App. 1 to Ch. 3, Tables 3-A1-5 (time at load), 3-A1-6..3-A1-10 (rates)"
+    },
+    "taxi_default_source": "ICAO Doc 9889 Table 3-A1-1: taxi and ground idle 26 min = 19.0 out + 7.0 in",
+    "idle_emission_source": "ICAO EEDB v32B idle (7 % thrust) fuel flow and EIs via the species registry"
+  }
+}

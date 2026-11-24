@@ -1,0 +1,34 @@
+
+FUEL GAP ANALYSIS — NW-26
+============================================================
+
+REFERENCE: T-100 aircraft-NM × T2 departure-weighted kg/nm
+  T2 kg/nm (departure-weighted): 6.5110 kg/nm
+  T-100 aircraft-NM:             1268.60M nm
+  fuel_reference:                8260 kt
+
+MODEL: network_perf P2P with OpenAP
+  fuel_model:                    5582 kt
+  total ratio (model/ref):       0.6758  (-32.4%)
+
+DECOMPOSITION: fuel_model/fuel_ref = f1 × f2 × f3 × f4
+  f1 pax_coverage         = 0.7200  (-28.0%)
+     demand_pax=133,494,020  /  t100_pax=185,421,131
+  f2 flights_per_pax      = 0.9104  (-9.0%)
+  f3 nm_per_flight        = 1.3248  (+32.5%)
+  f4 kg_per_nm            = 0.7783  (-22.2%)
+  product                 = 0.6758  (true ratio = 0.6758, err = 0.00e+00)
+
+CONTROL RUN (T-100 pax as demand)
+  flights:    1,935,352.0  vs  T-100 1,936,747  ratio=0.9993
+  aircraft-nm: 1266.37M  vs  T-100 1268.60M  ratio=0.9982
+  fuel:        7847 kt  unmapped=0.097
+
+CONCLUSION
+  f1 (DB1B demand / T-100 passengers) = 0.7200
+  Control run flight ratio 0.9993, aircraft-nm ratio 0.9982.
+  f3 = 1.3248 (haversine nm/flight vs T-100 statute-derived).
+  f4 = 0.7783 (OpenAP vs T2; unmapped fraction 8.4%).
+  Demand on OD pairs with no priced segment: 14.26%.
+
+Outputs written to: /tmp/nw38/gap

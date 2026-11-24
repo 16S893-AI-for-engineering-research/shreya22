@@ -1,0 +1,28 @@
+NATIONAL 2019 Q1 RUN OF BOTH STRUCTURES - NW-38
+================================================
+PROTOTYPE OUTPUTS, NOT FINDINGS.  The air-quality axis is the interim exposure PROXY (ADR 0013):
+near-ground kg x WorldPop population within R km.  It is not exposure and not health burden.
+
+What was run   Pipeline (project/src/pipeline.py; each gauge-*/MODEL.txt is the pipeline's own full
+               description) on DB1B 2019 Q1 national demand (x10 sample scale, 65,642 OD pairs,
+               133,494,020 passengers), T-100 2019 months 1-3, and the accepted settings:
+                 --hubs national2019 (ADR 0010, 26 hubs; at most one hub per itinerary)
+                 --p2p-rule adr0009 (ADRs 0007, 0009; floor 1 pax/day each way, bands 250..3500 nm,
+                                     AC 120-27F passenger mass, 200 nm alternate, 45 min hold)
+                 --leg-mix fill (NW-56)   --lf-floor 0.5 --min-seats-per-departure 10 (NW-57)
+                 --species all (NOx, HC, CO, nvPM, SO2, SO4; provisional until NW-41)
+                 --ground on (ADR 0012)   --unmapped-treatment size_class (ADR 0011)
+                 --gauge observed | responsive (ADR 0015 method, NW-60, calibration data/gauge-response/)
+               followed by `cli exposure-proxy --species all` (R = 10, 25, 50 km; headline 25;
+               origin_share 0.5).
+Choices flagged as NOT accepted by an ADR (all reversible, all parameters of the run):
+               the leg fill (NW-56); the LF and seats floors (NW-57); the gauge rule and its
+               calibration (ADR 0015 records the intent; the method was chosen in NW-60; the CLI default
+               is still 'observed' pending review); origin_share 0.5 in the proxy.
+Not done here  No adjoint sensitivities, no population-weighted exposure, no health burden.  No
+               sensitivity analysis beyond the two gauge options (that is NW-46).  Q1 only.
+               Demand does not change between structures.
+Verification   Passenger conservation per OD pair and structure, routing invariants, input hashes:
+               project/scripts/check_national_run.py (see README for the one check that does not apply to
+               the adr0009 rule).  segments.csv.gz decompresses to the sha256 in manifest.json.
+               segment_species.csv equals the species columns of segments.csv (all 1,010,961 rows).

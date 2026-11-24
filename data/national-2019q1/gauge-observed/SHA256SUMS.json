@@ -1,0 +1,45 @@
+{
+  "committed_files": {
+    "MODEL.txt": "ec4d6c0cecb3037cb37ad0916f5b6ccb57195151eddbd806565846409ed4c096",
+    "airport_ground.csv": "b93a895fcfb3fd694446a93d784b35f3eaef57997010c7919b6f8662a94abfa4",
+    "coverage.json": "d0dec56f0e64a59ed2a2e37b46ae5012fd62caef230522007fa8f08193e3018b",
+    "exposure-proxy/MODEL.txt": "c3164a5f932b0a57b345504ef7e75f90c7b9844f882602bcc65ef812911de0b8",
+    "exposure-proxy/exposure_proxy.json": "def92541955d1bbe210f732f679c2097076bee972c0d5be72e5a619a3dac325f",
+    "exposure-proxy/exposure_proxy_by_airport.csv": "b86ccedaf107dac8eb5361e604d59051bf407c056fb2fbd0731c26dcc0a4a1d3",
+    "exposure-proxy/exposure_proxy_by_structure.csv": "da1217b59d3f70cc5217436fb6c9cf39df2115abf7977b0402eb54fd35210337",
+    "exposure-proxy/exposure_proxy_hs_over_p2p.csv": "e8593866aed207698183e87a2d208841430b77ef90b10041264695381ae58064",
+    "fleet_mapping.csv": "c5c1605607851325b583cd28e77e3edbc4b695aa13fbde4456fdea54231cd76a",
+    "manifest.json": "ea90cfe881cfa784c889acc76676350e25d4f1b3e702b94d92b8db266d6be18c",
+    "pipeline_totals.csv": "fca0679b5e979327e552fb5b00523124d0b71f4abd98bf36b959952ba4b068f9",
+    "pipeline_totals.json": "2531b32d24418435c24fb34c6e8f0b5e16b660954283d451a8beffa0dbd1673f",
+    "segments.csv.gz": "70c75e5878f41614c26f5ef19800a7e5b6a1e99e26ce8cf2f4470266b1757ad7"
+  },
+  "segments.csv_uncompressed_sha256": "fc005b1f412e0fc8a240e848faf1136b5686f3ad644f98f6473daa53dd41b4fa",
+  "not_committed": {
+    "segment_species.csv": {
+      "sha256_in_run_manifest": "e4082d159c0ce73bd7c514e861061493ad9f89990b5b178d57674ca5f0f40eee",
+      "reason": "same values as the per-species columns of segments.csv (verified exactly on 1010961 long-format rows)"
+    }
+  },
+  "inputs_from_run_manifest": {
+    "demand": {
+      "path": "demand_national_2019Q1.csv",
+      "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+    },
+    "t100": [
+      {
+        "path": "t100_2019_01.csv",
+        "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+      },
+      {
+        "path": "t100_2019_02.csv",
+        "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+      },
+      {
+        "path": "t100_2019_03.csv",
+        "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+      }
+    ],
+    "airports_csv_sha256": "43c9dafa242f7dbccc9512ace8193002f079ec18b5c890d2fb8c47f68e877fb3"
+  }
+}

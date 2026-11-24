@@ -1,0 +1,40 @@
+{
+  "factors": {
+    "f1_pax_coverage": 0.7199504138500805,
+    "f2_flights_per_pax": 0.9103557929831445,
+    "f3_nm_per_flight": 1.3248098053129205,
+    "f4_kg_per_nm": 0.7782797947482074
+  },
+  "product_check": 0.6757764224198441,
+  "total_ratio": 0.6757764224198441,
+  "product_error_rel": 0.0,
+  "fuel_model_kg": 5581800673.8273,
+  "fuel_reference_kg": 8259833413.305233,
+  "t100_aircraft_nm": 1268604186.381573,
+  "t100_pax": 185421131.0,
+  "t100_departures": 1936747.0,
+  "demand_pax": 133494020.0,
+  "model_flights": 1269365.3459432302,
+  "model_aircraft_nm": 1101522619.917342,
+  "t2_kg_per_nm": 6.510961812970737,
+  "unmapped_share": 0.0839858776302861,
+  "model_unpriced_demand_share": 0.14256825886283145,
+  "control": {
+    "model_flights": 1935352.0,
+    "t100_departures": 1936747.0,
+    "model_aircraft_nm": 1266369779.1664333,
+    "t100_aircraft_nm": 1268604186.381573,
+    "model_fuel_kg": 7847045196.231308,
+    "unmapped_share": 0.096968406780782,
+    "flight_ratio": 0.9992797200666892,
+    "nm_ratio": 0.998238688442679
+  },
+  "explained_factors": {
+    "f1_pax_coverage": 0.7199504138500805,
+    "f2_flights_per_pax": 0.9103557929831445,
+    "f3_nm_per_flight": 1.3248098053129205,
+    "f4_kg_per_nm": 0.7782797947482074
+  },
+  "unexplained_factors": {},
+  "note": "fuel_model/fuel_reference = f1 \u00d7 f2 \u00d7 f3 \u00d7 f4 (algebraic identity). Primary driver: f1 (passenger coverage, demand < T-100). See fuel_gap module docstring for interpretation."
+}

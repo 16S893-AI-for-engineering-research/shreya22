@@ -1,0 +1,34 @@
+EXPOSURE PROXY - exposure_proxy.py (NW-58, ADR 0013)
+====================================================
+Every number in this directory is a PROXY: kg of near-ground emissions x persons within
+R km of the airport, summed over airports.  It is NOT exposure and NOT health burden.
+
+Run read           : run-responsive/segments.csv
+Species            : NOx, HC, CO, nvPM, SO2, SO4
+Near-ground phases : lto, gnd  (lto = below 3,000 ft; cruise = ccd gets zero weight)
+Radii R (km)       : 10, 25, 50; default 25
+origin_share       : 0.5  (fraction of each segment's LTO mass placed at its origin,
+                     the rest at its destination; segments.csv does not separate take-off from
+                     approach, so this is a flagged, reversible choice; 0 and 1 are the bounds)
+Population         : WorldPop USA 1 km UN-adjusted, year 2019, file usa_ppp_2019_1km_Aggregated_UNadj.tif
+                     sha256 a1d74307804fef42962ff43e27755bd3e984b0e8910324d077844dd2e6ba2631
+Inclusion rule     : a 1 km cell counts if its centre is within R km (great circle, sphere 6371 km)
+Double counting    : a person within R of several airports is counted once per airport.
+Outside the raster : an airport outside the WorldPop file has zero population.
+
+LIMITATIONS OF THE EXPOSURE PROXY (ADR 0013, accepted)
+  What it is: the interim air-quality axis until the adjoint is connected.
+  Proxy = sum over airports of near-ground emissions (LTO below 3,000 ft, plus
+  taxi, idle and APU once implemented) x WorldPop 2019 population within
+  radius R of the airport.  R = 25 km is the default; 10 km and 50 km are sensitivity cases.
+  Cruise emissions get zero weight in the proxy.
+  What it captures: where near-ground emissions are released and how many people
+  live close to them (the hub-concentration effect).
+  What it ignores: atmospheric transport and chemistry, the cruise contribution
+  to surface ozone and PM2.5 (Barrett et al. 2010 find it is large), wind direction,
+  and nonlinear ozone chemistry.
+  Proxy results must be labelled as proxy results and must not be presented as exposure or health burden.
+  When the adjoint is available, the proxy is kept as a comparison and replaced as
+  the headline axis.
+  Population: WorldPop unconstrained 1 km 2019 USA, UN-adjusted (CC-BY-4.0),
+  US only, so Canadian and Mexican population counts as zero.

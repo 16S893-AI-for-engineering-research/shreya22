@@ -1,0 +1,47 @@
+FUEL GAP ANALYSIS — NW-26
+============================================================
+
+MULTIPLICATIVE DECOMPOSITION
+  fuel_model / fuel_reference  = 0.6758
+  f1 pax_coverage              = 0.7200  (demand_pax / t100_pax)
+  f2 flights_per_pax           = 0.9104  (model vs T-100 flights/pax)
+  f3 nm_per_flight             = 1.3248  (model haversine vs T-100 statute nm/dep)
+  f4 kg_per_nm                 = 0.7783  (OpenAP actual vs T2 kg/nm)
+  product                      = 0.6758  (should == total_ratio, err=0.00e+00)
+
+INPUT NUMBERS
+  demand_pax                   =    133,494,020
+  t100_pax                     =    185,421,131
+  t100_departures              =      1,936,747
+  t100_aircraft_nm             =  1,268,604,186  nm
+  t2_kg_per_nm                 =         6.5110  kg/nm
+  fuel_reference               =  8,259,833,413  kg  (8259.8 kt)
+  model_flights                =    1,269,365.3
+  model_aircraft_nm            =  1,101,522,620  nm
+  fuel_model                   =  5,581,800,674  kg  (5581.8 kt)
+  unmapped_share               =         0.0840
+
+CONTROL RUN (T-100 pax as demand)
+  model_flights                =    1,935,352.0
+  t100_departures              =      1,936,747
+  flight_ratio                 =         0.9993  (1.0000 by construction)
+  model_aircraft_nm            =  1,266,369,779  nm
+  t100_aircraft_nm             =  1,268,604,186  nm
+  nm_ratio                     =         0.9982
+  model_fuel_kg                =  7,847,045,196  kg  (7847.0 kt)
+  unmapped_share               =         0.0970
+
+CONCLUSION
+  Explained factors (|deviation|>=5%): ['f1_pax_coverage', 'f2_flights_per_pax', 'f3_nm_per_flight', 'f4_kg_per_nm']
+  Unexplained factors:                  []
+
+  Largest deviation from 1 among f1..f4: f3_nm_per_flight = 1.3248.
+  f1: DB1B demand is 72.0% of T-100 reported passengers.
+  The control run (T-100 passengers as demand) gives a flight ratio of 0.9993
+  and an aircraft-nm ratio of 0.9982 against T-100.
+  f3 = 1.3248: model haversine nm/flight vs T-100 statute-derived nm/departure.
+  f4 = 0.7783: OpenAP kg/nm vs T2 (unmapped-aircraft share 8.4%;
+  the modelled fuel here is flight fuel only, no taxi/APU).
+  Demand on OD pairs with no priced segment: 14.26% of demand.
+
+NOTHING HERE IS ABOUT HUB vs P2P.
