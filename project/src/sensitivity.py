@@ -908,8 +908,9 @@ def _md_num(x: Optional[float], pct: bool = False) -> str:
     return f"{x * 100:+.2f}%" if pct else f"{x:,.6g}"
 
 
-def write_outputs(table: Dict[str, Any], out_dir) -> None:
-    """Write sensitivity_table.{json,csv,md} and MODEL.txt (deterministic)."""
+def write_outputs(table: Dict[str, Any], out_dir, *, model_extra: str = "") -> None:
+    """Write sensitivity_table.{json,csv,md} and MODEL.txt (deterministic).
+    ``model_extra`` (e.g. the scope-specific description of a rerun) is appended to MODEL.txt."""
     out = pathlib.Path(out_dir)
     (out / "sensitivity_table.json").write_text(
         json.dumps(table, indent=2, sort_keys=False) + "\n", encoding="utf-8")
@@ -973,4 +974,6 @@ def write_outputs(table: Dict[str, Any], out_dir) -> None:
     model = _MODEL_TEXT
     for note in table.get("model_notes", []):   # e.g. NW-58: ADR 0013 proxy limitations
         model += "\n" + note.rstrip("\n") + "\n"
+    if model_extra:
+        model += "\n" + model_extra.rstrip("\n") + "\n"
     (out / "MODEL.txt").write_text(model, encoding="utf-8")

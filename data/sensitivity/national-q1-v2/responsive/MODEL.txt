@@ -1,0 +1,110 @@
+SENSITIVITY HARNESS - sensitivity.py NW-46
+==========================================
+What it does
+  Reruns pipeline.run_pipeline (public signature only) under declared
+  perturbations of each proxy, one axis at a time, and tabulates for each
+  metric: P2P value, hub-and-spoke value, absolute difference (HS - P2P),
+  relative difference ((HS - P2P) / P2P), its sign, and whether the sign
+  equals the baseline sign ('survives').  A difference that collapses to zero
+  (|relative| <= 1e-9) does NOT survive.  A level whose run fails raises; it
+  is never omitted.
+
+Axes (levels in the table)
+  openap_fuel_bias   +8/+11.5/+15% uniform (proportional); per-departure
+                     (fixed mass = b x fuel of a 1000 nm flight); only on the
+                     five T-2-measured narrowbody models; only on all others.
+                     Range taken from the task (T-2 check: OpenAP 8-15% below
+                     BTS T-2 fuel per nm).  Inverting a shortfall of 8-15%
+                     exactly would give +8.7..+17.6%; T-2 also includes
+                     taxi/APU and non-revenue flying, so the T-2 gap is not
+                     purely an OpenAP bias.  Treated as a declared range.
+  load_factor        T-100 passengers x0.9 / x1.1 (cap at 1.0); hub-tilt +/-10%
+                     (hub-touching segments x(1+t), others x(1-t)).
+  unmapped_treatment size_class (default) vs exclude (zero fuel).
+  quarter            Q1..Q4 and annual (sum of quarters; hubs, rule fixed).
+  hub_assign         nearest (default) vs first.
+  hub_set            alternative hub sets (see the table's hub_set levels).
+  p2p_rule           implemented rules only ('all' vs 'observed').
+  demand_scale       all demand x0.9 / x1.1 (DB1B x10 assumption).
+
+Pending (listed in the table, no numbers fabricated)
+  P2P range-feasibility rule (ADR 0007): NW-32 / NW-33.
+  Exposure and mortality metrics: NW-43 / NW-44.  Plug in as Metric objects.
+
+Flagged modelling choices (not ADRs; reversible)
+  * One-at-a-time perturbations, declared ranges, not distributions.
+  * Fuel-bias levels also scale NOx (the burn model is biased, not only the
+    fuel total) unless nox_follows_fuel=False.
+  * Per-departure bias reference stage length: 1000 nm.
+  * 'annual' sums quarters with the SAME hubs/rule; additive metrics only.
+  * Load-factor perturbation edits the T-100 passengers column; the pipeline
+    then recomputes seats-weighted load factors itself.
+
+Completeness
+  Fuel/NOx of passengers routed on segments absent from the T-100 mix are not
+  computed (pipeline missing_segment_passengers).  Every row carries the
+  missing-passenger share of each structure; compare levels only with that
+  share in view (e.g. p2p_rule 'all' routes thousands of OD pairs on
+  segments no airline flew, so its P2P fuel is a large undercount).
+
+Not a finding: outputs of a modelled prototype.  A sign that survives these
+perturbations on fuel and NOx says nothing yet about exposure or mortality.
+
+LIMITATIONS OF THE EXPOSURE PROXY (ADR 0013, accepted)
+  What it is: the interim air-quality axis until the adjoint is connected.
+  Proxy = sum over airports of near-ground emissions (LTO below 3,000 ft, plus
+  taxi, idle and APU once implemented) x WorldPop 2019 population within
+  radius R of the airport.  R = 25 km is the default; 10 km and 50 km are sensitivity cases.
+  Cruise emissions get zero weight in the proxy.
+  What it captures: where near-ground emissions are released and how many people
+  live close to them (the hub-concentration effect).
+  What it ignores: atmospheric transport and chemistry, the cruise contribution
+  to surface ozone and PM2.5 (Barrett et al. 2010 find it is large), wind direction,
+  and nonlinear ozone chemistry.
+  Proxy results must be labelled as proxy results and must not be presented as exposure or health burden.
+  When the adjoint is available, the proxy is kept as a comparison and replaced as
+  the headline axis.
+  Population: WorldPop unconstrained 1 km 2019 USA, UN-adjusted (CC-BY-4.0),
+  US only, so Canadian and Mexican population counts as zero.
+
+NATIONAL Q1 v2 (NW-46 continued; this file is appended to the harness description above)
+  Baseline: all US domestic airports, 2019 Q1 demand (DB1B 10% sample, x1), 2019 Q1 T-100;
+  --hubs national2019 (ADR 0010, nearest hub, one hub per itinerary, min-detour); P2P rule adr0009
+  (ADR 0009: demand floor 1 pax/day, alternate 200 nm, Q1 = 90 days); leg fill on (NW-56); load-factor
+  guard on (NW-57: floor 0.5, 10 seats); ground phase ON (ADR 0012: BTS taxi times, APU mean vintage);
+  species = every registered species.  Gauge mode of this directory's baseline: responsive
+  SENSITIVITY ONLY (ADR 0015 update: the demand-responsive gauge is a labelled sensitivity case, not the headline).
+  The ADR 0007/0009 range-feasibility rule is NOT pending any more: it is the baseline, so the
+  'p2p_feasibility' pending axis of v1 is gone; its parameters are the axis p2p_adr0009_params.
+  The p2p_rule axis compares adr0009 against 'observed' (today's T-100 nonstops) and 'all'.
+
+METRICS
+  fuel_kg, nox_kg: flight phases (LTO + climb/cruise/descent) of the structure.  Ground fuel/NOx are NOT
+  inside these (ADR 0012 reports them separately), so the ground axis cannot change them.
+  exposure_proxy_NOx, exposure_proxy_nvPM: the INTERIM PROXY of ADR 0013 (near-ground mass x population
+  within R of the airport, R = 25 km, origin_share 0.5, LTO + ground phases, no cruise).  Unit proxy
+  kg-persons.  It is a proxy: not exposure and not health burden.  Exposure and mortality from the
+  GEOS-Chem adjoint (NW-43/44) are deferred and appear as pending; the acceptance criteria of NW-46
+  that need them are NOT met by this table.
+
+AXES ADDED IN v2 (levels in the table)
+  gauge              ADR 0015 aircraft-size response: observed / responsive, and responsive with both
+                     elasticities x0.5 and x1.5 (gauge_scale).
+  ground             ground off; ICAO default taxi times instead of BTS airport means; APU off.
+  proxy_radius_R     R = 10 and 50 km (baseline 25).
+  proxy_origin_share origin_share 0 and 1 (baseline 0.5): where a segment's LTO and ground mass sits.
+  p2p_adr0009_params demand floor 0 and 5 pax/day (baseline 1); alternate 100 nm (baseline 200).
+                     The same P2PParams also feed the leg fill and the responsive gauge rule.
+  leg_fill_fallback  network-band pool vs excluded (legs the origin's band cannot price stay unpriced;
+                     both totals become lower bounds, shares in the missing-passenger columns).
+  lf_guard           unguarded, floor 0.3 / 0.7, min seats 5 / 20 (baseline 0.5 / 10).
+  hub_set            the national 2019 hub list (baseline) vs top-N airports by demand (ADR 0010 says size
+                     alone does not make a hub; these are stress cases, not alternative scenarios).
+  hub_assign         'first' (all non-hubs to the first listed hub) is a stress case, ADR 0010 uses nearest.
+  Other axes as in v1 (OpenAP bias, T-100 load factor, unmapped aircraft, demand scale).
+  No quarter axis (Q1 only).
+
+READING THE TABLE
+  One axis at a time.  'survives' = the sign of (HS - P2P) equals the baseline sign.  A survived sign is
+  robustness of this MODEL to this perturbation on this metric; it is not a finding about air quality.
+  Compare levels with their missing-passenger shares in view.

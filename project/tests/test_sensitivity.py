@@ -873,3 +873,16 @@ def test_ground_callable_gets_the_runs_unmapped_treatment(tmp_path, monkeypatch)
                   ground_params=GroundParams(), unmapped_treatment="exclude")
     _run(tmp_path, cfg, [], perf=_fake_species_perf_for(tg.NAMES))
     assert seen == ["exclude"]
+
+
+def test_write_outputs_appends_model_extra_and_default_is_unchanged(tmp_path):
+    base = _tiny3(tmp_path)
+    table = _run(tmp_path, base, [])
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.mkdir(); b.mkdir()
+    S.write_outputs(table, a)
+    S.write_outputs(table, b, model_extra="SCOPE TEXT 42")
+    ta, tb = (a / "MODEL.txt").read_text(), (b / "MODEL.txt").read_text()
+    assert "SCOPE TEXT 42" not in ta and tb.startswith(ta.rstrip("\n")) and tb.rstrip("\n").endswith("SCOPE TEXT 42")
+    for n in ("sensitivity_table.md", "sensitivity_table.csv", "sensitivity_table.json"):
+        assert (a / n).read_bytes() == (b / n).read_bytes()

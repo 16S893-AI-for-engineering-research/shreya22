@@ -32,3 +32,33 @@ The part1 run was repeated and its outputs are byte-identical.
   declared range taken from the task text.
 - The `+1` baseline sign (hub-and-spoke burns more fuel and NOx than P2P) is a property of this prototype with
   fluid flight counts; it is not a finding.
+
+## national-q1-v2 (NW-46 continued)
+
+`national-q1-v2/observed/` is the **headline** sensitivity table. `national-q1-v2/responsive/` is a **sensitivity
+case only** (ADR 0015 update: the main question uses the observed fleet; the demand-responsive gauge is a labelled
+sensitivity). Each directory holds `sensitivity_table.{md,csv,json}` and `MODEL.txt`; the baseline of each is the
+same model apart from the gauge mode (`--gauge-baseline`).
+
+Baseline: all US domestic airports, 2019 Q1, national 2019 hubs (ADR 0010), P2P rule adr0009, leg fill (NW-56),
+load-factor guard (NW-57), ground phase on (ADR 0012), NOx and nvPM species. Axes: OpenAP fuel bias, T-100 load factor,
+LF guard, unmapped aircraft, gauge (observed / responsive / elasticity x0.5, x1.5), ground (off / ICAO taxi / APU off),
+proxy radius R, proxy origin share, ADR 0009 parameters, P2P rule, leg-fill fallback, hub set, hub assignment, demand
+scale. No quarter axis. The `p2p_feasibility` pending axis of v1 is gone: the ADR 0009 rule is the baseline.
+
+Reproduce (repo root; ~1 h each, run the two gauge modes separately):
+
+    PYTHONPATH=project/src uv run --directory project -p 3.11 python scripts/run_sensitivity.py \
+      --scope national --profile v2 --gauge-baseline observed --cache "$PWD/data/bts-cache" \
+      --out "$PWD/data/sensitivity/national-q1-v2/observed" --workers 4
+    (same with --gauge-baseline responsive and --out .../responsive)
+
+Read this before using a number:
+
+- **Exposure proxy is a proxy** (ADR 0013): near-ground mass x population within R of the airport, not exposure and not
+  health burden. Fuel and NOx are modelled, not measured. Nothing here is a finding.
+- **Exposure and mortality from the adjoint (NW-43/44) are deferred** and listed as pending in the tables. NW-46
+  acceptance criterion 1 is therefore NOT met. Criterion 2 (does the sign survive) holds only for the fuel, NOx and proxy
+  metrics, as declared in the tables.
+- One axis at a time; levels are declared ranges. `hub_assign=first` is a stress case (all non-hubs to the first
+  listed hub), not an alternative scenario.
