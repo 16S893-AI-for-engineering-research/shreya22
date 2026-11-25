@@ -23,4 +23,5 @@ Numbered oldest first: `NNNN-short-title.md`. Status is `proposed`,
 - [0012](0012-emission-species-scope-taxi-apu-sulfur.md) &mdash; emission scope: taxi/APU in, fuel sulfur 600 ppm with 2% to sulfate
 - [0013](0013-tradeoff-reporting-and-interim-exposure-proxy.md) &mdash; report fuel vs air-quality as a trade-off; interim population-proximity exposure proxy
 - [0014](0014-market-level-conditions-hybrid-allowed.md) &mdash; "under what conditions" answered at market level; hybrid network allowed
-- [0015](0015-demand-responsive-aircraft-size.md) &mdash; aircraft size responds to leg demand in both structures
+- [0015](0015-demand-responsive-aircraft-size.md) &mdash; aircraft size responds to leg demand (sensitivity only; headline uses the observed fleet)
+- [0016](0016-market-attribution-and-classification-choices.md) &mdash; market attribution by average cost per passenger; large-airport threshold 0.25%; ground emissions split by origin share 0.5
