@@ -1,6 +1,6 @@
 # Aircraft size responds to leg demand in both structures
 
-Status: accepted (intent); method to be fixed at implementation
+Status: accepted as a sensitivity case; superseded as the headline by the update below (observed fleet)
 
 Currently every leg inherits the observed T-100 aircraft mix for that segment
 (or the origin's mix in its distance band, `0009`) and its observed load
@@ -128,3 +128,19 @@ NOx barely moves (ratio 1.121 to 1.124); the cause was not decomposed here. The
 ground-level (LTO) NOx ratio stays high, 1.27 to 1.29. Neither the fuel sign nor
 the NOx sign flips across the scale range tested. These are model outputs, not
 findings.
+
+## Update: main research question uses the observed fleet
+
+Decided by the user after the NW-60 results. For the project's main question
+("under what conditions is one structure better"), the **observed** gauge is
+the headline. Each leg flies the aircraft its carriers actually operate on that
+segment in 2019 T-100, or the origin's observed mix in that distance band
+(`0009`), with the NW-57 floors. The pipeline default stays
+`--gauge observed`.
+
+The demand-responsive gauge described above is kept as a sensitivity case
+only. It answers a different question (what if fleets re-gauged to the new
+network) and depends on cross-sectional elasticities applied to a
+counterfactual. Headline results, conditions maps and the hybrid are
+reported for the observed gauge. Responsive results may appear only as
+labelled sensitivity.

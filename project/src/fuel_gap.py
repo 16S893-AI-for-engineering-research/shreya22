@@ -101,6 +101,7 @@ from fleet import load_t100, aircraft_mix, BTS_TO_OPENAP
 from network_perf import network_perf, segment_loads
 from networks import ODDemand, RouteFlow, build_routes_point_to_point
 from distance import distance_nm as _distance_nm
+from scaling import drop_degenerate_segments
 from t2_check import t2_fuel_per_nm, _SM_TO_NM
 
 
@@ -131,11 +132,13 @@ def _prepare_t100(t100_df: pd.DataFrame) -> pd.DataFrame:
 
 def _region_filter(df: pd.DataFrame, airports: Iterable[str]) -> pd.DataFrame:
     """Return rows where ORIGIN and DEST are both in airports and DEPARTURES_PERFORMED>0
-    and AIRCRAFT_CONFIG==1."""
+    and AIRCRAFT_CONFIG==1.  Rows with ORIGIN == DEST (distance 0; 373 in T-100
+    2019 Q1, mostly sightseeing/positioning) are not segments and are dropped (NW-38)."""
     aset = frozenset(str(a).upper() for a in airports)
     mask = (
         df["ORIGIN"].isin(aset)
         & df["DEST"].isin(aset)
+        & (df["ORIGIN"] != df["DEST"])
         & (df["DEPARTURES_PERFORMED"] > 0)
         & (df["AIRCRAFT_CONFIG"] == 1)
     )
@@ -305,8 +308,11 @@ def compute_decomposition(
     t100_deps = float(region["DEPARTURES_PERFORMED"].sum())
     t100_pax = float(region["PASSENGERS"].sum())
 
-    # Aircraft mix (for model)
-    mix = aircraft_mix(region, aset)
+    # Aircraft mix (for model).  Segments with no usable load factor (zero
+    # passengers, e.g. ferry flights) are not observed service: dropped as the
+    # pipeline does (scaling.drop_degenerate_segments); the T-100 reference
+    # above still counts their departures (NW-38).
+    mix, _ = drop_degenerate_segments(aircraft_mix(region, aset))
 
     # T-100 departure counts by aircraft type (for T2 weighting)
     type_deps: Dict[str, float] = {
@@ -346,6 +352,10 @@ def compute_decomposition(
     fuel_model = model_result["total_fuel_kg"]
     model_flights = model_result["total_flights"]
     unmapped_share = model_result["unmapped_share"]
+    # Demand on OD pairs with no priced segment contributes no flights or fuel
+    # (reported, never silently dropped).
+    unpriced_pax = float(model_result.get("missing_segment_passengers", 0.0))
+    unpriced_share = unpriced_pax / demand_pax if demand_pax > 0 else 0.0
 
     # Model aircraft-NM
     model_aircraft_nm = sum(
@@ -386,6 +396,7 @@ def compute_decomposition(
         "model_aircraft_nm": model_aircraft_nm,
         "t2_kg_per_nm": t2_kg_per_nm,
         "unmapped_share": unmapped_share,
+        "model_unpriced_demand_share": unpriced_share,
     }
 
 
@@ -464,8 +475,8 @@ def run_control(
         for d in demand_records
     ]
 
-    # Aircraft mix
-    mix = aircraft_mix(region, aset)
+    # Aircraft mix (degenerate zero-passenger segments dropped, as in the pipeline)
+    mix, _ = drop_degenerate_segments(aircraft_mix(region, aset))
 
     # Run model
     _dist_fn = distance_fn if distance_fn is not None else _distance_nm
@@ -548,6 +559,7 @@ def write_report(
         "model_aircraft_nm": d["model_aircraft_nm"],
         "t2_kg_per_nm": d["t2_kg_per_nm"],
         "unmapped_share": d["unmapped_share"],
+        "model_unpriced_demand_share": d.get("model_unpriced_demand_share", 0.0),
         "control": control,
         "explained_factors": explained,
         "unexplained_factors": unexplained,
@@ -600,14 +612,16 @@ def write_report(
         f"  Explained factors (|deviation|>=5%): {list(explained.keys())}",
         f"  Unexplained factors:                  {list(unexplained.keys())}",
         "",
-        "  Primary gap driver: f1 (passenger coverage {:.1%}).".format(d['f1_pax_coverage']),
-        "  DB1B demand captures ~61% of T-100 reported passengers.",
-        "  The control run reproduces T-100 flights exactly (by construction);",
-        "  therefore the gap is demand coverage, not the model.",
-        "",
-        "  NOTE: f3 > 1 (model haversine nm/flight > T-100 statute nm/dep)",
-        "  partially offsets the coverage gap.",
-        "  f4 < 1 (OpenAP ~4% below T2) is partly taxi/APU fuel not modelled.",
+        "  Largest deviation from 1 among f1..f4: {} = {:.4f}.".format(
+            max(factors, key=lambda k: abs(factors[k] - 1.0)),
+            factors[max(factors, key=lambda k: abs(factors[k] - 1.0))]),
+        "  f1: DB1B demand is {:.1%} of T-100 reported passengers.".format(d['f1_pax_coverage']),
+        "  The control run (T-100 passengers as demand) gives a flight ratio of {:.4f}".format(control['flight_ratio']),
+        "  and an aircraft-nm ratio of {:.4f} against T-100.".format(control['nm_ratio']),
+        "  f3 = {:.4f}: model haversine nm/flight vs T-100 statute-derived nm/departure.".format(d['f3_nm_per_flight']),
+        "  f4 = {:.4f}: OpenAP kg/nm vs T2 (unmapped-aircraft share {:.1%};".format(d['f4_kg_per_nm'], d['unmapped_share']),
+        "  the modelled fuel here is flight fuel only, no taxi/APU).",
+        "  Demand on OD pairs with no priced segment: {:.2%} of demand.".format(d.get('model_unpriced_demand_share', 0.0)),
         "",
         "NOTHING HERE IS ABOUT HUB vs P2P.",
     ]
@@ -750,11 +764,11 @@ def _print_report(decomp: Dict, ctrl: Dict) -> None:
     print(f"  fuel:        {ctrl['model_fuel_kg']/1e6:.0f} kt  unmapped={ctrl['unmapped_share']:.3f}")
     print()
     print("CONCLUSION")
-    print("  Primary gap driver: f1 = {:.4f} (demand coverage).".format(d["f1_pax_coverage"]))
-    print("  DB1B demand captures ~61% of T-100 passengers.")
-    print("  Control run: flights match T-100 exactly; model is not the cause.")
-    print("  f3 > 1 (haversine > statute nm) partially offsets coverage gap.")
-    print("  f4 < 1 (OpenAP ~4% below T2, incl. unmapped fraction {:.1%}).".format(d["unmapped_share"]))
+    print("  f1 (DB1B demand / T-100 passengers) = {:.4f}".format(d["f1_pax_coverage"]))
+    print("  Control run flight ratio {:.4f}, aircraft-nm ratio {:.4f}.".format(ctrl["flight_ratio"], ctrl["nm_ratio"]))
+    print("  f3 = {:.4f} (haversine nm/flight vs T-100 statute-derived).".format(d["f3_nm_per_flight"]))
+    print("  f4 = {:.4f} (OpenAP vs T2; unmapped fraction {:.1%}).".format(d["f4_kg_per_nm"], d["unmapped_share"]))
+    print("  Demand on OD pairs with no priced segment: {:.2%}.".format(d.get("model_unpriced_demand_share", 0.0)))
 
 
 from typing import List, Optional  # already imported but restating for clarity
