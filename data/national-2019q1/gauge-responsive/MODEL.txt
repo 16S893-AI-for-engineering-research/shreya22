@@ -1,0 +1,211 @@
+MODEL DESCRIPTION — pipeline.py NW-25
+======================================
+
+What is modelled
+----------------
+* Aircraft performance: OpenAP synthetic flight trajectories (WRAP kinematic
+  model) integrated with FuelFlow and Emission models.  Each flight is
+  synthesised at 80% MTOW (mass_fraction=0.8), no wind, standard atmosphere,
+  level climb-cruise-descent profile.
+* Fleet assignment: T-100 Domestic Segment data provides per-directional-
+  segment departure shares by BTS aircraft type code.  These shares are used
+  as fractional weights when aggregating per-flight fuel and NOx.
+* Flight counts: fluid (fractional) — flights = passenger_load /
+  (seats_per_departure × load_factor).  No integer rounding is applied.
+* Passenger routing: hub-and-spoke assigns each airport to a hub; point-to-
+  point assigns each OD pair a nonstop (rule 'all') or falls back to the hub
+  for pairs absent from the T-100 mix (rule 'observed', default, per ADR 0007).
+* Synonym models: some aircraft types in BTS_TO_OPENAP map to OpenAP synonym
+  models (e.g. b38m→b737 for trajectory, b39m→b38m for drag polar).  These
+  are explicit approximations documented in fleet.py.
+* Distance: great-circle (haversine) distance in nautical miles between
+  airport reference points from OurAirports.com.
+* Demand: the input CSV from db1b.py is DB1B (a 10% ticket sample) already
+  multiplied by 10 to approximate full volume; this pipeline does not scale
+  it again (scale_factor in the manifest is 1.0 unless set for a sensitivity
+  run).  The x10 is a sampling assumption, not a measured count.
+* Hub assignment (hub_assign option, default 'nearest'): each non-hub airport
+  is assigned to its nearest hub by great-circle distance (haversine_nm);
+  ties broken by hub-list order.  Mode 'first' reproduces pre-NW-27 behaviour
+  (every non-hub maps to the first hub in the list).
+
+  MODELLING CHOICE — not covered by an ADR:
+  Nearest-hub assignment minimises each airport's great-circle distance to
+  its hub, which is a simple geometric proxy for routing convenience.  It is
+  NOT a claim that nearest-hub is operationally optimal or that airlines use
+  proximity as the primary criterion for spoke-hub pairing.  Factors such as
+  slot availability, alliance membership, and directional traffic flows are
+  not considered.  This choice is a prototype modelling decision and should
+  not be interpreted as a research finding.
+* Point-to-point construction (p2p_rule 'adr0009'; ADRs 0007 and 0009, NW-33):
+  P2P is a CONSTRUCTED scenario, not a copy of today's T-100 nonstops.  For each
+  directed OD pair:
+    1. demand below the floor (default 1 passenger/day each way = 90 per Q1
+       period) stays CONNECTING;
+    2. the aircraft mix is the OD's own T-100 mix if that segment is flown, else
+       the origin's T-100 mix in the same stage-length band (great-circle nm,
+       bands <250, 250-500, 500-750, 750-1000, 1000-1500, 1500-2000, 2000-2500,
+       2500-3500, >=3500); no mix -> connecting;
+    3. each type is kept only if it can fly the stage at the payload the route
+       carries plus reserves (below); the other types are dropped and shares
+       renormalised; none left -> connecting (the Eugene-Bangor case);
+    4. connecting pairs use ONE hub (hub_routing/single_hub_choice).  Unlike
+       hub-and-spoke, a P2P pair that touches a hub is forced through a hub
+       stop where one exists (otherwise the nonstop that failed the test would
+       return); a hub's own spoke has no other hub and stays nonstop.
+  Payload range (payload_range.py; nameplate cruise.range is NOT used).  OpenAP
+  gives MTOW, OEW, MFC, MLW and a per-flight fuel model but no payload-range
+  diagram, so data/payload-range/openap_fuel_grid.json tabulates the pipeline's
+  OWN fuel model (openap_perf.flight_fuel_nox) over a grid of stage length and
+  mass.  A type flies stage R at payload P iff OEW+P+reserve+trip <= MTOW,
+  trip+reserve <= MFC and OEW+P+reserve <= MLW, with trip fuel at the mean mass
+  (OpenAP burns at constant mass).  Reserve = 200 nm alternate + 45 min hold
+  (14 CFR 121.639 domestic; the alternate distance is an assumption).  Payload
+  = seats x load factor x 92.5 kg per passenger with bags (174 lb passenger +
+  30 lb bag, FAA AC 120-27F Appendix E; passengers only, no belly cargo).
+  Error: table interpolation is within 3.6 % worst case and 0.1 % median of
+  direct OpenAP fuel (interpolation_validation in the table); the range model
+  is a documented estimate, not a performance-manual diagram.  The share of
+  REAL T-100 departures it calls infeasible is reported in
+  manifest p2p_construction.validation (lower = less restrictive).
+  MODELLING CHOICES not covered by an ADR (parameters of p2p_params, flagged
+  for review in backlog NW-33; NW-46 varies them): band edges, floor value and
+  period, payload per passenger, alternate distance, contingency, the use of
+  the segment load factor as payload load factor, and the demand floor
+  applied per directed OD.  Consequence stated by ADR 0009: thin and long
+  pairs stay connecting in both scenarios, so the two scenarios differ less
+  for them by construction.
+* Hub routing (hub_routing option, default 'single'; ADR 0010, NW-54): every
+  hub-and-spoke itinerary connects through AT MOST ONE hub.
+    - O or D is itself a hub: nonstop (no hub stop).  A hub-to-spoke leg can
+      therefore serve a spoke assigned to a different hub; the nearest-hub map
+      alone would not contain that leg.
+    - H(O) == H(D): O -> H -> D.
+    - H(O) != H(D): the itinerary connects at ONE of the two hubs, chosen by
+      single_hub_choice (default 'min_detour').
+  The ADR left open which of the two hubs is used.  MODELLING CHOICE - not
+  covered by an ADR (proposed in backlog NW-54, reversible by option):
+  'min_detour' picks the hub h in {H(O), H(D)} minimising the great-circle
+  path d(O,h) + d(h,D), exact ties to the hub earlier in the hub list.  It is
+  the choice that keeps passenger-distance closest to direct, it does not
+  depend on direction (O->D and D->O use the same hub) and it needs no
+  traffic data.  Alternatives 'origin' and 'destination' (always H(O) or
+  always H(D)) are available for the sensitivity analysis, as is
+  hub_routing='two' (the earlier spoke-hub-hub-spoke chaining).  The same
+  routing is used for the connecting itineraries of the P2P scenario.
+  The recorded choice is in manifest.json / pipeline_totals.json (hub_routing,
+  single_hub_choice).  Hub list: pass --hubs national2019 for the 2019 US
+  carrier hubs (data/national-hubs-2019, sources in sources.csv).
+
+What is NOT modelled
+--------------------
+* Integer flight counts (fractional equivalents only).
+* Schedules, departure times, or slot constraints.
+* Passenger exposure, health impacts, or population weighting.
+* Weather, winds, actual flight paths, or actual fuel burn from FDR data.
+* Airport congestion, gate limitations, or turnaround time.
+* Revenue management, pricing, or passenger choice behaviour.
+* Connecting passenger minimum connection time or missed connections.
+* Aircraft availability, maintenance, or network feasibility constraints.
+
+Limitations to note
+-------------------
+* Fluid flight counts can be physically implausible for thin routes (e.g.,
+  0.003 flights on a route with 0.5 passengers and 150-seat aircraft).
+* The T-100 mix reflects what was actually operated, not what would be
+  optimally assigned; proxy mappings (e.g., CRJ-200 → crj9) introduce
+  known over-estimates of per-flight fuel burn.
+* Legs with no T-100 mix (leg_mix, NW-56).  A routed leg that no carrier flew
+  nonstop (typically the hub<->spoke legs that nearest-hub assignment creates,
+  and the connecting legs of the constructed P2P network) has no T-100 mix.
+  Under leg_mix='fill' (default) it gets one by the ADR 0009 aircraft-assignment
+  logic (leg_mix.py, reusing p2p_rule): the origin's T-100 departures in the
+  same stage-length band, pooled by type; types that cannot fly the leg at its
+  payload (payload-range, ADR 0009) are dropped and shares renormalised; if the
+  origin has no feasible type in the band, the same pool over all origins
+  ('fallback': DOCUMENTED FALLBACK, not recorded in an ADR, proposed for
+  review); if that is empty too the leg is 'unpriced' (zero fuel, listed in
+  coverage.json legs.<structure>.unpriced_segments, counted in
+  missing_segment_passengers).  Every leg's source (t100 / origin_band /
+  fallback / unpriced) is the last column of segments.csv and the
+  by_mix_source block of coverage.json.  The pooled load factor and seats per
+  departure describe the pool, not the leg.  leg_mix='t100' reproduces the
+  earlier outputs byte for byte (those totals are lower bounds for any
+  structure with unflown legs).  Why: unfilled legs were 13.2% of national
+  hub-and-spoke passenger-legs and flipped the sign of the fuel ratio.
+* Load-factor guard (lf_floor, min_seats_per_departure, NW-57; lf_guard.py).
+  flights = passengers / (seats per departure x load factor) used each
+  segment's observed T-100 LF, so a tiny-sample segment (TTN->PHL, 2019 Q1: 5
+  departures, 2 passengers) needed 205,600 flights for the 82,240 hub-and-spoke
+  passengers routed onto it.  Rule: effective LF = max(observed, lf_floor) and
+  effective seats = max(observed, min_seats_per_departure), defaults 0.5 and 10;
+  hence flights per passenger <= 1/(lf_floor x min seats) = 0.2 on EVERY segment
+  (the realised maximum is in coverage.json lf_guard).  The floored values are
+  also what the ADR 0009 payload-range test sees.  The floors only lower
+  flights and fuel; lf_floor=0 and min seats=0 reproduce the earlier outputs.
+  PROPOSED modelling choice (no ADR), reversible, both parameters varied in the
+  NW-46 sensitivity axis 'lf_guard'.  The floor is not a measurement; the share of
+  passenger-legs it touches is reported per structure so its reach is visible.
+* Aircraft with no OpenAP model (unmapped_treatment, NW-37).  About 12% of
+  national Q1-2019 departures (turboprops, pistons, helicopters, business
+  jets, 717/MD-80/MD-90/MD-11) have no OpenAP model.  Treatment 'size_class'
+  (default) gives each such code an explicit fallback OpenAP model chosen by
+  size class (fleet.FALLBACK_OPENAP, one-line justification per code in
+  fleet.FALLBACK_NOTES), so those departures carry fuel and NOx instead of
+  dropping out of national totals.  Treatment 'exclude' reproduces the older
+  behaviour (fuel and NOx of those departures set to zero) and is the lower
+  bound.  The fallback is a size proxy, not a measurement: it is biased
+  UPWARD for pistons, helicopters and 9-seat turboprops (the smallest OpenAP
+  model, a light jet, burns far more than they do) and approximately right
+  for the 717/MD-80/MD-90 class.  Codes absent from every table keep class
+  'unmapped' (size unknown; no model invented) and carry no fuel.
+  Every departure is counted: pipeline_totals reports flights, fuel and NOx
+  (and shares) for exact / proxy / fallback / unmapped aircraft per
+  structure; they sum to the totals.  Passengers on segments missing from the
+  T-100 mix are reported as missing_segment_passengers.
+  MODELLING CHOICE - not covered by an ADR: the size-class rule is proposed
+  for review (backlog NW-37) and is reversible with unmapped_treatment=exclude;
+  run both for a sensitivity bound.  See fleet_mapping.csv for the per-code
+  class and model used in this run.
+* Results are outputs of a modelled prototype, not research findings.
+  No claim is made that hub-and-spoke is better or worse than point-to-point;
+  the two scenarios differ by design (routing structure, not efficiency intent).
+
+PER-SPECIES EMISSIONS (NW-51; flight_emissions.py, eedb.py)
+=============================================================
+Species in this run (from the registry flight_emissions.SPECIES; PROVISIONAL until
+NW-41 documents the GEOS-Chem adjoint's species): NOx, HC, CO, nvPM, SO2, SO4.
+Each is integrated over the same synthetic trajectory as fuel/NOx and split into
+LTO (altitude <= 3000 ft) and CCD (climb/cruise/descent above it).
+Mass basis and emission-index source per species:
+  * NOx: NOx as NO2-equivalent (ICAO EEDB convention); ICAO EEDB v32B gaseous EI via OpenAP BFFM2 (DuBois & Paynter 2006)
+  * HC: total hydrocarbons, mass of HC; ICAO EEDB v32B gaseous EI via OpenAP BFFM2
+  * CO: mass of CO; ICAO EEDB v32B gaseous EI via OpenAP BFFM2
+  * nvPM: non-volatile PM mass (black-carbon proxy), not number; ICAO EEDB v32B measured nvPM EImass_SL, else FOA3 from smoke number (Wayson et al. 2009); flow-interpolated at sea-level-equivalent fuel flow, no altitude correction
+  * SO2: SO2; fuel-sulfur assumption (default 600 ppm, ASSUMPTION; Barrett et al. 2010)
+  * SO4: particulate sulfate as SO4; fuel-sulfur assumption (default 600 ppm, 2 % S(VI), ASSUMPTIONS)
+fuel_kg and nox_kg are still the legacy openap_perf.flight_fuel_nox values; LTO+CCD
+of fuel and NOx must equal them (rel 1e-9) or the run is refused.
+Limitations: species list is PROVISIONAL until NW-41 documents the GEOS-Chem adjoint's species; nvPM is mass only; at cruise it is the sea-level certification EI at sea-level-equivalent fuel flow; FOA3 nvPM constants not re-verified against the primary source; fuel sulfur (600 ppm) and S(VI) fraction (2 %) are assumptions (NW-46 sensitivity).
+
+GROUND EMISSIONS: TAXI / IDLE AND APU (NW-55, ADR 0012; ground_emissions.py)
+================================================================================
+Phase GND, reported separately from LTO and CCD (the flight-phase numbers are unchanged;
+fuel_kg / nox_kg and the LTO+CCD balance do not include it).  Per flight, one DEPARTURE
+movement is placed at the segment's origin airport and one ARRIVAL movement at its
+destination; unmapped aircraft carry no ground, like they carry no fuel.
+Taxi/idle: all engines (x taxi_engine_fraction) at the ICAO EEDB v32B idle point (7 % thrust)
+for the airport's mean BTS On-Time Performance TaxiOut (departures) / TaxiIn (arrivals), Q1
+2019 (Doc 9889 App. 1 Ch. 3 para 6.24 option A), or the ICAO default 19.0 min out / 7.0 min in
+(Doc 9889 Table 3-A1-1) for airports with fewer than min_taxi_obs observations; emission indices
+are those of the species registry at the idle fuel flow (NOx/HC/CO/nvPM from EEDB, SO2/SO4 from
+the fuel-sulfur assumption).
+APU: ICAO Doc 9889 App. 1 to Ch. 3, advanced approach: rates by aircraft size group (Tables
+3-A1-6..3-A1-10, kg/h) x times at load (Table 3-A1-5: start-up 3 min, pre-departure running
+3.6/5.3 min, main-engine start 35/140 s for two/four-engine aircraft, 15 min after arrival).
+nvPM from the APU = the tables' tPMmass (upper bound: includes volatile PM).
+Limits: Doc 9889 notes APU data are proprietary averages ('large order of uncertainty'); the BTS taxi
+times include pushback and queueing; no gate electrification or single-engine taxi by default;
+ground masses sit at the airport coordinates at the surface.
+Parameters (every one a sensitivity knob): apu=True, apu_mes_s_2eng=35.0, apu_mes_s_4eng=140.0, apu_nvpm_fraction=1.0, apu_postarrival_min=15.0, apu_predep_min_2eng=3.6, apu_predep_min_4eng=5.3, apu_startup_min=3.0, apu_vintage=mean, fuel_sulfur_ppm=600.0, min_taxi_obs=30, no_apu_models=['c550'], s6_fraction=0.02, taxi_engine_fraction=1.0, taxi_in_default_min=7.0, taxi_out_default_min=19.0, taxi_source=bts
+Species covered: NOx, HC, CO, nvPM, SO2, SO4.

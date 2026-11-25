@@ -1,0 +1,405 @@
+{
+  "label": "EXPOSURE PROXY (ADR 0013): near-ground emissions x WorldPop population within R km - not exposure, not health burden",
+  "run": "run-responsive",
+  "default_radius_km": 25.0,
+  "radii_km": [
+    10.0,
+    25.0,
+    50.0
+  ],
+  "origin_share": 0.5,
+  "species": [
+    "NOx",
+    "HC",
+    "CO",
+    "nvPM",
+    "SO2",
+    "SO4"
+  ],
+  "near_ground_phases": [
+    "lto",
+    "gnd"
+  ],
+  "population": {
+    "file": "usa_ppp_2019_1km_Aggregated_UNadj.tif",
+    "sha256": "a1d74307804fef42962ff43e27755bd3e984b0e8910324d077844dd2e6ba2631",
+    "year": 2019,
+    "source": "WorldPop USA 1 km UN-adjusted",
+    "algorithm": "cell-centre-haversine-v1"
+  },
+  "units": "proxy kg-persons = kg near-ground emission x persons within R km, summed over airports",
+  "proxy_by_structure": {
+    "hub_spoke": {
+      "NOx": {
+        "10": {
+          "proxy_kg_person": 6544914680210.75,
+          "proxy_near_ground_kg": 13167352.076441517,
+          "proxy_mean_population_persons": 497056.252632649,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 29838396475409.188,
+          "proxy_near_ground_kg": 13167352.076441517,
+          "proxy_mean_population_persons": 2266089.3627045043,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 60189460649636.56,
+          "proxy_near_ground_kg": 13167352.076441517,
+          "proxy_mean_population_persons": 4571113.485856056,
+          "proxy_airports_n": 423
+        }
+      },
+      "HC": {
+        "10": {
+          "proxy_kg_person": 620300505443.9692,
+          "proxy_near_ground_kg": 1215681.2173106847,
+          "proxy_mean_population_persons": 510249.3125757018,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 2765974468412.2676,
+          "proxy_near_ground_kg": 1215681.2173106847,
+          "proxy_mean_population_persons": 2275246.5276473737,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 5508981421304.056,
+          "proxy_near_ground_kg": 1215681.2173106847,
+          "proxy_mean_population_persons": 4531600.342967343,
+          "proxy_airports_n": 423
+        }
+      },
+      "CO": {
+        "10": {
+          "proxy_kg_person": 7557280510435.757,
+          "proxy_near_ground_kg": 15071158.857568538,
+          "proxy_mean_population_persons": 501439.90796305554,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 34101757121890.83,
+          "proxy_near_ground_kg": 15071158.857568538,
+          "proxy_mean_population_persons": 2262716.320899595,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 68394858302596.34,
+          "proxy_near_ground_kg": 15071158.857568538,
+          "proxy_mean_population_persons": 4538128.683332758,
+          "proxy_airports_n": 423
+        }
+      },
+      "nvPM": {
+        "10": {
+          "proxy_kg_person": 30542949734.10375,
+          "proxy_near_ground_kg": 63878.43882043186,
+          "proxy_mean_population_persons": 478141.7689302454,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 138600314567.71344,
+          "proxy_near_ground_kg": 63878.43882043186,
+          "proxy_mean_population_persons": 2169751.12615591,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 279860956577.23456,
+          "proxy_near_ground_kg": 63878.43882043186,
+          "proxy_mean_population_persons": 4381148.972096036,
+          "proxy_airports_n": 423
+        }
+      },
+      "SO2": {
+        "10": {
+          "proxy_kg_person": 680789372804.058,
+          "proxy_near_ground_kg": 1374344.8230048586,
+          "proxy_mean_population_persons": 495355.5770054742,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 3094119880480.861,
+          "proxy_near_ground_kg": 1374344.8230048586,
+          "proxy_mean_population_persons": 2251341.7511304747,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 6242106711076.28,
+          "proxy_near_ground_kg": 1374344.8230048586,
+          "proxy_mean_population_persons": 4541878.141926986,
+          "proxy_airports_n": 423
+        }
+      },
+      "SO4": {
+        "10": {
+          "proxy_kg_person": 20840491004.205856,
+          "proxy_near_ground_kg": 42071.780296067096,
+          "proxy_mean_population_persons": 495355.5770054742,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 94717955524.92429,
+          "proxy_near_ground_kg": 42071.780296067096,
+          "proxy_mean_population_persons": 2251341.7511304743,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 191084899318.6616,
+          "proxy_near_ground_kg": 42071.780296067096,
+          "proxy_mean_population_persons": 4541878.141926986,
+          "proxy_airports_n": 423
+        }
+      }
+    },
+    "p2p": {
+      "NOx": {
+        "10": {
+          "proxy_kg_person": 4881703063151.394,
+          "proxy_near_ground_kg": 10346814.793550948,
+          "proxy_mean_population_persons": 471807.3301354639,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 22139911080538.496,
+          "proxy_near_ground_kg": 10346814.793550948,
+          "proxy_mean_population_persons": 2139780.3596849972,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 43901431115750.3,
+          "proxy_near_ground_kg": 10346814.793550948,
+          "proxy_mean_population_persons": 4242989.943447481,
+          "proxy_airports_n": 423
+        }
+      },
+      "HC": {
+        "10": {
+          "proxy_kg_person": 501668434803.92084,
+          "proxy_near_ground_kg": 1069177.8890573017,
+          "proxy_mean_population_persons": 469209.51128744707,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 2238670787036.393,
+          "proxy_near_ground_kg": 1069177.8890573017,
+          "proxy_mean_population_persons": 2093824.432723948,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 4410198306232.923,
+          "proxy_near_ground_kg": 1069177.8890573017,
+          "proxy_mean_population_persons": 4124849.897636222,
+          "proxy_airports_n": 423
+        }
+      },
+      "CO": {
+        "10": {
+          "proxy_kg_person": 5972564608951.139,
+          "proxy_near_ground_kg": 12650876.088780122,
+          "proxy_mean_population_persons": 472106.79853612033,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 26840587143004.58,
+          "proxy_near_ground_kg": 12650876.088780122,
+          "proxy_mean_population_persons": 2121638.6086343145,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 53075109332825.78,
+          "proxy_near_ground_kg": 12650876.088780122,
+          "proxy_mean_population_persons": 4195370.262135231,
+          "proxy_airports_n": 423
+        }
+      },
+      "nvPM": {
+        "10": {
+          "proxy_kg_person": 25989983187.444096,
+          "proxy_near_ground_kg": 57708.91772528259,
+          "proxy_mean_population_persons": 450363.3790390379,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 116108114970.82031,
+          "proxy_near_ground_kg": 57708.91772528259,
+          "proxy_mean_population_persons": 2011961.4012437582,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 230577377882.34308,
+          "proxy_near_ground_kg": 57708.91772528259,
+          "proxy_mean_population_persons": 3995524.2096201344,
+          "proxy_airports_n": 423
+        }
+      },
+      "SO2": {
+        "10": {
+          "proxy_kg_person": 528469475204.1562,
+          "proxy_near_ground_kg": 1122501.8201107131,
+          "proxy_mean_population_persons": 470796.09648386395,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 2380406180460.6035,
+          "proxy_near_ground_kg": 1122501.8201107131,
+          "proxy_mean_population_persons": 2120625.675445072,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 4716951828054.335,
+          "proxy_near_ground_kg": 1122501.8201107131,
+          "proxy_mean_population_persons": 4202177.442874078,
+          "proxy_airports_n": 423
+        }
+      },
+      "SO4": {
+        "10": {
+          "proxy_kg_person": 16177636996.045599,
+          "proxy_near_ground_kg": 34362.30061563408,
+          "proxy_mean_population_persons": 470796.09648386395,
+          "proxy_airports_n": 423
+        },
+        "25": {
+          "proxy_kg_person": 72869576952.87561,
+          "proxy_near_ground_kg": 34362.30061563408,
+          "proxy_mean_population_persons": 2120625.6754450714,
+          "proxy_airports_n": 423
+        },
+        "50": {
+          "proxy_kg_person": 144396484532.27554,
+          "proxy_near_ground_kg": 34362.30061563408,
+          "proxy_mean_population_persons": 4202177.442874078,
+          "proxy_airports_n": 423
+        }
+      }
+    }
+  },
+  "proxy_hs_over_p2p": [
+    {
+      "species": "NOx",
+      "radius_km": 10.0,
+      "proxy_hs_over_p2p": 1.3407031512452678,
+      "proxy_raw_near_ground_hs_over_p2p": 1.2725995718652061
+    },
+    {
+      "species": "NOx",
+      "radius_km": 25.0,
+      "proxy_hs_over_p2p": 1.3477197973770474,
+      "proxy_raw_near_ground_hs_over_p2p": 1.2725995718652061
+    },
+    {
+      "species": "NOx",
+      "radius_km": 50.0,
+      "proxy_hs_over_p2p": 1.3710136348617277,
+      "proxy_raw_near_ground_hs_over_p2p": 1.2725995718652061
+    },
+    {
+      "species": "HC",
+      "radius_km": 10.0,
+      "proxy_hs_over_p2p": 1.2364750548565333,
+      "proxy_raw_near_ground_hs_over_p2p": 1.1370242779548645
+    },
+    {
+      "species": "HC",
+      "radius_km": 25.0,
+      "proxy_hs_over_p2p": 1.2355432002013713,
+      "proxy_raw_near_ground_hs_over_p2p": 1.1370242779548645
+    },
+    {
+      "species": "HC",
+      "radius_km": 50.0,
+      "proxy_hs_over_p2p": 1.249145965504142,
+      "proxy_raw_near_ground_hs_over_p2p": 1.1370242779548645
+    },
+    {
+      "species": "CO",
+      "radius_km": 10.0,
+      "proxy_hs_over_p2p": 1.2653325673714084,
+      "proxy_raw_near_ground_hs_over_p2p": 1.191313451479849
+    },
+    {
+      "species": "CO",
+      "radius_km": 25.0,
+      "proxy_hs_over_p2p": 1.2705294761325188,
+      "proxy_raw_near_ground_hs_over_p2p": 1.191313451479849
+    },
+    {
+      "species": "CO",
+      "radius_km": 50.0,
+      "proxy_hs_over_p2p": 1.2886428151038332,
+      "proxy_raw_near_ground_hs_over_p2p": 1.191313451479849
+    },
+    {
+      "species": "nvPM",
+      "radius_km": 10.0,
+      "proxy_hs_over_p2p": 1.1751815887614432,
+      "proxy_raw_near_ground_hs_over_p2p": 1.1069075861813706
+    },
+    {
+      "species": "nvPM",
+      "radius_km": 25.0,
+      "proxy_hs_over_p2p": 1.1937177225084203,
+      "proxy_raw_near_ground_hs_over_p2p": 1.1069075861813706
+    },
+    {
+      "species": "nvPM",
+      "radius_km": 50.0,
+      "proxy_hs_over_p2p": 1.2137398696590238,
+      "proxy_raw_near_ground_hs_over_p2p": 1.1069075861813706
+    },
+    {
+      "species": "SO2",
+      "radius_km": 10.0,
+      "proxy_hs_over_p2p": 1.28822837410062,
+      "proxy_raw_near_ground_hs_over_p2p": 1.2243586588298858
+    },
+    {
+      "species": "SO2",
+      "radius_km": 25.0,
+      "proxy_hs_over_p2p": 1.2998285359358945,
+      "proxy_raw_near_ground_hs_over_p2p": 1.2243586588298858
+    },
+    {
+      "species": "SO2",
+      "radius_km": 50.0,
+      "proxy_hs_over_p2p": 1.3233348439030057,
+      "proxy_raw_near_ground_hs_over_p2p": 1.2243586588298858
+    },
+    {
+      "species": "SO4",
+      "radius_km": 10.0,
+      "proxy_hs_over_p2p": 1.2882283741006197,
+      "proxy_raw_near_ground_hs_over_p2p": 1.2243586588298858
+    },
+    {
+      "species": "SO4",
+      "radius_km": 25.0,
+      "proxy_hs_over_p2p": 1.2998285359358943,
+      "proxy_raw_near_ground_hs_over_p2p": 1.2243586588298858
+    },
+    {
+      "species": "SO4",
+      "radius_km": 50.0,
+      "proxy_hs_over_p2p": 1.3233348439030055,
+      "proxy_raw_near_ground_hs_over_p2p": 1.2243586588298858
+    }
+  ],
+  "limitations": [
+    "LIMITATIONS OF THE EXPOSURE PROXY (ADR 0013, accepted)",
+    "  What it is: the interim air-quality axis until the adjoint is connected.",
+    "  Proxy = sum over airports of near-ground emissions (LTO below 3,000 ft, plus",
+    "  taxi, idle and APU once implemented) x WorldPop 2019 population within",
+    "  radius R of the airport.  R = 25 km is the default; 10 km and 50 km are sensitivity cases.",
+    "  Cruise emissions get zero weight in the proxy.",
+    "  What it captures: where near-ground emissions are released and how many people",
+    "  live close to them (the hub-concentration effect).",
+    "  What it ignores: atmospheric transport and chemistry, the cruise contribution",
+    "  to surface ozone and PM2.5 (Barrett et al. 2010 find it is large), wind direction,",
+    "  and nonlinear ozone chemistry.",
+    "  Proxy results must be labelled as proxy results and must not be presented as exposure or health burden.",
+    "  When the adjoint is available, the proxy is kept as a comparison and replaced as",
+    "  the headline axis.",
+    "  Population: WorldPop unconstrained 1 km 2019 USA, UN-adjusted (CC-BY-4.0),",
+    "  US only, so Canadian and Mexican population counts as zero."
+  ]
+}
