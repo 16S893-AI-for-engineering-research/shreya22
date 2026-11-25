@@ -24,13 +24,15 @@ Routing (every market gets exactly the route of one pure network)
 
 Aircraft on a leg
 -----------------
-The mix starts as the full hub-and-spoke mix.  A leg used by at least one route taken from the P2P network
-takes the P2P mix: the ADR 0009 payload-range-filtered mix when the leg is its own nonstop market, the P2P fill
-for legs of P2P connecting itineraries.  Legs used only by hub-and-spoke routes keep the HS mix.  So the limits
-hold exactly: a hybrid that takes every market from P2P is the P2P network, one that takes every market from HS
-is the HS network.  A leg shared by a P2P-sourced and an HS-sourced route takes the P2P entry; that matters only
-when the two fills differ for the leg (they use different pools).  The demand-responsive gauge and the NW-57
-floors are applied afterwards by the pipeline to the hybrid's OWN loads.
+The mix starts as the full hub-and-spoke mix.  A leg whose OWN market the hybrid flies nonstop on its P2P
+route takes the P2P mix (the ADR 0009 payload-range-filtered mix of that nonstop market, as in the pure P2P
+network); a leg that is not such a market keeps the hub-and-spoke mix (T-100 or origin-band fill), which equals
+the P2P one there.  A leg only P2P connecting itineraries use takes the P2P entry.  So the limits hold exactly:
+a hybrid that takes every market from P2P is the P2P network, one that takes every market from HS is the HS
+network.  KNOWN APPROXIMATION in the other direction: a leg's mix depends on the status of its own market, so
+when a hybrid moves traffic between networks the leg's per-passenger cost can differ from both pure networks'
+(a few legs nationally; reported as the gap against the attributed prediction).  The demand-responsive gauge
+and the NW-57 floors are applied afterwards by the pipeline to the hybrid's OWN loads.
 
 Public API: HybridRule, parse_rule, load_rule, keeps_nonstop, build_hybrid, hybrid_leg_mix, HybridPlan.
 """
@@ -216,29 +218,23 @@ def hybrid_leg_mix(plan: HybridPlan, p2p_mix: Mapping[_Leg, Dict], hs_mix: Mappi
     """Aircraft mix (and its source label) of the hybrid (module docstring).
 
     Start from the full hub-and-spoke mix (every T-100 leg: the response and fill pools of the later steps
-    are built from the observed legs of the mix they are given, exactly as in the pure networks), then take
-    the P2P entry on every leg that a route taken from the P2P network uses.  Legs routed only by HS routes
-    keep the HS entry; a routed leg with no HS entry takes the P2P one; a leg with neither stays out
-    (unpriced, counted by the pipeline like in the pure networks)."""
+    are built from the observed legs of the mix they are given, exactly as in the pure networks).  A leg whose
+    OWN market the hybrid flies nonstop on its P2P route takes the P2P entry (ADR 0009 payload-range-filtered).
+    A routed leg with no HS entry (only P2P connecting itineraries use it) takes the P2P one; a routed leg with
+    neither stays out (unpriced, counted by the pipeline like in the pure networks)."""
     mix: Dict[_Leg, Dict] = dict(hs_mix)
     src: Dict[_Leg, str] = dict(hs_src)
-    p2p_used: Set[_Leg] = set()
-    routed: Set[_Leg] = set()
-    for rf in plan.routes:
-        legs = list(zip(rf.route, rf.route[1:]))
-        routed.update(legs)
-        if plan.chosen[(rf.origin, rf.destination)] == "p2p":
-            p2p_used.update(legs)
-    for leg in p2p_used:
+    for leg in plan.p2p_nonstop_markets:
         if leg in p2p_mix:
             mix[leg] = p2p_mix[leg]
             src[leg] = p2p_src.get(leg, "t100")
-    for leg in routed:
-        if leg not in mix and leg in p2p_mix:
-            mix[leg] = p2p_mix[leg]
-            src[leg] = p2p_src.get(leg, "t100")
-        elif leg not in mix:
-            src[leg] = hs_src.get(leg) or p2p_src.get(leg) or "unpriced"
-        elif leg not in src:
-            src[leg] = "t100"
+    for rf in plan.routes:
+        for leg in zip(rf.route, rf.route[1:]):
+            if leg not in mix and leg in p2p_mix:
+                mix[leg] = p2p_mix[leg]
+                src[leg] = p2p_src.get(leg, "t100")
+            elif leg not in mix:
+                src[leg] = hs_src.get(leg) or p2p_src.get(leg) or "unpriced"
+            elif leg not in src:
+                src[leg] = "t100"
     return mix, src
