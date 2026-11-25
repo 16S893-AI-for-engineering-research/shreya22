@@ -1,0 +1,4443 @@
+{
+ "label": "NW-61 robustness (AC3): boundaries refitted on each national variant and the base-case rules transferred. Proxy = interim NOx proxy, R = 25 km unless stated.",
+ "variants": [
+  {
+   "variant": "base",
+   "label": "base (NW-59 tables)",
+   "gauge": "observed",
+   "status": "run",
+   "source": "data/market/national-2019Q1-observed/market_table.csv.gz",
+   "network_hs_over_p2p": {
+    "fuel": 1.1291058643558096,
+    "proxy_R25": 1.3696814214443407
+   },
+   "decision_set_pax_share": 0.28278794810434205,
+   "metrics": {
+    "fuel": {
+     "label": "base/observed",
+     "metric": "fuel_kg",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2773592169.00648,
+     "total_p2p": 1780045616.2828898,
+     "hs_over_p2p_attributed": 1.5581579166484085,
+     "p2p_lower_pax_share": 0.9726560409556676,
+     "p2p_lower_market_share": 0.9379666535676191,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "distance_nm",
+      "threshold": 1501.10149
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "distance_nm",
+         "<=",
+         1501.1015
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         86.2222
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0463
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         86.2222
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0463
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         ">",
+         86.2222
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9527417079026275,
+     "baseline_pax_weighted": 0.9726560409556676,
+     "tree_oracle_gain_captured": 0.3405620927551992,
+     "tree_connect_pax_share": 0.033864353955817515,
+     "base_rule_accuracy_pax_weighted": 0.9527417079026275,
+     "base_rule_oracle_gain_captured": 0.3405620927551992,
+     "base_rule_connect_pax_share": 0.033864353955817515
+    },
+    "proxy_R10": {
+     "label": "base/observed",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2722957886840.3164,
+     "total_p2p": 880046658764.1074,
+     "hs_over_p2p_attributed": 3.0941062723473087,
+     "p2p_lower_pax_share": 0.9876189719341466,
+     "p2p_lower_market_share": 0.9665993039182665,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9876189719341466,
+     "baseline_pax_weighted": 0.9876189719341466,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    },
+    "proxy_R25": {
+     "label": "base/observed",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 12112320911622.414,
+     "total_p2p": 3668730993158.0234,
+     "hs_over_p2p_attributed": 3.3015015094350635,
+     "p2p_lower_pax_share": 0.9932302883405518,
+     "p2p_lower_market_share": 0.9868642640619737,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9932302883405518,
+     "baseline_pax_weighted": 0.9932302883405518,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9680422775857274,
+     "base_rule_oracle_gain_captured": -2.349002649560602,
+     "base_rule_connect_pax_share": 0.030187679633382338
+    },
+    "proxy_R50": {
+     "label": "base/observed",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 24933972320004.906,
+     "total_p2p": 7093529201889.121,
+     "hs_over_p2p_attributed": 3.515030615982322,
+     "p2p_lower_pax_share": 0.994339677620164,
+     "p2p_lower_market_share": 0.9873694846749748,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.994339677620164,
+     "baseline_pax_weighted": 0.994339677620164,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.0338604786691567,
+     "connect_market_share": 0.07471651510048277,
+     "fuel": {
+      "rule_vs_all_p2p": -0.029100872466111816,
+      "oracle_vs_all_p2p": -0.08544953514051246,
+      "all_hs_vs_all_p2p": 0.5581579166484085
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.059411085516454465,
+      "oracle_vs_all_p2p": -0.021891295778207587,
+      "all_hs_vs_all_p2p": 2.3015015094350635
+     }
+    },
+    "both_axes": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.030187679633382338,
+     "connect_market_share": 0.06977658021780622,
+     "fuel": {
+      "rule_vs_all_p2p": -0.028964163507726792,
+      "oracle_vs_all_p2p": -0.08544953514051246,
+      "all_hs_vs_all_p2p": 0.5581579166484085
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.051422711785324315,
+      "oracle_vs_all_p2p": -0.021891295778207587,
+      "all_hs_vs_all_p2p": 2.3015015094350635
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if distance_nm <= 1501:\n  -> nonstop   (n=15797, 95.6% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 86.22:\n    if hs_detour <= 1.046:\n      -> connect via hub   (n=1331, 31.5% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=587, 73.4% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=99, 99.8% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0338604786691567,
+     "connect_pax_share_cv": 0.024384312790559064,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9527417079026275,
+      "baseline_pax_weighted": 0.9726560409556676,
+      "attributed": {
+       "rule": 1728244735.81958,
+       "oracle": 1627941545.84261,
+       "all_p2p": 1780045616.2828898,
+       "all_hs": 2773592169.00648
+      },
+      "attributed_cv_rule": 1770042343.4440498,
+      "rule_vs_all_p2p": -0.029100872466111816,
+      "rule_vs_all_p2p_cv": -0.005619672185552704,
+      "oracle_vs_all_p2p": -0.08544953514051246,
+      "oracle_gain_captured": 0.34056209221335826,
+      "oracle_gain_captured_cv": 0.06576597726730499
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9645109336300182,
+      "baseline_pax_weighted": 0.9932302883405518,
+      "attributed": {
+       "rule": 3886694283929.402,
+       "oracle": 3588417717856.124,
+       "all_p2p": 3668730993158.0234,
+       "all_hs": 12112320911622.414
+      },
+      "attributed_cv_rule": 3854395543536.4917,
+      "rule_vs_all_p2p": 0.059411085516454465,
+      "rule_vs_all_p2p_cv": 0.050607294654397394,
+      "oracle_vs_all_p2p": -0.021891295778207587,
+      "oracle_gain_captured": -2.713913608329999,
+      "oracle_gain_captured_cv": -2.311754186098762
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=17814, 99.1% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9726560409556676,
+      "baseline_pax_weighted": 0.9726560409556676,
+      "attributed": {
+       "rule": 1780045616.2828898,
+       "oracle": 1627941545.84261,
+       "all_p2p": 1780045616.2828898,
+       "all_hs": 2773592169.00648
+      },
+      "attributed_cv_rule": 1780045616.2828898,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.08544953514051246,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9932302883405518,
+      "baseline_pax_weighted": 0.9932302883405518,
+      "attributed": {
+       "rule": 3668730993158.0234,
+       "oracle": 3588417717856.124,
+       "all_p2p": 3668730993158.0234,
+       "all_hs": 12112320911622.414
+      },
+      "attributed_cv_rule": 3668730993158.0234,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.021891295778207587,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     }
+    },
+    "both_axes": {
+     "tree_text": "if distance_nm <= 1501:\n  -> nonstop   (n=15797, 98.2% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 76.89:\n    if hs_detour <= 1.039:\n      -> connect via hub   (n=1243, 48.2% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=662, 83.5% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=112, 100.0% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.030187679633382338,
+     "connect_pax_share_cv": 0.021382498245056357,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9551093647092236,
+      "baseline_pax_weighted": 0.9726560409556676,
+      "attributed": {
+       "rule": 1728488084.0016599,
+       "oracle": 1627941545.84261,
+       "all_p2p": 1780045616.2828898,
+       "all_hs": 2773592169.00648
+      },
+      "attributed_cv_rule": 1775464380.63233,
+      "rule_vs_all_p2p": -0.028964163507726792,
+      "rule_vs_all_p2p_cv": -0.002573661938016225,
+      "oracle_vs_all_p2p": -0.08544953514051246,
+      "oracle_gain_captured": 0.3389622127270605,
+      "oracle_gain_captured_cv": 0.030119086473485372
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9680422775857274,
+      "baseline_pax_weighted": 0.9932302883405518,
+      "attributed": {
+       "rule": 3857387089637.075,
+       "oracle": 3588417717856.124,
+       "all_p2p": 3668730993158.0234,
+       "all_hs": 12112320911622.414
+      },
+      "attributed_cv_rule": 3837121718166.8574,
+      "rule_vs_all_p2p": 0.051422711785324315,
+      "rule_vs_all_p2p_cv": 0.04589890218794279,
+      "oracle_vs_all_p2p": -0.021891295778207587,
+      "oracle_gain_captured": -2.349002649560602,
+      "oracle_gain_captured_cv": -2.096673611876112
+     }
+    }
+   }
+  },
+  {
+   "variant": "base",
+   "label": "base (NW-59 tables)",
+   "gauge": "responsive",
+   "status": "run",
+   "source": "data/market/national-2019Q1-responsive/market_table.csv.gz",
+   "network_hs_over_p2p": {
+    "fuel": 1.0778387572536525,
+    "proxy_R25": 1.3477197973584507
+   },
+   "decision_set_pax_share": 0.28278794810434205,
+   "metrics": {
+    "fuel": {
+     "label": "base/responsive",
+     "metric": "fuel_kg",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2548930209.47021,
+     "total_p2p": 1859626505.30682,
+     "hs_over_p2p_attributed": 1.3706678207674083,
+     "p2p_lower_pax_share": 0.9287678308896571,
+     "p2p_lower_market_share": 0.7738295722465477,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 76.66666670000001
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         76.6667
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1329.1191
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         76.6667
+        ],
+        [
+         "distance_nm",
+         ">",
+         1329.1191
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0463
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         76.6667
+        ],
+        [
+         "distance_nm",
+         ">",
+         1329.1191
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0463
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         76.6667
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9109768082541954,
+     "baseline_pax_weighted": 0.9287678308896571,
+     "tree_oracle_gain_captured": 0.37744619471806384,
+     "tree_connect_pax_share": 0.043343531873750014,
+     "base_rule_accuracy_pax_weighted": 0.9109768082541954,
+     "base_rule_oracle_gain_captured": 0.37744619471806384,
+     "base_rule_connect_pax_share": 0.043343531873750014
+    },
+    "proxy_R10": {
+     "label": "base/responsive",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2650908250895.9507,
+     "total_p2p": 905664127175.763,
+     "hs_over_p2p_attributed": 2.927032407877945,
+     "p2p_lower_pax_share": 0.9780821446073562,
+     "p2p_lower_market_share": 0.9360615246435388,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9780821446073562,
+     "baseline_pax_weighted": 0.9780821446073562,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    },
+    "proxy_R25": {
+     "label": "base/responsive",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 11865588765106.793,
+     "total_p2p": 3782230359489.4707,
+     "hs_over_p2p_attributed": 3.137193570279633,
+     "p2p_lower_pax_share": 0.9914173322207653,
+     "p2p_lower_market_share": 0.9778264286516223,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9914173322207653,
+     "baseline_pax_weighted": 0.9914173322207653,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9916650110594561,
+     "base_rule_oracle_gain_captured": 0.008183990990526208,
+     "base_rule_connect_pax_share": 0.00044794108687302157
+    },
+    "proxy_R50": {
+     "label": "base/responsive",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 24411964319325.227,
+     "total_p2p": 7315749651739.601,
+     "hs_over_p2p_attributed": 3.3369053728513447,
+     "p2p_lower_pax_share": 0.9945023244725235,
+     "p2p_lower_market_share": 0.9842820253733019,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9945023244725235,
+     "baseline_pax_weighted": 0.9945023244725235,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.043343531873750014,
+     "connect_market_share": 0.10486134500954306,
+     "fuel": {
+      "rule_vs_all_p2p": -0.02584498969614868,
+      "oracle_vs_all_p2p": -0.06847330840215204,
+      "all_hs_vs_all_p2p": 0.37066782076740834
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.0760650726727552,
+      "oracle_vs_all_p2p": -0.012137647778525884,
+      "all_hs_vs_all_p2p": 2.137193570279633
+     }
+    },
+    "both_axes": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_market_share": 0.0024138318176714943,
+     "fuel": {
+      "rule_vs_all_p2p": -0.008093513102630512,
+      "oracle_vs_all_p2p": -0.06847330840215204,
+      "all_hs_vs_all_p2p": 0.37066782076740834
+     },
+     "proxy": {
+      "rule_vs_all_p2p": -9.933440006559824e-05,
+      "oracle_vs_all_p2p": -0.012137647778525884,
+      "all_hs_vs_all_p2p": 2.137193570279633
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if passengers_per_day <= 76.67:\n  if distance_nm <= 1329:\n    -> nonstop   (n=13851, 85.5% of passengers here have nonstop lower)\n  else:\n    if hs_detour <= 1.046:\n      -> connect via hub   (n=1868, 29.2% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=971, 67.2% of passengers here have nonstop lower)\nelse:\n  -> nonstop   (n=1124, 99.3% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.043343531873750014,
+     "connect_pax_share_cv": 0.04104766824280473,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9109768082541954,
+      "baseline_pax_weighted": 0.9287678308896571,
+      "attributed": {
+       "rule": 1811564477.4384801,
+       "oracle": 1732291726.09613,
+       "all_p2p": 1859626505.30682,
+       "all_hs": 2548930209.47021
+      },
+      "attributed_cv_rule": 1818613899.0149899,
+      "rule_vs_all_p2p": -0.02584498969614868,
+      "rule_vs_all_p2p_cv": -0.022054216895055156,
+      "oracle_vs_all_p2p": -0.06847330840215204,
+      "oracle_gain_captured": 0.37744619471806384,
+      "oracle_gain_captured_cv": 0.32208487379532025
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.953327770493106,
+      "baseline_pax_weighted": 0.9914173322207653,
+      "attributed": {
+       "rule": 4069925986649.1387,
+       "oracle": 3736322979568.74,
+       "all_p2p": 3782230359489.4707,
+       "all_hs": 11865588765106.793
+      },
+      "attributed_cv_rule": 4071137724614.1006,
+      "rule_vs_all_p2p": 0.0760650726727552,
+      "rule_vs_all_p2p_cv": 0.07638544923626145,
+      "oracle_vs_all_p2p": -0.012137647778525884,
+      "oracle_gain_captured": -6.266870983629209,
+      "oracle_gain_captured_cv": -6.293266259662262
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=17814, 99.4% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9287678308896571,
+      "baseline_pax_weighted": 0.9287678308896571,
+      "attributed": {
+       "rule": 1859626505.30682,
+       "oracle": 1732291726.09613,
+       "all_p2p": 1859626505.30682,
+       "all_hs": 2548930209.47021
+      },
+      "attributed_cv_rule": 1859626505.30682,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.06847330840215204,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9914173322207653,
+      "baseline_pax_weighted": 0.9914173322207653,
+      "attributed": {
+       "rule": 3782230359489.4707,
+       "oracle": 3736322979568.74,
+       "all_p2p": 3782230359489.4707,
+       "all_hs": 11865588765106.793
+      },
+      "attributed_cv_rule": 3782230359489.4707,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.012137647778525884,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     }
+    },
+    "both_axes": {
+     "tree_text": "if distance_nm <= 1501:\n  -> nonstop   (n=15797, 99.2% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 76.89:\n    if distance_nm <= 3516:\n      -> nonstop   (n=1862, 61.9% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=43, 5.3% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=112, 100.0% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_pax_share_cv": 0.021382498245056357,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9292157719765302,
+      "baseline_pax_weighted": 0.9287678308896571,
+      "attributed": {
+       "rule": 1844575593.82012,
+       "oracle": 1732291726.09613,
+       "all_p2p": 1859626505.30682,
+       "all_hs": 2548930209.47021
+      },
+      "attributed_cv_rule": 1850719994.2574902,
+      "rule_vs_all_p2p": -0.008093513102630512,
+      "rule_vs_all_p2p_cv": -0.004789408531182593,
+      "oracle_vs_all_p2p": -0.06847330840215204,
+      "oracle_gain_captured": 0.11819953338746798,
+      "oracle_gain_captured_cv": 0.06994562761673236
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9916650110594561,
+      "baseline_pax_weighted": 0.9914173322207653,
+      "attributed": {
+       "rule": 3781854653905.801,
+       "oracle": 3736322979568.74,
+       "all_p2p": 3782230359489.4707,
+       "all_hs": 11865588765106.793
+      },
+      "attributed_cv_rule": 3954132093010.849,
+      "rule_vs_all_p2p": -9.933440006559824e-05,
+      "rule_vs_all_p2p_cv": 0.04544983176132655,
+      "oracle_vs_all_p2p": -0.012137647778525884,
+      "oracle_gain_captured": 0.008183990990526208,
+      "oracle_gain_captured_cv": -3.744533750743472
+     }
+    }
+   }
+  },
+  {
+   "variant": "lfoff",
+   "label": "load-factor and seats guard off (NW-57)",
+   "gauge": "observed",
+   "status": "run",
+   "source": "scratch mt-lfoff-observed (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.1441162022473754,
+    "proxy_R25": 1.4396046784611172
+   },
+   "decision_set_pax_share": 0.28278794810434205,
+   "metrics": {
+    "fuel": {
+     "label": "lfoff/observed",
+     "metric": "fuel_kg",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 3207679453.7595596,
+     "total_p2p": 2013690522.6469998,
+     "hs_over_p2p_attributed": 1.5929356659746599,
+     "p2p_lower_pax_share": 0.9684645236486934,
+     "p2p_lower_market_share": 0.9294936566745257,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 88.5
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         88.5
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1019.781
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         88.5
+        ],
+        [
+         "distance_nm",
+         ">",
+         1019.781
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0491
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         88.5
+        ],
+        [
+         "distance_nm",
+         ">",
+         1019.781
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0491
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         88.5
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9131330710851512,
+     "baseline_pax_weighted": 0.9684645236486934,
+     "tree_oracle_gain_captured": 0.34972356660787995,
+     "tree_connect_pax_share": 0.07641461702494007,
+     "base_rule_accuracy_pax_weighted": 0.9485932636653819,
+     "base_rule_oracle_gain_captured": 0.2690535695394277,
+     "base_rule_connect_pax_share": 0.0338604786691567
+    },
+    "proxy_R10": {
+     "label": "lfoff/observed",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 3208931451311.0894,
+     "total_p2p": 965284844802.7053,
+     "hs_over_p2p_attributed": 3.32433630196169,
+     "p2p_lower_pax_share": 0.9830121455344962,
+     "p2p_lower_market_share": 0.9594700797125856,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9830121455344962,
+     "baseline_pax_weighted": 0.9830121455344962,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    },
+    "proxy_R25": {
+     "label": "lfoff/observed",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 14319611532340.006,
+     "total_p2p": 4002220445628.2886,
+     "hs_over_p2p_attributed": 3.577916740688691,
+     "p2p_lower_pax_share": 0.9893280883696904,
+     "p2p_lower_market_share": 0.9817559223082969,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9893280883696904,
+     "baseline_pax_weighted": 0.9893280883696904,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9644118620945418,
+     "base_rule_oracle_gain_captured": -0.39417639697900025,
+     "base_rule_connect_pax_share": 0.030187679633382338
+    },
+    "proxy_R50": {
+     "label": "lfoff/observed",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 30741436688940.297,
+     "total_p2p": 7780673985627.693,
+     "hs_over_p2p_attributed": 3.950999199519896,
+     "p2p_lower_pax_share": 0.9911140249798016,
+     "p2p_lower_market_share": 0.9829347704052992,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 38.72222225
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         "<=",
+         0.5
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0153
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         "<=",
+         0.5
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0153
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         ">",
+         0.5
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         38.7222
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9788792201427796,
+     "baseline_pax_weighted": 0.9911140249798016,
+     "tree_oracle_gain_captured": 0.13662198821976607,
+     "tree_connect_pax_share": 0.013808293929881723
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.0338604786691567,
+     "connect_market_share": 0.07471651510048277,
+     "fuel": {
+      "rule_vs_all_p2p": -0.04920759218087656,
+      "oracle_vs_all_p2p": -0.1828914303761564,
+      "all_hs_vs_all_p2p": 0.5929356659746599
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.048177539044278905,
+      "oracle_vs_all_p2p": -0.09227519804949047,
+      "all_hs_vs_all_p2p": 2.577916740688691
+     }
+    },
+    "both_axes": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.030187679633382338,
+     "connect_market_share": 0.06977658021780622,
+     "fuel": {
+      "rule_vs_all_p2p": -0.04836867099418929,
+      "oracle_vs_all_p2p": -0.1828914303761564,
+      "all_hs_vs_all_p2p": 0.5929356659746599
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.036372705097671876,
+      "oracle_vs_all_p2p": -0.09227519804949047,
+      "all_hs_vs_all_p2p": 2.577916740688691
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if passengers_per_day <= 88.5:\n  if distance_nm <= 1020:\n    -> nonstop   (n=11762, 76.6% of passengers here have nonstop lower)\n  else:\n    if hs_detour <= 1.049:\n      -> connect via hub   (n=3106, 31.5% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=1972, 75.3% of passengers here have nonstop lower)\nelse:\n  -> nonstop   (n=974, 99.5% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.07641461702494007,
+     "connect_pax_share_cv": 0.061277598972199046,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9131330710851512,
+      "baseline_pax_weighted": 0.9684645236486934,
+      "attributed": {
+       "rule": 1884891970.39218,
+       "oracle": 1645403782.62518,
+       "all_p2p": 2013690522.6469998,
+       "all_hs": 3207679453.7595596
+      },
+      "attributed_cv_rule": 1933566511.85401,
+      "rule_vs_all_p2p": -0.06396144333316622,
+      "rule_vs_all_p2p_cv": -0.0397896349473138,
+      "oracle_vs_all_p2p": -0.1828914303761564,
+      "oracle_gain_captured": 0.34972356660787995,
+      "oracle_gain_captured_cv": 0.21755877170120932
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9206590641183561,
+      "baseline_pax_weighted": 0.9893280883696904,
+      "attributed": {
+       "rule": 4415272588440.124,
+       "oracle": 3632914761370.2183,
+       "all_p2p": 4002220445628.2886,
+       "all_hs": 14319611532340.006
+      },
+      "attributed_cv_rule": 4396489701554.6436,
+      "rule_vs_all_p2p": 0.10320574501662483,
+      "rule_vs_all_p2p_cv": 0.09851262849776887,
+      "oracle_vs_all_p2p": -0.09227519804949047,
+      "oracle_gain_captured": -1.1184559578108069,
+      "oracle_gain_captured_cv": -1.0675959583953767
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=17814, 96.7% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.007853141017999762,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9684645236486934,
+      "baseline_pax_weighted": 0.9684645236486934,
+      "attributed": {
+       "rule": 2013690522.6469998,
+       "oracle": 1645403782.62518,
+       "all_p2p": 2013690522.6469998,
+       "all_hs": 3207679453.7595596
+      },
+      "attributed_cv_rule": 2010235731.73774,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": -0.001715651372644178,
+      "oracle_vs_all_p2p": -0.1828914303761564,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.00938070946853832
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9893280883696904,
+      "baseline_pax_weighted": 0.9893280883696904,
+      "attributed": {
+       "rule": 4002220445628.2886,
+       "oracle": 3632914761370.2183,
+       "all_p2p": 4002220445628.2886,
+       "all_hs": 14319611532340.006
+      },
+      "attributed_cv_rule": 4048906434228.6885,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.011665021763455297,
+      "oracle_vs_all_p2p": -0.09227519804949047,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": -0.12641557005598592
+     }
+    },
+    "both_axes": {
+     "tree_text": "if passengers_per_day <= 88.5:\n  if distance_nm <= 1020:\n    -> nonstop   (n=11764, 87.0% of passengers here have nonstop lower)\n  else:\n    if hs_detour <= 1.049:\n      -> connect via hub   (n=3106, 47.1% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=1970, 86.8% of passengers here have nonstop lower)\nelse:\n  -> nonstop   (n=974, 99.7% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.07641461702494007,
+     "connect_pax_share_cv": 0.03903656905206553,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9131330710851512,
+      "baseline_pax_weighted": 0.9684645236486934,
+      "attributed": {
+       "rule": 1884891970.39218,
+       "oracle": 1645403782.62518,
+       "all_p2p": 2013690522.6469998,
+       "all_hs": 3207679453.7595596
+      },
+      "attributed_cv_rule": 1991208719.57738,
+      "rule_vs_all_p2p": -0.06396144333316622,
+      "rule_vs_all_p2p_cv": -0.011164477766954728,
+      "oracle_vs_all_p2p": -0.1828914303761564,
+      "oracle_gain_captured": 0.34972356660787995,
+      "oracle_gain_captured_cv": 0.06104429138091672
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9206590641183561,
+      "baseline_pax_weighted": 0.9893280883696904,
+      "attributed": {
+       "rule": 4415272588440.124,
+       "oracle": 3632914761370.2183,
+       "all_p2p": 4002220445628.2886,
+       "all_hs": 14319611532340.006
+      },
+      "attributed_cv_rule": 4296469817871.4277,
+      "rule_vs_all_p2p": 0.10320574501662483,
+      "rule_vs_all_p2p_cv": 0.07352153042058296,
+      "oracle_vs_all_p2p": -0.09227519804949047,
+      "oracle_gain_captured": -1.1184559578108069,
+      "oracle_gain_captured_cv": -0.7967637238898226
+     }
+    }
+   }
+  },
+  {
+   "variant": "lfoff",
+   "label": "load-factor and seats guard off (NW-57)",
+   "gauge": "responsive",
+   "status": "run",
+   "source": "scratch mt-lfoff-responsive (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.0773728521512842,
+    "proxy_R25": 1.3719593818393814
+   },
+   "decision_set_pax_share": 0.28278794810434205,
+   "metrics": {
+    "fuel": {
+     "label": "lfoff/responsive",
+     "metric": "fuel_kg",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2732391344.4109,
+     "total_p2p": 2007913141.8414698,
+     "hs_over_p2p_attributed": 1.36081152489744,
+     "p2p_lower_pax_share": 0.9231917458046913,
+     "p2p_lower_market_share": 0.7655214999438644,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 76.66666670000001
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         76.6667
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1062.959
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         76.6667
+        ],
+        [
+         "distance_nm",
+         ">",
+         1062.959
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0485
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         76.6667
+        ],
+        [
+         "distance_nm",
+         ">",
+         1062.959
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0485
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         76.6667
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         88.3889
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         88.3889
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         88.5
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         88.5
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.8923529489675633,
+     "baseline_pax_weighted": 0.9231917458046913,
+     "tree_oracle_gain_captured": 0.40950675737565884,
+     "tree_connect_pax_share": 0.06619303055588668,
+     "base_rule_accuracy_pax_weighted": 0.9054764837551821,
+     "base_rule_oracle_gain_captured": 0.3146618722619184,
+     "base_rule_connect_pax_share": 0.043343531873750014
+    },
+    "proxy_R10": {
+     "label": "lfoff/responsive",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2878550899219.1377,
+     "total_p2p": 971958521312.375,
+     "hs_over_p2p_attributed": 2.961598500450832,
+     "p2p_lower_pax_share": 0.9739224646031178,
+     "p2p_lower_market_share": 0.9297181991691927,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 38.72222225
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         "<=",
+         0.5
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0255
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         "<=",
+         0.5
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0255
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         ">",
+         0.5
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         38.7222
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9595234500205295,
+     "baseline_pax_weighted": 0.9739224646031178,
+     "tree_oracle_gain_captured": 0.25343864987770715,
+     "tree_connect_pax_share": 0.018438696176209586
+    },
+    "proxy_R25": {
+     "label": "lfoff/responsive",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 12875219015038.154,
+     "total_p2p": 4036545721804.521,
+     "hs_over_p2p_attributed": 3.1896626230415497,
+     "p2p_lower_pax_share": 0.9875890385557807,
+     "p2p_lower_market_share": 0.9715953744246099,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 38.72222225
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         "<=",
+         0.5
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0255
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         "<=",
+         0.5
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0255
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         ">",
+         0.5
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         38.7222
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9722061959444246,
+     "baseline_pax_weighted": 0.9875890385557807,
+     "tree_oracle_gain_captured": 0.10171096070621762,
+     "tree_connect_pax_share": 0.018438696176209586,
+     "base_rule_accuracy_pax_weighted": 0.9878367173944715,
+     "base_rule_oracle_gain_captured": 0.0014484575984928254,
+     "base_rule_connect_pax_share": 0.00044794108687302157
+    },
+    "proxy_R50": {
+     "label": "lfoff/responsive",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 26956977173661.97,
+     "total_p2p": 7810445563705.02,
+     "hs_over_p2p_attributed": 3.4514006856318784,
+     "p2p_lower_pax_share": 0.9909744241798122,
+     "p2p_lower_market_share": 0.9785561917592904,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 38.72222225
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         "<=",
+         0.5
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0255
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         "<=",
+         0.5
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0255
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "n_small_endpoints",
+         ">",
+         0.5
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         38.7222
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9751529118819618,
+     "baseline_pax_weighted": 0.9909744241798122,
+     "tree_oracle_gain_captured": 0.024260775844307685,
+     "tree_connect_pax_share": 0.018438696176209586
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.043343531873750014,
+     "connect_market_share": 0.10486134500954306,
+     "fuel": {
+      "rule_vs_all_p2p": -0.04110579009332793,
+      "oracle_vs_all_p2p": -0.13063479791130295,
+      "all_hs_vs_all_p2p": 0.36081152489743995
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.06328758626868503,
+      "oracle_vs_all_p2p": -0.06425870767034036,
+      "all_hs_vs_all_p2p": 2.1896626230415497
+     }
+    },
+    "both_axes": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_market_share": 0.0024138318176714943,
+     "fuel": {
+      "rule_vs_all_p2p": -0.007495798086612826,
+      "oracle_vs_all_p2p": -0.13063479791130295,
+      "all_hs_vs_all_p2p": 0.36081152489743995
+     },
+     "proxy": {
+      "rule_vs_all_p2p": -9.307601339447746e-05,
+      "oracle_vs_all_p2p": -0.06425870767034036,
+      "all_hs_vs_all_p2p": 2.1896626230415497
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if passengers_per_day <= 76.67:\n  if distance_nm <= 1063:\n    -> nonstop   (n=12028, 73.4% of passengers here have nonstop lower)\n  else:\n    if hs_detour <= 1.049:\n      -> connect via hub   (n=2864, 27.6% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=1798, 68.5% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 88.5:\n    if passengers_per_day <= 88.39:\n      -> nonstop   (n=147, 96.9% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=3, 7.4% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=974, 99.5% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.06619303055588668,
+     "connect_pax_share_cv": 0.0457789963046847,
+     "fuel": {
+      "accuracy_pax_weighted": 0.8923529489675633,
+      "baseline_pax_weighted": 0.9231917458046913,
+      "attributed": {
+       "rule": 1900498156.7448602,
+       "oracle": 1745609814.33356,
+       "all_p2p": 2007913141.8414698,
+       "all_hs": 2732391344.4109
+      },
+      "attributed_cv_rule": 1976727654.5475101,
+      "rule_vs_all_p2p": -0.05349583249308221,
+      "rule_vs_all_p2p_cv": -0.01553129298479472,
+      "oracle_vs_all_p2p": -0.13063479791130295,
+      "oracle_gain_captured": 0.40950675737565884,
+      "oracle_gain_captured_cv": 0.11889093283812505
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9283188302141694,
+      "baseline_pax_weighted": 0.9875890385557807,
+      "attributed": {
+       "rule": 4388547189871.2905,
+       "oracle": 3777162510269.121,
+       "all_p2p": 4036545721804.521,
+       "all_hs": 12875219015038.154
+      },
+      "attributed_cv_rule": 4349847542241.9893,
+      "rule_vs_all_p2p": 0.08720363705168399,
+      "rule_vs_all_p2p_cv": 0.0776163190088699,
+      "oracle_vs_all_p2p": -0.06425870767034036,
+      "oracle_gain_captured": -1.3570711303292247,
+      "oracle_gain_captured_cv": -1.2078723930623771
+     }
+    },
+    "proxy_led": {
+     "tree_text": "if passengers_per_day <= 38.72:\n  if n_small_endpoints <= 0.5:\n    if hs_detour <= 1.025:\n      -> connect via hub   (n=487, 44.7% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=687, 91.0% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=14641, 96.9% of passengers here have nonstop lower)\nelse:\n  -> nonstop   (n=1999, 99.3% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.018438696176209586,
+     "connect_pax_share_cv": 0.012811750837737248,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9161028330750586,
+      "baseline_pax_weighted": 0.9231917458046913,
+      "attributed": {
+       "rule": 1936887690.6585197,
+       "oracle": 1745609814.33356,
+       "all_p2p": 2007913141.8414698,
+       "all_hs": 2732391344.4109
+      },
+      "attributed_cv_rule": 2000461099.03194,
+      "rule_vs_all_p2p": -0.03537277071547629,
+      "rule_vs_all_p2p_cv": -0.003711337235780765,
+      "oracle_vs_all_p2p": -0.13063479791130295,
+      "oracle_gain_captured": 0.27077602048646615,
+      "oracle_gain_captured_cv": 0.028410020110419928
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9722061959444246,
+      "baseline_pax_weighted": 0.9875890385557807,
+      "attributed": {
+       "rule": 4010163606168.1914,
+       "oracle": 3777162510269.121,
+       "all_p2p": 4036545721804.521,
+       "all_hs": 12875219015038.154
+      },
+      "attributed_cv_rule": 4102889520045.0615,
+      "rule_vs_all_p2p": -0.006535814890890279,
+      "rule_vs_all_p2p_cv": 0.01643578515218258,
+      "oracle_vs_all_p2p": -0.06425870767034036,
+      "oracle_gain_captured": 0.10171096070621762,
+      "oracle_gain_captured_cv": -0.2557752209475057
+     }
+    },
+    "both_axes": {
+     "tree_text": "if passengers_per_day <= 76.67:\n  if distance_nm <= 1501:\n    -> nonstop   (n=14785, 84.3% of passengers here have nonstop lower)\n  else:\n    if hs_detour <= 1.047:\n      -> connect via hub   (n=1336, 42.0% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=569, 84.3% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 88.5:\n    if passengers_per_day <= 87.06:\n      -> nonstop   (n=136, 100.0% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=14, 39.5% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=974, 99.9% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.035710520390458404,
+     "connect_pax_share_cv": 0.029346896067601755,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9060944888147177,
+      "baseline_pax_weighted": 0.9231917458046913,
+      "attributed": {
+       "rule": 1921733047.1816201,
+       "oracle": 1745609814.33356,
+       "all_p2p": 2007913141.8414698,
+       "all_hs": 2732391344.4109
+      },
+      "attributed_cv_rule": 1998002651.36797,
+      "rule_vs_all_p2p": -0.04292023039443493,
+      "rule_vs_all_p2p_cv": -0.004935716723488692,
+      "oracle_vs_all_p2p": -0.13063479791130295,
+      "oracle_gain_captured": 0.32855128251185023,
+      "oracle_gain_captured_cv": 0.037782557193068486
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9576887723341413,
+      "baseline_pax_weighted": 0.9875890385557807,
+      "attributed": {
+       "rule": 4240167881542.4385,
+       "oracle": 3777162510269.121,
+       "all_p2p": 4036545721804.521,
+       "all_hs": 12875219015038.154
+      },
+      "attributed_cv_rule": 4235575774229.42,
+      "rule_vs_all_p2p": 0.05044465584472291,
+      "rule_vs_all_p2p_cv": 0.049307022920558774,
+      "oracle_vs_all_p2p": -0.06425870767034036,
+      "oracle_gain_captured": -0.7850244375208058,
+      "oracle_gain_captured_cv": -0.7673204878864562
+     }
+    }
+   }
+  },
+  {
+   "variant": "bias_pd15",
+   "label": "fuel/NOx bias +15 % per departure (NW-46)",
+   "gauge": "observed",
+   "status": "run",
+   "source": "scratch mt-bias_pd15-observed (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.1581082491380132,
+    "proxy_R25": 1.3672962540817541
+   },
+   "decision_set_pax_share": 0.28278794810434205,
+   "metrics": {
+    "fuel": {
+     "label": "bias_pd15/observed",
+     "metric": "fuel_kg",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 3493725247.51029,
+     "total_p2p": 2084676729.7038999,
+     "hs_over_p2p_attributed": 1.6759074429763154,
+     "p2p_lower_pax_share": 0.9807218447437782,
+     "p2p_lower_market_share": 0.9559335354215786,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "distance_nm",
+      "threshold": 1501.10149
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "distance_nm",
+         "<=",
+         1501.1015
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         76.8889
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0463
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         76.8889
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0463
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         ">",
+         76.8889
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9581282367120966,
+     "baseline_pax_weighted": 0.9807218447437782,
+     "tree_oracle_gain_captured": 0.2847048675123874,
+     "tree_connect_pax_share": 0.03252301294022596,
+     "base_rule_accuracy_pax_weighted": 0.9567907709831658,
+     "base_rule_oracle_gain_captured": 0.2781731815324362,
+     "base_rule_connect_pax_share": 0.0338604786691567
+    },
+    "proxy_R10": {
+     "label": "bias_pd15/observed",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 3031929438971.7163,
+     "total_p2p": 987038772394.6573,
+     "hs_over_p2p_attributed": 3.071742999128539,
+     "p2p_lower_pax_share": 0.9872364604442325,
+     "p2p_lower_market_share": 0.9660940833052655,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9872364604442325,
+     "baseline_pax_weighted": 0.9872364604442325,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    },
+    "proxy_R25": {
+     "label": "bias_pd15/observed",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 13485270613712.273,
+     "total_p2p": 4115750134943.3945,
+     "hs_over_p2p_attributed": 3.2765037165935103,
+     "p2p_lower_pax_share": 0.9930557211162766,
+     "p2p_lower_market_share": 0.9867519928146402,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9930557211162766,
+     "baseline_pax_weighted": 0.9930557211162766,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9678677103614521,
+     "base_rule_oracle_gain_captured": -2.3584376498097983,
+     "base_rule_connect_pax_share": 0.030187679633382338
+    },
+    "proxy_R50": {
+     "label": "bias_pd15/observed",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 27760802413846.836,
+     "total_p2p": 7959109859253.943,
+     "hs_over_p2p_attributed": 3.487928035265118,
+     "p2p_lower_pax_share": 0.994339677620164,
+     "p2p_lower_market_share": 0.9873694846749748,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.994339677620164,
+     "baseline_pax_weighted": 0.994339677620164,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.0338604786691567,
+     "connect_market_share": 0.07471651510048277,
+     "fuel": {
+      "rule_vs_all_p2p": -0.021789630794344705,
+      "oracle_vs_all_p2p": -0.0783311700801178,
+      "all_hs_vs_all_p2p": 0.6759074429763154
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.05899259697494341,
+      "oracle_vs_all_p2p": -0.021645692345734435,
+      "all_hs_vs_all_p2p": 2.2765037165935103
+     }
+    },
+    "both_axes": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.030187679633382338,
+     "connect_market_share": 0.06977658021780622,
+     "fuel": {
+      "rule_vs_all_p2p": -0.022189880044754196,
+      "oracle_vs_all_p2p": -0.0783311700801178,
+      "all_hs_vs_all_p2p": 0.6759074429763154
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.051050015784380065,
+      "oracle_vs_all_p2p": -0.021645692345734435,
+      "all_hs_vs_all_p2p": 2.2765037165935103
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if distance_nm <= 1501:\n  -> nonstop   (n=15797, 96.4% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 76.89:\n    if hs_detour <= 1.046:\n      -> connect via hub   (n=1324, 35.2% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=581, 77.8% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=112, 99.2% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.03252301294022596,
+     "connect_pax_share_cv": 0.02344392789499477,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9581282367120966,
+      "baseline_pax_weighted": 0.9807218447437782,
+      "attributed": {
+       "rule": 2038185800.6820898,
+       "oracle": 1921381562.2273998,
+       "all_p2p": 2084676729.7038999,
+       "all_hs": 3493725247.51029
+      },
+      "attributed_cv_rule": 2086559844.5328398,
+      "rule_vs_all_p2p": -0.022301265399750192,
+      "rule_vs_all_p2p_cv": 0.0009033126345721065,
+      "oracle_vs_all_p2p": -0.0783311700801178,
+      "oracle_gain_captured": 0.2847048675123874,
+      "oracle_gain_captured_cv": -0.011531969120953415
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9656738321346737,
+      "baseline_pax_weighted": 0.9930557211162766,
+      "attributed": {
+       "rule": 4346914554030.6787,
+       "oracle": 4026661873750.4946,
+       "all_p2p": 4115750134943.3945,
+       "all_hs": 13485270613712.273
+      },
+      "attributed_cv_rule": 4319249284931.9976,
+      "rule_vs_all_p2p": 0.05616580489779022,
+      "rule_vs_all_p2p_cv": 0.04944400007689054,
+      "oracle_vs_all_p2p": -0.021645692345734435,
+      "oracle_gain_captured": -2.594779783463855,
+      "oracle_gain_captured_cv": -2.2842420231771383
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=17814, 99.1% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9807218447437782,
+      "baseline_pax_weighted": 0.9807218447437782,
+      "attributed": {
+       "rule": 2084676729.7038999,
+       "oracle": 1921381562.2273998,
+       "all_p2p": 2084676729.7038999,
+       "all_hs": 3493725247.51029
+      },
+      "attributed_cv_rule": 2084676729.7038999,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.0783311700801178,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9930557211162766,
+      "baseline_pax_weighted": 0.9930557211162766,
+      "attributed": {
+       "rule": 4115750134943.3945,
+       "oracle": 4026661873750.4946,
+       "all_p2p": 4115750134943.3945,
+       "all_hs": 13485270613712.273
+      },
+      "attributed_cv_rule": 4115750134943.3945,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.021645692345734435,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     }
+    },
+    "both_axes": {
+     "tree_text": "if distance_nm <= 1501:\n  -> nonstop   (n=15797, 98.5% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 76.89:\n    if distance_nm <= 3516:\n      -> nonstop   (n=1862, 66.1% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=43, 4.9% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=112, 100.0% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_pax_share_cv": 0.014011734943908028,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9810484629342657,
+      "baseline_pax_weighted": 0.9807218447437782,
+      "attributed": {
+       "rule": 2065433908.1255,
+       "oracle": 1921381562.2273998,
+       "all_p2p": 2084676729.7038999,
+       "all_hs": 3493725247.51029
+      },
+      "attributed_cv_rule": 2086165251.38867,
+      "rule_vs_all_p2p": -0.00923060218604399,
+      "rule_vs_all_p2p_cv": 0.0007140299805532546,
+      "oracle_vs_all_p2p": -0.0783311700801178,
+      "oracle_gain_captured": 0.11784072900485038,
+      "oracle_gain_captured_cv": -0.009115528081896985
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9933033999549675,
+      "baseline_pax_weighted": 0.9930557211162766,
+      "attributed": {
+       "rule": 4115146855377.485,
+       "oracle": 4026661873750.4946,
+       "all_p2p": 4115750134943.3945,
+       "all_hs": 13485270613712.273
+      },
+      "attributed_cv_rule": 4245316168329.038,
+      "rule_vs_all_p2p": -0.00014657827762376563,
+      "rule_vs_all_p2p_cv": 0.03148053918181448,
+      "oracle_vs_all_p2p": -0.021645692345734435,
+      "oracle_gain_captured": 0.0067717065955907076,
+      "oracle_gain_captured_cv": -1.4543558449872362
+     }
+    }
+   }
+  },
+  {
+   "variant": "bias_pd15",
+   "label": "fuel/NOx bias +15 % per departure (NW-46)",
+   "gauge": "responsive",
+   "status": "run",
+   "source": "scratch mt-bias_pd15-responsive (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.098792518407593,
+    "proxy_R25": 1.3493927955823521
+   },
+   "decision_set_pax_share": 0.28278794810434205,
+   "metrics": {
+    "fuel": {
+     "label": "bias_pd15/responsive",
+     "metric": "fuel_kg",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 3191469018.07459,
+     "total_p2p": 2186114457.34698,
+     "hs_over_p2p_attributed": 1.4598819413818278,
+     "p2p_lower_pax_share": 0.947783473066582,
+     "p2p_lower_market_share": 0.8220500729763107,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "distance_nm",
+      "threshold": 1501.10149
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "distance_nm",
+         "<=",
+         1501.1015
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         76.8889
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0463
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         76.8889
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0463
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         ">",
+         76.8889
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9299315240857737,
+     "baseline_pax_weighted": 0.947783473066582,
+     "tree_oracle_gain_captured": 0.3242758412584102,
+     "tree_connect_pax_share": 0.03252301294022596,
+     "base_rule_accuracy_pax_weighted": 0.9242060370061324,
+     "base_rule_oracle_gain_captured": 0.3045793107609144,
+     "base_rule_connect_pax_share": 0.043343531873750014
+    },
+    "proxy_R10": {
+     "label": "bias_pd15/responsive",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2968903729091.3,
+     "total_p2p": 1015105676301.3041,
+     "hs_over_p2p_attributed": 2.9247237981260867,
+     "p2p_lower_pax_share": 0.9781491635872372,
+     "p2p_lower_market_share": 0.9363422027618726,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9781491635872372,
+     "baseline_pax_weighted": 0.9781491635872372,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    },
+    "proxy_R25": {
+     "label": "bias_pd15/responsive",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 13285922559403.898,
+     "total_p2p": 4240407034955.8003,
+     "hs_over_p2p_attributed": 3.133171521007625,
+     "p2p_lower_pax_share": 0.9913964053456246,
+     "p2p_lower_market_share": 0.9778264286516223,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9913964053456246,
+     "baseline_pax_weighted": 0.9913964053456246,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9916440841843155,
+     "base_rule_oracle_gain_captured": 0.007596463013285241,
+     "base_rule_connect_pax_share": 0.00044794108687302157
+    },
+    "proxy_R50": {
+     "label": "bias_pd15/responsive",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 27333322802698.492,
+     "total_p2p": 8203337725170.314,
+     "hs_over_p2p_attributed": 3.331975802828599,
+     "p2p_lower_pax_share": 0.9944567621620906,
+     "p2p_lower_market_share": 0.9841136185023016,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9944567621620906,
+     "baseline_pax_weighted": 0.9944567621620906,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.043343531873750014,
+     "connect_market_share": 0.10486134500954306,
+     "fuel": {
+      "rule_vs_all_p2p": -0.018260822485185235,
+      "oracle_vs_all_p2p": -0.059954244559701664,
+      "all_hs_vs_all_p2p": 0.4598819413818278
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.07621482704922045,
+      "oracle_vs_all_p2p": -0.012009310839302567,
+      "all_hs_vs_all_p2p": 2.133171521007625
+     }
+    },
+    "both_axes": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_market_share": 0.0024138318176714943,
+     "fuel": {
+      "rule_vs_all_p2p": -0.007097314340086758,
+      "oracle_vs_all_p2p": -0.059954244559701664,
+      "all_hs_vs_all_p2p": 0.4598819413818278
+     },
+     "proxy": {
+      "rule_vs_all_p2p": -9.122828560581553e-05,
+      "oracle_vs_all_p2p": -0.012009310839302567,
+      "all_hs_vs_all_p2p": 2.133171521007625
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if distance_nm <= 1501:\n  -> nonstop   (n=15797, 96.2% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 76.89:\n    if hs_detour <= 1.046:\n      -> connect via hub   (n=1324, 32.4% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=581, 71.2% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=112, 98.1% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.03252301294022596,
+     "connect_pax_share_cv": 0.02794082197586787,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9299315240857737,
+      "baseline_pax_weighted": 0.947783473066582,
+      "attributed": {
+       "rule": 2143612647.28182,
+       "oracle": 2055047616.5356998,
+       "all_p2p": 2186114457.34698,
+       "all_hs": 3191469018.07459
+      },
+      "attributed_cv_rule": 2172148849.65779,
+      "rule_vs_all_p2p": -0.01944171309160969,
+      "rule_vs_all_p2p_cv": -0.006388324107301391,
+      "oracle_vs_all_p2p": -0.059954244559701664,
+      "oracle_gain_captured": 0.3242758412584102,
+      "oracle_gain_captured_cv": 0.1065533250267215
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9639859074714242,
+      "baseline_pax_weighted": 0.9913964053456246,
+      "attributed": {
+       "rule": 4489998858245.525,
+       "oracle": 4189482668787.8506,
+       "all_p2p": 4240407034955.8003,
+       "all_hs": 13285922559403.898
+      },
+      "attributed_cv_rule": 4481581037459.839,
+      "rule_vs_all_p2p": 0.05886034553575037,
+      "rule_vs_all_p2p_cv": 0.056875201016298726,
+      "oracle_vs_all_p2p": -0.012009310839302567,
+      "oracle_gain_captured": -4.901225917403972,
+      "oracle_gain_captured_cv": -4.735925464612388
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=17814, 99.4% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0,
+     "fuel": {
+      "accuracy_pax_weighted": 0.947783473066582,
+      "baseline_pax_weighted": 0.947783473066582,
+      "attributed": {
+       "rule": 2186114457.34698,
+       "oracle": 2055047616.5356998,
+       "all_p2p": 2186114457.34698,
+       "all_hs": 3191469018.07459
+      },
+      "attributed_cv_rule": 2186114457.34698,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.059954244559701664,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9913964053456246,
+      "baseline_pax_weighted": 0.9913964053456246,
+      "attributed": {
+       "rule": 4240407034955.8003,
+       "oracle": 4189482668787.8506,
+       "all_p2p": 4240407034955.8003,
+       "all_hs": 13285922559403.898
+      },
+      "attributed_cv_rule": 4240407034955.8003,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.012009310839302567,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     }
+    },
+    "both_axes": {
+     "tree_text": "if distance_nm <= 1501:\n  -> nonstop   (n=15797, 99.3% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 76.89:\n    if distance_nm <= 3516:\n      -> nonstop   (n=1862, 65.6% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=43, 5.5% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=112, 100.0% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_pax_share_cv": 0.0020587806784016106,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9481694282194938,
+      "baseline_pax_weighted": 0.947783473066582,
+      "attributed": {
+       "rule": 2170598915.8597803,
+       "oracle": 2055047616.5356998,
+       "all_p2p": 2186114457.34698,
+       "all_hs": 3191469018.07459
+      },
+      "attributed_cv_rule": 2179430653.7045603,
+      "rule_vs_all_p2p": -0.007097314340086758,
+      "rule_vs_all_p2p_cv": -0.0030573896165213554,
+      "oracle_vs_all_p2p": -0.059954244559701664,
+      "oracle_gain_captured": 0.11837884693917518,
+      "oracle_gain_captured_cv": 0.05099538221145996
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9916440841843155,
+      "baseline_pax_weighted": 0.9913964053456246,
+      "attributed": {
+       "rule": 4240020189891.7305,
+       "oracle": 4189482668787.8506,
+       "all_p2p": 4240407034955.8003,
+       "all_hs": 13285922559403.898
+      },
+      "attributed_cv_rule": 4257381048539.469,
+      "rule_vs_all_p2p": -9.122828560581553e-05,
+      "rule_vs_all_p2p_cv": 0.004002920814851985,
+      "oracle_vs_all_p2p": -0.012009310839302567,
+      "oracle_gain_captured": 0.007596463013285241,
+      "oracle_gain_captured_cv": -0.33331811195623456
+     }
+    }
+   }
+  },
+  {
+   "variant": "top26",
+   "label": "hubs = top-26 airports by demand (same count as 2019 hubs)",
+   "gauge": "observed",
+   "status": "run",
+   "source": "scratch mt-top26-observed (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.0968184202793445,
+    "proxy_R25": 1.1931842240750785
+   },
+   "decision_set_pax_share": 0.17338529471207775,
+   "metrics": {
+    "fuel": {
+     "label": "top26/observed",
+     "metric": "fuel_kg",
+     "n_markets": 16763,
+     "passengers": 23145900.0,
+     "total_hs": 1930582657.29571,
+     "total_p2p": 1187388308.3882098,
+     "hs_over_p2p_attributed": 1.6259067431077627,
+     "p2p_lower_pax_share": 0.9524099045959696,
+     "p2p_lower_market_share": 0.9213697649445174,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "distance_nm",
+      "threshold": 1261.88104
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "distance_nm",
+         "<=",
+         1261.881
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1261.881
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         115.6111
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0102
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1261.881
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         115.6111
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0102
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1261.881
+        ],
+        [
+         "passengers_per_day",
+         ">",
+         115.6111
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9345303993936456,
+     "baseline_pax_weighted": 0.9524099045959696,
+     "tree_oracle_gain_captured": 0.2596239391445435,
+     "tree_connect_pax_share": 0.03872077878865661,
+     "base_rule_accuracy_pax_weighted": 0.9254934192047388,
+     "base_rule_oracle_gain_captured": 0.30507738182984234,
+     "base_rule_connect_pax_share": 0.059256541688164764
+    },
+    "proxy_R10": {
+     "label": "top26/observed",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 16763,
+     "passengers": 23145900.0,
+     "total_hs": 1391082767536.8232,
+     "total_p2p": 506567452179.40045,
+     "hs_over_p2p_attributed": 2.7460958289996342,
+     "p2p_lower_pax_share": 0.9808000553013708,
+     "p2p_lower_market_share": 0.9674282646304361,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "distance_nm",
+      "threshold": 1488.71307
+     },
+     "tree_depth": 2,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "distance_nm",
+         "<=",
+         1488.7131
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1488.7131
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1501.7434
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.7434
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9770166638583939,
+     "baseline_pax_weighted": 0.9808000553013708,
+     "tree_oracle_gain_captured": 0.015554165412389907,
+     "tree_connect_pax_share": 0.004994837098579014
+    },
+    "proxy_R25": {
+     "label": "top26/observed",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 16763,
+     "passengers": 23145900.0,
+     "total_hs": 6651376795986.08,
+     "total_p2p": 2063979631632.7449,
+     "hs_over_p2p_attributed": 3.2225980789957696,
+     "p2p_lower_pax_share": 0.9900163743902808,
+     "p2p_lower_market_share": 0.9884268925609975,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9900163743902808,
+     "baseline_pax_weighted": 0.9900163743902808,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9420973044902121,
+     "base_rule_oracle_gain_captured": -3.253034333944122,
+     "base_rule_connect_pax_share": 0.053803481394113
+    },
+    "proxy_R50": {
+     "label": "top26/observed",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 16763,
+     "passengers": 23145900.0,
+     "total_hs": 14497189697584.3,
+     "total_p2p": 4233658562265.582,
+     "hs_over_p2p_attributed": 3.424269927385532,
+     "p2p_lower_pax_share": 0.9917484306075806,
+     "p2p_lower_market_share": 0.9892620652627812,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9917484306075806,
+     "baseline_pax_weighted": 0.9917484306075806,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 16763,
+     "connect_pax_share": 0.059245481921204185,
+     "connect_market_share": 0.08942313428383941,
+     "fuel": {
+      "rule_vs_all_p2p": -0.03585156466818762,
+      "oracle_vs_all_p2p": -0.1175162987020828,
+      "all_hs_vs_all_p2p": 0.6259067431077627
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.11606342965610428,
+      "oracle_vs_all_p2p": -0.03143206834433698,
+      "all_hs_vs_all_p2p": 2.2225980789957696
+     }
+    },
+    "both_axes": {
+     "n_markets": 16763,
+     "connect_pax_share": 0.053803481394113,
+     "connect_market_share": 0.08435244288015271,
+     "fuel": {
+      "rule_vs_all_p2p": -0.03782704997131814,
+      "oracle_vs_all_p2p": -0.1175162987020828,
+      "all_hs_vs_all_p2p": 0.6259067431077627
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.10224959751100626,
+      "oracle_vs_all_p2p": -0.03143206834433698,
+      "all_hs_vs_all_p2p": 2.2225980789957696
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if distance_nm <= 1262:\n  -> nonstop   (n=13364, 95.4% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 115.6:\n    if hs_detour <= 1.01:\n      -> connect via hub   (n=983, 26.8% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=2365, 65.2% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=51, 99.8% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.03871355186015666,
+     "connect_pax_share_cv": 0.030048086270138556,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9345303993936456,
+      "baseline_pax_weighted": 0.9524099045959696,
+      "attributed": {
+       "rule": 1151161038.4625902,
+       "oracle": 1047850829.2643001,
+       "all_p2p": 1187388308.3882098,
+       "all_hs": 1930582657.29571
+      },
+      "attributed_cv_rule": 1170827385.226,
+      "rule_vs_all_p2p": -0.03051004432980764,
+      "rule_vs_all_p2p_cv": -0.013947352391139756,
+      "oracle_vs_all_p2p": -0.1175162987020828,
+      "oracle_gain_captured": 0.2596239386942749,
+      "oracle_gain_captured_cv": 0.11868440841978806
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9550114707140357,
+      "baseline_pax_weighted": 0.9900163743902808,
+      "attributed": {
+       "rule": 2208935354335.19,
+       "oracle": 1999104482789.945,
+       "all_p2p": 2063979631632.7449,
+       "all_hs": 6651376795986.08
+      },
+      "attributed_cv_rule": 2191457845823.942,
+      "rule_vs_all_p2p": 0.07023117887446184,
+      "rule_vs_all_p2p_cv": 0.06176331017877024,
+      "oracle_vs_all_p2p": -0.03143206834433698,
+      "oracle_gain_captured": -2.2343798093425575,
+      "oracle_gain_captured_cv": -1.9649775987426539
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=16763, 98.6% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9524099045959696,
+      "baseline_pax_weighted": 0.9524099045959696,
+      "attributed": {
+       "rule": 1187388308.3882098,
+       "oracle": 1047850829.2643001,
+       "all_p2p": 1187388308.3882098,
+       "all_hs": 1930582657.29571
+      },
+      "attributed_cv_rule": 1187388308.3882098,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.1175162987020828,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9900163743902808,
+      "baseline_pax_weighted": 0.9900163743902808,
+      "attributed": {
+       "rule": 2063979631632.7449,
+       "oracle": 1999104482789.945,
+       "all_p2p": 2063979631632.7449,
+       "all_hs": 6651376795986.08
+      },
+      "attributed_cv_rule": 2063979631632.7449,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.03143206834433698,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     }
+    },
+    "both_axes": {
+     "tree_text": "-> nonstop   (n=16763, 94.2% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.003361286448139843,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9524099045959696,
+      "baseline_pax_weighted": 0.9524099045959696,
+      "attributed": {
+       "rule": 1187388308.3882098,
+       "oracle": 1047850829.2643001,
+       "all_p2p": 1187388308.3882098,
+       "all_hs": 1930582657.29571
+      },
+      "attributed_cv_rule": 1181596273.84127,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": -0.004877961578383827,
+      "oracle_vs_all_p2p": -0.1175162987020828,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.04150880883978494
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9900163743902808,
+      "baseline_pax_weighted": 0.9900163743902808,
+      "attributed": {
+       "rule": 2063979631632.7449,
+       "oracle": 1999104482789.945,
+       "all_p2p": 2063979631632.7449,
+       "all_hs": 6651376795986.08
+      },
+      "attributed_cv_rule": 2077246870516.1868,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.006427989249558008,
+      "oracle_vs_all_p2p": -0.03143206834433698,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": -0.20450417640798005
+     }
+    }
+   }
+  },
+  {
+   "variant": "top26",
+   "label": "hubs = top-26 airports by demand (same count as 2019 hubs)",
+   "gauge": "responsive",
+   "status": "run",
+   "source": "scratch mt-top26-responsive (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.0697939760297503,
+    "proxy_R25": 1.1784800204929045
+   },
+   "decision_set_pax_share": 0.17338529471207775,
+   "metrics": {
+    "fuel": {
+     "label": "top26/responsive",
+     "metric": "fuel_kg",
+     "n_markets": 16763,
+     "passengers": 23145900.0,
+     "total_hs": 1835564587.21939,
+     "total_p2p": 1239426859.3983302,
+     "hs_over_p2p_attributed": 1.480978545285399,
+     "p2p_lower_pax_share": 0.8939661019878251,
+     "p2p_lower_market_share": 0.7678816440971187,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 38.72222225
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0281
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1261.4016
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0281
+        ],
+        [
+         "distance_nm",
+         ">",
+         1261.4016
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         38.7222
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0281
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         38.7222
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1682.0802
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         38.7222
+        ],
+        [
+         "distance_nm",
+         ">",
+         1682.0802
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1941.972
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         38.7222
+        ],
+        [
+         "distance_nm",
+         ">",
+         1941.972
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.874429596602422,
+     "baseline_pax_weighted": 0.8939661019878251,
+     "tree_oracle_gain_captured": 0.3616216700721106,
+     "tree_connect_pax_share": 0.05385014192578383,
+     "base_rule_accuracy_pax_weighted": 0.8636916257306909,
+     "base_rule_oracle_gain_captured": 0.31663572051430805,
+     "base_rule_connect_pax_share": 0.07244522788053176
+    },
+    "proxy_R10": {
+     "label": "top26/responsive",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 16763,
+     "passengers": 23145900.0,
+     "total_hs": 1356488768331.7722,
+     "total_p2p": 522420795278.836,
+     "hs_over_p2p_attributed": 2.5965443577102674,
+     "p2p_lower_pax_share": 0.9663530042037682,
+     "p2p_lower_market_share": 0.9384954960329297,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9663530042037682,
+     "baseline_pax_weighted": 0.9663530042037682,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    },
+    "proxy_R25": {
+     "label": "top26/responsive",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 16763,
+     "passengers": 23145900.0,
+     "total_hs": 6509689057833.43,
+     "total_p2p": 2135209430330.3462,
+     "hs_over_p2p_attributed": 3.048735625350948,
+     "p2p_lower_pax_share": 0.9886066214750776,
+     "p2p_lower_market_share": 0.9815068901747898,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9886066214750776,
+     "baseline_pax_weighted": 0.9886066214750776,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9838411986572135,
+     "base_rule_oracle_gain_captured": -0.7448208657458438,
+     "base_rule_connect_pax_share": 0.005398796331099676
+    },
+    "proxy_R50": {
+     "label": "top26/responsive",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 16763,
+     "passengers": 23145900.0,
+     "total_hs": 14215247771411.102,
+     "total_p2p": 4388147023427.248,
+     "hs_over_p2p_attributed": 3.239464789014442,
+     "p2p_lower_pax_share": 0.9930281388928492,
+     "p2p_lower_market_share": 0.9869951679293683,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9930281388928492,
+     "baseline_pax_weighted": 0.9930281388928492,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 16763,
+     "connect_pax_share": 0.07244522788053176,
+     "connect_market_share": 0.11775935095150032,
+     "fuel": {
+      "rule_vs_all_p2p": -0.0275267649841332,
+      "oracle_vs_all_p2p": -0.08693512197367292,
+      "all_hs_vs_all_p2p": 0.48097854528539896
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.14049796649345137,
+      "oracle_vs_all_p2p": -0.01422456810527517,
+      "all_hs_vs_all_p2p": 2.048735625350948
+     }
+    },
+    "both_axes": {
+     "n_markets": 16763,
+     "connect_pax_share": 0.005398796331099676,
+     "connect_market_share": 0.011274831474079818,
+     "fuel": {
+      "rule_vs_all_p2p": -0.011884932432116968,
+      "oracle_vs_all_p2p": -0.08693512197367292,
+      "all_hs_vs_all_p2p": 0.48097854528539896
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.010594755131031697,
+      "oracle_vs_all_p2p": -0.01422456810527517,
+      "all_hs_vs_all_p2p": 2.048735625350948
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if passengers_per_day <= 38.72:\n  if hs_detour <= 1.028:\n    if distance_nm <= 1261:\n      -> nonstop   (n=3511, 67.2% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=1635, 28.3% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=10171, 80.3% of passengers here have nonstop lower)\nelse:\n  if distance_nm <= 1682:\n    -> nonstop   (n=1320, 99.1% of passengers here have nonstop lower)\n  else:\n    if distance_nm <= 1942:\n      -> connect via hub   (n=45, 31.2% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=81, 99.4% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.05385014192578383,
+     "connect_pax_share_cv": 0.0469780825113735,
+     "fuel": {
+      "accuracy_pax_weighted": 0.874429596602422,
+      "baseline_pax_weighted": 0.8939661019878251,
+      "attributed": {
+       "rule": 1200462223.82197,
+       "oracle": 1131677134.19909,
+       "all_p2p": 1239426859.3983302,
+       "all_hs": 1835564587.21939
+      },
+      "attributed_cv_rule": 1219234197.046,
+      "rule_vs_all_p2p": -0.03143762399604222,
+      "rule_vs_all_p2p_cv": -0.016291935420967518,
+      "oracle_vs_all_p2p": -0.08693512197367292,
+      "oracle_gain_captured": 0.3616216700721106,
+      "oracle_gain_captured_cv": 0.18740337680668717
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.940763590959954,
+      "baseline_pax_weighted": 0.9886066214750776,
+      "attributed": {
+       "rule": 2333955140212.6294,
+       "oracle": 2104836998369.5864,
+       "all_p2p": 2135209430330.3462,
+       "all_hs": 6509689057833.43
+      },
+      "attributed_cv_rule": 2328473910915.9146,
+      "rule_vs_all_p2p": 0.0930801948788389,
+      "rule_vs_all_p2p_cv": 0.09051312617875973,
+      "oracle_vs_all_p2p": -0.01422456810527517,
+      "oracle_gain_captured": -6.543621865350014,
+      "oracle_gain_captured_cv": -6.363154614528729
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=16763, 99.3% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0,
+     "fuel": {
+      "accuracy_pax_weighted": 0.8939661019878251,
+      "baseline_pax_weighted": 0.8939661019878251,
+      "attributed": {
+       "rule": 1239426859.3983302,
+       "oracle": 1131677134.19909,
+       "all_p2p": 1239426859.3983302,
+       "all_hs": 1835564587.21939
+      },
+      "attributed_cv_rule": 1239426859.3983302,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.08693512197367292,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9886066214750776,
+      "baseline_pax_weighted": 0.9886066214750776,
+      "attributed": {
+       "rule": 2135209430330.3462,
+       "oracle": 2104836998369.5864,
+       "all_p2p": 2135209430330.3462,
+       "all_hs": 6509689057833.43
+      },
+      "attributed_cv_rule": 2135209430330.3462,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.01422456810527517,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     }
+    },
+    "both_axes": {
+     "tree_text": "-> nonstop   (n=16763, 96.1% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0,
+     "fuel": {
+      "accuracy_pax_weighted": 0.8939661019878251,
+      "baseline_pax_weighted": 0.8939661019878251,
+      "attributed": {
+       "rule": 1239426859.3983302,
+       "oracle": 1131677134.19909,
+       "all_p2p": 1239426859.3983302,
+       "all_hs": 1835564587.21939
+      },
+      "attributed_cv_rule": 1239426859.3983302,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.08693512197367292,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9886066214750776,
+      "baseline_pax_weighted": 0.9886066214750776,
+      "attributed": {
+       "rule": 2135209430330.3462,
+       "oracle": 2104836998369.5864,
+       "all_p2p": 2135209430330.3462,
+       "all_hs": 6509689057833.43
+      },
+      "attributed_cv_rule": 2135209430330.3462,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.01422456810527517,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     }
+    }
+   }
+  },
+  {
+   "variant": "top10",
+   "label": "hubs = top-10 airports by demand",
+   "gauge": "observed",
+   "status": "run",
+   "source": "scratch mt-top10-observed (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.209770269580499,
+    "proxy_R25": 1.5475354922754059
+   },
+   "decision_set_pax_share": 0.4586323791882213,
+   "metrics": {
+    "fuel": {
+     "label": "top10/observed",
+     "metric": "fuel_kg",
+     "n_markets": 22807,
+     "passengers": 61224680.0,
+     "total_hs": 4866425597.020881,
+     "total_p2p": 3301060307.243,
+     "hs_over_p2p_attributed": 1.4742007549341782,
+     "p2p_lower_pax_share": 0.9381643154361934,
+     "p2p_lower_market_share": 0.9114307011005393,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "distance_nm",
+      "threshold": 1488.71307
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "distance_nm",
+         "<=",
+         1488.7131
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1488.7131
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0445
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         126.1667
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1488.7131
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0445
+        ],
+        [
+         "passengers_per_day",
+         ">",
+         126.1667
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1488.7131
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0445
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.921974439066076,
+     "baseline_pax_weighted": 0.9381643154361934,
+     "tree_oracle_gain_captured": 0.4616926554728845,
+     "tree_connect_pax_share": 0.04320512577607592,
+     "base_rule_accuracy_pax_weighted": 0.9272775292578092,
+     "base_rule_oracle_gain_captured": 0.3921614743324921,
+     "base_rule_connect_pax_share": 0.033224183450203414
+    },
+    "proxy_R10": {
+     "label": "top10/observed",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 22807,
+     "passengers": 61224680.0,
+     "total_hs": 4383839016142.8516,
+     "total_p2p": 2155539201022.5627,
+     "hs_over_p2p_attributed": 2.0337551801717217,
+     "p2p_lower_pax_share": 0.9558436238458086,
+     "p2p_lower_market_share": 0.9345376419520323,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "distance_nm",
+      "threshold": 1488.71307
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "distance_nm",
+         "<=",
+         1488.7131
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1488.7131
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1513.5211
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0016
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1488.7131
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1513.5211
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0016
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1513.5211
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9563855621621868,
+     "baseline_pax_weighted": 0.9558436238458086,
+     "tree_oracle_gain_captured": 0.12593847080335918,
+     "tree_connect_pax_share": 0.0016274482773940182
+    },
+    "proxy_R25": {
+     "label": "top10/observed",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 22807,
+     "passengers": 61224680.0,
+     "total_hs": 21120443949176.85,
+     "total_p2p": 9019327666864.365,
+     "hs_over_p2p_attributed": 2.341687177722808,
+     "p2p_lower_pax_share": 0.9842519389239764,
+     "p2p_lower_market_share": 0.9825053711579779,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9842519389239764,
+     "baseline_pax_weighted": 0.9842519389239764,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9619434515623438,
+     "base_rule_oracle_gain_captured": -1.0671143037988144,
+     "base_rule_connect_pax_share": 0.02876111398213923
+    },
+    "proxy_R50": {
+     "label": "top10/observed",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 22807,
+     "passengers": 61224680.0,
+     "total_hs": 43335441397164.5,
+     "total_p2p": 17497081208274.723,
+     "hs_over_p2p_attributed": 2.4767240250716958,
+     "p2p_lower_pax_share": 0.9878112878662657,
+     "p2p_lower_market_share": 0.9851799885999912,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "distance_nm",
+      "threshold": 1488.71307
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "distance_nm",
+         "<=",
+         1488.7131
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1488.7131
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         85.5556
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1488.7131
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         92.1667
+        ],
+        [
+         "passengers_per_day",
+         ">",
+         85.5556
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1488.7131
+        ],
+        [
+         "passengers_per_day",
+         ">",
+         92.1667
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9859883301962542,
+     "baseline_pax_weighted": 0.9878112878662657,
+     "tree_oracle_gain_captured": 0.02642912283197653,
+     "tree_connect_pax_share": 0.003402059430935368
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 22807,
+     "connect_pax_share": 0.033224183450203414,
+     "connect_market_share": 0.0798439075722366,
+     "fuel": {
+      "rule_vs_all_p2p": -0.036909859719764015,
+      "oracle_vs_all_p2p": -0.09411903548809641,
+      "all_hs_vs_all_p2p": 0.47420075493417824
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.034676782718854104,
+      "oracle_vs_all_p2p": -0.026483654342306706,
+      "all_hs_vs_all_p2p": 1.3416871777228079
+     }
+    },
+    "both_axes": {
+     "n_markets": 22807,
+     "connect_pax_share": 0.02876111398213923,
+     "connect_market_share": 0.07515236550181961,
+     "fuel": {
+      "rule_vs_all_p2p": -0.03721135895957084,
+      "oracle_vs_all_p2p": -0.09411903548809641,
+      "all_hs_vs_all_p2p": 0.47420075493417824
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.028261086365539034,
+      "oracle_vs_all_p2p": -0.026483654342306706,
+      "all_hs_vs_all_p2p": 1.3416871777228079
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if distance_nm <= 1489:\n  -> nonstop   (n=19461, 95.2% of passengers here have nonstop lower)\nelse:\n  if hs_detour <= 1.044:\n    if passengers_per_day <= 126.2:\n      -> connect via hub   (n=1909, 23.5% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=81, 90.8% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=1356, 90.5% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.04320512577607592,
+     "connect_pax_share_cv": 0.04202504610885675,
+     "fuel": {
+      "accuracy_pax_weighted": 0.921974439066076,
+      "baseline_pax_weighted": 0.9381643154361934,
+      "attributed": {
+       "rule": 3157615810.07792,
+       "oracle": 2990367695.0372496,
+       "all_p2p": 3301060307.243,
+       "all_hs": 4866425597.020881
+      },
+      "attributed_cv_rule": 3171147015.9008904,
+      "rule_vs_all_p2p": -0.04345406742504587,
+      "rule_vs_all_p2p_cv": -0.039355019069800434,
+      "oracle_vs_all_p2p": -0.09411903548809641,
+      "oracle_gain_captured": 0.4616926554728845,
+      "oracle_gain_captured_cv": 0.41814090917642094
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9502310179489709,
+      "baseline_pax_weighted": 0.9842519389239764,
+      "attributed": {
+       "rule": 9413499044550.273,
+       "oracle": 8780462910535.126,
+       "all_p2p": 9019327666864.365,
+       "all_hs": 21120443949176.85
+      },
+      "attributed_cv_rule": 9424511946237.73,
+      "rule_vs_all_p2p": 0.043702966811377086,
+      "rule_vs_all_p2p_cv": 0.04492400036223887,
+      "oracle_vs_all_p2p": -0.026483654342306706,
+      "oracle_gain_captured": -1.6501864224063345,
+      "oracle_gain_captured_cv": -1.6962915986437088
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=22807, 98.1% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0002861591109990285,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9381643154361934,
+      "baseline_pax_weighted": 0.9381643154361934,
+      "attributed": {
+       "rule": 3301060307.243,
+       "oracle": 2990367695.0372496,
+       "all_p2p": 3301060307.243,
+       "all_hs": 4866425597.020881
+      },
+      "attributed_cv_rule": 3301046023.83161,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": -4.326916220986909e-06,
+      "oracle_vs_all_p2p": -0.09411903548809641,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 4.5972806654214236e-05
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9842519389239764,
+      "baseline_pax_weighted": 0.9842519389239764,
+      "attributed": {
+       "rule": 9019327666864.365,
+       "oracle": 8780462910535.126,
+       "all_p2p": 9019327666864.365,
+       "all_hs": 21120443949176.85
+      },
+      "attributed_cv_rule": 9023686998089.129,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.00048333217128582184,
+      "oracle_vs_all_p2p": -0.026483654342306706,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": -0.018250206902666658
+     }
+    },
+    "both_axes": {
+     "tree_text": "if distance_nm <= 1489:\n  -> nonstop   (n=19461, 98.1% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 125.9:\n    if hs_detour <= 1.035:\n      -> connect via hub   (n=1763, 46.7% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=1411, 91.8% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=172, 100.0% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.039942715911295903,
+     "connect_pax_share_cv": 0.03721979437050549,
+     "fuel": {
+      "accuracy_pax_weighted": 0.923270648372519,
+      "baseline_pax_weighted": 0.9381643154361934,
+      "attributed": {
+       "rule": 3157167296.74051,
+       "oracle": 2990367695.0372496,
+       "all_p2p": 3301060307.243,
+       "all_hs": 4866425597.020881
+      },
+      "attributed_cv_rule": 3166608158.7445602,
+      "rule_vs_all_p2p": -0.04358993690202151,
+      "rule_vs_all_p2p_cv": -0.04072998854441778,
+      "oracle_vs_all_p2p": -0.09411903548809641,
+      "oracle_gain_captured": 0.46313624736979436,
+      "oracle_gain_captured_cv": 0.4327497443338026
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9532141286814402,
+      "baseline_pax_weighted": 0.9842519389239764,
+      "attributed": {
+       "rule": 9357632568773.605,
+       "oracle": 8780462910535.126,
+       "all_p2p": 9019327666864.365,
+       "all_hs": 21120443949176.85
+      },
+      "attributed_cv_rule": 9335052246184.94,
+      "rule_vs_all_p2p": 0.03750888252481621,
+      "rule_vs_all_p2p_cv": 0.03500533420916718,
+      "oracle_vs_all_p2p": -0.026483654342306706,
+      "oracle_gain_captured": -1.416303129470208,
+      "oracle_gain_captured_cv": -1.3217712992593817
+     }
+    }
+   }
+  },
+  {
+   "variant": "top10",
+   "label": "hubs = top-10 airports by demand",
+   "gauge": "responsive",
+   "status": "run",
+   "source": "scratch mt-top10-responsive (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.1388843604485863,
+    "proxy_R25": 1.5907040694738745
+   },
+   "decision_set_pax_share": 0.4586323791882213,
+   "metrics": {
+    "fuel": {
+     "label": "top10/responsive",
+     "metric": "fuel_kg",
+     "n_markets": 22807,
+     "passengers": 61224680.0,
+     "total_hs": 4539816204.48258,
+     "total_p2p": 3394935734.59581,
+     "hs_over_p2p_attributed": 1.3372318533808936,
+     "p2p_lower_pax_share": 0.8797089670374757,
+     "p2p_lower_market_share": 0.7235936335335642,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 91.8888889
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         91.8889
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0354
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1499.5868
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         91.8889
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0354
+        ],
+        [
+         "distance_nm",
+         ">",
+         1499.5868
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         91.8889
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0354
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         91.8889
+        ],
+        [
+         "distance_nm",
+         "<=",
+         2618.5312
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         91.8889
+        ],
+        [
+         "distance_nm",
+         ">",
+         2618.5312
+        ]
+       ],
+       "nonstop": false
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.8706064286493617,
+     "baseline_pax_weighted": 0.8797089670374757,
+     "tree_oracle_gain_captured": 0.432096439487728,
+     "tree_connect_pax_share": 0.034607939151335705,
+     "base_rule_accuracy_pax_weighted": 0.8700729836399308,
+     "base_rule_oracle_gain_captured": 0.3600150429689199,
+     "base_rule_connect_pax_share": 0.03792228885475596
+    },
+    "proxy_R10": {
+     "label": "top10/responsive",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 22807,
+     "passengers": 61224680.0,
+     "total_hs": 4623024145601.353,
+     "total_p2p": 2182402632243.4612,
+     "hs_over_p2p_attributed": 2.1183186261322398,
+     "p2p_lower_pax_share": 0.9593752062076927,
+     "p2p_lower_market_share": 0.9061691585916605,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9593752062076927,
+     "baseline_pax_weighted": 0.9593752062076927,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    },
+    "proxy_R25": {
+     "label": "top10/responsive",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 22807,
+     "passengers": 61224680.0,
+     "total_hs": 22165775057214.453,
+     "total_p2p": 9146688243727.736,
+     "hs_over_p2p_attributed": 2.423366191847027,
+     "p2p_lower_pax_share": 0.9821717320531524,
+     "p2p_lower_market_share": 0.9728592098916999,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9821717320531524,
+     "baseline_pax_weighted": 0.9821717320531524,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9800085521067647,
+     "base_rule_oracle_gain_captured": -0.1348044783652046,
+     "base_rule_connect_pax_share": 0.0030935237227863012
+    },
+    "proxy_R50": {
+     "label": "top10/responsive",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 22807,
+     "passengers": 61224680.0,
+     "total_hs": 45456091019625.6,
+     "total_p2p": 17772008061818.707,
+     "hs_over_p2p_attributed": 2.557735223926847,
+     "p2p_lower_pax_share": 0.9888064747745517,
+     "p2p_lower_market_share": 0.9798307537159644,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9888064747745517,
+     "baseline_pax_weighted": 0.9888064747745517,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 22807,
+     "connect_pax_share": 0.03792228885475596,
+     "connect_market_share": 0.10509931161485508,
+     "fuel": {
+      "rule_vs_all_p2p": -0.02771669982762215,
+      "oracle_vs_all_p2p": -0.07698761584808256,
+      "all_hs_vs_all_p2p": 0.33723185338089356
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.043311849587439166,
+      "oracle_vs_all_p2p": -0.018186826772235376,
+      "all_hs_vs_all_p2p": 1.4233661918470268
+     }
+    },
+    "both_axes": {
+     "n_markets": 22807,
+     "connect_pax_share": 0.0030935237227863012,
+     "connect_market_share": 0.009602315078703906,
+     "fuel": {
+      "rule_vs_all_p2p": -0.00881704926009852,
+      "oracle_vs_all_p2p": -0.07698761584808256,
+      "all_hs_vs_all_p2p": 0.33723185338089356
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.0024516656961495187,
+      "oracle_vs_all_p2p": -0.018186826772235376,
+      "all_hs_vs_all_p2p": 1.4233661918470268
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if passengers_per_day <= 91.89:\n  if hs_detour <= 1.035:\n    if distance_nm <= 1500:\n      -> nonstop   (n=4946, 67.1% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=1681, 19.9% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=14524, 82.7% of passengers here have nonstop lower)\nelse:\n  if distance_nm <= 2619:\n    -> nonstop   (n=1643, 98.1% of passengers here have nonstop lower)\n  else:\n    -> connect via hub   (n=13, 35.7% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.034607939151335705,
+     "connect_pax_share_cv": 0.03507605103040146,
+     "fuel": {
+      "accuracy_pax_weighted": 0.8706064286493617,
+      "baseline_pax_weighted": 0.8797089670374757,
+      "attributed": {
+       "rule": 3281999548.8721504,
+       "oracle": 3133567726.43182,
+       "all_p2p": 3394935734.59581,
+       "all_hs": 4539816204.48258
+      },
+      "attributed_cv_rule": 3304361410.10072,
+      "rule_vs_all_p2p": -0.03326607469260545,
+      "rule_vs_all_p2p_cv": -0.02667924566939517,
+      "oracle_vs_all_p2p": -0.07698761584808256,
+      "oracle_gain_captured": 0.432096439487728,
+      "oracle_gain_captured_cv": 0.3465394450198396
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9549565632682768,
+      "baseline_pax_weighted": 0.9821717320531524,
+      "attributed": {
+       "rule": 9466507180823.09,
+       "oracle": 8980339009099.418,
+       "all_p2p": 9146688243727.736,
+       "all_hs": 22165775057214.453
+      },
+      "attributed_cv_rule": 9523864990905.707,
+      "rule_vs_all_p2p": 0.03496554474945257,
+      "rule_vs_all_p2p_cv": 0.04123642756017354,
+      "oracle_vs_all_p2p": -0.018186826772235376,
+      "oracle_gain_captured": -1.9225753446352758,
+      "oracle_gain_captured_cv": -2.2673789153326362
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=22807, 98.8% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0002222959760671677,
+     "fuel": {
+      "accuracy_pax_weighted": 0.8797089670374757,
+      "baseline_pax_weighted": 0.8797089670374757,
+      "attributed": {
+       "rule": 3394935734.59581,
+       "oracle": 3133567726.43182,
+       "all_p2p": 3394935734.59581,
+       "all_hs": 4539816204.48258
+      },
+      "attributed_cv_rule": 3395106025.1558304,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 5.016017189518607e-05,
+      "oracle_vs_all_p2p": -0.07698761584808256,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": -0.0006515355923499308
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9821717320531524,
+      "baseline_pax_weighted": 0.9821717320531524,
+      "attributed": {
+       "rule": 9146688243727.736,
+       "oracle": 8980339009099.418,
+       "all_p2p": 9146688243727.736,
+       "all_hs": 22165775057214.453
+      },
+      "attributed_cv_rule": 9150776634981.594,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.00044698049664715356,
+      "oracle_vs_all_p2p": -0.018186826772235376,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": -0.024577156985376578
+     }
+    },
+    "both_axes": {
+     "tree_text": "if distance_nm <= 1495:\n  -> nonstop   (n=19504, 99.0% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 89.67:\n    if hs_detour <= 1.035:\n      -> connect via hub   (n=1696, 46.5% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=1356, 94.1% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=251, 97.5% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.031523725399626425,
+     "connect_pax_share_cv": 0.024153658295968227,
+     "fuel": {
+      "accuracy_pax_weighted": 0.8710933238034074,
+      "baseline_pax_weighted": 0.8797089670374757,
+      "attributed": {
+       "rule": 3286436723.78088,
+       "oracle": 3133567726.43182,
+       "all_p2p": 3394935734.59581,
+       "all_hs": 4539816204.48258
+      },
+      "attributed_cv_rule": 3322388836.08297,
+      "rule_vs_all_p2p": -0.03195907648833518,
+      "rule_vs_all_p2p_cv": -0.021369152226817345,
+      "oracle_vs_all_p2p": -0.07698761584808256,
+      "oracle_gain_captured": 0.41511970641355034,
+      "oracle_gain_captured_cv": 0.27756609931894083
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.95813812338423,
+      "baseline_pax_weighted": 0.9821717320531524,
+      "attributed": {
+       "rule": 9432016386646.777,
+       "oracle": 8980339009099.418,
+       "all_p2p": 9146688243727.736,
+       "all_hs": 22165775057214.453
+      },
+      "attributed_cv_rule": 9369174285851.977,
+      "rule_vs_all_p2p": 0.031194694223311004,
+      "rule_vs_all_p2p_cv": 0.024324218361417183,
+      "oracle_vs_all_p2p": -0.018186826772235376,
+      "oracle_gain_captured": -1.715235682067084,
+      "oracle_gain_captured_cv": -1.3374635754793276
+     }
+    }
+   }
+  },
+  {
+   "variant": "scale0.5",
+   "label": "gauge elasticities x0.5 (NW-60)",
+   "gauge": "responsive",
+   "status": "run",
+   "source": "scratch mt-scale0.5-responsive (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.089337551931607,
+    "proxy_R25": 1.3380230124821215
+   },
+   "decision_set_pax_share": 0.28278794810434205,
+   "metrics": {
+    "fuel": {
+     "label": "scale0.5/responsive",
+     "metric": "fuel_kg",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2551386576.40907,
+     "total_p2p": 1811866228.9222898,
+     "hs_over_p2p_attributed": 1.4081539440837483,
+     "p2p_lower_pax_share": 0.960592045138475,
+     "p2p_lower_market_share": 0.8884585157741103,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "distance_nm",
+      "threshold": 1501.10149
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "distance_nm",
+         "<=",
+         1501.1015
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         76.8889
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0463
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         "<=",
+         76.8889
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0463
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "distance_nm",
+         ">",
+         1501.1015
+        ],
+        [
+         "passengers_per_day",
+         ">",
+         76.8889
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9440746480179071,
+     "baseline_pax_weighted": 0.960592045138475,
+     "tree_oracle_gain_captured": 0.41894743403110296,
+     "tree_connect_pax_share": 0.03252301294022596,
+     "base_rule_accuracy_pax_weighted": 0.9374739407425067,
+     "base_rule_oracle_gain_captured": 0.40073429851420356,
+     "base_rule_connect_pax_share": 0.043343531873750014
+    },
+    "proxy_R10": {
+     "label": "scale0.5/responsive",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2584212054590.343,
+     "total_p2p": 889258838956.8936,
+     "hs_over_p2p_attributed": 2.9060290900472134,
+     "p2p_lower_pax_share": 0.9861270711646203,
+     "p2p_lower_market_share": 0.9516672280229034,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9861270711646203,
+     "baseline_pax_weighted": 0.9861270711646203,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    },
+    "proxy_R25": {
+     "label": "scale0.5/responsive",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 11531926337042.445,
+     "total_p2p": 3711773272094.923,
+     "hs_over_p2p_attributed": 3.106850955509422,
+     "p2p_lower_pax_share": 0.9946745076224156,
+     "p2p_lower_market_share": 0.9863590434489727,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9946745076224156,
+     "baseline_pax_weighted": 0.9946745076224156,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9949221864611065,
+     "base_rule_oracle_gain_captured": 0.009510813110734062,
+     "base_rule_connect_pax_share": 0.00044794108687302157
+    },
+    "proxy_R50": {
+     "label": "scale0.5/responsive",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 23769596448935.008,
+     "total_p2p": 7179778190121.17,
+     "hs_over_p2p_attributed": 3.31063102779974,
+     "p2p_lower_pax_share": 0.9956914477953934,
+     "p2p_lower_market_share": 0.9880992477826429,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9956914477953934,
+     "baseline_pax_weighted": 0.9956914477953934,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.043343531873750014,
+     "connect_market_share": 0.10486134500954306,
+     "fuel": {
+      "rule_vs_all_p2p": -0.027365030734604168,
+      "oracle_vs_all_p2p": -0.06828721882819877,
+      "all_hs_vs_all_p2p": 0.4081539440837483
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.07561579008069996,
+      "oracle_vs_all_p2p": -0.013505413620012674,
+      "all_hs_vs_all_p2p": 2.106850955509422
+     }
+    },
+    "both_axes": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_market_share": 0.0024138318176714943,
+     "fuel": {
+      "rule_vs_all_p2p": -0.009234111416852042,
+      "oracle_vs_all_p2p": -0.06828721882819877,
+      "all_hs_vs_all_p2p": 0.4081539440837483
+     },
+     "proxy": {
+      "rule_vs_all_p2p": -0.00012844746492313153,
+      "oracle_vs_all_p2p": -0.013505413620012674,
+      "all_hs_vs_all_p2p": 2.106850955509422
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if distance_nm <= 1501:\n  -> nonstop   (n=15797, 96.5% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 76.89:\n    if hs_detour <= 1.046:\n      -> connect via hub   (n=1324, 28.6% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=581, 68.3% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=112, 97.9% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.03252301294022596,
+     "connect_pax_share_cv": 0.03851419186500841,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9440746480179071,
+      "baseline_pax_weighted": 0.960592045138475,
+      "attributed": {
+       "rule": 1760030991.6956801,
+       "oracle": 1688138923.2604501,
+       "all_p2p": 1811866228.9222898,
+       "all_hs": 2551386576.40907
+      },
+      "attributed_cv_rule": 1768897788.26066,
+      "rule_vs_all_p2p": -0.02860875510519434,
+      "rule_vs_all_p2p_cv": -0.023715018236852847,
+      "oracle_vs_all_p2p": -0.06828721882819877,
+      "oracle_gain_captured": 0.41894743403110296,
+      "oracle_gain_captured_cv": 0.3472834103335877
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9673641408723064,
+      "baseline_pax_weighted": 0.9946745076224156,
+      "attributed": {
+       "rule": 3929034479743.562,
+       "oracle": 3661644238791.573,
+       "all_p2p": 3711773272094.923,
+       "all_hs": 11531926337042.445
+      },
+      "attributed_cv_rule": 3983391852727.787,
+      "rule_vs_all_p2p": 0.05853299534268608,
+      "rule_vs_all_p2p_cv": 0.07317757867240715,
+      "oracle_vs_all_p2p": -0.013505413620012674,
+      "oracle_gain_captured": -4.334039444445497,
+      "oracle_gain_captured_cv": -5.418388561159722
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=17814, 99.4% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0,
+     "fuel": {
+      "accuracy_pax_weighted": 0.960592045138475,
+      "baseline_pax_weighted": 0.960592045138475,
+      "attributed": {
+       "rule": 1811866228.9222898,
+       "oracle": 1688138923.2604501,
+       "all_p2p": 1811866228.9222898,
+       "all_hs": 2551386576.40907
+      },
+      "attributed_cv_rule": 1811866228.9222898,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.06828721882819877,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9946745076224156,
+      "baseline_pax_weighted": 0.9946745076224156,
+      "attributed": {
+       "rule": 3711773272094.923,
+       "oracle": 3661644238791.573,
+       "all_p2p": 3711773272094.923,
+       "all_hs": 11531926337042.445
+      },
+      "attributed_cv_rule": 3711773272094.923,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.013505413620012674,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     }
+    },
+    "both_axes": {
+     "tree_text": "if distance_nm <= 1501:\n  -> nonstop   (n=15797, 99.1% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 76.89:\n    if distance_nm <= 3516:\n      -> nonstop   (n=1862, 60.3% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=43, 4.9% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=112, 100.0% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_pax_share_cv": 0.021382498245056357,
+     "fuel": {
+      "accuracy_pax_weighted": 0.9609780002913869,
+      "baseline_pax_weighted": 0.960592045138475,
+      "attributed": {
+       "rule": 1795135254.2919898,
+       "oracle": 1688138923.2604501,
+       "all_p2p": 1811866228.9222898,
+       "all_hs": 2551386576.40907
+      },
+      "attributed_cv_rule": 1804649407.61616,
+      "rule_vs_all_p2p": -0.009234111416852042,
+      "rule_vs_all_p2p_cv": -0.003983087267111607,
+      "oracle_vs_all_p2p": -0.06828721882819877,
+      "oracle_gain_captured": 0.13522459364004605,
+      "oracle_gain_captured_cv": 0.05832844469962269
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9949221864611065,
+      "baseline_pax_weighted": 0.9946745076224156,
+      "attributed": {
+       "rule": 3711296504227.753,
+       "oracle": 3661644238791.573,
+       "all_p2p": 3711773272094.923,
+       "all_hs": 11531926337042.445
+      },
+      "attributed_cv_rule": 3883339477654.124,
+      "rule_vs_all_p2p": -0.00012844746492313153,
+      "rule_vs_all_p2p_cv": 0.046222167406892556,
+      "oracle_vs_all_p2p": -0.013505413620012674,
+      "oracle_gain_captured": 0.009510813110734062,
+      "oracle_gain_captured_cv": -3.422491802724174
+     }
+    }
+   }
+  },
+  {
+   "variant": "scale1.5",
+   "label": "gauge elasticities x1.5 (NW-60)",
+   "gauge": "responsive",
+   "status": "run",
+   "source": "scratch mt-scale1.5-responsive (regenerate with scripts/conditions_variants.py)",
+   "network_hs_over_p2p": {
+    "fuel": 1.0710012789291832,
+    "proxy_R25": 1.3640030231219717
+   },
+   "decision_set_pax_share": 0.28278794810434205,
+   "metrics": {
+    "fuel": {
+     "label": "scale1.5/responsive",
+     "metric": "fuel_kg",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2593422915.3317604,
+     "total_p2p": 1922603500.78121,
+     "hs_over_p2p_attributed": 1.3489119905783886,
+     "p2p_lower_pax_share": 0.8971987125998331,
+     "p2p_lower_market_share": 0.7191534747951049,
+     "fit_weighting": "stake",
+     "tree_root": {
+      "feature": "passengers_per_day",
+      "threshold": 56.833333350000004
+     },
+     "tree_depth": 3,
+     "tree_rules": [
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         56.8333
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1329.1191
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         56.8333
+        ],
+        [
+         "distance_nm",
+         ">",
+         1329.1191
+        ],
+        [
+         "hs_detour",
+         "<=",
+         1.0463
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         "<=",
+         56.8333
+        ],
+        [
+         "distance_nm",
+         ">",
+         1329.1191
+        ],
+        [
+         "hs_detour",
+         ">",
+         1.0463
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         56.8333
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1826.0804
+        ]
+       ],
+       "nonstop": true
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         56.8333
+        ],
+        [
+         "distance_nm",
+         ">",
+         1826.0804
+        ],
+        [
+         "distance_nm",
+         "<=",
+         1863.0586
+        ]
+       ],
+       "nonstop": false
+      },
+      {
+       "if": [
+        [
+         "passengers_per_day",
+         ">",
+         56.8333
+        ],
+        [
+         "distance_nm",
+         ">",
+         1863.0586
+        ]
+       ],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.8868743460351518,
+     "baseline_pax_weighted": 0.8971987125998331,
+     "tree_oracle_gain_captured": 0.2915443695221086,
+     "tree_connect_pax_share": 0.039540403438365054,
+     "base_rule_accuracy_pax_weighted": 0.8846166275943365,
+     "base_rule_oracle_gain_captured": 0.28198663611236174,
+     "base_rule_connect_pax_share": 0.043343531873750014
+    },
+    "proxy_R10": {
+     "label": "scale1.5/responsive",
+     "metric": "proxy_NOx_R10",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 2759057596936.7646,
+     "total_p2p": 929523896777.2996,
+     "hs_over_p2p_attributed": 2.968248160700913,
+     "p2p_lower_pax_share": 0.9714578614852784,
+     "p2p_lower_market_share": 0.9173683619625014,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9714578614852784,
+     "baseline_pax_weighted": 0.9714578614852784,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    },
+    "proxy_R25": {
+     "label": "scale1.5/responsive",
+     "metric": "proxy_NOx_R25",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 12405624111639.703,
+     "total_p2p": 3880807641445.3438,
+     "hs_over_p2p_attributed": 3.19666040108585,
+     "p2p_lower_pax_share": 0.9859381994940465,
+     "p2p_lower_market_share": 0.9644100145952621,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9859381994940465,
+     "baseline_pax_weighted": 0.9859381994940465,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0,
+     "base_rule_accuracy_pax_weighted": 0.9861858783327373,
+     "base_rule_oracle_gain_captured": 0.004878042686177669,
+     "base_rule_connect_pax_share": 0.00044794108687302157
+    },
+    "proxy_R50": {
+     "label": "scale1.5/responsive",
+     "metric": "proxy_NOx_R50",
+     "n_markets": 17814,
+     "passengers": 37750500.0,
+     "total_hs": 25486249289278.15,
+     "total_p2p": 7505618243009.303,
+     "hs_over_p2p_attributed": 3.3956229139439538,
+     "p2p_lower_pax_share": 0.9915794492788175,
+     "p2p_lower_market_share": 0.9754125968339509,
+     "fit_weighting": "stake",
+     "tree_root": null,
+     "tree_depth": 0,
+     "tree_rules": [
+      {
+       "if": [],
+       "nonstop": true
+      }
+     ],
+     "tree_accuracy_pax_weighted": 0.9915794492788175,
+     "baseline_pax_weighted": 0.9915794492788175,
+     "tree_oracle_gain_captured": 0.0,
+     "tree_connect_pax_share": 0.0
+    }
+   },
+   "base_hybrids_transfer": {
+    "fuel_led": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.043343531873750014,
+     "connect_market_share": 0.10486134500954306,
+     "fuel": {
+      "rule_vs_all_p2p": -0.02331080205376157,
+      "oracle_vs_all_p2p": -0.08266633616095576,
+      "all_hs_vs_all_p2p": 0.3489119905783886
+     },
+     "proxy": {
+      "rule_vs_all_p2p": 0.0777384312559497,
+      "oracle_vs_all_p2p": -0.015279064462091374,
+      "all_hs_vs_all_p2p": 2.19666040108585
+     }
+    },
+    "both_axes": {
+     "n_markets": 17814,
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_market_share": 0.0024138318176714943,
+     "fuel": {
+      "rule_vs_all_p2p": -0.0070091723799131644,
+      "oracle_vs_all_p2p": -0.08266633616095576,
+      "all_hs_vs_all_p2p": 0.3489119905783886
+     },
+     "proxy": {
+      "rule_vs_all_p2p": -7.453192865092273e-05,
+      "oracle_vs_all_p2p": -0.015279064462091374,
+      "all_hs_vs_all_p2p": 2.19666040108585
+     }
+    }
+   },
+   "refit_candidates": {
+    "fuel_led": {
+     "tree_text": "if passengers_per_day <= 56.83:\n  if distance_nm <= 1329:\n    -> nonstop   (n=13585, 69.6% of passengers here have nonstop lower)\n  else:\n    if hs_detour <= 1.046:\n      -> connect via hub   (n=1835, 29.5% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=955, 63.0% of passengers here have nonstop lower)\nelse:\n  if distance_nm <= 1826:\n    -> nonstop   (n=1362, 98.8% of passengers here have nonstop lower)\n  else:\n    if distance_nm <= 1863:\n      -> connect via hub   (n=6, 3.3% of passengers here have nonstop lower)\n    else:\n      -> nonstop   (n=71, 96.1% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.039540403438365054,
+     "connect_pax_share_cv": 0.04422060634958477,
+     "fuel": {
+      "accuracy_pax_weighted": 0.8868743460351518,
+      "baseline_pax_weighted": 0.8971987125998331,
+      "attributed": {
+       "rule": 1876267016.7316303,
+       "oracle": 1763668913.4814,
+       "all_p2p": 1922603500.78121,
+       "all_hs": 2593422915.3317604
+      },
+      "attributed_cv_rule": 1883439220.28341,
+      "rule_vs_all_p2p": -0.02410090485674854,
+      "rule_vs_all_p2p_cv": -0.02037044064565896,
+      "oracle_vs_all_p2p": -0.08266633616095576,
+      "oracle_gain_captured": 0.2915443695221086,
+      "oracle_gain_captured_cv": 0.24641760590425435
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9519834174381796,
+      "baseline_pax_weighted": 0.9859381994940465,
+      "attributed": {
+       "rule": 4152062253160.4067,
+       "oracle": 3821512531326.7236,
+       "all_p2p": 3880807641445.3438,
+       "all_hs": 12405624111639.703
+      },
+      "attributed_cv_rule": 4194020067364.7246,
+      "rule_vs_all_p2p": 0.06989643310793903,
+      "rule_vs_all_p2p_cv": 0.08070805225551703,
+      "oracle_vs_all_p2p": -0.015279064462091374,
+      "oracle_gain_captured": -4.574653983649191,
+      "oracle_gain_captured_cv": -5.282264006134707
+     }
+    },
+    "proxy_led": {
+     "tree_text": "-> nonstop   (n=17814, 99.3% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.0,
+     "connect_pax_share_cv": 0.0,
+     "fuel": {
+      "accuracy_pax_weighted": 0.8971987125998331,
+      "baseline_pax_weighted": 0.8971987125998331,
+      "attributed": {
+       "rule": 1922603500.78121,
+       "oracle": 1763668913.4814,
+       "all_p2p": 1922603500.78121,
+       "all_hs": 2593422915.3317604
+      },
+      "attributed_cv_rule": 1922603500.78121,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.08266633616095576,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9859381994940465,
+      "baseline_pax_weighted": 0.9859381994940465,
+      "attributed": {
+       "rule": 3880807641445.3438,
+       "oracle": 3821512531326.7236,
+       "all_p2p": 3880807641445.3438,
+       "all_hs": 12405624111639.703
+      },
+      "attributed_cv_rule": 3880807641445.3438,
+      "rule_vs_all_p2p": 0.0,
+      "rule_vs_all_p2p_cv": 0.0,
+      "oracle_vs_all_p2p": -0.015279064462091374,
+      "oracle_gain_captured": 0.0,
+      "oracle_gain_captured_cv": 0.0
+     }
+    },
+    "both_axes": {
+     "tree_text": "if distance_nm <= 1502:\n  -> nonstop   (n=15800, 98.4% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 76.89:\n    if distance_nm <= 3516:\n      -> nonstop   (n=1859, 65.0% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=43, 5.9% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=112, 100.0% of passengers here have nonstop lower)",
+     "connect_pax_share": 0.00044794108687302157,
+     "connect_pax_share_cv": 0.0021557330366485214,
+     "fuel": {
+      "accuracy_pax_weighted": 0.8976466536867062,
+      "baseline_pax_weighted": 0.8971987125998331,
+      "attributed": {
+       "rule": 1909127641.42601,
+       "oracle": 1763668913.4814,
+       "all_p2p": 1922603500.78121,
+       "all_hs": 2593422915.3317604
+      },
+      "attributed_cv_rule": 1914053254.5128598,
+      "rule_vs_all_p2p": -0.0070091723799131644,
+      "rule_vs_all_p2p_cv": -0.004447222875062828,
+      "oracle_vs_all_p2p": -0.08266633616095576,
+      "oracle_gain_captured": 0.08478871455323662,
+      "oracle_gain_captured_cv": 0.05379726599233665
+     },
+     "proxy": {
+      "accuracy_pax_weighted": 0.9861858783327373,
+      "baseline_pax_weighted": 0.9859381994940465,
+      "attributed": {
+       "rule": 3880518397367.1035,
+       "oracle": 3821512531326.7236,
+       "all_p2p": 3880807641445.3438,
+       "all_hs": 12405624111639.703
+      },
+      "attributed_cv_rule": 3896426020293.6978,
+      "rule_vs_all_p2p": -7.453192865092273e-05,
+      "rule_vs_all_p2p_cv": 0.004024517649768633,
+      "oracle_vs_all_p2p": -0.015279064462091374,
+      "oracle_gain_captured": 0.004878042686177669,
+      "oracle_gain_captured_cv": -0.26340078999953576
+     }
+    }
+   }
+  }
+ ]
+}
