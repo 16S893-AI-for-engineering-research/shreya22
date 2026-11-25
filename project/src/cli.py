@@ -462,6 +462,8 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                                 [--taxi-min-obs 30] [--taxi-engine-fraction 1.0]
                                 [--apu on|off] [--apu-vintage mean|newer|older]
                                 [--gauge observed|responsive] [--gauge-scale X]
+                                [--structure both|hybrid] [--hybrid-rule FILE.json]
+                                [--hybrid-outside p2p|hs]
                                 [--workers N] [--perf-cache FILE]
 
     Delegates to pipeline.run_pipeline() with a cached OpenAP perf function
@@ -566,6 +568,17 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--gauge-scale", type=float, default=None, dest="gauge_scale",
                         help="NW-60: multiplier on the calibrated seats and load-factor elasticities "
                              "(sensitivity; 0 = observed, 1 = calibrated).")
+    parser.add_argument("--structure", default="both", choices=("both", "hybrid"),
+                        help="NW-62 (ADR 0014): 'both' (default) = hub-and-spoke and point-to-point; "
+                             "'hybrid' = those two plus a third network built from --hybrid-rule and run "
+                             "through the same pipeline (written as structure 'hybrid').")
+    parser.add_argument("--hybrid-rule", default=None, dest="hybrid_rule",
+                        help="NW-62: a hybrid-rule JSON as written by NW-61 (data/conditions/hybrid_rules/*.json); "
+                             "required with --structure hybrid.  Its sha256 and leaves go in manifest.json.")
+    parser.add_argument("--hybrid-outside", default="p2p", dest="hybrid_outside", choices=("p2p", "hs"),
+                        help="NW-62: routing of every market OUTSIDE the rule's decision set (default p2p: its "
+                             "point-to-point route; hs: its hub-and-spoke route).  They differ only for markets "
+                             "hub-and-spoke flies nonstop and ADR 0009 connects.")
     parser.add_argument("--workers", type=int, default=1,
                         help="Worker processes for the OpenAP pre-computation "
                              "(default 1 = serial; results are identical).")
@@ -626,6 +639,18 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
             print(f"ERROR: could not initialise ground emissions: {exc}", file=sys.stderr)
             return 2
 
+    hybrid_rule = None
+    if args.structure == "hybrid" or args.hybrid_rule:
+        import hybrid as _hybrid
+        if args.structure != "hybrid" or not args.hybrid_rule:
+            print("ERROR: --structure hybrid and --hybrid-rule go together.", file=sys.stderr)
+            return 2
+        try:
+            hybrid_rule = _hybrid.load_rule(args.hybrid_rule)
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"ERROR: hybrid rule {args.hybrid_rule}: {exc}", file=sys.stderr)
+            return 2
+
     from pipeline import run_pipeline
     rc = run_pipeline(
         demand_path=args.demand,
@@ -647,6 +672,9 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
         ground=ground,
         gauge=args.gauge,
         gauge_scale=args.gauge_scale,
+        structure=args.structure,
+        hybrid_rule=hybrid_rule,
+        hybrid_outside=args.hybrid_outside,
     )
     if args.perf_cache:
         perf_fn.save()

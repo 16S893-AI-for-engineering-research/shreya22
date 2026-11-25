@@ -179,6 +179,7 @@ import leg_mix as _leg_mix
 import lf_guard as _lf_guard
 import ground_emissions as _ground
 import gauge as _gauge
+import hybrid as _hybrid
 from payload_range import RangeModel as _RangeModel
 from fleet import (
     load_t100, aircraft_mix, BTS_TO_OPENAP, FALLBACK_OPENAP, MAPPING_CLASSES,
@@ -201,6 +202,8 @@ GAUGES = _gauge.GAUGES
 # NW-60: default stays 'observed' (the pre-NW-60 outputs) until the responsive rule is reviewed;
 # switching the default is this one constant.
 DEFAULT_GAUGE = "observed"
+STRUCTURES = ("both", "hybrid")       # NW-62: 'hybrid' = the two pure networks plus the hybrid network
+DEFAULT_STRUCTURE = "both"
 
 # ── Type aliases ─────────────────────────────────────────────────────────────
 _PerfFn = Callable[[str, float], Optional[Dict]]
@@ -380,6 +383,11 @@ Limitations to note
   No claim is made that hub-and-spoke is better or worse than point-to-point;
   the two scenarios differ by design (routing structure, not efficiency intent).
 """
+
+
+def _market_large_share() -> float:
+    from market import DEFAULT_LARGE_SHARE            # lazy: market imports pipeline
+    return DEFAULT_LARGE_SHARE
 
 
 # ── Conservation check (same as cli.py _check_conservation) ──────────────────
@@ -762,6 +770,9 @@ def run_pipeline(
     gauge: str = DEFAULT_GAUGE,
     gauge_params: Optional["_gauge.GaugeParams"] = None,
     gauge_scale: Optional[float] = None,
+    structure: str = DEFAULT_STRUCTURE,
+    hybrid_rule: Optional["_hybrid.HybridRule"] = None,
+    hybrid_outside: str = "p2p",
 ) -> int:
     """Run the full P2P vs hub-and-spoke comparison pipeline.
 
@@ -832,6 +843,14 @@ def run_pipeline(
         A leg whose routed traffic equals its observed traffic is unchanged.  Applied after
         the leg fill and before the NW-57 floors.
 
+    structure, hybrid_rule, hybrid_outside:
+        NW-62 (hybrid.py, ADR 0014).  'both' (default): the two pure networks, outputs
+        byte-identical to before.  'hybrid': the same two networks plus a THIRD network built from
+        ``hybrid_rule`` (a hybrid.HybridRule, nonstop where the rule says so, otherwise the market's
+        hub-and-spoke route; every market outside the decision set keeps its ``hybrid_outside``
+        ('p2p' default, or 'hs') route) and run through the same steps: leg mix, gauge response on
+        its own loads, floors, per-flight perf, species, ground.  Written as structure 'hybrid'.
+
     Returns
     -------
     int
@@ -885,6 +904,18 @@ def run_pipeline(
     if gauge not in GAUGES:
         print(f"ERROR: gauge must be one of {GAUGES}, got {gauge!r}", file=sys.stderr)
         return 2
+    if structure not in STRUCTURES:
+        print(f"ERROR: structure must be one of {STRUCTURES}, got {structure!r}", file=sys.stderr)
+        return 2
+    if hybrid_outside not in _hybrid.OUTSIDE:
+        print(f"ERROR: hybrid_outside must be one of {_hybrid.OUTSIDE}, got {hybrid_outside!r}", file=sys.stderr)
+        return 2
+    if (structure == "hybrid") != (hybrid_rule is not None) or (
+            hybrid_rule is not None and not isinstance(hybrid_rule, _hybrid.HybridRule)):
+        print("ERROR: structure 'hybrid' needs hybrid_rule (a hybrid.HybridRule), and hybrid_rule needs "
+              "structure 'hybrid'", file=sys.stderr)
+        return 2
+    with_hybrid = structure == "hybrid"
     gauge_ctx_params: Optional[_gauge.GaugeParams] = None
     if gauge == "responsive":
         try:
@@ -1028,6 +1059,27 @@ def run_pipeline(
             print(f"ERROR: {label} conservation failed: {msg}", file=sys.stderr)
             return 3
 
+    # ── 6a. NW-62: the hybrid network (a third set of routes) ─────────────
+    hy_plan = None
+    hy_routes: List[RouteFlow] = []
+    if with_hybrid:
+        try:
+            hy_plan = _hybrid.build_hybrid(
+                demand, p2p_routes, hs_routes, hybrid_rule, hubs=hub_codes, distance_fn=_distance_nm,
+                period_days=(p2p_params or _p2p_rule.P2PParams()).period_days,
+                large_share=_market_large_share(), outside=hybrid_outside)
+            hy_routes = hy_plan.routes
+            check_endpoints(hy_routes)
+            check_nonnegative(hy_routes)
+            check_hub_spoke_routes(hy_routes, hub_codes, max_hub_stops)
+        except ValueError as exc:
+            print(f"ERROR: hybrid network: {exc}", file=sys.stderr)
+            return 3
+        msg = _check_conservation(demand, hy_routes)
+        if msg is not None:
+            print(f"ERROR: hybrid conservation failed: {msg}", file=sys.stderr)
+            return 3
+
     # ── 6b. NW-56: an aircraft mix for every routed leg ───────────────────
     hs_mix = mix
     leg_sources: Optional[Dict[str, Dict]] = None
@@ -1051,6 +1103,18 @@ def run_pipeline(
         leg_sources = {"p2p": p2p_src, "hub_spoke": hs_src}
         leg_mix_report = {"p2p": p2p_lm, "hub_spoke": hs_lm}
 
+    # NW-62: the hybrid's aircraft: P2P (ADR 0009) mix of the markets it flies nonstop, else the HS mix
+    hy_mix: Dict = {}
+    hy_src: Dict = {}
+    if with_hybrid:
+        hy_mix, hy_src = _hybrid.hybrid_leg_mix(
+            hy_plan, p2p_mix, hs_mix,
+            leg_sources["p2p"] if leg_sources is not None else dict(p2p_native_sources),
+            leg_sources["hub_spoke"] if leg_sources is not None else {})
+        if leg_sources is not None:
+            leg_sources["hybrid"] = hy_src
+            leg_mix_report["hybrid"] = {"unpriced_legs": [sg for sg, v in sorted(hy_src.items()) if v == "unpriced"]}
+
     # ── 6c. NW-60: demand-responsive aircraft size ────────────────────────
     gauge_report: Optional[Dict] = None
     if gauge == "responsive":
@@ -1070,23 +1134,33 @@ def run_pipeline(
                                                 distance_fn=_distance_nm, ctx=g_ctx, ref=ref_traffic)
             hs_mix, g_hs = _gauge.respond_mix(hs_routes, hs_mix, g_stats, src_hs,
                                               distance_fn=_distance_nm, ctx=g_ctx, ref=ref_traffic)
+            if with_hybrid:                          # NW-62: the hybrid responds to ITS OWN leg loads
+                hy_mix, g_hy = _gauge.respond_mix(hy_routes, hy_mix, g_stats,
+                                                  dict(hy_src) if leg_sources is not None else
+                                                  {k: v for k, v in hy_src.items()},
+                                                  distance_fn=_distance_nm, ctx=g_ctx, ref=ref_traffic)
         except Exception as exc:
             print(f"ERROR: gauge response failed: {exc}", file=sys.stderr)
             return 2
         gauge_report = {"mode": "responsive", "params": gauge_ctx_params.as_dict(),
                         "p2p": g_p2p, "hub_spoke": g_hs}
+        if with_hybrid:
+            gauge_report["hybrid"] = g_hy
 
     # NW-57: floor again (pooled mixes of legs filled in 6b), then report what the
     # guard did on the routed legs of each structure.
-    pre_p2p, pre_hs = p2p_mix, hs_mix
+    pre_p2p, pre_hs, pre_hy = p2p_mix, hs_mix, hy_mix
     p2p_mix, _ = _lf_guard.floor_mix(p2p_mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
     hs_mix, _ = _lf_guard.floor_mix(hs_mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
+    guard_sets = [("p2p", p2p_routes, pre_p2p, p2p_mix), ("hub_spoke", hs_routes, pre_hs, hs_mix)]
+    if with_hybrid:
+        hy_mix, _ = _lf_guard.floor_mix(hy_mix, lf_floor=lf_floor, min_seats=min_seats_per_departure)
+        guard_sets.append(("hybrid", hy_routes, pre_hy, hy_mix))
     lf_guard_report = {
         st: _lf_guard.guard_report(
             rts, pre, post, lf_params,
             observed_lf_floored=obs_lf_floored, observed_seats_floored=obs_seats_floored)
-        for st, rts, pre, post in (("p2p", p2p_routes, pre_p2p, p2p_mix),
-                                   ("hub_spoke", hs_routes, pre_hs, hs_mix))
+        for st, rts, pre, post in guard_sets
     }
 
     # ── 7. Compute network_perf ───────────────────────────────────────────
@@ -1099,6 +1173,8 @@ def run_pipeline(
         try:
             pairs = set(needed_perf_pairs(p2p_routes, p2p_mix, _distance_nm))
             pairs.update(needed_perf_pairs(hs_routes, hs_mix, _distance_nm))
+            if with_hybrid:
+                pairs.update(needed_perf_pairs(hy_routes, hy_mix, _distance_nm))
             prefetch(sorted(pairs))
         except Exception as exc:
             print(f"ERROR: perf prefetch failed: {exc}", file=sys.stderr)
@@ -1116,12 +1192,18 @@ def run_pipeline(
             hs_routes, hs_mix, perf_fn, _distance_nm, allow_missing=True,
             classify=_classify, ground=ground,
         )
+        hy_perf = network_perf(
+            hy_routes, hy_mix, perf_fn, _distance_nm, allow_missing=True,
+            classify=_classify, ground=ground,
+        ) if with_hybrid else None
     except Exception as exc:
         print(f"ERROR: network_perf failed: {exc}", file=sys.stderr)
         return 2
 
     # NW-51: per-species resolution and consistency checks (refuse, write nothing)
     perfs = {"p2p": p2p_perf, "hub_spoke": hs_perf}
+    if with_hybrid:
+        perfs["hybrid"] = hy_perf
     try:
         species_names = _resolve_species(species, perfs)
         if species_names is not None:
@@ -1139,12 +1221,14 @@ def run_pipeline(
         "legs": {
             "p2p": leg_coverage(p2p_routes, p2p_mix),
             "hub_spoke": leg_coverage(hs_routes, hs_mix),
+            **({"hybrid": leg_coverage(hy_routes, hy_mix)} if with_hybrid else {}),
         },
     }
     coverage["lf_guard"] = lf_guard_report
     if leg_sources is not None:
         # NW-56: passenger-legs and segments by where the aircraft mix came from.
-        for struct, routes_ in (("p2p", p2p_routes), ("hub_spoke", hs_routes)):
+        for struct, routes_ in (("p2p", p2p_routes), ("hub_spoke", hs_routes)) + (
+                (("hybrid", hy_routes),) if with_hybrid else ()):
             coverage["legs"][struct]["by_mix_source"] = _by_mix_source(
                 routes_, leg_sources[struct])
             coverage["legs"][struct]["unpriced_leg_share"] = \
@@ -1166,11 +1250,12 @@ def run_pipeline(
     hs_passengers = sum(r.passengers for r in hs_routes)
     p2p_pax_legs = _passenger_legs(p2p_routes)
     hs_pax_legs = _passenger_legs(hs_routes)
+    hy_missing = [(s[0], s[1]) for s in sorted(hy_perf.get("missing_segments", []))] if with_hybrid else []
 
     # ── 9. Collect missing segment info ───────────────────────────────────
     p2p_missing = [(s[0], s[1]) for s in sorted(p2p_perf.get("missing_segments", []))]
     hs_missing = [(s[0], s[1]) for s in sorted(hs_perf.get("missing_segments", []))]
-    all_missing = sorted(set(p2p_missing) | set(hs_missing))
+    all_missing = sorted(set(p2p_missing) | set(hs_missing) | set(hy_missing))
 
     # Per-code class table over the region mix (NW-37)
     code_deps: Dict[str, float] = defaultdict(float)
@@ -1247,8 +1332,24 @@ def run_pipeline(
         "by_class": _by_class(hs_perf),
     }
 
+    summaries = [(p2p_summary, p2p_perf), (hs_summary, hs_perf)]
+    hy_summary = None
+    if with_hybrid:
+        hy_summary = {
+            "passengers": sum(r.passengers for r in hy_routes),
+            "passenger_legs": _passenger_legs(hy_routes),
+            "flights": hy_perf["total_flights"],
+            "fuel_kg": hy_perf["total_fuel_kg"],
+            "nox_kg": hy_perf["total_nox_kg"],
+            "unmapped_share": hy_perf["unmapped_share"],
+            "missing_segment_count": len(hy_missing),
+            "missing_segment_passengers": hy_perf.get("missing_segment_passengers", 0.0),
+            "by_class": _by_class(hy_perf),
+        }
+        summaries.append((hy_summary, hy_perf))
+
     if species_names is not None:
-        for summ, res in ((p2p_summary, p2p_perf), (hs_summary, hs_perf)):
+        for summ, res in summaries:
             sp_tot, fp_tot = _species_totals(res, species_names)
             summ["fuel_phase_kg"] = fp_tot
             summ["species_kg"] = sp_tot
@@ -1273,6 +1374,9 @@ def run_pipeline(
         "p2p": p2p_summary,
         "hub_spoke": hs_summary,
     }
+    if with_hybrid:
+        totals_data["structure"] = "hybrid"
+        totals_data["hybrid"] = hy_summary
     if species_names is not None:
         totals_data["species"] = list(species_names)
 
@@ -1302,6 +1406,9 @@ def run_pipeline(
             lf_params=lf_params,
             ground=ground,
             gauge_report=gauge_report,
+            hybrid=(None if not with_hybrid else {
+                "plan": hy_plan, "rule": hybrid_rule, "outside": hybrid_outside, "perf": hy_perf,
+                "routes": hy_routes, "p2p_routes": p2p_routes, "hs_routes": hs_routes}),
             coverage=coverage,
             all_missing=all_missing,
             all_unmapped_codes=sorted(all_unmapped_codes),
@@ -1324,6 +1431,33 @@ def run_pipeline(
         shutil.rmtree(str(tmpdir), ignore_errors=True)
 
     return 0
+
+
+def _hybrid_model_text(hy: Dict) -> str:
+    r, rep = hy["rule"], hy["plan"].report
+    ds = rep["decision_set"]
+    return f"""
+HYBRID NETWORK (NW-62, ADR 0014; hybrid.py)
+=============================================
+A third network, written as structure 'hybrid' in segments.csv and pipeline_totals.json, run through the same
+steps as the two pure networks (leg mix, gauge response on ITS OWN leg loads, NW-57 floors, per-flight perf,
+species, ground).  It is a small explicit market-level rule, not an optimiser (ADR 0001, 0014).
+Rule: {r.name} (sha256 {r.sha256}); leaves in manifest.json parameters.hybrid.rule; features: distance_nm,
+passengers_per_day (period passengers / period days), hs_detour (hub-and-spoke path / great circle),
+n_small_endpoints.  '<=' goes left, '>' right; every market must match exactly one leaf.
+Decision set = markets flown nonstop by the point-to-point network and connected through a hub by hub-and-spoke:
+{ds['markets']} markets, {ds['passengers']:.6g} passengers; the rule keeps {ds['nonstop_markets']} nonstop and
+connects {ds['connected_markets']} ({100 * ds['connected_passenger_share']:.3g} % of decision-set passengers) over
+their hub-and-spoke route.
+EVERY OTHER MARKET keeps its '{hy['outside']}' route (hybrid_outside).  They differ only for the
+{rep['outside_hs_nonstop_p2p_connecting']['markets']} markets that hub-and-spoke flies nonstop and the ADR 0009
+construction connects (below the demand floor, or no payload-range-feasible type).  The default 'p2p' keeps the
+P2P rule's own decision for them; this is a MODELLING CHOICE (no ADR), reversible with --hybrid-outside hs.
+Aircraft: a leg takes the P2P (ADR 0009 payload-range-filtered) mix when its own market is flown nonstop on its
+P2P route, otherwise the hub-and-spoke mix (T-100 or origin-band fill); the two are identical for legs whose own
+market is not a P2P nonstop.  hybrid_routes.csv lists the route of every market in all three networks and the
+rule's answer for decision-set markets.  Demand and passengers per market are unchanged (conservation checked).
+"""
 
 
 def _manifest_coverage(coverage: Dict) -> Dict:
@@ -1377,6 +1511,7 @@ def _write_outputs(
     lf_params: Optional[Dict] = None,
     ground=None,
     gauge_report: Optional[Dict] = None,
+    hybrid: Optional[Dict] = None,
 ) -> None:
     """Write all output files into tmpdir.  Called only from run_pipeline()."""
 
@@ -1385,6 +1520,9 @@ def _write_outputs(
         "nox_kg", "unmapped_share", "missing_segment_count",
         "missing_segment_passengers",
     )
+
+    hy = hybrid
+    structs = [("p2p", p2p_perf), ("hub_spoke", hs_perf)] + ([("hybrid", hy["perf"])] if hy else [])
 
     # ── pipeline_totals.json ───────────────────────────────────────────────
     totals_bytes = json.dumps(totals_data, indent=2, sort_keys=False).encode("utf-8")
@@ -1441,6 +1579,10 @@ def _write_outputs(
             csv_lines.append(f"p2p,{name}_gnd_kg,{repr(gp)},{ratio_str}\n")
             csv_lines.append(f"hub_spoke,{name}_gnd_kg,{repr(gh)},{ratio_str}\n")
 
+    if hy:
+        # NW-62: the hybrid's own totals, one row per metric; the ratio column (hub_over_p2p) is left empty
+        for metric in _METRIC_KEYS:
+            csv_lines.append(f"hybrid,{metric},{repr(totals_data['hybrid'][metric])},\n")
     (tmpdir / "pipeline_totals.csv").write_text("".join(csv_lines), encoding="utf-8")
 
     # ── fleet_mapping.csv (NW-37) ─────────────────────────────────────────
@@ -1460,7 +1602,7 @@ def _write_outputs(
     if leg_sources is not None:
         seg_header += ",mix_source"          # NW-56: always the LAST column
     seg_lines = [seg_header + "\n"]
-    for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
+    for struct, perf_result in structs:
         for (orig, dest), seg in sorted(perf_result["segments"].items()):
             line = (
                 f"{struct},{orig},{dest},"
@@ -1489,15 +1631,27 @@ def _write_outputs(
             seg_lines.append(line + "\n")
     (tmpdir / "segments.csv").write_text("".join(seg_lines), encoding="utf-8")
 
+    # ── hybrid_routes.csv (NW-62): the route of every market in the three networks ─────────
+    if hy:
+        plan = hy["plan"]
+        hr = ["origin,dest,passengers,routing_case,rule_keeps_nonstop,route_from,route,p2p_route,hs_route\n"]
+        for rp, rh, rr in zip(hy["p2p_routes"], hy["hs_routes"], hy["routes"]):
+            mk = (rr.origin, rr.destination)
+            k = plan.keeps[mk]
+            hr.append(",".join([rr.origin, rr.destination, repr(rr.passengers), plan.case[mk],
+                                "" if k is None else str(int(k)), plan.chosen[mk],
+                                ">".join(rr.route), ">".join(rp.route), ">".join(rh.route)]) + "\n")
+        (tmpdir / "hybrid_routes.csv").write_text("".join(hr), encoding="utf-8")
+
     # ── segment_species.csv (NW-51): long format via flight_emissions.species_rows
     if species_names is not None:
         ss_lines = ["structure,origin,dest,species,phase,kg\n"]
-        for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
+        for struct, perf_result in structs:
             for (orig, dest, sp, ph, kg) in _fe.species_rows(perf_result):
                 ss_lines.append(f"{struct},{orig},{dest},{sp},{ph},{repr(float(kg))}\n")
         if ground is not None:
             # NW-55: phase GND rows appended after every flight-phase row, same long format
-            for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
+            for struct, perf_result in structs:
                 for (orig, dest), seg in sorted(perf_result["segments"].items()):
                     gd, ga = seg["ground"]["dep"], seg["ground"]["arr"]
                     ss_lines.append(f"{struct},{orig},{dest},fuel,GND,"
@@ -1512,7 +1666,7 @@ def _write_outputs(
         ag = ["structure,airport,departures,arrivals,fuel_kg,"
               + ",".join(f"{n}_kg" for n in species_names)
               + ",taxi_fuel_kg,apu_fuel_kg,taxi_minutes_dep,taxi_source_dep,taxi_minutes_arr,taxi_source_arr\n"]
-        for struct, perf_result in (("p2p", p2p_perf), ("hub_spoke", hs_perf)):
+        for struct, perf_result in structs:
             for ap_code, a in sorted(perf_result["ground_by_airport"].items()):
                 md, sd = ground.taxi_minutes(ap_code, "dep")
                 ma, sa = ground.taxi_minutes(ap_code, "arr")
@@ -1531,6 +1685,8 @@ def _write_outputs(
 
     # ── MODEL.txt ─────────────────────────────────────────────────────────
     model_text = _MODEL_TEXT
+    if hy:
+        model_text += _hybrid_model_text(hy)
     if species_names is not None:
         model_text += _species_model_text(species_names, ground=ground is not None)
         if ground is not None:
@@ -1547,6 +1703,8 @@ def _write_outputs(
         output_files.insert(3, "segment_species.csv")
     if ground is not None:
         output_files.insert(4, "airport_ground.csv")
+    if hy:
+        output_files.append("hybrid_routes.csv")
     outputs_dict: Dict[str, Dict] = {}
     for fname in output_files:
         fpath = tmpdir / fname
@@ -1588,6 +1746,9 @@ def _write_outputs(
             "p2p_params": p2p_construction["params"] if p2p_construction else None,
             **({"leg_mix": leg_mix} if leg_mix != "t100" else {}),
             **({"gauge": "responsive", "gauge_params": gauge_report["params"]} if gauge_report else {}),
+            **({"structure": "hybrid", "hybrid": {
+                "rule_name": hy["rule"].name, "rule_sha256": hy["rule"].sha256, "rule": dict(hy["rule"].spec),
+                "outside": hy["outside"], **hy["plan"].report}} if hy else {}),
             **({"lf_floor": lf_params["lf_floor"],
                 "min_seats_per_departure": lf_params["min_seats_per_departure"]}
                if lf_params and (lf_params["lf_floor"] or lf_params["min_seats_per_departure"]) else {}),
