@@ -255,39 +255,37 @@ def test_mismatched_route_sets_are_refused():
         _build(PPD20, outside="both")
 
 
-def test_hybrid_leg_mix_prefers_the_p2p_mix_only_for_p2p_nonstop_markets():
-    """A leg takes the P2P (filtered) entry only when its own market is flown nonstop from the P2P network.
-    A leg used only by hub-and-spoke-sourced routes keeps the HS entry, a leg only P2P itineraries use comes
-    from P2P, and every HS leg stays in the base mix (the response pools are built from the observed legs)."""
-    p2p, hs = _routes()
+def test_hybrid_leg_mix_follows_the_network_that_supplies_the_leg_traffic():
+    """Leg aircraft: any P2P-sourced route on the leg -> the P2P entry; only HS-sourced routes -> the HS entry; a leg
+    only P2P has comes from P2P; every HS leg stays in the base mix (the response pools are built from its observed legs)."""
     p2p_mix = {("A", "B"): {"id": "p2p-AB"}, ("A", "H"): {"id": "p2p-AH"}, ("H", "G"): {"id": "p2p-HG"},
-               ("B", "A"): {"id": "p2p-BA"}, ("B", "H"): {"id": "p2p-BH"}}
-    hs_mix = {("A", "B"): {"id": "hs-AB"}, ("A", "H"): {"id": "hs-AH"}, ("B", "H"): {"id": "hs-BH"}}
-    plan = _build(PPD20)               # A>B stays nonstop (P2P); B>A connects B-H-A (HS); A>H identical nonstop
+               ("B", "A"): {"id": "p2p-BA"}, ("B", "H"): {"id": "p2p-BH"}, ("H", "A"): {"id": "p2p-HA"}}
+    hs_mix = {("A", "B"): {"id": "hs-AB"}, ("A", "H"): {"id": "hs-AH"}, ("B", "H"): {"id": "hs-BH"}, ("H", "A"): {"id": "hs-HA"},
+              ("H", "C"): {"id": "hs-HC"}}
+    plan = _build(PPD20)    # A>B nonstop (P2P); B>A connects B-H-A (HS); A>H nonstop; C>A C-H-A (identical, P2P-sourced); H>C P2P H-G-C
     mix, src = hy.hybrid_leg_mix(plan, p2p_mix, hs_mix, {("A", "B"): "p", ("A", "H"): "p"},
-                                 {("A", "B"): "h", ("A", "H"): "h", ("B", "H"): "h"})
-    assert mix[("A", "B")]["id"] == "p2p-AB" and src[("A", "B")] == "p"      # own market flown nonstop (P2P)
-    assert mix[("A", "H")]["id"] == "p2p-AH"      # A>H identical nonstop: outside='p2p' takes its P2P route
-    assert mix[("B", "H")]["id"] == "hs-BH"       # leg of the connected B>A route: its own market B>H is not a market
-    assert mix[("H", "G")]["id"] == "p2p-HG"      # only P2P has it (H>C's P2P route), no HS entry
-    assert ("B", "A") not in mix or mix[("B", "A")]["id"] != "p2p-BA"     # B>A connects: no nonstop B-A leg is routed
+                                 {("A", "B"): "h", ("A", "H"): "h", ("B", "H"): "h", ("H", "A"): "h", ("H", "C"): "h"})
+    assert mix[("A", "B")]["id"] == "p2p-AB" and src[("A", "B")] == "p"      # P2P-sourced market A>B
+    assert mix[("A", "H")]["id"] == "p2p-AH"      # A>H: P2P-sourced (outside = p2p)
+    assert mix[("H", "G")]["id"] == "p2p-HG"      # only P2P has it
+    assert mix[("B", "H")]["id"] == "hs-BH"       # B>A's connected route is the only traffic on B->H: HS-sourced
+    assert mix[("H", "A")]["id"] == "p2p-HA"      # shared: B>A (HS-sourced) and C>A (P2P-sourced) -> P2P entry
+    assert mix[("H", "C")]["id"] == "hs-HC"       # H>C's own HS leg: no route of the hybrid uses it, base HS mix stays
     plan_hs = _build(PPD20, outside="hs")
     mix2, _ = hy.hybrid_leg_mix(plan_hs, p2p_mix, hs_mix, {}, {})
-    assert mix2[("A", "H")]["id"] == "hs-AH"       # outside='hs': A>H is an HS market, HS mix
+    assert mix2[("A", "H")]["id"] == "hs-AH"       # outside='hs': A>H is HS-sourced; C>A (H->A) HS-sourced too
+    assert mix2[("H", "A")]["id"] == "hs-HA"
     assert set(hs_mix) <= set(mix) and set(hs_mix) <= set(mix2)       # base = the full HS mix
 
 
-def test_a_leg_keeps_the_hs_mix_when_its_own_p2p_market_is_connected_by_the_rule():
-    """A>B is a decision-set market; with the rule 'connect' the market flies A-H-B, so A->B is not a routed leg
-    and nothing of the P2P entry may leak.  Only the P2P-sourced markets' own legs take P2P entries
-    (mutation: any-P2P-route-on-the-leg would also pull P2P entries onto shared legs)."""
-    p2p_mix = {("A", "H"): {"id": "p2p-AH"}, ("H", "B"): {"id": "p2p-HB"}}
-    hs_mix = {("A", "H"): {"id": "hs-AH"}, ("H", "B"): {"id": "hs-HB"}}
-    plan = _build(ALWAYS_CONNECT, outside="p2p")
-    # A>H is an identical nonstop market (P2P-sourced, own market nonstop) -> P2P entry; H>B is on the connected
-    # A>B route, and H>B is not a market of the world -> HS entry
-    mix, _ = hy.hybrid_leg_mix(plan, p2p_mix, hs_mix, {}, {})
-    assert mix[("A", "H")]["id"] == "p2p-AH" and mix[("H", "B")]["id"] == "hs-HB"
+def test_p2p_mix_enters_only_through_p2p_sourced_routes():
+    """With every market HS-sourced (rule 'connect', outside 'hs') nothing of the P2P mix may enter, whatever p2p_mix holds."""
+    p2p_mix = {("A", "H"): {"id": "p2p-AH"}, ("H", "C"): {"id": "p2p-HC"}, ("H", "B"): {"id": "p2p-HB"}}
+    hs_mix = {("A", "H"): {"id": "hs-AH"}, ("H", "C"): {"id": "hs-HC"}, ("H", "B"): {"id": "hs-HB"}}
+    mix, _ = hy.hybrid_leg_mix(_build(ALWAYS_CONNECT, outside="hs"), p2p_mix, hs_mix, {}, {})
+    assert {k: v["id"] for k, v in mix.items()} == {k: v["id"] for k, v in hs_mix.items()}
+    mix_p, _ = hy.hybrid_leg_mix(_build(ALWAYS_CONNECT, outside="p2p"), p2p_mix, hs_mix, {}, {})
+    assert mix_p[("A", "H")]["id"] == "p2p-AH"      # A>H nonstop in P2P and outside = p2p
 
 
 # ═══════════════════════════════════════════════════════════════════════════

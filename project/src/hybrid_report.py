@@ -123,22 +123,27 @@ def tradeoff_points(runs: Sequence[Mapping]) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-_STYLE = {"p2p": ("s", "point-to-point"), "hub_spoke": ("^", "hub-and-spoke"), "hybrid": ("o", "hybrid")}
-_COLOR = {"headline": "#1b4f9c", "sensitivity": "#d9822b"}
-_GROUP_LABEL = {"headline": "headline: observed gauge", "sensitivity": "sensitivity"}
+_STYLE = {"p2p": ("s", "point-to-point (open)"), "hub_spoke": ("^", "hub-and-spoke"), "hybrid": ("o", "hybrid")}
+_COLOR = {"headline": "#1b4f9c", "responsive": "#d9822b", "outside_hs": "#2a9d8f", "band_edges": "#8d5aa8",
+          "sensitivity": "#d9822b"}
+_GROUP_LABEL = {"headline": "headline: observed gauge", "responsive": "sensitivity: responsive gauge (ADR 0015)",
+                "outside_hs": "sensitivity: outside markets on hub-and-spoke routes",
+                "band_edges": "sensitivity: ADR 0009 band edges shifted", "sensitivity": "sensitivity"}
 
 
 def tradeoff_figure(points: pd.DataFrame, *, annotate: Sequence[str] = ()):
     """Two-panel trade-off figure from a tradeoff_points table (module docstring)."""
+    from matplotlib.lines import Line2D
     with plt.rc_context(_FIXED_RC):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 5.4), layout="constrained", gridspec_kw={"width_ratios": [1.0, 1.15]})
+        fig, (a, b) = plt.subplots(1, 2, figsize=(12.0, 5.6), layout="constrained", gridspec_kw={"width_ratios": [1.0, 1.15]})
+        groups = list(dict.fromkeys(points["group"]))
         for (grp, st), g in points.groupby(["group", "structure"], sort=False):
             mk, nm = _STYLE[st]
             col = _COLOR.get(grp, "#555555")
             face = col if st != "p2p" else "white"
             kw = dict(marker=mk, s=46 if st != "hybrid" else 38, facecolors=face, edgecolors=col, linewidths=1.3,
                       alpha=0.9 if grp == "headline" else 0.7, zorder=3 if grp == "headline" else 2)
-            ca = a.scatter(g["fuel_Mt"], g["proxy_1e13"], label=f"{nm}, {_GROUP_LABEL.get(grp, grp)}", **kw)
+            ca = a.scatter(g["fuel_Mt"], g["proxy_1e13"], **kw)
             ca.set_gid(f"pts:{grp}:{st}")
             if st in ("hybrid", "p2p"):
                 cb = b.scatter(g["fuel_vs_p2p_pct"], g["proxy_vs_p2p_pct"], **kw)
@@ -148,10 +153,14 @@ def tradeoff_figure(points: pd.DataFrame, *, annotate: Sequence[str] = ()):
                         if r["label"] in annotate:
                             b.annotate(r["label"], (r["fuel_vs_p2p_pct"], r["proxy_vs_p2p_pct"]), xytext=(5, 4),
                                        textcoords="offset points", fontsize=7)
+        handles = [Line2D([], [], marker=_STYLE[st][0], ls="", mfc="white" if st == "p2p" else "#444444", mec="#444444",
+                          label=_STYLE[st][1]) for st in ("p2p", "hub_spoke", "hybrid") if st in set(points["structure"])]
+        handles += [Line2D([], [], marker="o", ls="", mfc=_COLOR.get(g_, "#555555"), mec=_COLOR.get(g_, "#555555"),
+                           label=_GROUP_LABEL.get(g_, g_)) for g_ in groups]
         a.set_xlabel("total fuel burn, flight phase (Mt, Q1 2019; CO2-proportional)")
         a.set_ylabel("NOx population-proximity PROXY, R = 25 km (1e13 kg x persons)")
         a.set_title("Fuel vs interim NOx population-proximity PROXY (R = 25 km)", fontsize=9)
-        a.legend(loc="upper left", frameon=False)
+        a.legend(handles=handles, loc="upper left", frameon=False)
         b.axhline(0, color="black", lw=0.7)
         b.axvline(0, color="black", lw=0.7)
         b.set_xlabel("fuel: change vs the run's own point-to-point network (%)")
@@ -162,9 +171,28 @@ def tradeoff_figure(points: pd.DataFrame, *, annotate: Sequence[str] = ()):
             h = hs[hs["group"] == "headline"]
             h = h if len(h) else hs
             hs_txt = (f"\nhub-and-spoke is off scale: {h['fuel_vs_p2p_pct'].min():+.1f} to {h['fuel_vs_p2p_pct'].max():+.1f} % fuel, "
-                      f"{h['proxy_vs_p2p_pct'].min():+.0f} to {h['proxy_vs_p2p_pct'].max():+.0f} % PROXY")
+                      f"{h['proxy_vs_p2p_pct'].min():+.0f} to {h['proxy_vs_p2p_pct'].max():+.0f} % PROXY (headline runs)")
         b.set_title("Hybrids vs point-to-point (zoom, origin = point-to-point)" + hs_txt, fontsize=9)
-        b.margins(0.12)
+        b.margins(0.14)
+    return fig
+
+
+def threshold_figure(curves: Mapping[str, Tuple[Sequence[float], Sequence[float]]], edges: Mapping[str, float], *,
+                     ylabel: str = "attributed fuel change of the decision set vs all nonstop (%)"):
+    """Fuel change of 'connect if distance > T' (other conditions fixed) against T, one line per band-edge variant; a
+    vertical line marks each variant's shifted 1,500 nm edge.  ``curves[name] = (T values, change as a fraction)``."""
+    with plt.rc_context(_FIXED_RC):
+        fig, ax = plt.subplots(figsize=(7.4, 4.8), layout="constrained")
+        cmap = plt.get_cmap("tab10")
+        for k, (name, (t, y)) in enumerate(curves.items()):
+            ln, = ax.plot(list(t), [100.0 * v for v in y], color=cmap(k), lw=1.4, label=f"{name}  (edge {edges[name]:g} nm)")
+            ln.set_gid(f"curve:{name}")
+            ax.axvline(edges[name], color=cmap(k), lw=0.8, ls=":")
+        ax.axhline(0, color="black", lw=0.7)
+        ax.set_xlabel("distance threshold T (nm): markets longer than T connect via the hub")
+        ax.set_ylabel(ylabel)
+        ax.set_title("Where is the fuel optimum of the distance cut-off? (dotted = that variant's shifted band edge)", fontsize=8.5)
+        ax.legend(frameon=False, fontsize=7.5)
     return fig
 
 

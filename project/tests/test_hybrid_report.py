@@ -204,3 +204,19 @@ def test_threshold_scan_is_the_inclusive_right_rule_and_monotone_in_the_decision
     assert hr.threshold_scan(d, [1e9], "fuel_kg", ppd_max=None, detour_max=None) == [0.0]
     all_hs = hr.threshold_scan(d, [-1.0], "fuel_kg", ppd_max=None, detour_max=None)[0]
     assert all_hs == pytest.approx(d.hs_fuel_kg.sum() / d.p2p_fuel_kg.sum() - 1.0)
+
+
+def test_threshold_figure_plots_the_curves_it_was_given():
+    """Truth test: each line's data are the (T, 100 x change) arrays passed in; the edge marks are vertical lines at the
+    stated edges; nothing else is drawn as data."""
+    t = [900.0, 1000.0, 1100.0]
+    curves = {"base": (t, [-0.01, -0.02, -0.03]), "shifted": (t, [0.0, -0.005, -0.01])}
+    fig = hr.threshold_figure(curves, {"base": 1500.0, "shifted": 1250.0})
+    ax = fig.axes[0]
+    lines = {ln.get_gid(): ln for ln in ax.lines if (ln.get_gid() or "").startswith("curve:")}
+    assert sorted(lines) == ["curve:base", "curve:shifted"]
+    assert np.allclose(lines["curve:base"].get_ydata(), [-1.0, -2.0, -3.0]) and np.allclose(lines["curve:shifted"].get_ydata(), [0.0, -0.5, -1.0])
+    assert list(lines["curve:base"].get_xdata()) == t
+    vx = sorted(float(ln.get_xdata()[0]) for ln in ax.lines if not (ln.get_gid() or "").startswith("curve:") and len(set(ln.get_xdata())) == 1
+                and ln.get_ydata()[0] != ln.get_ydata()[-1])
+    assert vx == [1250.0, 1500.0]
