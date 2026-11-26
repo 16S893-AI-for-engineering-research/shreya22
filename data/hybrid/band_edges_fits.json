@@ -1,0 +1,322 @@
+{
+ "rows": [
+  {
+   "variant": "base",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_base_fuel_led.json",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.0338604786691567,
+   "attributed_fuel_vs_all_nonstop": -0.029100872466111816,
+   "attributed_proxy_R25_vs_all_nonstop": 0.059411085516454465,
+   "attributed_fuel_vs_all_nonstop_cv": -0.005619672185552704
+  },
+  {
+   "variant": "base",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_base_both_axes.json",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.030187679633382338,
+   "attributed_fuel_vs_all_nonstop": -0.028964163507726792,
+   "attributed_proxy_R25_vs_all_nonstop": 0.051422711785324315,
+   "attributed_fuel_vs_all_nonstop_cv": -0.002573661938016225
+  },
+  {
+   "variant": "base",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.0338604786691567,
+   "attributed_fuel_vs_all_nonstop": -0.029100872466111816,
+   "attributed_proxy_R25_vs_all_nonstop": 0.059411085516454465
+  },
+  {
+   "variant": "e1500_1250",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1250.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_e1500_1250_fuel_led.json",
+   "distance_thresholds_nm": [
+    1261.6
+   ],
+   "connect_pax_share_of_decision_set": 0.04831269403992042,
+   "attributed_fuel_vs_all_nonstop": -0.017404400302574174,
+   "attributed_proxy_R25_vs_all_nonstop": 0.08774114931436916,
+   "attributed_fuel_vs_all_nonstop_cv": -0.00818477621396585
+  },
+  {
+   "variant": "e1500_1250",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1250.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_e1500_1250_both_axes.json",
+   "distance_thresholds_nm": [
+    3516.3
+   ],
+   "connect_pax_share_of_decision_set": 0.00044810038296550766,
+   "attributed_fuel_vs_all_nonstop": -0.01060731383291924,
+   "attributed_proxy_R25_vs_all_nonstop": -0.0001568428421252488,
+   "attributed_fuel_vs_all_nonstop_cv": -0.01013662020488204
+  },
+  {
+   "variant": "e1500_1250",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1250.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.035557865102440356,
+   "attributed_fuel_vs_all_nonstop": -0.015865963201014188,
+   "attributed_proxy_R25_vs_all_nonstop": 0.06767887098665049
+  },
+  {
+   "variant": "e1500_1750",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1750.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_e1500_1750_fuel_led.json",
+   "distance_thresholds_nm": [
+    1668.4
+   ],
+   "connect_pax_share_of_decision_set": 0.03157192641961974,
+   "attributed_fuel_vs_all_nonstop": -0.016737277814686147,
+   "attributed_proxy_R25_vs_all_nonstop": 0.05842722866082495,
+   "attributed_fuel_vs_all_nonstop_cv": -0.007822329276024331
+  },
+  {
+   "variant": "e1500_1750",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1750.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_e1500_1750_both_axes.json",
+   "distance_thresholds_nm": [
+    3516.3
+   ],
+   "connect_pax_share_of_decision_set": 0.00044810501397976344,
+   "attributed_fuel_vs_all_nonstop": -0.010698626688287582,
+   "attributed_proxy_R25_vs_all_nonstop": -0.0001568463059905545,
+   "attributed_fuel_vs_all_nonstop_cv": -0.005476929000022057
+  },
+  {
+   "variant": "e1500_1750",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1750.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.03335878159955205,
+   "attributed_fuel_vs_all_nonstop": -0.01874440421808765,
+   "attributed_proxy_R25_vs_all_nonstop": 0.06115536208814709
+  },
+  {
+   "variant": "scale0.833",
+   "edges_nm": [
+    208.333333,
+    416.666667,
+    625.0,
+    833.333333,
+    1250.0,
+    1666.666667,
+    2083.333333,
+    2916.666667
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_scale0.833_fuel_led.json",
+   "distance_thresholds_nm": [
+    1332.3
+   ],
+   "connect_pax_share_of_decision_set": 0.014801091634023392,
+   "attributed_fuel_vs_all_nonstop": -0.01325519067539771,
+   "attributed_proxy_R25_vs_all_nonstop": 0.02181152591940161,
+   "attributed_fuel_vs_all_nonstop_cv": 0.0019916763143275062
+  },
+  {
+   "variant": "scale0.833",
+   "edges_nm": [
+    208.333333,
+    416.666667,
+    625.0,
+    833.333333,
+    1250.0,
+    1666.666667,
+    2083.333333,
+    2916.666667
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_scale0.833_both_axes.json",
+   "distance_thresholds_nm": [
+    1380.2
+   ],
+   "connect_pax_share_of_decision_set": 0.0007240863893829737,
+   "attributed_fuel_vs_all_nonstop": -0.007034284600126894,
+   "attributed_proxy_R25_vs_all_nonstop": 0.0002666875702204141,
+   "attributed_fuel_vs_all_nonstop_cv": 0.000917722791744513
+  },
+  {
+   "variant": "scale0.833",
+   "edges_nm": [
+    208.333333,
+    416.666667,
+    625.0,
+    833.333333,
+    1250.0,
+    1666.666667,
+    2083.333333,
+    2916.666667
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.03431924843927872,
+   "attributed_fuel_vs_all_nonstop": -0.009389979854884767,
+   "attributed_proxy_R25_vs_all_nonstop": 0.06381802059726627
+  },
+  {
+   "variant": "scale1.167",
+   "edges_nm": [
+    291.666667,
+    583.333333,
+    875.0,
+    1166.666667,
+    1750.0,
+    2333.333333,
+    2916.666667,
+    4083.333333
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_scale1.167_fuel_led.json",
+   "distance_thresholds_nm": [
+    1332.3
+   ],
+   "connect_pax_share_of_decision_set": 0.04353478436907468,
+   "attributed_fuel_vs_all_nonstop": -0.011242898488721065,
+   "attributed_proxy_R25_vs_all_nonstop": 0.07947112227277531,
+   "attributed_fuel_vs_all_nonstop_cv": 0.005224083414075098
+  },
+  {
+   "variant": "scale1.167",
+   "edges_nm": [
+    291.666667,
+    583.333333,
+    875.0,
+    1166.666667,
+    1750.0,
+    2333.333333,
+    2916.666667,
+    4083.333333
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_scale1.167_both_axes.json",
+   "distance_thresholds_nm": [],
+   "connect_pax_share_of_decision_set": 0.0,
+   "attributed_fuel_vs_all_nonstop": 0.0,
+   "attributed_proxy_R25_vs_all_nonstop": 0.0,
+   "attributed_fuel_vs_all_nonstop_cv": 0.008051074323142782
+  },
+  {
+   "variant": "scale1.167",
+   "edges_nm": [
+    291.666667,
+    583.333333,
+    875.0,
+    1166.666667,
+    1750.0,
+    2333.333333,
+    2916.666667,
+    4083.333333
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.03408847752611018,
+   "attributed_fuel_vs_all_nonstop": -0.01003760131988729,
+   "attributed_proxy_R25_vs_all_nonstop": 0.06475027672527056
+  }
+ ]
+}

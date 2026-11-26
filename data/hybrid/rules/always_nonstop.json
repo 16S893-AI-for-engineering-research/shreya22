@@ -1,0 +1,18 @@
+{
+ "kind": "reference rule, not a fitted candidate (NW-62)",
+ "decision": "nonstop: route every decision-set market point-to-point nonstop (the rule never connects)",
+ "applies_to": "markets with routing_case == 'p2p_nonstop_hs_connecting'; with --hybrid-outside hs every other market takes its hub-and-spoke route, so this isolates the effect of the 'outside' choice from the rule",
+ "features": [
+  "distance_nm",
+  "passengers_per_day",
+  "hs_detour",
+  "n_small_endpoints"
+ ],
+ "inequalities": "'<=' sends a market left; '>' sends it right; all conditions in 'if' must hold",
+ "leaves": [
+  {
+   "if": [],
+   "nonstop": true
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "kind": "market-level hybrid rule candidate (NW-61, ADR 0014)",
+ "decision": "nonstop: route the market point-to-point nonstop when a leaf says nonstop=true; otherwise connect it through its hub-and-spoke routing",
+ "applies_to": "markets with routing_case == 'p2p_nonstop_hs_connecting' (nonstop in point-to-point, via hub in hub-and-spoke); every other market keeps its routing",
+ "metric": "fuel_kg AND proxy_NOx_R25",
+ "metric_label": "fuel",
+ "is_proxy": true,
+ "label_note": "hub-and-spoke lower on BOTH fuel and the NOx population-proximity PROXY (not exposure, not health burden)",
+ "gauge": "observed",
+ "fit_weighting": "both_axes",
+ "features": [
+  "distance_nm",
+  "passengers_per_day",
+  "hs_detour",
+  "n_small_endpoints"
+ ],
+ "feature_definitions": {
+  "distance_nm": "great-circle stage length, nm",
+  "passengers_per_day": "market Q1 2019 passengers / 90",
+  "hs_detour": "hub-and-spoke path length / great-circle distance (>= 1)",
+  "n_small_endpoints": "number of the two endpoints that are 'small' airports (not a 2019 hub, under 0.25 % of originating passengers)"
+ },
+ "inequalities": "'<=' sends a market left; '>' sends it right; all conditions in 'if' must hold",
+ "leaves": [
+  {
+   "if": [],
+   "nonstop": true,
+   "n_markets": 17843,
+   "weight": 1.9999999999999998,
+   "weight_nonstop_lower": 1.9118359215258862
+  }
+ ],
+ "caveat": "fitted to average-cost attribution (ADR 0014); median 3-13 % (max about 50 %) per-market error vs marginal under the responsive gauge (NW-59). Evaluate with the full pipeline (NW-62).",
+ "candidate": "both_axes",
+ "description": "connect via hub only where hub-and-spoke is lower on fuel AND on the proxy (market level, average attribution)",
+ "band_edges_nm": [
+  291.666667,
+  583.333333,
+  875.0,
+  1166.666667,
+  1750.0,
+  2333.333333,
+  2916.666667,
+  4083.333333
+ ],
+ "variant": "scale1.167",
+ "tree_text": "-> nonstop   (n=17843, 95.6% of passengers here have nonstop lower)",
+ "note": "NW-62 band-edge check: refitted on this variant's market table (ADR 0009 / leg-fill band edges shifted); proxy = interim NOx proxy, not exposure"
+}

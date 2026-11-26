@@ -1,0 +1,868 @@
+{
+ "label": "NW-62: is the ~1,500 nm threshold an artefact of the band edges (ADR 0009 construction / NW-56 leg fill)? Observed gauge, national Q1 2019, one full pipeline run + market table per edge variant; the rule is refitted on each variant (scripts/hybrid_band_edges.py fit) and the committed base rule is transferred. PROXY = ADR 0013 NOx proxy.",
+ "variants": {
+  "base": {
+   "edge_nm": 1500.0,
+   "decision_set_markets": 17814,
+   "decision_set_pax_share": 0.28278794810434205,
+   "network_hs_over_p2p": {
+    "fuel": 1.1291058643558096,
+    "proxy_R25": 1.3696814214443407
+   },
+   "scan_fixed_other_conditions": {
+    "ppd_max": 86.2222,
+    "detour_max": 1.0463
+   },
+   "scan_best_T_nm": 1500.0,
+   "scan_best_change": -0.029100872466111816,
+   "scan_T_within_0p5pp_of_best": [
+    1300.0,
+    1650.0
+   ],
+   "scan_change_at_1500": -0.029100872466111816
+  },
+  "e1500_1250": {
+   "edge_nm": 1250.0,
+   "decision_set_markets": 17727,
+   "decision_set_pax_share": 0.2826874192566828,
+   "network_hs_over_p2p": {
+    "fuel": 1.131881867012374,
+    "proxy_R25": 1.3721224111616794
+   },
+   "scan_fixed_other_conditions": {
+    "ppd_max": 86.2222,
+    "detour_max": 1.0463
+   },
+   "scan_best_T_nm": 1350.0,
+   "scan_best_change": -0.016363810652760602,
+   "scan_T_within_0p5pp_of_best": [
+    1050.0,
+    1800.0
+   ],
+   "scan_change_at_1500": -0.015865963201014188,
+   "same_markets_vs_base_by_distance_bin": [
+    {
+     "bin_nm": [
+      1000,
+      1250
+     ],
+     "markets_nonstop_in_both": 2988,
+     "p2p_fuel_change_same_markets": 0.0016966469901367187,
+     "hs_fuel_change_same_markets": 0.001915804894103701,
+     "share_markets_p2p_fuel_changed": 0.5451807228915663
+    },
+    {
+     "bin_nm": [
+      1250,
+      1500
+     ],
+     "markets_nonstop_in_both": 2033,
+     "p2p_fuel_change_same_markets": 0.040630816116297375,
+     "hs_fuel_change_same_markets": 0.020378804165643416,
+     "share_markets_p2p_fuel_changed": 0.7771765863256271
+    },
+    {
+     "bin_nm": [
+      1500,
+      1750
+     ],
+     "markets_nonstop_in_both": 1506,
+     "p2p_fuel_change_same_markets": -0.06901036245583048,
+     "hs_fuel_change_same_markets": -0.04790064031136165,
+     "share_markets_p2p_fuel_changed": 0.7290836653386454
+    },
+    {
+     "bin_nm": [
+      1750,
+      2000
+     ],
+     "markets_nonstop_in_both": 1061,
+     "p2p_fuel_change_same_markets": -0.046466569745176045,
+     "hs_fuel_change_same_markets": -0.015564315969329723,
+     "share_markets_p2p_fuel_changed": 0.7351555136663525
+    },
+    {
+     "bin_nm": [
+      2000,
+      2500
+     ],
+     "markets_nonstop_in_both": 1131,
+     "p2p_fuel_change_same_markets": 0.0,
+     "hs_fuel_change_same_markets": -2.615615119760939e-05,
+     "share_markets_p2p_fuel_changed": 0.0
+    }
+   ]
+  },
+  "e1500_1750": {
+   "edge_nm": 1750.0,
+   "decision_set_markets": 17982,
+   "decision_set_pax_share": 0.28268449777750343,
+   "network_hs_over_p2p": {
+    "fuel": 1.132290919812291,
+    "proxy_R25": 1.3693392168647072
+   },
+   "scan_fixed_other_conditions": {
+    "ppd_max": 86.2222,
+    "detour_max": 1.0463
+   },
+   "scan_best_T_nm": 1650.0,
+   "scan_best_change": -0.021454926440266475,
+   "scan_T_within_0p5pp_of_best": [
+    1450.0,
+    1800.0
+   ],
+   "scan_change_at_1500": -0.01874440421808765,
+   "same_markets_vs_base_by_distance_bin": [
+    {
+     "bin_nm": [
+      1000,
+      1250
+     ],
+     "markets_nonstop_in_both": 3107,
+     "p2p_fuel_change_same_markets": 0.0006933010138545637,
+     "hs_fuel_change_same_markets": 0.00016475126235238058,
+     "share_markets_p2p_fuel_changed": 0.4367557129063405
+    },
+    {
+     "bin_nm": [
+      1250,
+      1500
+     ],
+     "markets_nonstop_in_both": 2379,
+     "p2p_fuel_change_same_markets": 0.0010809907395774587,
+     "hs_fuel_change_same_markets": -0.00011219392684846952,
+     "share_markets_p2p_fuel_changed": 0.5493905002101723
+    },
+    {
+     "bin_nm": [
+      1500,
+      1750
+     ],
+     "markets_nonstop_in_both": 1499,
+     "p2p_fuel_change_same_markets": -0.10522123393732175,
+     "hs_fuel_change_same_markets": -0.07524545464041155,
+     "share_markets_p2p_fuel_changed": 0.8098732488325551
+    },
+    {
+     "bin_nm": [
+      1750,
+      2000
+     ],
+     "markets_nonstop_in_both": 857,
+     "p2p_fuel_change_same_markets": 0.029565598240839597,
+     "hs_fuel_change_same_markets": 0.006198673067565608,
+     "share_markets_p2p_fuel_changed": 0.751458576429405
+    },
+    {
+     "bin_nm": [
+      2000,
+      2500
+     ],
+     "markets_nonstop_in_both": 1131,
+     "p2p_fuel_change_same_markets": 0.0,
+     "hs_fuel_change_same_markets": 0.00164102685098233,
+     "share_markets_p2p_fuel_changed": 0.0
+    }
+   ]
+  },
+  "scale0.833": {
+   "edge_nm": 1250.0,
+   "decision_set_markets": 17441,
+   "decision_set_pax_share": 0.2817055775232479,
+   "network_hs_over_p2p": {
+    "fuel": 1.132261693159191,
+    "proxy_R25": 1.3652522470458484
+   },
+   "scan_fixed_other_conditions": {
+    "ppd_max": 86.2222,
+    "detour_max": 1.0463
+   },
+   "scan_best_T_nm": 1650.0,
+   "scan_best_change": -0.010448773876968298,
+   "scan_T_within_0p5pp_of_best": [
+    1200.0,
+    1650.0
+   ],
+   "scan_change_at_1500": -0.009389979854884767,
+   "same_markets_vs_base_by_distance_bin": [
+    {
+     "bin_nm": [
+      1000,
+      1250
+     ],
+     "markets_nonstop_in_both": 3104,
+     "p2p_fuel_change_same_markets": 0.0014492952215154897,
+     "hs_fuel_change_same_markets": 0.0037919199351799104,
+     "share_markets_p2p_fuel_changed": 0.7258376288659794
+    },
+    {
+     "bin_nm": [
+      1250,
+      1500
+     ],
+     "markets_nonstop_in_both": 2017,
+     "p2p_fuel_change_same_markets": 0.03132097502023479,
+     "hs_fuel_change_same_markets": 0.014583883404656106,
+     "share_markets_p2p_fuel_changed": 0.7679722359940506
+    },
+    {
+     "bin_nm": [
+      1500,
+      1750
+     ],
+     "markets_nonstop_in_both": 1440,
+     "p2p_fuel_change_same_markets": -0.05019454876997553,
+     "hs_fuel_change_same_markets": -0.03890496492122464,
+     "share_markets_p2p_fuel_changed": 0.7597222222222222
+    },
+    {
+     "bin_nm": [
+      1750,
+      2000
+     ],
+     "markets_nonstop_in_both": 977,
+     "p2p_fuel_change_same_markets": 0.01628143863057141,
+     "hs_fuel_change_same_markets": 0.00509082632672464,
+     "share_markets_p2p_fuel_changed": 0.7512794268167861
+    },
+    {
+     "bin_nm": [
+      2000,
+      2500
+     ],
+     "markets_nonstop_in_both": 1095,
+     "p2p_fuel_change_same_markets": -0.0007786822843312002,
+     "hs_fuel_change_same_markets": -0.0003458567972675075,
+     "share_markets_p2p_fuel_changed": 0.6063926940639269
+    }
+   ]
+  },
+  "scale1.167": {
+   "edge_nm": 1750.0,
+   "decision_set_markets": 17843,
+   "decision_set_pax_share": 0.2825161007212158,
+   "network_hs_over_p2p": {
+    "fuel": 1.1349624318002178,
+    "proxy_R25": 1.3713057615000495
+   },
+   "scan_fixed_other_conditions": {
+    "ppd_max": 86.2222,
+    "detour_max": 1.0463
+   },
+   "scan_best_T_nm": 1650.0,
+   "scan_best_change": -0.01101576178318453,
+   "scan_T_within_0p5pp_of_best": [
+    1200.0,
+    1800.0
+   ],
+   "scan_change_at_1500": -0.01003760131988729,
+   "same_markets_vs_base_by_distance_bin": [
+    {
+     "bin_nm": [
+      1000,
+      1250
+     ],
+     "markets_nonstop_in_both": 2939,
+     "p2p_fuel_change_same_markets": 0.002005867879135481,
+     "hs_fuel_change_same_markets": 0.0016983251849276293,
+     "share_markets_p2p_fuel_changed": 0.7213337870023817
+    },
+    {
+     "bin_nm": [
+      1250,
+      1500
+     ],
+     "markets_nonstop_in_both": 2129,
+     "p2p_fuel_change_same_markets": 0.030420163402914646,
+     "hs_fuel_change_same_markets": 0.016029215246195827,
+     "share_markets_p2p_fuel_changed": 0.7595115077501174
+    },
+    {
+     "bin_nm": [
+      1500,
+      1750
+     ],
+     "markets_nonstop_in_both": 1487,
+     "p2p_fuel_change_same_markets": -0.07046504808862886,
+     "hs_fuel_change_same_markets": -0.0482612659317474,
+     "share_markets_p2p_fuel_changed": 0.7713517148621385
+    },
+    {
+     "bin_nm": [
+      1750,
+      2000
+     ],
+     "markets_nonstop_in_both": 943,
+     "p2p_fuel_change_same_markets": 0.010461582044632989,
+     "hs_fuel_change_same_markets": 0.004544077531775992,
+     "share_markets_p2p_fuel_changed": 0.777306468716861
+    },
+    {
+     "bin_nm": [
+      2000,
+      2500
+     ],
+     "markets_nonstop_in_both": 1103,
+     "p2p_fuel_change_same_markets": -0.0017810782678534531,
+     "hs_fuel_change_same_markets": -0.0008608959423896945,
+     "share_markets_p2p_fuel_changed": 0.5983680870353582
+    }
+   ]
+  }
+ },
+ "fits": [
+  {
+   "variant": "base",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_base_fuel_led.json",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.0338604786691567,
+   "attributed_fuel_vs_all_nonstop": -0.029100872466111816,
+   "attributed_proxy_R25_vs_all_nonstop": 0.059411085516454465,
+   "attributed_fuel_vs_all_nonstop_cv": -0.005619672185552704
+  },
+  {
+   "variant": "base",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_base_both_axes.json",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.030187679633382338,
+   "attributed_fuel_vs_all_nonstop": -0.028964163507726792,
+   "attributed_proxy_R25_vs_all_nonstop": 0.051422711785324315,
+   "attributed_fuel_vs_all_nonstop_cv": -0.002573661938016225
+  },
+  {
+   "variant": "base",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.0338604786691567,
+   "attributed_fuel_vs_all_nonstop": -0.029100872466111816,
+   "attributed_proxy_R25_vs_all_nonstop": 0.059411085516454465
+  },
+  {
+   "variant": "e1500_1250",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1250.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_e1500_1250_fuel_led.json",
+   "distance_thresholds_nm": [
+    1261.6
+   ],
+   "connect_pax_share_of_decision_set": 0.04831269403992042,
+   "attributed_fuel_vs_all_nonstop": -0.017404400302574174,
+   "attributed_proxy_R25_vs_all_nonstop": 0.08774114931436916,
+   "attributed_fuel_vs_all_nonstop_cv": -0.00818477621396585
+  },
+  {
+   "variant": "e1500_1250",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1250.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_e1500_1250_both_axes.json",
+   "distance_thresholds_nm": [
+    3516.3
+   ],
+   "connect_pax_share_of_decision_set": 0.00044810038296550766,
+   "attributed_fuel_vs_all_nonstop": -0.01060731383291924,
+   "attributed_proxy_R25_vs_all_nonstop": -0.0001568428421252488,
+   "attributed_fuel_vs_all_nonstop_cv": -0.01013662020488204
+  },
+  {
+   "variant": "e1500_1250",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1250.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.035557865102440356,
+   "attributed_fuel_vs_all_nonstop": -0.015865963201014188,
+   "attributed_proxy_R25_vs_all_nonstop": 0.06767887098665049
+  },
+  {
+   "variant": "e1500_1750",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1750.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_e1500_1750_fuel_led.json",
+   "distance_thresholds_nm": [
+    1668.4
+   ],
+   "connect_pax_share_of_decision_set": 0.03157192641961974,
+   "attributed_fuel_vs_all_nonstop": -0.016737277814686147,
+   "attributed_proxy_R25_vs_all_nonstop": 0.05842722866082495,
+   "attributed_fuel_vs_all_nonstop_cv": -0.007822329276024331
+  },
+  {
+   "variant": "e1500_1750",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1750.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_e1500_1750_both_axes.json",
+   "distance_thresholds_nm": [
+    3516.3
+   ],
+   "connect_pax_share_of_decision_set": 0.00044810501397976344,
+   "attributed_fuel_vs_all_nonstop": -0.010698626688287582,
+   "attributed_proxy_R25_vs_all_nonstop": -0.0001568463059905545,
+   "attributed_fuel_vs_all_nonstop_cv": -0.005476929000022057
+  },
+  {
+   "variant": "e1500_1750",
+   "edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1750.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.03335878159955205,
+   "attributed_fuel_vs_all_nonstop": -0.01874440421808765,
+   "attributed_proxy_R25_vs_all_nonstop": 0.06115536208814709
+  },
+  {
+   "variant": "scale0.833",
+   "edges_nm": [
+    208.333333,
+    416.666667,
+    625.0,
+    833.333333,
+    1250.0,
+    1666.666667,
+    2083.333333,
+    2916.666667
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_scale0.833_fuel_led.json",
+   "distance_thresholds_nm": [
+    1332.3
+   ],
+   "connect_pax_share_of_decision_set": 0.014801091634023392,
+   "attributed_fuel_vs_all_nonstop": -0.01325519067539771,
+   "attributed_proxy_R25_vs_all_nonstop": 0.02181152591940161,
+   "attributed_fuel_vs_all_nonstop_cv": 0.0019916763143275062
+  },
+  {
+   "variant": "scale0.833",
+   "edges_nm": [
+    208.333333,
+    416.666667,
+    625.0,
+    833.333333,
+    1250.0,
+    1666.666667,
+    2083.333333,
+    2916.666667
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_scale0.833_both_axes.json",
+   "distance_thresholds_nm": [
+    1380.2
+   ],
+   "connect_pax_share_of_decision_set": 0.0007240863893829737,
+   "attributed_fuel_vs_all_nonstop": -0.007034284600126894,
+   "attributed_proxy_R25_vs_all_nonstop": 0.0002666875702204141,
+   "attributed_fuel_vs_all_nonstop_cv": 0.000917722791744513
+  },
+  {
+   "variant": "scale0.833",
+   "edges_nm": [
+    208.333333,
+    416.666667,
+    625.0,
+    833.333333,
+    1250.0,
+    1666.666667,
+    2083.333333,
+    2916.666667
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.03431924843927872,
+   "attributed_fuel_vs_all_nonstop": -0.009389979854884767,
+   "attributed_proxy_R25_vs_all_nonstop": 0.06381802059726627
+  },
+  {
+   "variant": "scale1.167",
+   "edges_nm": [
+    291.666667,
+    583.333333,
+    875.0,
+    1166.666667,
+    1750.0,
+    2333.333333,
+    2916.666667,
+    4083.333333
+   ],
+   "rule": "fuel_led",
+   "file": "rules/bandedge_scale1.167_fuel_led.json",
+   "distance_thresholds_nm": [
+    1332.3
+   ],
+   "connect_pax_share_of_decision_set": 0.04353478436907468,
+   "attributed_fuel_vs_all_nonstop": -0.011242898488721065,
+   "attributed_proxy_R25_vs_all_nonstop": 0.07947112227277531,
+   "attributed_fuel_vs_all_nonstop_cv": 0.005224083414075098
+  },
+  {
+   "variant": "scale1.167",
+   "edges_nm": [
+    291.666667,
+    583.333333,
+    875.0,
+    1166.666667,
+    1750.0,
+    2333.333333,
+    2916.666667,
+    4083.333333
+   ],
+   "rule": "both_axes",
+   "file": "rules/bandedge_scale1.167_both_axes.json",
+   "distance_thresholds_nm": [],
+   "connect_pax_share_of_decision_set": 0.0,
+   "attributed_fuel_vs_all_nonstop": 0.0,
+   "attributed_proxy_R25_vs_all_nonstop": 0.0,
+   "attributed_fuel_vs_all_nonstop_cv": 0.008051074323142782
+  },
+  {
+   "variant": "scale1.167",
+   "edges_nm": [
+    291.666667,
+    583.333333,
+    875.0,
+    1166.666667,
+    1750.0,
+    2333.333333,
+    2916.666667,
+    4083.333333
+   ],
+   "rule": "base_fuel_led_transferred",
+   "distance_thresholds_nm": [
+    1501.1
+   ],
+   "connect_pax_share_of_decision_set": 0.03408847752611018,
+   "attributed_fuel_vs_all_nonstop": -0.01003760131988729,
+   "attributed_proxy_R25_vs_all_nonstop": 0.06475027672527056
+  }
+ ],
+ "step_at_band_edge": {
+  "definition": "fuel per passenger-nm of point-to-point NONSTOP markets (attributed, observed gauge) in [x, x+100) divided by [x-100, x), x = each variant's own band edge and the two other candidate edges; mix source = segments.csv mix_source of the market's own leg (t100 = an observed T-100 segment, origin_band = priced from the origin's pool of the same stage-length band, ADR 0009)",
+  "variants": {
+   "base": {
+    "edge_nm": 1500.0,
+    "at_x_nm": {
+     "1250": {
+      "all_p2p_nonstop_markets": {
+       "ratio": 0.924396513176825,
+       "n_below": 1053,
+       "n_above": 984
+      },
+      "mix_source_t100": {
+       "ratio": 0.9212151205613783,
+       "n_below": 184,
+       "n_above": 185
+      },
+      "mix_source_origin_band": {
+       "ratio": 0.9456394315192471,
+       "n_below": 869,
+       "n_above": 799
+      }
+     },
+     "1500": {
+      "all_p2p_nonstop_markets": {
+       "ratio": 1.190751402143811,
+       "n_below": 893,
+       "n_above": 659
+      },
+      "mix_source_t100": {
+       "ratio": 1.072298560453116,
+       "n_below": 122,
+       "n_above": 121
+      },
+      "mix_source_origin_band": {
+       "ratio": 1.6402287642480364,
+       "n_below": 771,
+       "n_above": 538
+      }
+     },
+     "1750": {
+      "all_p2p_nonstop_markets": {
+       "ratio": 0.9117383442182793,
+       "n_below": 519,
+       "n_above": 440
+      },
+      "mix_source_t100": {
+       "ratio": 0.9062398318043696,
+       "n_below": 98,
+       "n_above": 71
+      },
+      "mix_source_origin_band": {
+       "ratio": 0.8972330455497697,
+       "n_below": 421,
+       "n_above": 369
+      }
+     }
+    }
+   },
+   "e1500_1250": {
+    "edge_nm": 1250.0,
+    "at_x_nm": {
+     "1250": {
+      "all_p2p_nonstop_markets": {
+       "ratio": 0.9513980746729049,
+       "n_below": 1017,
+       "n_above": 833
+      },
+      "mix_source_t100": {
+       "ratio": 0.9212151205613783,
+       "n_below": 184,
+       "n_above": 185
+      },
+      "mix_source_origin_band": {
+       "ratio": 1.1623411007343962,
+       "n_below": 833,
+       "n_above": 648
+      }
+     },
+     "1500": {
+      "all_p2p_nonstop_markets": {
+       "ratio": 1.0735414515010007,
+       "n_below": 794,
+       "n_above": 753
+      },
+      "mix_source_t100": {
+       "ratio": 1.072298560453116,
+       "n_below": 122,
+       "n_above": 121
+      },
+      "mix_source_origin_band": {
+       "ratio": 1.0347889201491514,
+       "n_below": 672,
+       "n_above": 632
+      }
+     },
+     "1750": {
+      "all_p2p_nonstop_markets": {
+       "ratio": 0.9137346056632055,
+       "n_below": 591,
+       "n_above": 493
+      },
+      "mix_source_t100": {
+       "ratio": 0.9062398318043696,
+       "n_below": 98,
+       "n_above": 71
+      },
+      "mix_source_origin_band": {
+       "ratio": 0.9398875615063789,
+       "n_below": 493,
+       "n_above": 422
+      }
+     }
+    }
+   },
+   "e1500_1750": {
+    "edge_nm": 1750.0,
+    "at_x_nm": {
+     "1250": {
+      "all_p2p_nonstop_markets": {
+       "ratio": 0.9246086977213602,
+       "n_below": 1059,
+       "n_above": 991
+      },
+      "mix_source_t100": {
+       "ratio": 0.9212151205613783,
+       "n_below": 184,
+       "n_above": 185
+      },
+      "mix_source_origin_band": {
+       "ratio": 0.9482126753445259,
+       "n_below": 875,
+       "n_above": 806
+      }
+     },
+     "1500": {
+      "all_p2p_nonstop_markets": {
+       "ratio": 1.0532795878011585,
+       "n_below": 904,
+       "n_above": 841
+      },
+      "mix_source_t100": {
+       "ratio": 1.072298560453116,
+       "n_below": 122,
+       "n_above": 121
+      },
+      "mix_source_origin_band": {
+       "ratio": 0.9901123588855851,
+       "n_below": 782,
+       "n_above": 720
+      }
+     },
+     "1750": {
+      "all_p2p_nonstop_markets": {
+       "ratio": 0.953027974516146,
+       "n_below": 678,
+       "n_above": 353
+      },
+      "mix_source_t100": {
+       "ratio": 0.9062398318043696,
+       "n_below": 98,
+       "n_above": 71
+      },
+      "mix_source_origin_band": {
+       "ratio": 1.145013096356881,
+       "n_below": 580,
+       "n_above": 282
+      }
+     }
+    }
+   }
+  }
+ },
+ "hybrid_full_pipeline": {
+  "bandedge_e1500_1250": {
+   "variant": "e1500_1250",
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.004152985682053356,
+    "nox_kg": 0.0018099817953951547,
+    "proxy_NOx_R10": 0.013792463721323145,
+    "proxy_NOx_R25": 0.014662791433613931,
+    "proxy_NOx_R50": 0.015274554648500915
+   },
+   "gap_fuel_rel": -9.09210195828113e-06,
+   "connected_passenger_share": 0.04831269403992042
+  },
+  "bandedge_e1500_1750": {
+   "variant": "e1500_1750",
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.003969076137360084,
+    "nox_kg": 0.00144744295569188,
+    "proxy_NOx_R10": 0.00954129622146338,
+    "proxy_NOx_R25": 0.009765418911793278,
+    "proxy_NOx_R50": 0.009945221685982553
+   },
+   "gap_fuel_rel": -1.7405495391619484e-06,
+   "connected_passenger_share": 0.03157192641961974
+  },
+  "bandedge_scale0.833": {
+   "variant": "scale0.833",
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.0031207322153989914,
+    "nox_kg": -0.001203405226324783,
+    "proxy_NOx_R10": 0.0037794309518948133,
+    "proxy_NOx_R25": 0.0036235435374123437,
+    "proxy_NOx_R50": 0.0033978113377408636
+   },
+   "gap_fuel_rel": 1.2711415199331215e-07,
+   "connected_passenger_share": 0.014801091634023392
+  },
+  "bandedge_scale1.167": {
+   "variant": "scale1.167",
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.002655478263538069,
+    "nox_kg": 0.0016879380767256258,
+    "proxy_NOx_R10": 0.012431554565144998,
+    "proxy_NOx_R25": 0.013233840042102596,
+    "proxy_NOx_R50": 0.013719195953626917
+   },
+   "gap_fuel_rel": -8.885255526438225e-06,
+   "connected_passenger_share": 0.04353478436907468
+  },
+  "observed_fuel_led": {
+   "variant": "base",
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.006992461081875567,
+    "nox_kg": -0.00021924034882003784,
+    "proxy_NOx_R10": 0.008915880507567087,
+    "proxy_NOx_R25": 0.009949888808585827,
+    "proxy_NOx_R50": 0.010267437823575642
+   },
+   "gap_fuel_rel": -8.892726819767836e-06,
+   "connected_passenger_share": 0.0338604786691567
+  }
+ }
+}
