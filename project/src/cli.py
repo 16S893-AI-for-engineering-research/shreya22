@@ -439,6 +439,7 @@ def _p2p_params_from_args(args):
     return P2PParams(
         band_edges_nm=edges, floor_pax_per_day=args.p2p_floor, period_days=args.p2p_period,
         payload_load_factor=args.p2p_lf,
+        pool_prior_departures=args.p2p_pool_prior, pool_halfwidth_nm=args.p2p_pool_halfwidth,
         range_params=RangeParams(
             passenger_kg=args.range_pax_kg, reserve_alternate_nm=args.range_alt_nm,
             reserve_hold_min=args.range_hold_min, contingency_frac=args.range_contingency))
@@ -527,6 +528,12 @@ def main_pipeline(argv: Optional[List[str]] = None) -> int:
                         dest="p2p_bands", help="adr0009: stage-length band edges, nm, comma-separated.")
     parser.add_argument("--p2p-payload-load-factor", type=float, default=None, dest="p2p_lf",
                         help="adr0009: payload load factor override (default: the segment's T-100 load factor).")
+    parser.add_argument("--p2p-pool-prior-departures", type=float, default=0.0, dest="p2p_pool_prior",
+                        help="NW-63 (proposal, not ADR 0009): shrink each origin-band pool toward the network pool of "
+                             "the band, weighted as this many departures (0 = off = ADR 0009).")
+    parser.add_argument("--p2p-pool-halfwidth-nm", type=float, default=0.0, dest="p2p_pool_halfwidth",
+                        help="NW-63 (proposal, not ADR 0009): overlapping bands; pool the origin's segments within this "
+                             "many nm of the leg with triangular weights (0 = off = ADR 0009 stage-length bands).")
     parser.add_argument("--range-passenger-kg", type=float, default=_p2p.range_params.passenger_kg,
                         dest="range_pax_kg", help="adr0009: kg per passenger incl. bags (AC 120-27F).")
     parser.add_argument("--range-alternate-nm", type=float, default=_p2p.range_params.reserve_alternate_nm,

@@ -38,6 +38,20 @@ Parameters (all in P2PParams; every one is a sensitivity knob for NW-46):
 band_edges_nm, floor_pax_per_day, period_days, payload_load_factor and the
 RangeParams of payload_range (passenger_kg, reserves).
 
+Pooling variants (NW-63; OFF by default, the default is exactly the ADR 0009 pool above).
+The NW-62 band-edge scan found that the ADR 0009 pool of a thin (origin, band) can be a
+handful of departures of one rare type (e.g. business jets), which changes the aircraft of
+every leg just over a band edge.  Two independent, optional remedies, both PROPOSED and
+not accepted by any ADR:
+  pool_prior_departures = N0 > 0   shrinkage: origin pool + the network pool of the same
+                                   band scaled to N0 departures (origins without a pool
+                                   still get none).
+  pool_halfwidth_nm = h > 0        overlapping bands: the pool of a leg of length d is the
+                                   origin's segments within h nm of d, with triangular
+                                   weight 1 - |dist - d| / h on departures, seats, passengers
+                                   (band edges no longer decide the pool; the network
+                                   fallback uses the same window).
+
 Public API: TypeStat, P2PParams, band_index, type_stats_from_t100, plan_p2p,
 validate_against_t100, build_p2p_adr0009.
 """
@@ -76,6 +90,8 @@ class P2PParams:
     period_days: float = 90.0             # Q1 2019 (Jan-Mar = 90 days)
     payload_load_factor: Optional[float] = None
     range_params: RangeParams = field(default_factory=RangeParams)
+    pool_prior_departures: float = 0.0    # NW-63, off (0) = ADR 0009
+    pool_halfwidth_nm: float = 0.0        # NW-63, off (0) = ADR 0009 stage-length bands
 
     def __post_init__(self) -> None:
         e = tuple(float(x) for x in self.band_edges_nm)
@@ -90,9 +106,17 @@ class P2PParams:
                 math.isfinite(self.payload_load_factor) and 0.0 < self.payload_load_factor <= 1.0):
             raise ValueError(f"payload_load_factor must be in (0, 1], got {self.payload_load_factor!r}")
 
+        for name in ("pool_prior_departures", "pool_halfwidth_nm"):
+            v = getattr(self, name)
+            if not (isinstance(v, (int, float)) and math.isfinite(v) and v >= 0.0):
+                raise ValueError(f"{name} must be finite and >= 0, got {v!r}")
+
     def as_dict(self) -> Dict:
         d = asdict(self)
         d["band_edges_nm"] = list(self.band_edges_nm)
+        for name in ("pool_prior_departures", "pool_halfwidth_nm"):    # recorded only when used: default output unchanged
+            if d[name] == 0.0:
+                del d[name]
         return d
 
 
@@ -154,6 +178,80 @@ def _origin_band_mixes(mix, stats, distance_fn, edges) -> Dict[str, Dict[int, Di
     return out
 
 
+def _add_scaled(acc: Dict[str, TypeStat], pool: Mapping[str, TypeStat], w: float) -> None:
+    for code, s in pool.items():
+        a = acc.get(code)
+        t = TypeStat(s.deps * w, s.seats * w, s.pax * w)
+        acc[code] = t if a is None else TypeStat(a.deps + t.deps, a.seats + t.seats, a.pax + t.pax)
+
+
+class PoolSource:
+    """The aircraft pool of an (origin, stage length) and the network pool of a stage length (NW-63).
+
+    Default (both pool knobs 0) is the ADR 0009 pool: the origin's T-100 departures on segments in
+    d's stage-length band, pooled by type; the network pool is the same over all origins.  See the
+    module docstring for ``pool_prior_departures`` and ``pool_halfwidth_nm``.  ``mix``/``stats``
+    are p2p_rule shapes (only segments in ``mix`` count).  Returns None when there is no pool.
+    """
+
+    def __init__(self, mix, stats, distance_fn, params: P2PParams) -> None:
+        self.edges = params.band_edges_nm
+        self.n0 = float(params.pool_prior_departures)
+        self.h = float(params.pool_halfwidth_nm)
+        self._ob = _origin_band_mixes(mix, stats, distance_fn, self.edges)
+        self._net: Dict[int, Dict[str, TypeStat]] = {}
+        for bands in self._ob.values():
+            for b, by_code in bands.items():
+                _add_scaled(self._net.setdefault(b, {}), by_code, 1.0)
+        self._seg: Dict[str, List[Tuple[float, Mapping[str, TypeStat]]]] = {}
+        if self.h > 0.0:
+            for (o, dest), by_code in stats.items():
+                if (o, dest) in mix:
+                    self._seg.setdefault(o, []).append((distance_fn(o, dest), by_code))
+            for v in self._seg.values():
+                v.sort(key=lambda t: t[0])
+            self._keys = {o: [t[0] for t in v] for o, v in self._seg.items()}
+            allsegs = sorted((t for v in self._seg.values() for t in v), key=lambda t: t[0])
+            self._all = allsegs
+            self._all_keys = [t[0] for t in allsegs]
+
+    def _window(self, segs, keys, d: float) -> Optional[Dict[str, TypeStat]]:
+        import bisect
+        lo, hi = bisect.bisect_right(keys, d - self.h), bisect.bisect_left(keys, d + self.h)
+        acc: Dict[str, TypeStat] = {}
+        for dist, by_code in segs[lo:hi]:
+            w = 1.0 - abs(dist - d) / self.h
+            if w > 0.0:
+                _add_scaled(acc, by_code, w)
+        return acc or None
+
+    def _network(self, d: float) -> Optional[Dict[str, TypeStat]]:
+        if self.h > 0.0:
+            return self._window(self._all, self._all_keys, d)
+        return self._net.get(band_index(d, self.edges)) or None
+
+    def _origin(self, origin: str, d: float) -> Optional[Dict[str, TypeStat]]:
+        if self.h > 0.0:
+            return self._window(self._seg.get(origin, []), self._keys.get(origin, []), d)
+        return self._ob.get(origin, {}).get(band_index(d, self.edges)) or None
+
+    def origin_pool(self, origin: str, d: float) -> Optional[Mapping[str, TypeStat]]:
+        pool = self._origin(origin, d)
+        if not pool or self.n0 <= 0.0:
+            return pool
+        net = self._network(d)
+        tot = sum(s.deps for s in net.values()) if net else 0.0
+        if tot <= 0.0:
+            return pool
+        out: Dict[str, TypeStat] = {}
+        _add_scaled(out, pool, 1.0)
+        _add_scaled(out, net, self.n0 / tot)
+        return out
+
+    def network_pool(self, d: float) -> Optional[Mapping[str, TypeStat]]:
+        return self._network(d)
+
+
 def _lf_of(stats: Mapping[str, TypeStat]) -> float:
     seats = sum(s.seats for s in stats.values())
     pax = sum(s.pax for s in stats.values())
@@ -199,8 +297,7 @@ def plan_p2p(
     for r in demand:
         if not (math.isfinite(r.passengers) and r.passengers >= 0.0):
             raise ValueError(f"demand passengers must be finite and >= 0, got {r!r}")
-    edges = params.band_edges_nm
-    ob = _origin_band_mixes(mix, stats, distance_fn, edges)
+    pools = PoolSource(mix, stats, distance_fn, params)
     floor_period = params.floor_pax_per_day * params.period_days
 
     nonstop: Dict[_Seg, Dict] = {}
@@ -223,7 +320,7 @@ def plan_p2p(
             source, start, lf = "observed", stats[seg], mix[seg]["load_factor"]
         else:
             source = "origin_band"
-            start = ob.get(r.origin, {}).get(band_index(d, edges))
+            start = pools.origin_pool(r.origin, d)
             lf = max(_lf_of(start), lf_floor) if start else float("nan")   # NW-57: effective LF
         if not start:
             connecting.append((r, "no_origin_mix"))
