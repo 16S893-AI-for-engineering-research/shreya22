@@ -67,6 +67,7 @@ def fill_leg_mixes(
     model_for_code: Callable[[str], Optional[str]],
     native_source: Optional[Mapping[_Seg, str]] = None,
     lf_floor: float = 0.0,
+    network_fallback: bool = True,
 ) -> Tuple[Dict[_Seg, Dict], Dict[_Seg, str], Dict]:
     """Return (mix extended to every fillable leg, source per leg, report).
 
@@ -74,6 +75,8 @@ def fill_leg_mixes(
     input is not modified.  ``native_source`` optionally labels legs that are
     already in ``mix`` (default 't100'), e.g. the constructed P2P nonstops.
     ``lf_floor`` (NW-57, lf_guard) floors the pooled load factor.
+    ``network_fallback`` False (NW-46 sensitivity 'exclude'): the 'fallback' tier is skipped, so a leg
+    the origin's own band pool cannot price stays 'unpriced' (default True = the NW-56 rule).
     """
     legs = sorted(set(legs))
     edges = params.band_edges_nm
@@ -94,7 +97,8 @@ def fill_leg_mixes(
         d = distance_fn(seg[0], seg[1])
         b = band_index(d, edges)
         entry = None
-        for tier, pool in (("origin_band", ob.get(seg[0], {}).get(b)), ("fallback", net.get(b))):
+        for tier, pool in (("origin_band", ob.get(seg[0], {}).get(b)),
+                           ("fallback", net.get(b) if network_fallback else None)):
             if not pool:
                 continue
             lf = max(_lf_of(pool), lf_floor)       # NW-57: effective LF (payload of the range test)
@@ -114,5 +118,6 @@ def fill_leg_mixes(
         "legs_by_source": counts,
         "unpriced_legs": unpriced,
         "params": params.as_dict(),
+        "network_fallback": bool(network_fallback),
     }
     return filled, source, report

@@ -19,6 +19,7 @@ import json
 import math
 import pathlib
 import sys
+from dataclasses import replace
 from typing import Dict, Optional
 
 import pytest
@@ -723,3 +724,165 @@ def test_lf_guard_axis_unguarded_level_is_strictly_higher_when_a_segment_is_dege
     b = table["baseline"]["fuel_kg"]
     r = _row(table, ax.name, ax.levels[0].label, "fuel_kg")
     assert r["p2p"] > b["p2p"] * (1 + 1e-6)
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# 8. NW-46 v2 axes: gauge, ground, ADR 0009 parameters, leg-fill fallback
+# ═══════════════════════════════════════════════════════════════════════════
+def test_with_extra_replaces_removes_and_canonicalises(tmp_path):
+    """Two levels that end with the same pipeline options must be ONE RunConfig (run once);
+    None puts a keyword back to the pipeline default."""
+    base = _tiny3(tmp_path)
+    a = S.with_extra(S.with_extra(base, lf_floor=0.3, gauge="responsive"), lf_floor=0.1)
+    b = S.with_extra(base, gauge="responsive", lf_floor=0.1)
+    assert a == b and dict(a.extra) == {"lf_floor": 0.1, "gauge": "responsive"}
+    assert S.with_extra(a, gauge=None, lf_floor=None) == base
+
+
+def test_gauge_axis_levels_from_observed_and_from_responsive_baseline(tmp_path):
+    base = _tiny3(tmp_path)
+    ax = S.gauge_axis(base)
+    assert [l.label for l in ax.levels] == ["gauge responsive", "gauge responsive x0.5", "gauge responsive x1.5"]
+    assert [dict(l.configs[0].extra) for l in ax.levels] == [
+        {"gauge": "responsive"}, {"gauge": "responsive", "gauge_scale": 0.5},
+        {"gauge": "responsive", "gauge_scale": 1.5}]
+    rbase = S.with_extra(base, gauge="responsive")
+    ax2 = S.gauge_axis(rbase)
+    assert [l.label for l in ax2.levels] == ["gauge observed", "gauge responsive x0.5", "gauge responsive x1.5"]
+    # the 'observed' level of a responsive baseline equals an explicit observed baseline (so a script that
+    # runs both modes executes each baseline once)
+    assert ax2.levels[0].configs[0] == S.with_extra(base, gauge="observed")
+
+
+def test_gauge_axis_runs_and_scale_zero_equals_observed(tmp_path):
+    """Limiting case (ADR 0015 / NW-60): elasticities x0 reproduce the observed mix exactly, and the
+    responsive baseline differs from observed where routed traffic differs from observed traffic."""
+    base = _tiny3(tmp_path)
+    ax = S.Axis("g", "gauge", (S.Level("responsive x0", (S.with_extra(base, gauge="responsive", gauge_scale=0.0),)),
+                               S.Level("responsive", (S.with_extra(base, gauge="responsive"),))))
+    table = _run(tmp_path, base, [ax])
+    b = table["baseline"]["fuel_kg"]
+    r0 = _row(table, "g", "responsive x0", "fuel_kg")
+    assert r0["p2p"] == pytest.approx(b["p2p"], rel=1e-12) and r0["hub_spoke"] == pytest.approx(b["hub_spoke"], rel=1e-12)
+    assert _row(table, "g", "responsive", "fuel_kg")["runs"] != r0["runs"]
+
+
+def test_ground_axis_requires_ground_params_and_lists_three_levels(tmp_path):
+    from ground_emissions import GroundParams
+    base = _tiny3(tmp_path)
+    with pytest.raises(ValueError, match="ground_params"):
+        S.ground_axis(base)
+    ax = S.ground_axis(replace(base, ground_params=GroundParams()))
+    assert [l.label for l in ax.levels] == ["ground off", "taxi source icao", "APU off"]
+    off, icao, noapu = (l.configs[0] for l in ax.levels)
+    assert off.ground_params is None
+    assert icao.ground_params == GroundParams(taxi_source="icao")
+    assert noapu.ground_params == GroundParams(apu=False)
+
+
+def test_ground_params_reach_the_pipeline_and_flight_totals_do_not_change(tmp_path, monkeypatch):
+    """Ground is a separate phase: fuel_kg / nox_kg identical with ground on and off.  A fake ground
+    (hand values: dep 60 kg fuel, arr 30 kg fuel per movement) checks the proxy-side input is present
+    only when ground_params is set (airport_ground.csv)."""
+    import test_ground_pipeline as tg
+    from ground_emissions import GroundParams
+    names = tg.NAMES
+    seen = {}
+
+    def fake(params, species, treatment):
+        seen["args"] = (params, tuple(species), treatment)
+        return tg.FakeGround()
+    monkeypatch.setattr(S, "_make_ground", fake)
+    base = S.with_extra(_tiny3(tmp_path), species=names, leg_mix="t100")
+    gbase = replace(base, ground_params=GroundParams(taxi_source="icao"))
+    from test_species_wiring import _fake_species_perf_for
+    perf = _fake_species_perf_for(names)
+    t_off = _run(tmp_path, base, [], perf=perf)
+    t_on = _run(tmp_path, gbase, [], perf=perf)
+    assert t_on["baseline"]["fuel_kg"]["p2p"] == pytest.approx(t_off["baseline"]["fuel_kg"]["p2p"], rel=1e-12)
+    assert t_on["baseline"]["nox_kg"]["hub_spoke"] == pytest.approx(t_off["baseline"]["nox_kg"]["hub_spoke"], rel=1e-12)
+    assert seen["args"] == (GroundParams(taxi_source="icao"), names, "size_class")
+    assert t_on["baseline_config"]["ground"]["taxi_source"] == "icao"
+    assert t_off["baseline_config"]["ground"] is None
+
+
+def test_ground_without_species_is_refused_not_silently_dropped(tmp_path):
+    from ground_emissions import GroundParams
+    gbase = replace(_tiny3(tmp_path), ground_params=GroundParams())
+    with pytest.raises(ValueError, match="species"):
+        _run(tmp_path, gbase, [])
+
+
+def test_p2p_params_axis_levels_skip_baseline_values_and_hand_labels(tmp_path):
+    import p2p_rule
+    base = _tiny3(tmp_path)
+    ax = S.p2p_params_axis(base, floors=(0.0, 1.0, 5.0), alternates_nm=(100.0, 200.0))
+    assert [l.label for l in ax.levels] == ["demand floor 0 pax/day", "demand floor 5 pax/day", "alternate 100 nm"]
+    p = [dict(l.configs[0].extra)["p2p_params"] for l in ax.levels]
+    assert [x.floor_pax_per_day for x in p] == [0.0, 5.0, 1.0]
+    assert p[2].range_params.reserve_alternate_nm == 100.0 and p[0].range_params.reserve_alternate_nm == 200.0
+    # other parameters untouched
+    assert p[0].band_edges_nm == p2p_rule.P2PParams().band_edges_nm and p[1].period_days == 90.0
+    # a baseline that already carries non-default parameters is the reference for 'skip'
+    b2 = S.with_extra(base, p2p_params=p2p_rule.P2PParams(floor_pax_per_day=5.0))
+    assert [l.label for l in S.p2p_params_axis(b2, floors=(0.0, 5.0), alternates_nm=()).levels] == \
+        ["demand floor 0 pax/day"]
+
+
+def test_p2p_params_axis_floor_is_monotone_in_nonstop_count_adr0009(tmp_path):
+    """Property (not a finding): with rule adr0009 a higher demand floor can only turn nonstop pairs
+    into connecting ones, so P2P passenger-legs (a pair adds one leg when nonstop, two+ when connecting)
+    never decrease with the floor.  Catches a floor wired the wrong way round."""
+    base = replace(_tiny3(tmp_path), p2p_rule="adr0009")
+    ax = S.p2p_params_axis(base, floors=(0.0, 5.0, 1000.0), alternates_nm=())
+    table = _run(tmp_path, base, [ax])
+    runs = table["runs"]
+    legs = []
+    for lv in ("demand floor 0 pax/day", "demand floor 5 pax/day", "demand floor 1000 pax/day"):
+        rid = _row(table, ax.name, lv, "fuel_kg")["runs"][0]
+        legs.append(runs[rid]["diagnostics"]["p2p"]["flights"])
+    base_flights = runs["run000"]["diagnostics"]["p2p"]["flights"]
+    # floor 0 <= floor 1 (baseline) <= floor 5 <= floor 1000 in the number of connecting pairs;
+    # every pair connecting through the hub costs at least as many flights here (tiny3 hub = ORD, BOS-SFO via ORD)
+    assert legs[0] <= base_flights + 1e-9 <= legs[1] + 1e-9 <= legs[2] + 1e-9
+
+
+def test_leg_fallback_axis_excludes_only_network_tier_and_never_adds_fuel(tmp_path):
+    """The exclude level can only remove priced legs: fuel never rises; missing-passenger share never falls."""
+    base = _tiny3(tmp_path)
+    ax = S.leg_fallback_axis(base)
+    assert [l.label for l in ax.levels] == ["exclude network band"]
+    assert dict(ax.levels[0].configs[0].extra) == {"leg_mix_fallback": "exclude"}
+    table = _run(tmp_path, base, [ax])
+    b, r = table["baseline"]["fuel_kg"], _row(table, ax.name, "exclude network band", "fuel_kg")
+    assert r["p2p"] <= b["p2p"] + 1e-9 and r["hub_spoke"] <= b["hub_spoke"] + 1e-9
+    assert (r["hs_missing_pax_share"] or 0.0) >= (table["baseline_completeness"]["hs_missing_pax_share"] or 0.0) - 1e-12
+
+
+
+def test_ground_callable_gets_the_runs_unmapped_treatment(tmp_path, monkeypatch):
+    """The ground phase must resolve aircraft codes with the SAME unmapped treatment as the flight perf
+    (else 'exclude' levels would carry ground emissions for aircraft with no fuel).  Catches a hard-coded
+    'size_class'."""
+    import test_ground_pipeline as tg
+    from ground_emissions import GroundParams
+    from test_species_wiring import _fake_species_perf_for
+    seen = []
+    monkeypatch.setattr(S, "_make_ground", lambda p, sp, tr: (seen.append(tr), tg.FakeGround())[1])
+    cfg = replace(S.with_extra(_tiny3(tmp_path), species=tg.NAMES, leg_mix="t100"),
+                  ground_params=GroundParams(), unmapped_treatment="exclude")
+    _run(tmp_path, cfg, [], perf=_fake_species_perf_for(tg.NAMES))
+    assert seen == ["exclude"]
+
+
+def test_write_outputs_appends_model_extra_and_default_is_unchanged(tmp_path):
+    base = _tiny3(tmp_path)
+    table = _run(tmp_path, base, [])
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.mkdir(); b.mkdir()
+    S.write_outputs(table, a)
+    S.write_outputs(table, b, model_extra="SCOPE TEXT 42")
+    ta, tb = (a / "MODEL.txt").read_text(), (b / "MODEL.txt").read_text()
+    assert "SCOPE TEXT 42" not in ta and tb.startswith(ta.rstrip("\n")) and tb.rstrip("\n").endswith("SCOPE TEXT 42")
+    for n in ("sensitivity_table.md", "sensitivity_table.csv", "sensitivity_table.json"):
+        assert (a / n).read_bytes() == (b / n).read_bytes()

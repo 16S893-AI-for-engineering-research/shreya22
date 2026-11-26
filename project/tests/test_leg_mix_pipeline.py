@@ -161,3 +161,29 @@ def test_cli_exposes_leg_mix_and_default_is_fill(tmp_path):
         modes[mode] = json.loads((out / "manifest.json").read_text())
     assert modes["default"]["parameters"]["leg_mix"] == "fill"
     assert "leg_mix" not in modes["t100"]["parameters"]
+
+
+def test_exclude_fallback_leaves_the_network_band_leg_unpriced_and_listed(tmp_path):
+    # ATL flies nothing, so ATL->ORD was priced from the network band pool ('fallback').  With
+    # leg_mix_fallback='exclude' it is unpriced (like ORD->HNL), listed, and its passengers stay in the totals.
+    rc, out = _run(tmp_path, leg_mix_fallback="exclude")
+    assert rc == 0
+    rows = _rows(out)
+    assert ("hub_spoke", "ATL", "ORD") not in rows
+    assert rows[("hub_spoke", "ORD", "JFK")]["mix_source"] == "origin_band"      # origin tier untouched
+    legs = json.loads((out / "coverage.json").read_text())["legs"]["hub_spoke"]
+    assert sorted(legs["unpriced_segments"]) == [["ATL", "ORD"], ["ORD", "HNL"]]
+    assert legs["by_mix_source"]["unpriced"]["passenger_legs"] == pytest.approx(700.0)
+    assert legs["by_mix_source"]["fallback"]["passenger_legs"] == pytest.approx(0.0)
+    tot = json.loads((out / "pipeline_totals.json").read_text())["hub_spoke"]
+    assert tot["passengers"] == 1700.0 and tot["missing_segment_passengers"] == pytest.approx(700.0)
+
+
+def test_default_fallback_is_network_and_bad_value_rejected(tmp_path):
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    _, a = _run(tmp_path / "a")
+    _, b = _run(tmp_path / "b", leg_mix_fallback="network")
+    assert (a / "segments.csv").read_bytes() == (b / "segments.csv").read_bytes()
+    rc, _ = _run(tmp_path, name="c", leg_mix_fallback="nope")
+    assert rc == 2
