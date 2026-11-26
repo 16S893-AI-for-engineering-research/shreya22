@@ -275,3 +275,14 @@ def test_window_still_applies_the_payload_range_filter():
     f, _, _ = lm.fill_leg_mixes([("O", "T1530")], mix, st, distance_fn=_dist, range_model=_range_model(),
                                 params=pr.P2PParams(pool_halfwidth_nm=200.0), model_for_code=_MODEL_OF.get)
     assert f[("O", "T1530")]["shares"] == {"L": pytest.approx(1.0)}
+
+
+# ------------------------------- manifest round trip (market-table replay) -------------------------------------
+
+def test_manifest_round_trip_keeps_pool_knobs_and_old_manifests_mean_adr0009():
+    import market
+    p = pr.P2PParams(pool_prior_departures=30.0, pool_halfwidth_nm=250.0, floor_pax_per_day=2.0)
+    assert market._p2p_params_from_manifest(p.as_dict()) == p
+    d0 = pr.P2PParams().as_dict()                      # a manifest written before NW-63 has neither key
+    assert "pool_halfwidth_nm" not in d0
+    assert market._p2p_params_from_manifest(d0) == pr.P2PParams()

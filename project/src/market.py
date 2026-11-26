@@ -316,6 +316,8 @@ def _p2p_params_from_manifest(d: Optional[Mapping]):
         return None
     return P2PParams(band_edges_nm=tuple(d["band_edges_nm"]), floor_pax_per_day=d["floor_pax_per_day"],
                      period_days=d["period_days"], payload_load_factor=d.get("payload_load_factor"),
+                     pool_prior_departures=d.get("pool_prior_departures", 0.0),      # NW-63 (absent = ADR 0009)
+                     pool_halfwidth_nm=d.get("pool_halfwidth_nm", 0.0),
                      range_params=RangeParams(**d["range_params"]))
 
 
