@@ -286,6 +286,30 @@ def main(argv=None) -> int:
                              "share_markets_p2p_fuel_changed": float(chg.mean())})
             row["same_markets_vs_base_by_distance_bin"] = bins
         be["variants"][v] = row
+    # where does the step in point-to-point fuel per passenger-nm at the band edge come from?  by the source of the leg's aircraft mix
+    step = {"definition": "fuel per passenger-nm of point-to-point NONSTOP markets (attributed, observed gauge) in [x, x+100) divided by "
+                          "[x-100, x), x = each variant's own band edge and the two other candidate edges; mix source = segments.csv "
+                          "mix_source of the market's own leg (t100 = an observed T-100 segment, origin_band = priced from the origin's "
+                          "pool of the same stage-length band, ADR 0009)", "variants": {}}
+    for v in ("base", "e1500_1250", "e1500_1750"):
+        seg = pd.read_csv(runs_dir / f"run-bandedge_{v}" / "segments.csv" if v != "base" else runs_dir / "run-observed_fuel_led" / "segments.csv",
+                          usecols=["structure", "origin", "dest", "passengers", "fuel_kg", "mix_source"])
+        seg = seg[seg.structure == "p2p"]
+        mt = pd.read_csv(band / f"mt-{v}" / "market_table.csv.gz", usecols=["origin", "dest", "distance_nm", "passengers", "p2p_legs", "p2p_fuel_kg"])
+        allm = mt[mt.p2p_legs == 1]
+        legs = allm.merge(seg[["origin", "dest", "mix_source"]], on=["origin", "dest"])
+        rows = {}
+        for x in (1250, 1500, 1750):
+            def rat(q, fuel, pax):
+                lo, hi = q[(q.distance_nm >= x - 100) & (q.distance_nm < x)], q[(q.distance_nm >= x) & (q.distance_nm < x + 100)]
+                f = lambda z: float(z[fuel].sum() / (z[pax] * z.distance_nm).sum()) if len(z) > 5 else None
+                a, b = f(lo), f(hi)
+                return {"ratio": (b / a) if a and b else None, "n_below": int(len(lo)), "n_above": int(len(hi))}
+            rows[str(x)] = {"all_p2p_nonstop_markets": rat(allm, "p2p_fuel_kg", "passengers"),
+                            "mix_source_t100": rat(legs[legs.mix_source == "t100"], "p2p_fuel_kg", "passengers"),
+                            "mix_source_origin_band": rat(legs[legs.mix_source == "origin_band"], "p2p_fuel_kg", "passengers")}
+        step["variants"][v] = {"edge_nm": edges[v], "at_x_nm": rows}
+    be["step_at_band_edge"] = step
     be["hybrid_full_pipeline"] = {n: {"variant": RUNS[n][1], "hybrid_vs_p2p": results[n]["hybrid_vs_p2p"], "gap_fuel_rel": results[n]["gap"]["fuel_kg"]["gap_rel"],
                                       "connected_passenger_share": results[n]["decision_set"]["connected_passenger_share"]}
                                   for n in RUNS if RUNS[n][0] == "band_edges"}

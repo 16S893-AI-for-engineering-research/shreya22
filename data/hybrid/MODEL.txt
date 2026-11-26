@@ -1,0 +1,47 @@
+HYBRID NETWORK RESULTS (NW-62, ADR 0014; project/src/hybrid.py, hybrid_report.py)
+===============================================================================
+PROXY = the ADR 0013 interim NOx population-proximity proxy: near-ground NOx (LTO + taxi/APU, one ground total per leg split
+origin_share 0.5, ADR 0016) kg x WorldPop 2019 persons within R km of the airports, summed over airports.  It is NOT exposure and NOT
+health burden; no exchange rate between it and fuel is assumed (ADR 0013).  Fuel = flight-phase fuel, CO2-proportional.
+
+WHAT A HYBRID IS.  A third network through the same pipeline steps as the two pure networks (leg mix, gauge response on its own leg
+loads, NW-57 floors, per-flight OpenAP perf, species, ground).  Decision set = markets P2P flies nonstop and HS connects through a hub
+(routing_case p2p_nonstop_hs_connecting; 17,814 markets, 37.75 M of 133.49 M passengers).  The NW-61 rule (features distance_nm,
+passengers_per_day, hs_detour, n_small_endpoints; '<=' left, '>' right; exactly one leaf must match) says nonstop (P2P route) or connect
+(HS route).  A hybrid is a rule, not an optimiser (ADR 0001).  Rule file, its sha256 and the leaves are in the manifest.
+
+CHOICES THAT ARE NOT IN AN ADR (flagged, reversible by option; proposed for review, not decided here)
+1. ROUTING OUTSIDE THE DECISION SET.  Default --hybrid-outside p2p: every other market keeps its point-to-point route.  The two
+   networks differ there only for the 6,492 markets (1.5 % of passengers) HS flies nonstop and ADR 0009 connects (below the demand floor,
+   no origin mix, or no payload-range-feasible type).  The alternative --hybrid-outside hs gives those markets their HS nonstop route.
+   Why p2p is the default: the conditions rule was fitted on the decision set only, so against P2P the hybrid then changes exactly the
+   markets the rule acts on.  The cost: the headline result depends on it (README: fuel -0.70 % / proxy +0.99 % with p2p; -1.18 % / -0.60 %
+   with hs); the hs run and the never-connect reference are committed beside the headline.
+2. AIRCRAFT OF A LEG.  The mix starts as the full HS mix (every T-100 leg, so the response and fill pools are built from the same
+   observed legs as in the pure networks); every leg that at least one P2P-sourced route uses takes the P2P entry (the ADR 0009
+   payload-range-filtered mix of a nonstop market, or the P2P leg fill for the legs of P2P connecting itineraries).  A leg shared by P2P-
+   and HS-sourced routes therefore costs the HS-sourced passengers at the P2P entry.  This makes the two limits exact (a hybrid that takes
+   every market from P2P is the P2P network leg by leg, one that takes every market from HS is the HS network) and is the only source of
+   the whole-network vs attributed-prediction gap under the observed gauge (1e-5 of the total, 8 legs).
+3. LARGE-AIRPORT CLASS for the rule's n_small_endpoints: the ADR 0016 threshold (0.25 % of originating passengers), computed by
+   hybrid.build_hybrid from the same demand, equal to the NW-59 market table's classes (the committed run counts equal an independent
+   evaluation of the rule on the committed table, tests/test_hybrid_data.py).
+
+THE PREDICTION.  conditions.apply_rules_json on the NW-59 market table of the same configuration (average cost per passenger on each
+leg): each market takes its P2P or HS attributed value as the hybrid routes it.  The table must be the run's: run_values / gap_report
+refuse a table whose P2P (or HS) total differs from the run's by more than 1e-8 / 1e-6 relative.  gap = (rerun - predicted) / predicted.
+
+BAND-EDGE STUDY.  Observed gauge only: the edges act through the ADR 0009 origin-band mixes and the NW-56 leg fill (and the payload-range
+test); the gauge-calibration bands are not involved under --gauge observed and were not refitted.  Variants: the 1,500 edge to 1,250 and
+1,750 nm, all edges x 5/6 and x 7/6.  Each is a complete national run + market table + refitted candidate rules (conditions.candidate_hybrids,
+unchanged) + a whole-network hybrid run with the refitted fuel_led rule.  The 'scan' keeps the base rule's demand (<= 86.22 pax/day) and detour
+(<= 1.0463) conditions and varies only the distance cut-off.
+
+LIMITS.  One rerun per variant, no uncertainty intervals.  The hybrid acts on 3.0 to 4.3 % of decision-set passengers, so its totals are
+within about 1.3 % of P2P on every axis: small effects of a market-level rule; the fuel/proxy signs are those of the NW-61 attribution
+and the full-pipeline reruns agree with it.  The responsive-gauge hybrid is a sensitivity case (ADR 0015 update); its NOx change is
+within the gap.  Proxy results ignore atmospheric transport and chemistry, the cruise contribution to surface ozone and PM2.5, wind and
+non-linear chemistry (ADR 0013).  Model outputs, not findings.
+
+SOFTWARE CHECKS.  tests/test_hybrid.py, test_hybrid_report.py, test_hybrid_data.py; planted-bug (mutation) check: 10 mutants of
+hybrid.py / pipeline.py against test_hybrid.py and 8 of hybrid_report.py against test_hybrid_report.py, all caught.

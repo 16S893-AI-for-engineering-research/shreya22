@@ -1,0 +1,1220 @@
+{
+ "label": "NW-62 full-pipeline hybrid networks, national Q1 2019. 'proxy' = interim NOx population-proximity proxy (ADR 0013, R in km), not exposure, not health burden. Headline = observed gauge (ADR 0015 update); responsive and the other groups are labelled sensitivity.",
+ "runs": {
+  "observed_fuel_led": {
+   "leg_gap": {
+    "unpriced_legs_skipped": 0,
+    "legs": 30061,
+    "legs_differing": 8,
+    "total_diff_kg": -65500.79478377056,
+    "sum_abs_diff_kg": 65508.028366029175,
+    "total_diff_rel": -8.892712909450278e-06,
+    "hybrid_leg_costs_like_p2p": {
+     "legs": 8,
+     "diff_kg": -65500.794783761296
+    },
+    "hybrid_leg_costs_like_hs": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "neither": {
+     "legs": 0,
+     "diff_kg": 0.0
+    }
+   },
+   "group": "headline",
+   "gauge": "observed",
+   "label": "fuel-led hybrid",
+   "rule_file": "data/conditions/hybrid_rules/observed_fuel_led.json",
+   "rule_sha256": "38a2b97954e4cdd873b65a3fe1c3977087e7686e6f66139a2333ab17c0f3fb36",
+   "outside": "p2p",
+   "decision_set": {
+    "markets": 17814,
+    "passengers": 37750500.0,
+    "connected_markets": 1331,
+    "connected_passengers": 1278250.0,
+    "connected_passenger_share": 0.0338604786691567,
+    "nonstop_markets": 16483,
+    "nonstop_passengers": 36472250.0
+   },
+   "values": {
+    "p2p": {
+     "fuel_kg": 7417471565.0575,
+     "nox_kg": 102177636.77948186,
+     "flights": 1403975.7359787761,
+     "passengers": 133494020.0,
+     "passenger_legs": 137581020.0,
+     "proxy_NOx_R10": 4829335916475.415,
+     "proxy_NOx_R25": 21892942064770.53,
+     "proxy_NOx_R50": 43384923423245.5
+    },
+    "hub_spoke": {
+     "fuel_kg": 8375110643.021892,
+     "nox_kg": 114538342.76875098,
+     "flights": 2021408.3959047254,
+     "passengers": 133494020.0,
+     "passenger_legs": 173389530.0,
+     "proxy_NOx_R10": 6597091069634.819,
+     "proxy_NOx_R25": 29986356006178.414,
+     "proxy_NOx_R50": 60498811052574.836
+    },
+    "hybrid": {
+     "fuel_kg": 7365605183.812917,
+     "nox_kg": 102155235.31875272,
+     "flights": 1409343.7738210505,
+     "passengers": 133494020.0,
+     "passenger_legs": 138859270.0,
+     "proxy_NOx_R10": 4872393698437.612,
+     "proxy_NOx_R25": 22110774404007.81,
+     "proxy_NOx_R50": 43830375426974.266
+    }
+   },
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.006992461081875567,
+    "nox_kg": -0.00021924034882003784,
+    "proxy_NOx_R10": 0.008915880507567087,
+    "proxy_NOx_R25": 0.009949888808585827,
+    "proxy_NOx_R50": 0.010267437823575642
+   },
+   "hub_spoke_vs_p2p": {
+    "fuel_kg": 0.12910586438587424,
+    "nox_kg": 0.12097271358845174,
+    "proxy_NOx_R10": 0.3660451837961112,
+    "proxy_NOx_R25": 0.3696814214125914,
+    "proxy_NOx_R50": 0.39446624031978295
+   },
+   "gap": {
+    "fuel_kg": {
+     "predicted": 7365670684.71016,
+     "actual": 7365605183.812917,
+     "gap_abs": -65500.897243499756,
+     "gap_rel": -8.892726819767836e-06,
+     "p2p_table_total": 7417471565.173471,
+     "predicted_vs_p2p": -0.006983630474099445,
+     "actual_vs_p2p": -0.006992461097401148,
+     "gap_share_of_effect": 0.001264474593050437
+    },
+    "nox_kg": {
+     "predicted": 102156105.32678372,
+     "actual": 102155235.31875272,
+     "gap_abs": -870.0080309957266,
+     "gap_rel": -8.516456536911693e-06,
+     "p2p_table_total": 102177636.77935882,
+     "predicted_vs_p2p": -0.00021072568571534056,
+     "actual_vs_p2p": -0.000219240347616112,
+     "gap_share_of_effect": 0.040406378899013363
+    },
+    "proxy_NOx_R10": {
+     "predicted": 4872420231263.721,
+     "actual": 4872393698437.612,
+     "gap_abs": -26532826.108398438,
+     "gap_rel": -5.445512671126241e-06,
+     "p2p_table_total": 4829335916430.107,
+     "predicted_vs_p2p": 0.00892137461116227,
+     "actual_vs_p2p": 0.008915880517032626,
+     "gap_share_of_effect": -0.0006158349322918374
+    },
+    "proxy_NOx_R25": {
+     "predicted": 22110905354729.883,
+     "actual": 22110774404007.81,
+     "gap_abs": -130950722.07421875,
+     "gap_rel": -5.922449577407569e-06,
+     "p2p_table_total": 21892942063958.508,
+     "predicted_vs_p2p": 0.009955870258762545,
+     "actual_vs_p2p": 0.009949888846045418,
+     "gap_share_of_effect": -0.0006007925536946262
+    },
+    "proxy_NOx_R50": {
+     "predicted": 43830661383060.8,
+     "actual": 43830375426974.266,
+     "gap_abs": -285956086.53125,
+     "gap_rel": -6.5241106911921535e-06,
+     "p2p_table_total": 43384923424847.18,
+     "predicted_vs_p2p": 0.010274028925871814,
+     "actual_vs_p2p": 0.01026743778627881,
+     "gap_share_of_effect": -0.0006415340701009073
+    }
+   }
+  },
+  "observed_both_axes": {
+   "leg_gap": {
+    "unpriced_legs_skipped": 0,
+    "legs": 30149,
+    "legs_differing": 8,
+    "total_diff_kg": -65333.48008583095,
+    "sum_abs_diff_kg": 65340.713668084674,
+    "total_diff_rel": -8.869704397173393e-06,
+    "hybrid_leg_costs_like_p2p": {
+     "legs": 8,
+     "diff_kg": -65333.48008582279
+    },
+    "hybrid_leg_costs_like_hs": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "neither": {
+     "legs": 0,
+     "diff_kg": 0.0
+    }
+   },
+   "group": "headline",
+   "gauge": "observed",
+   "label": "both-axes hybrid",
+   "rule_file": "data/conditions/hybrid_rules/observed_both_axes.json",
+   "rule_sha256": "400951cbca769505ba74fc63b91fc249fff916e26c10f4a761267c843176b898",
+   "outside": "p2p",
+   "decision_set": {
+    "markets": 17814,
+    "passengers": 37750500.0,
+    "connected_markets": 1243,
+    "connected_passengers": 1139600.0,
+    "connected_passenger_share": 0.030187679633382338,
+    "nonstop_markets": 16571,
+    "nonstop_passengers": 36610900.0
+   },
+   "values": {
+    "p2p": {
+     "fuel_kg": 7417471565.0575,
+     "nox_kg": 102177636.77948186,
+     "flights": 1403975.7359787761,
+     "passengers": 133494020.0,
+     "passenger_legs": 137581020.0,
+     "proxy_NOx_R10": 4829335916475.415,
+     "proxy_NOx_R25": 21892942064770.53,
+     "proxy_NOx_R50": 43384923423245.5
+    },
+    "hub_spoke": {
+     "fuel_kg": 8375110643.021892,
+     "nox_kg": 114538342.76875098,
+     "flights": 2021408.3959047254,
+     "passengers": 133494020.0,
+     "passenger_legs": 173389530.0,
+     "proxy_NOx_R10": 6597091069634.819,
+     "proxy_NOx_R25": 29986356006178.414,
+     "proxy_NOx_R50": 60498811052574.836
+    },
+    "hybrid": {
+     "fuel_kg": 7365848699.309028,
+     "nox_kg": 102136542.14025669,
+     "flights": 1408062.2012115712,
+     "passengers": 133494020.0,
+     "passenger_legs": 138720620.0,
+     "proxy_NOx_R10": 4867043158594.747,
+     "proxy_NOx_R25": 22081467378012.125,
+     "proxy_NOx_R50": 43765319194054.53
+    }
+   },
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.006959631094733076,
+    "nox_kg": -0.0004021881942117833,
+    "proxy_NOx_R10": 0.007807955953259116,
+    "proxy_NOx_R25": 0.008611237022591034,
+    "proxy_NOx_R50": 0.008767925371172103
+   },
+   "hub_spoke_vs_p2p": {
+    "fuel_kg": 0.12910586438587424,
+    "nox_kg": 0.12097271358845174,
+    "proxy_NOx_R10": 0.3660451837961112,
+    "proxy_NOx_R25": 0.3696814214125914,
+    "proxy_NOx_R50": 0.39446624031978295
+   },
+   "gap": {
+    "fuel_kg": {
+     "predicted": 7365914032.892241,
+     "actual": 7365848699.309028,
+     "gap_abs": -65333.58321285248,
+     "gap_rel": -8.869718397622829e-06,
+     "p2p_table_total": 7417471565.173471,
+     "predicted_vs_p2p": -0.006950823043704535,
+     "actual_vs_p2p": -0.006959631110259101,
+     "gap_share_of_effect": 0.001267197639648021
+    },
+    "nox_kg": {
+     "predicted": 102137410.30295162,
+     "actual": 102136542.14025669,
+     "gap_abs": -868.1626949310303,
+     "gap_rel": -8.499948181141046e-06,
+     "p2p_table_total": 102177636.77935882,
+     "predicted_vs_p2p": -0.0003936915911850747,
+     "actual_vs_p2p": -0.0004021881930080795,
+     "gap_share_of_effect": 0.021581872748258873
+    },
+    "proxy_NOx_R10": {
+     "predicted": 4867069630605.475,
+     "actual": 4867043158594.747,
+     "gap_abs": -26472010.727539062,
+     "gap_rel": -5.439003905157996e-06,
+     "p2p_table_total": 4829335916430.107,
+     "predicted_vs_p2p": 0.007813437463936035,
+     "actual_vs_p2p": 0.007807955962713997,
+     "gap_share_of_effect": -0.0007015479739023454
+    },
+    "proxy_NOx_R25": {
+     "predicted": 22081598160437.555,
+     "actual": 22081467378012.125,
+     "gap_abs": -130782425.4296875,
+     "gap_rel": -5.9226884068565084e-06,
+     "p2p_table_total": 21892942063958.508,
+     "predicted_vs_p2p": 0.008617210785462515,
+     "actual_vs_p2p": 0.008611237060001109,
+     "gap_share_of_effect": -0.0006932319064717469
+    },
+    "proxy_NOx_R50": {
+     "predicted": 43765604963110.44,
+     "actual": 43765319194054.53,
+     "gap_abs": -285769055.90625,
+     "gap_rel": -6.529535148597207e-06,
+     "p2p_table_total": 43384923424847.18,
+     "predicted_vs_p2p": 0.00877451216256464,
+     "actual_vs_p2p": 0.00876792533393056,
+     "gap_share_of_effect": -0.0007506774749571079
+    }
+   }
+  },
+  "responsive_fuel_led": {
+   "leg_gap": {
+    "unpriced_legs_skipped": 0,
+    "legs": 29527,
+    "legs_differing": 1303,
+    "total_diff_kg": -1454347.6386709206,
+    "sum_abs_diff_kg": 12253731.613325845,
+    "total_diff_rel": -0.00019274573918849318,
+    "hybrid_leg_costs_like_p2p": {
+     "legs": 2,
+     "diff_kg": -12943.285549798966
+    },
+    "hybrid_leg_costs_like_hs": {
+     "legs": 532,
+     "diff_kg": -1040289.6012171323
+    },
+    "neither": {
+     "legs": 769,
+     "diff_kg": -401114.75190399156
+    }
+   },
+   "group": "responsive",
+   "gauge": "responsive",
+   "label": "fuel-led hybrid (responsive gauge)",
+   "rule_file": "data/conditions/hybrid_rules/responsive_fuel_led.json",
+   "rule_sha256": "f9f1d6b351fb163f3ab0b4e13b72ddb3cff41597b17d403e6548a55982c9f375",
+   "outside": "p2p",
+   "decision_set": {
+    "markets": 17814,
+    "passengers": 37750500.0,
+    "connected_markets": 1868,
+    "connected_passengers": 1636240.0,
+    "connected_passenger_share": 0.043343531873750014,
+    "nonstop_markets": 15946,
+    "nonstop_passengers": 36114260.0
+   },
+   "values": {
+    "p2p": {
+     "fuel_kg": 7593482459.971952,
+     "nox_kg": 102644642.80320074,
+     "flights": 1603558.3047411088,
+     "passengers": 133494020.0,
+     "passenger_legs": 137581020.0,
+     "proxy_NOx_R10": 4881703063151.394,
+     "proxy_NOx_R25": 22139911080538.496,
+     "proxy_NOx_R50": 43901431115750.3
+    },
+    "hub_spoke": {
+     "fuel_kg": 8184549697.9491005,
+     "nox_kg": 115351472.22294933,
+     "flights": 1742436.3211278918,
+     "passengers": 133494020.0,
+     "passenger_legs": 173389530.0,
+     "proxy_NOx_R10": 6544914680210.75,
+     "proxy_NOx_R25": 29838396475409.188,
+     "proxy_NOx_R50": 60189460649636.56
+    },
+    "hybrid": {
+     "fuel_kg": 7543966084.450088,
+     "nox_kg": 102694125.56354208,
+     "flights": 1607615.9927084397,
+     "passengers": 133494020.0,
+     "passenger_legs": 139217260.0,
+     "proxy_NOx_R10": 4938390833686.498,
+     "proxy_NOx_R25": 22419312181015.4,
+     "proxy_NOx_R50": 44486810347228.05
+    }
+   },
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.006520904707804864,
+    "nox_kg": 0.00048207835294644674,
+    "proxy_NOx_R10": 0.011612293865843837,
+    "proxy_NOx_R25": 0.012619793253031641,
+    "proxy_NOx_R50": 0.01333394416993694
+   },
+   "hub_spoke_vs_p2p": {
+    "fuel_kg": 0.0778387572622814,
+    "nox_kg": 0.1237943751639452,
+    "proxy_NOx_R10": 0.34070315124526784,
+    "proxy_NOx_R25": 0.3477197973770474,
+    "proxy_NOx_R50": 0.37101363486172767
+   },
+   "gap": {
+    "fuel_kg": {
+     "predicted": 7545420432.094381,
+     "actual": 7543966084.450088,
+     "gap_abs": -1454347.644293785,
+     "gap_rel": -0.00019274573993355358,
+     "p2p_table_total": 7593482459.962722,
+     "predicted_vs_p2p": -0.006329378927488305,
+     "actual_vs_p2p": -0.006520904706597164,
+     "gap_share_of_effect": 0.030259806104681566
+    },
+    "nox_kg": {
+     "predicted": 102735671.32354052,
+     "actual": 102694125.56354208,
+     "gap_abs": -41545.75999844074,
+     "gap_rel": -0.0004043946904050753,
+     "p2p_table_total": 102644642.79703102,
+     "predicted_vs_p2p": 0.0008868317335324338,
+     "actual_vs_p2p": 0.00048207841308300914,
+     "gap_share_of_effect": -0.4564037405801689
+    },
+    "proxy_NOx_R10": {
+     "predicted": 4939497202588.113,
+     "actual": 4938390833686.498,
+     "gap_abs": -1106368901.6152344,
+     "gap_rel": -0.0002239841134104779,
+     "p2p_table_total": 4881703063031.97,
+     "predicted_vs_p2p": 0.011838929736182724,
+     "actual_vs_p2p": 0.011612293890591596,
+     "gap_share_of_effect": -0.019143271447799013
+    },
+    "proxy_NOx_R25": {
+     "predicted": 22427606708282.25,
+     "actual": 22419312181015.4,
+     "gap_abs": -8294527266.8515625,
+     "gap_rel": -0.00036983559479792787,
+     "p2p_table_total": 22139911081122.58,
+     "predicted_vs_p2p": 0.012994434625574147,
+     "actual_vs_p2p": 0.012619793226317455,
+     "gap_share_of_effect": -0.028830911852018092
+    },
+    "proxy_NOx_R50": {
+     "predicted": 44503042349227.84,
+     "actual": 44486810347228.05,
+     "gap_abs": -16232001999.796875,
+     "gap_rel": -0.00036473915361605634,
+     "p2p_table_total": 43901431117136.734,
+     "predicted_vs_p2p": 0.01370368156076518,
+     "actual_vs_p2p": 0.013333944137935205,
+     "gap_share_of_effect": -0.026980882559949716
+    }
+   }
+  },
+  "observed_fuel_led_hsout": {
+   "leg_gap": {
+    "unpriced_legs_skipped": 0,
+    "legs": 33100,
+    "legs_differing": 0,
+    "total_diff_kg": -3.897412170772441e-09,
+    "sum_abs_diff_kg": 3.9807923712942284e-07,
+    "total_diff_rel": -5.317241579602431e-19,
+    "hybrid_leg_costs_like_p2p": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "hybrid_leg_costs_like_hs": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "neither": {
+     "legs": 0,
+     "diff_kg": 0.0
+    }
+   },
+   "group": "outside_hs",
+   "gauge": "observed",
+   "label": "fuel-led hybrid, outside = hub-and-spoke",
+   "rule_file": "data/conditions/hybrid_rules/observed_fuel_led.json",
+   "rule_sha256": "38a2b97954e4cdd873b65a3fe1c3977087e7686e6f66139a2333ab17c0f3fb36",
+   "outside": "hs",
+   "decision_set": {
+    "markets": 17814,
+    "passengers": 37750500.0,
+    "connected_markets": 1331,
+    "connected_passengers": 1278250.0,
+    "connected_passenger_share": 0.0338604786691567,
+    "nonstop_markets": 16483,
+    "nonstop_passengers": 36472250.0
+   },
+   "values": {
+    "p2p": {
+     "fuel_kg": 7417471565.0575,
+     "nox_kg": 102177636.77948186,
+     "flights": 1403975.7359787761,
+     "passengers": 133494020.0,
+     "passenger_legs": 137581020.0,
+     "proxy_NOx_R10": 4829335916475.415,
+     "proxy_NOx_R25": 21892942064770.53,
+     "proxy_NOx_R50": 43384923423245.5
+    },
+    "hub_spoke": {
+     "fuel_kg": 8375110643.021892,
+     "nox_kg": 114538342.76875098,
+     "flights": 2021408.3959047254,
+     "passengers": 133494020.0,
+     "passenger_legs": 173389530.0,
+     "proxy_NOx_R10": 6597091069634.819,
+     "proxy_NOx_R25": 29986356006178.414,
+     "proxy_NOx_R50": 60498811052574.836
+    },
+    "hybrid": {
+     "fuel_kg": 7329763209.787913,
+     "nox_kg": 101931009.24853367,
+     "flights": 1372581.004780914,
+     "passengers": 133494020.0,
+     "passenger_legs": 136917280.0,
+     "proxy_NOx_R10": 4797264156227.328,
+     "proxy_NOx_R25": 21760729379008.867,
+     "proxy_NOx_R50": 43104105892845.93
+    }
+   },
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.011824562386294368,
+    "nox_kg": -0.0024137133987592874,
+    "proxy_NOx_R10": -0.0066410290778641246,
+    "proxy_NOx_R25": -0.006039055206491284,
+    "proxy_NOx_R50": -0.006472698537693167
+   },
+   "hub_spoke_vs_p2p": {
+    "fuel_kg": 0.12910586438587424,
+    "nox_kg": 0.12097271358845174,
+    "proxy_NOx_R10": 0.3660451837961112,
+    "proxy_NOx_R25": 0.3696814214125914,
+    "proxy_NOx_R50": 0.39446624031978295
+   },
+   "gap": {
+    "fuel_kg": {
+     "predicted": 7329763209.742931,
+     "actual": 7329763209.787913,
+     "gap_abs": 0.044981956481933594,
+     "gap_rel": 6.136890810079961e-12,
+     "p2p_table_total": 7417471565.173471,
+     "predicted_vs_p2p": -0.011824562407808714,
+     "actual_vs_p2p": -0.011824562401744343,
+     "gap_share_of_effect": -5.128582819861067e-10
+    },
+    "nox_kg": {
+     "predicted": 101931009.24888986,
+     "actual": 101931009.24853367,
+     "gap_abs": -0.0003561973571777344,
+     "gap_rel": -3.4944945586478997e-12,
+     "p2p_table_total": 102177636.77935882,
+     "predicted_vs_p2p": -0.0024137133940719258,
+     "actual_vs_p2p": -0.002413713397558026,
+     "gap_share_of_effect": 1.4442724885597104e-09
+    },
+    "proxy_NOx_R10": {
+     "predicted": 4797264156196.924,
+     "actual": 4797264156227.328,
+     "gap_abs": 30.404296875,
+     "gap_rel": 6.337840878686007e-12,
+     "p2p_table_total": 4829335916430.107,
+     "predicted_vs_p2p": -0.006641029074840432,
+     "actual_vs_p2p": -0.0066410290685446904,
+     "gap_share_of_effect": -9.480083616845476e-10
+    },
+    "proxy_NOx_R25": {
+     "predicted": 21760729378068.277,
+     "actual": 21760729379008.867,
+     "gap_abs": 940.58984375,
+     "gap_rel": 4.3224187361016536e-11,
+     "p2p_table_total": 21892942063958.508,
+     "predicted_vs_p2p": -0.006039055212587741,
+     "actual_vs_p2p": -0.006039055169624552,
+     "gap_share_of_effect": -7.114217803055029e-09
+    },
+    "proxy_NOx_R50": {
+     "predicted": 43104105894894.63,
+     "actual": 43104105892845.93,
+     "gap_abs": -2048.703125,
+     "gap_rel": -4.7529187358521544e-11,
+     "p2p_table_total": 43384923424847.18,
+     "predicted_vs_p2p": -0.006472698527150489,
+     "actual_vs_p2p": -0.006472698574372049,
+     "gap_share_of_effect": 7.295495852221883e-09
+    }
+   }
+  },
+  "always_nonstop_hsout": {
+   "leg_gap": {
+    "unpriced_legs_skipped": 0,
+    "legs": 34431,
+    "legs_differing": 0,
+    "total_diff_kg": -6.022901288815774e-09,
+    "sum_abs_diff_kg": 3.9191058931464795e-07,
+    "total_diff_rel": -8.159383587526104e-19,
+    "hybrid_leg_costs_like_p2p": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "hybrid_leg_costs_like_hs": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "neither": {
+     "legs": 0,
+     "diff_kg": 0.0
+    }
+   },
+   "group": "outside_hs",
+   "gauge": "observed",
+   "label": "reference: never connect, outside = hub-and-spoke",
+   "rule_file": "data/hybrid/rules/always_nonstop.json",
+   "rule_sha256": "0447706926f2c91fbb5981dda753490dc2ce5ebb364b96910ac71c48d7ff3300",
+   "outside": "hs",
+   "decision_set": {
+    "markets": 17814,
+    "passengers": 37750500.0,
+    "connected_markets": 0,
+    "connected_passengers": 0.0,
+    "connected_passenger_share": 0.0,
+    "nonstop_markets": 17814,
+    "nonstop_passengers": 37750500.0
+   },
+   "values": {
+    "p2p": {
+     "fuel_kg": 7417471565.0575,
+     "nox_kg": 102177636.77948186,
+     "flights": 1403975.7359787761,
+     "passengers": 133494020.0,
+     "passenger_legs": 137581020.0,
+     "proxy_NOx_R10": 4829335916475.415,
+     "proxy_NOx_R25": 21892942064770.53,
+     "proxy_NOx_R50": 43384923423245.5
+    },
+    "hub_spoke": {
+     "fuel_kg": 8375110643.021892,
+     "nox_kg": 114538342.76875098,
+     "flights": 2021408.3959047254,
+     "passengers": 133494020.0,
+     "passenger_legs": 173389530.0,
+     "proxy_NOx_R10": 6597091069634.819,
+     "proxy_NOx_R25": 29986356006178.414,
+     "proxy_NOx_R50": 60498811052574.836
+    },
+    "hybrid": {
+     "fuel_kg": 7381564090.23773,
+     "nox_kg": 101952540.70143327,
+     "flights": 1367203.8472805552,
+     "passengers": 133494020.0,
+     "passenger_legs": 135639030.0,
+     "proxy_NOx_R10": 4754179841393.143,
+     "proxy_NOx_R25": 21542766088199.164,
+     "proxy_NOx_R50": 42658367934671.73
+    }
+   },
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.004840931913905,
+    "nox_kg": -0.002202987709868265,
+    "proxy_NOx_R10": -0.015562403689061144,
+    "proxy_NOx_R25": -0.015994925466635168,
+    "proxy_NOx_R50": -0.01674672746303585
+   },
+   "hub_spoke_vs_p2p": {
+    "fuel_kg": 0.12910586438587424,
+    "nox_kg": 0.12097271358845174,
+    "proxy_NOx_R10": 0.3660451837961112,
+    "proxy_NOx_R25": 0.3696814214125914,
+    "proxy_NOx_R50": 0.39446624031978295
+   },
+   "gap": {
+    "fuel_kg": {
+     "predicted": 7381564090.206242,
+     "actual": 7381564090.23773,
+     "gap_abs": 0.03148841857910156,
+     "gap_rel": 4.265819302562172e-12,
+     "p2p_table_total": 7417471565.173471,
+     "predicted_vs_p2p": -0.00484093193370938,
+     "actual_vs_p2p": -0.004840931929464221,
+     "gap_share_of_effect": -8.769321320376541e-10
+    },
+    "nox_kg": {
+     "predicted": 101952540.70146495,
+     "actual": 101952540.70143327,
+     "gap_abs": -3.167986869812012e-05,
+     "gap_rel": -3.1073152743573474e-13,
+     "p2p_table_total": 102177636.77935882,
+     "predicted_vs_p2p": -0.0022029877083566962,
+     "actual_vs_p2p": -0.0022029877086667815,
+     "gap_share_of_effect": 1.4073931893676553e-10
+    },
+    "proxy_NOx_R10": {
+     "predicted": 4754179841363.312,
+     "actual": 4754179841393.143,
+     "gap_abs": 29.8310546875,
+     "gap_rel": 6.274700512580027e-12,
+     "p2p_table_total": 4829335916430.107,
+     "predicted_vs_p2p": -0.01556240368600248,
+     "actual_vs_p2p": -0.01556240367982542,
+     "gap_share_of_effect": -3.969214020421806e-10
+    },
+    "proxy_NOx_R25": {
+     "predicted": 21542766087296.902,
+     "actual": 21542766088199.164,
+     "gap_abs": 902.26171875,
+     "gap_rel": 4.188235229839104e-11,
+     "p2p_table_total": 21892942063958.508,
+     "predicted_vs_p2p": -0.015994925471350285,
+     "actual_vs_p2p": -0.015994925430137807,
+     "gap_share_of_effect": -2.5765951375411045e-09
+    },
+    "proxy_NOx_R50": {
+     "predicted": 42658367936681.02,
+     "actual": 42658367934671.73,
+     "gap_abs": -2009.296875,
+     "gap_rel": -4.7102056927786224e-11,
+     "p2p_table_total": 43384923424847.18,
+     "predicted_vs_p2p": -0.016746727453022192,
+     "actual_vs_p2p": -0.01674672749933548,
+     "gap_share_of_effect": 2.765510560069561e-09
+    }
+   }
+  },
+  "bandedge_e1500_1250": {
+   "leg_gap": {
+    "unpriced_legs_skipped": 0,
+    "legs": 29171,
+    "legs_differing": 17,
+    "total_diff_kg": -66835.63533650908,
+    "sum_abs_diff_kg": 66984.10635990009,
+    "total_diff_rel": -9.092084867422841e-06,
+    "hybrid_leg_costs_like_p2p": {
+     "legs": 17,
+     "diff_kg": -66835.63533649137
+    },
+    "hybrid_leg_costs_like_hs": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "neither": {
+     "legs": 0,
+     "diff_kg": 0.0
+    }
+   },
+   "group": "band_edges",
+   "gauge": "observed",
+   "label": "1,500 edge -> 1,250 nm (rule refitted)",
+   "rule_file": "data/hybrid/rules/bandedge_e1500_1250_fuel_led.json",
+   "rule_sha256": "4810c9816cf54054a86dc3b6ce7a0be574e3a74252c9a7f4979e50c17ef556aa",
+   "outside": "p2p",
+   "decision_set": {
+    "markets": 17727,
+    "passengers": 37737080.0,
+    "connected_markets": 2123,
+    "connected_passengers": 1823180.0,
+    "connected_passenger_share": 0.04831269403992042,
+    "nonstop_markets": 15604,
+    "nonstop_passengers": 35913900.0
+   },
+   "values": {
+    "p2p": {
+     "fuel_kg": 7381557814.639759,
+     "nox_kg": 101969143.49641295,
+     "flights": 1398911.2238704101,
+     "passengers": 133494020.0,
+     "passenger_legs": 137565360.0,
+     "proxy_NOx_R10": 4805365647970.646,
+     "proxy_NOx_R25": 21827822035456.934,
+     "proxy_NOx_R50": 43284399014053.03
+    },
+    "hub_spoke": {
+     "fuel_kg": 8355051440.924553,
+     "nox_kg": 114425447.81961524,
+     "flights": 2018416.347034432,
+     "passengers": 133494020.0,
+     "passenger_legs": 173389530.0,
+     "proxy_NOx_R10": 6587261252975.364,
+     "proxy_NOx_R25": 29950443801184.977,
+     "proxy_NOx_R50": 60428804113005.51
+    },
+    "hybrid": {
+     "fuel_kg": 7350902310.724311,
+     "nox_kg": 102153705.78983349,
+     "flights": 1413850.8297318371,
+     "passengers": 133494020.0,
+     "passenger_legs": 139388540.0,
+     "proxy_NOx_R10": 4871643479337.974,
+     "proxy_NOx_R25": 22147878837412.88,
+     "proxy_NOx_R50": 43945548932220.7
+    }
+   },
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.004152985682053356,
+    "nox_kg": 0.0018099817953951547,
+    "proxy_NOx_R10": 0.013792463721323145,
+    "proxy_NOx_R25": 0.014662791433613931,
+    "proxy_NOx_R50": 0.015274554648500915
+   },
+   "hub_spoke_vs_p2p": {
+    "fuel_kg": 0.1318818670435764,
+    "nox_kg": 0.12215758508985108,
+    "proxy_NOx_R10": 0.37081373937844453,
+    "proxy_NOx_R25": 0.37212241113812095,
+    "proxy_NOx_R50": 0.3960874007604045
+   },
+   "gap": {
+    "fuel_kg": {
+     "predicted": 7350969146.485283,
+     "actual": 7350902310.724311,
+     "gap_abs": -66835.76097202301,
+     "gap_rel": -9.09210195828113e-06,
+     "p2p_table_total": 7381557814.771503,
+     "predicted_vs_p2p": -0.004143931274914414,
+     "actual_vs_p2p": -0.004152985699827028,
+     "gap_share_of_effect": 0.0021849843329770223
+    },
+    "nox_kg": {
+     "predicted": 102154584.09654255,
+     "actual": 102153705.78983349,
+     "gap_abs": -878.3067090660334,
+     "gap_rel": -8.597819831912563e-06,
+     "p2p_table_total": 101969143.49664094,
+     "predicted_vs_p2p": 0.001818595248941346,
+     "actual_vs_p2p": 0.0018099817931551687,
+     "gap_share_of_effect": -0.004736323704366838
+    },
+    "proxy_NOx_R10": {
+     "predicted": 4871670014409.106,
+     "actual": 4871643479337.974,
+     "gap_abs": -26535071.1328125,
+     "gap_rel": -5.44681208996685e-06,
+     "p2p_table_total": 4805365647959.217,
+     "predicted_vs_p2p": 0.01379798569085966,
+     "actual_vs_p2p": 0.013792463723734327,
+     "gap_share_of_effect": -0.00040020096041286677
+    },
+    "proxy_NOx_R25": {
+     "predicted": 22148009865239.62,
+     "actual": 22147878837412.88,
+     "gap_abs": -131027826.7421875,
+     "gap_rel": -5.916009047288272e-06,
+     "p2p_table_total": 21827822034597.883,
+     "predicted_vs_p2p": 0.014668794263313467,
+     "actual_vs_p2p": 0.014662791473546655,
+     "gap_share_of_effect": -0.000409221757365276
+    },
+    "proxy_NOx_R50": {
+     "predicted": 43945835103293.41,
+     "actual": 43945548932220.7,
+     "gap_abs": -286171072.703125,
+     "gap_rel": -6.511904302887594e-06,
+     "p2p_table_total": 43284399015601.72,
+     "predicted_vs_p2p": 0.015281166025968629,
+     "actual_vs_p2p": 0.015274554612175084,
+     "gap_share_of_effect": -0.00043265113293382436
+    }
+   }
+  },
+  "bandedge_e1500_1750": {
+   "leg_gap": {
+    "unpriced_legs_skipped": 0,
+    "legs": 30328,
+    "legs_differing": 4,
+    "total_diff_kg": -12744.41959748805,
+    "sum_abs_diff_kg": 12750.51306213572,
+    "total_diff_rel": -1.7405338086486567e-06,
+    "hybrid_leg_costs_like_p2p": {
+     "legs": 4,
+     "diff_kg": -12744.419597489054
+    },
+    "hybrid_leg_costs_like_hs": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "neither": {
+     "legs": 0,
+     "diff_kg": 0.0
+    }
+   },
+   "group": "band_edges",
+   "gauge": "observed",
+   "label": "1,500 edge -> 1,750 nm (rule refitted)",
+   "rule_file": "data/hybrid/rules/bandedge_e1500_1750_fuel_led.json",
+   "rule_sha256": "e3bf51c9befdd9f675049f3734d5aea3d2386c390f86e16ea9a4dcba95fd6d22",
+   "outside": "p2p",
+   "decision_set": {
+    "markets": 17982,
+    "passengers": 37736690.0,
+    "connected_markets": 1249,
+    "connected_passengers": 1191420.0,
+    "connected_passenger_share": 0.03157192641961974,
+    "nonstop_markets": 16733,
+    "nonstop_passengers": 36545270.0
+   },
+   "values": {
+    "p2p": {
+     "fuel_kg": 7351297863.4635315,
+     "nox_kg": 101632345.0458622,
+     "flights": 1396997.6570093664,
+     "passengers": 133494020.0,
+     "passenger_legs": 137585200.0,
+     "proxy_NOx_R10": 4807853354699.764,
+     "proxy_NOx_R25": 21831541576673.6,
+     "proxy_NOx_R50": 43293290996181.36
+    },
+    "hub_spoke": {
+     "fuel_kg": 8323807819.845771,
+     "nox_kg": 114068399.10310371,
+     "flights": 2013611.1474131101,
+     "passengers": 133494020.0,
+     "passenger_legs": 173389530.0,
+     "proxy_NOx_R10": 6571151537665.912,
+     "proxy_NOx_R25": 29894786044905.66,
+     "proxy_NOx_R50": 60338569429091.82
+    },
+    "hybrid": {
+     "fuel_kg": 7322120002.535032,
+     "nox_kg": 101779452.06776927,
+     "flights": 1406597.387082829,
+     "passengers": 133494020.0,
+     "passenger_legs": 138776620.0,
+     "proxy_NOx_R10": 4853726507746.311,
+     "proxy_NOx_R25": 22044735725660.05,
+     "proxy_NOx_R50": 43723852372654.13
+    }
+   },
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.003969076137360084,
+    "nox_kg": 0.00144744295569188,
+    "proxy_NOx_R10": 0.00954129622146338,
+    "proxy_NOx_R25": 0.009765418911793278,
+    "proxy_NOx_R50": 0.009945221685982553
+   },
+   "hub_spoke_vs_p2p": {
+    "fuel_kg": 0.1322909198409281,
+    "nox_kg": 0.12236315172723478,
+    "proxy_NOx_R10": 0.3667537366218736,
+    "proxy_NOx_R25": 0.3693392168351233,
+    "proxy_NOx_R50": 0.393716394404249
+   },
+   "gap": {
+    "fuel_kg": {
+     "predicted": 7322132747.069811,
+     "actual": 7322120002.535032,
+     "gap_abs": -12744.53477859497,
+     "gap_rel": -1.7405495391619484e-06,
+     "p2p_table_total": 7351297863.5794115,
+     "predicted_vs_p2p": -0.003967342508877758,
+     "actual_vs_p2p": -0.003969076153060747,
+     "gap_share_of_effect": 0.00043697870277321525
+    },
+    "nox_kg": {
+     "predicted": 101779599.2656098,
+     "actual": 101779452.06776927,
+     "gap_abs": -147.19784052670002,
+     "gap_rel": -1.4462411091103258e-06,
+     "p2p_table_total": 101632345.0457283,
+     "predicted_vs_p2p": 0.0014488912935666232,
+     "actual_vs_p2p": 0.001447442957011269,
+     "gap_share_of_effect": -0.0009996171291060444
+    },
+    "proxy_NOx_R10": {
+     "predicted": 4853731298129.172,
+     "actual": 4853726507746.311,
+     "gap_abs": -4790382.861328125,
+     "gap_rel": -9.869485076717237e-07,
+     "p2p_table_total": 4807853354665.97,
+     "predicted_vs_p2p": 0.009542292594818536,
+     "actual_vs_p2p": 0.00954129622855926,
+     "gap_share_of_effect": -0.0001044158150892357
+    },
+    "proxy_NOx_R25": {
+     "predicted": 22044751393517.816,
+     "actual": 22044735725660.05,
+     "gap_abs": -15667857.765625,
+     "gap_rel": -7.107296193066654e-07,
+     "p2p_table_total": 21831541575862.055,
+     "predicted_vs_p2p": 0.00976613662003123,
+     "actual_vs_p2p": 0.009765418949329474,
+     "gap_share_of_effect": -7.34856299671977e-05
+    },
+    "proxy_NOx_R50": {
+     "predicted": 43723875675702.53,
+     "actual": 43723852372654.13,
+     "gap_abs": -23303048.3984375,
+     "gap_rel": -5.329593508881707e-07,
+     "p2p_table_total": 43293290997757.15,
+     "predicted_vs_p2p": 0.009945759909259166,
+     "actual_vs_p2p": 0.009945221649222402,
+     "gap_share_of_effect": -5.411954858596561e-05
+    }
+   }
+  },
+  "bandedge_scale0.833": {
+   "leg_gap": {
+    "unpriced_legs_skipped": 0,
+    "legs": 30449,
+    "legs_differing": 7,
+    "total_diff_kg": 933.2467778082839,
+    "sum_abs_diff_kg": 933.246778301035,
+    "total_diff_rel": 1.2712210271505462e-07,
+    "hybrid_leg_costs_like_p2p": {
+     "legs": 7,
+     "diff_kg": 933.2467778286009
+    },
+    "hybrid_leg_costs_like_hs": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "neither": {
+     "legs": 0,
+     "diff_kg": 0.0
+    }
+   },
+   "group": "band_edges",
+   "gauge": "observed",
+   "label": "all edges x 5/6 (rule refitted)",
+   "rule_file": "data/hybrid/rules/bandedge_scale0.833_fuel_led.json",
+   "rule_sha256": "5a50a3709d39e9049d77aa3dcabd06167bb409c3b1693aeebb74ce62df89539b",
+   "outside": "p2p",
+   "decision_set": {
+    "markets": 17441,
+    "passengers": 37606010.0,
+    "connected_markets": 552,
+    "connected_passengers": 556610.0,
+    "connected_passenger_share": 0.014801091634023392,
+    "nonstop_markets": 16889,
+    "nonstop_passengers": 37049400.0
+   },
+   "values": {
+    "p2p": {
+     "fuel_kg": 7364324593.603384,
+     "nox_kg": 103114872.79505756,
+     "flights": 1402255.333886164,
+     "passengers": 133494020.0,
+     "passenger_legs": 137819870.0,
+     "proxy_NOx_R10": 4830907157123.823,
+     "proxy_NOx_R25": 21920654271704.055,
+     "proxy_NOx_R50": 43441282900926.19
+    },
+    "hub_spoke": {
+     "fuel_kg": 8338342633.456635,
+     "nox_kg": 115652760.24851589,
+     "flights": 2014285.651611877,
+     "passengers": 133494020.0,
+     "passenger_legs": 173389530.0,
+     "proxy_NOx_R10": 6584183880087.748,
+     "proxy_NOx_R25": 29927222501273.43,
+     "proxy_NOx_R50": 60373477401345.55
+    },
+    "hybrid": {
+     "fuel_kg": 7341342508.599471,
+     "nox_kg": 102990783.81822418,
+     "flights": 1405577.2848739892,
+     "passengers": 133494020.0,
+     "passenger_legs": 138376480.0,
+     "proxy_NOx_R10": 4849165237159.1875,
+     "proxy_NOx_R25": 22000084716826.14,
+     "proxy_NOx_R50": 43588888184492.96
+    }
+   },
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.0031207322153989914,
+    "nox_kg": -0.001203405226324783,
+    "proxy_NOx_R10": 0.0037794309518948133,
+    "proxy_NOx_R25": 0.0036235435374123437,
+    "proxy_NOx_R50": 0.0033978113377408636
+   },
+   "hub_spoke_vs_p2p": {
+    "fuel_kg": 0.13226169317676173,
+    "nox_kg": 0.12159145537014404,
+    "proxy_NOx_R10": 0.36292908680277214,
+    "proxy_NOx_R25": 0.3652522470510624,
+    "proxy_NOx_R50": 0.3897719719520152
+   },
+   "gap": {
+    "fuel_kg": {
+     "predicted": 7341341575.411062,
+     "actual": 7341342508.599471,
+     "gap_abs": 933.1884088516235,
+     "gap_rel": 1.2711415199331215e-07,
+     "p2p_table_total": 7364324593.671692,
+     "predicted_vs_p2p": -0.0031208589420921307,
+     "actual_vs_p2p": -0.003120732224645484,
+     "gap_share_of_effect": -4.0603388043692804e-05
+    },
+    "nox_kg": {
+     "predicted": 102990770.03960082,
+     "actual": 102990783.81822418,
+     "gap_abs": 13.7786233574152,
+     "gap_rel": 1.3378503095099884e-07,
+     "p2p_table_total": 103114872.79458553,
+     "predicted_vs_p2p": -0.0012035388457679597,
+     "actual_vs_p2p": -0.0012034052217525515,
+     "gap_share_of_effect": -0.00011102592653251862
+    },
+    "proxy_NOx_R10": {
+     "predicted": 4849163896558.192,
+     "actual": 4849165237159.1875,
+     "gap_abs": 1340600.9951171875,
+     "gap_rel": 2.764602359736099e-07,
+     "p2p_table_total": 4830907157040.861,
+     "predicted_vs_p2p": 0.0037791534641113955,
+     "actual_vs_p2p": 0.003779430969133024,
+     "gap_share_of_effect": 7.343047173590662e-05
+    },
+    "proxy_NOx_R25": {
+     "predicted": 22000080807437.594,
+     "actual": 22000084716826.14,
+     "gap_abs": 3909388.546875,
+     "gap_rel": 1.7769882670400684e-07,
+     "p2p_table_total": 21920654270828.656,
+     "predicted_vs_p2p": 0.003623365234797671,
+     "actual_vs_p2p": 0.003623543577492061,
+     "gap_share_of_effect": 4.922018148824954e-05
+    },
+    "proxy_NOx_R50": {
+     "predicted": 43588881850279.38,
+     "actual": 43588888184492.96,
+     "gap_abs": 6334213.578125,
+     "gap_rel": 1.4531718431966156e-07,
+     "p2p_table_total": 43441282902525.8,
+     "predicted_vs_p2p": 0.003397665489869972,
+     "actual_vs_p2p": 0.0033978113007933075,
+     "gap_share_of_effect": 4.291503208207058e-05
+    }
+   }
+  },
+  "bandedge_scale1.167": {
+   "leg_gap": {
+    "unpriced_legs_skipped": 32,
+    "legs": 29459,
+    "legs_differing": 17,
+    "total_diff_kg": -65188.12130600495,
+    "sum_abs_diff_kg": 69958.24094865138,
+    "total_diff_rel": -8.885240966376724e-06,
+    "hybrid_leg_costs_like_p2p": {
+     "legs": 17,
+     "diff_kg": -65188.12130600093
+    },
+    "hybrid_leg_costs_like_hs": {
+     "legs": 0,
+     "diff_kg": 0.0
+    },
+    "neither": {
+     "legs": 0,
+     "diff_kg": 0.0
+    }
+   },
+   "group": "band_edges",
+   "gauge": "observed",
+   "label": "all edges x 7/6 (rule refitted)",
+   "rule_file": "data/hybrid/rules/bandedge_scale1.167_fuel_led.json",
+   "rule_sha256": "db9b4c0efd8171cd5ea63e9459eb42b2168589a56fe4c7533170c636c297455a",
+   "outside": "p2p",
+   "decision_set": {
+    "markets": 17843,
+    "passengers": 37714210.0,
+    "connected_markets": 1917,
+    "connected_passengers": 1641880.0,
+    "connected_passenger_share": 0.04353478436907468,
+    "nonstop_markets": 15926,
+    "nonstop_passengers": 36072330.0
+   },
+   "values": {
+    "p2p": {
+     "fuel_kg": 7356143445.106664,
+     "nox_kg": 101937567.86116359,
+     "flights": 1394825.4302637186,
+     "passengers": 133494020.0,
+     "passenger_legs": 137690930.0,
+     "proxy_NOx_R10": 4807437234616.73,
+     "proxy_NOx_R25": 21848111246244.71,
+     "proxy_NOx_R50": 43333108412502.36
+    },
+    "hub_spoke": {
+     "fuel_kg": 8348946453.226786,
+     "nox_kg": 114500972.41752906,
+     "flights": 2014504.2041472713,
+     "passengers": 133494020.0,
+     "passenger_legs": 173389530.0,
+     "proxy_NOx_R10": 6588518225025.544,
+     "proxy_NOx_R25": 29960440829287.08,
+     "proxy_NOx_R50": 60451112551616.945
+    },
+    "hybrid": {
+     "fuel_kg": 7336609366.084715,
+     "nox_kg": 102109632.16340524,
+     "flights": 1408488.8416889417,
+     "passengers": 133494020.0,
+     "passenger_legs": 139332810.0,
+     "proxy_NOx_R10": 4867201152917.378,
+     "proxy_NOx_R25": 22137245655699.58,
+     "proxy_NOx_R50": 43927603818093.234
+    }
+   },
+   "hybrid_vs_p2p": {
+    "fuel_kg": -0.002655478263538069,
+    "nox_kg": 0.0016879380767256258,
+    "proxy_NOx_R10": 0.012431554565144998,
+    "proxy_NOx_R25": 0.013233840042102596,
+    "proxy_NOx_R50": 0.013719195953626917
+   },
+   "hub_spoke_vs_p2p": {
+    "fuel_kg": 0.13496243181344414,
+    "nox_kg": 0.12324606933408999,
+    "proxy_NOx_R10": 0.3704845021342871,
+    "proxy_NOx_R25": 0.37130576147339633,
+    "proxy_NOx_R50": 0.395032915159526
+   },
+   "gap": {
+    "fuel_kg": {
+     "predicted": 7336674554.312844,
+     "actual": 7336609366.084715,
+     "gap_abs": -65188.2281293869,
+     "gap_rel": -8.885255526438225e-06,
+     "p2p_table_total": 7356143445.187794,
+     "predicted_vs_p2p": -0.0026466165348754123,
+     "actual_vs_p2p": -0.002655478274537715,
+     "gap_share_of_effect": 0.0033483277783052517
+    },
+    "nox_kg": {
+     "predicted": 102110495.77657586,
+     "actual": 102109632.16340524,
+     "gap_abs": -863.6131706237793,
+     "gap_rel": -8.457633704114207e-06,
+     "p2p_table_total": 101937567.86112577,
+     "predicted_vs_p2p": 0.0016964100584162534,
+     "actual_vs_p2p": 0.0016879380770971064,
+     "gap_share_of_effect": -0.0049940645405686535
+    },
+    "proxy_NOx_R10": {
+     "predicted": 4867216547835.133,
+     "actual": 4867201152917.378,
+     "gap_abs": -15394917.754882812,
+     "gap_rel": -3.1629818816527175e-06,
+     "p2p_table_total": 4807437234548.211,
+     "predicted_vs_p2p": 0.012434756892367282,
+     "actual_vs_p2p": 0.01243155457957501,
+     "gap_share_of_effect": -0.0002575291837327079
+    },
+    "proxy_NOx_R25": {
+     "predicted": 22137342652937.023,
+     "actual": 22137245655699.58,
+     "gap_abs": -96997237.4453125,
+     "gap_rel": -4.381611603795797e-06,
+     "p2p_table_total": 21848111245459.906,
+     "predicted_vs_p2p": 0.013238279695102717,
+     "actual_vs_p2p": 0.013233840078499037,
+     "gap_share_of_effect": -0.00033536204899527216
+    },
+    "proxy_NOx_R50": {
+     "predicted": 43927809035101.25,
+     "actual": 43927603818093.234,
+     "gap_abs": -205217008.015625,
+     "gap_rel": -4.671687765070252e-06,
+     "p2p_table_total": 43333108414106.14,
+     "predicted_vs_p2p": 0.01372393171779751,
+     "actual_vs_p2p": 0.013719195916108484,
+     "gap_share_of_effect": -0.0003450761623087537
+    }
+   }
+  }
+ }
+}

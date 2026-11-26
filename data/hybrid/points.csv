@@ -1,0 +1,28 @@
+run,group,structure,label,gauge,fuel_Mt,proxy_1e13,fuel_vs_p2p_pct,proxy_vs_p2p_pct
+observed_fuel_led,headline,p2p,p2p,observed,7.41747157,2.18929421,0,0
+observed_fuel_led,headline,hub_spoke,hub_spoke,observed,8.37511064,2.9986356,12.9105864,36.9681421
+observed_fuel_led,headline,hybrid,fuel-led hybrid,observed,7.36560518,2.21107744,-0.699246108,0.994988881
+observed_both_axes,headline,p2p,p2p,observed,7.41747157,2.18929421,0,0
+observed_both_axes,headline,hub_spoke,hub_spoke,observed,8.37511064,2.9986356,12.9105864,36.9681421
+observed_both_axes,headline,hybrid,both-axes hybrid,observed,7.3658487,2.20814674,-0.695963109,0.861123702
+responsive_fuel_led,responsive,p2p,p2p,responsive,7.59348246,2.21399111,0,0
+responsive_fuel_led,responsive,hub_spoke,hub_spoke,responsive,8.1845497,2.98383965,7.78387573,34.7719797
+responsive_fuel_led,responsive,hybrid,fuel-led hybrid (responsive gauge),responsive,7.54396608,2.24193122,-0.652090471,1.26197933
+observed_fuel_led_hsout,outside_hs,p2p,p2p,observed,7.41747157,2.18929421,0,0
+observed_fuel_led_hsout,outside_hs,hub_spoke,hub_spoke,observed,8.37511064,2.9986356,12.9105864,36.9681421
+observed_fuel_led_hsout,outside_hs,hybrid,"fuel-led hybrid, outside = hub-and-spoke",observed,7.32976321,2.17607294,-1.18245624,-0.603905521
+always_nonstop_hsout,outside_hs,p2p,p2p,observed,7.41747157,2.18929421,0,0
+always_nonstop_hsout,outside_hs,hub_spoke,hub_spoke,observed,8.37511064,2.9986356,12.9105864,36.9681421
+always_nonstop_hsout,outside_hs,hybrid,"reference: never connect, outside = hub-and-spoke",observed,7.38156409,2.15427661,-0.484093191,-1.59949255
+bandedge_e1500_1250,band_edges,p2p,p2p,observed,7.38155781,2.1827822,0,0
+bandedge_e1500_1250,band_edges,hub_spoke,hub_spoke,observed,8.35505144,2.99504438,13.1881867,37.2122411
+bandedge_e1500_1250,band_edges,hybrid,"1,500 edge -> 1,250 nm (rule refitted)",observed,7.35090231,2.21478788,-0.415298568,1.46627914
+bandedge_e1500_1750,band_edges,p2p,p2p,observed,7.35129786,2.18315416,0,0
+bandedge_e1500_1750,band_edges,hub_spoke,hub_spoke,observed,8.32380782,2.9894786,13.229092,36.9339217
+bandedge_e1500_1750,band_edges,hybrid,"1,500 edge -> 1,750 nm (rule refitted)",observed,7.32212,2.20447357,-0.396907614,0.976541891
+bandedge_scale0.833,band_edges,p2p,p2p,observed,7.36432459,2.19206543,0,0
+bandedge_scale0.833,band_edges,hub_spoke,hub_spoke,observed,8.33834263,2.99272225,13.2261693,36.5252247
+bandedge_scale0.833,band_edges,hybrid,all edges x 5/6 (rule refitted),observed,7.34134251,2.20000847,-0.312073222,0.362354354
+bandedge_scale1.167,band_edges,p2p,p2p,observed,7.35614345,2.18481112,0,0
+bandedge_scale1.167,band_edges,hub_spoke,hub_spoke,observed,8.34894645,2.99604408,13.4962432,37.1305761
+bandedge_scale1.167,band_edges,hybrid,all edges x 7/6 (rule refitted),observed,7.33660937,2.21372457,-0.265547826,1.323384

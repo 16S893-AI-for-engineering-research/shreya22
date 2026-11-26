@@ -1,0 +1,227 @@
+{
+ "inputs": {
+  "demand": {
+   "path": "demand_national_2019Q1.csv",
+   "sha256": "e952339ae41a5331aa55d18eb5dd61903f700101d964ef8067a3ebbb7b7e9cf1"
+  },
+  "t100": [
+   {
+    "path": "t100_2019_01.csv",
+    "sha256": "d80dce7e7960811a26898d5f623fc547804727a0c2e1016f8cd81dcf6879e923"
+   },
+   {
+    "path": "t100_2019_02.csv",
+    "sha256": "c64ab571fc9b5dda92d40e9cc8265deb2f5694da333ebac788a37f1f63cf050a"
+   },
+   {
+    "path": "t100_2019_03.csv",
+    "sha256": "98c3bd896f177c5faa771385af6753fe24756d3d4488568658623e1c88ece0d9"
+   }
+  ],
+  "airports_csv_sha256": "43c9dafa242f7dbccc9512ace8193002f079ec18b5c890d2fb8c47f68e877fb3"
+ },
+ "hubs_n": 26,
+ "p2p_rule": "adr0009",
+ "parameters": {
+  "scale_factor": 1.0,
+  "p2p_rule": "adr0009",
+  "hub_assign": "nearest",
+  "hub_routing": "single",
+  "single_hub_choice": "min_detour",
+  "unmapped_treatment": "size_class",
+  "p2p_params": {
+   "band_edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "floor_pax_per_day": 1.0,
+   "period_days": 90.0,
+   "payload_load_factor": null,
+   "range_params": {
+    "passenger_kg": 92.53284348000001,
+    "reserve_alternate_nm": 200.0,
+    "reserve_hold_min": 45.0,
+    "contingency_frac": 0.0
+   }
+  },
+  "leg_mix": "fill",
+  "structure": "hybrid",
+  "lf_floor": 0.5,
+  "min_seats_per_departure": 10.0,
+  "ground": true
+ },
+ "hybrid": {
+  "rule_name": "observed_fuel_led",
+  "rule_sha256": "38a2b97954e4cdd873b65a3fe1c3977087e7686e6f66139a2333ab17c0f3fb36",
+  "outside": "p2p",
+  "decision_set": {
+   "markets": 17814,
+   "passengers": 37750500.0,
+   "connected_markets": 1331,
+   "connected_passengers": 1278250.0,
+   "connected_passenger_share": 0.0338604786691567,
+   "nonstop_markets": 16483,
+   "nonstop_passengers": 36472250.0
+  },
+  "markets_by_case": {
+   "identical_connecting": 31888,
+   "p2p_nonstop_hs_connecting": 17814,
+   "hs_nonstop_p2p_connecting": 6492,
+   "identical_nonstop": 9448
+  },
+  "passengers_by_case": {
+   "identical_connecting": 2145010.0,
+   "p2p_nonstop_hs_connecting": 37750500.0,
+   "hs_nonstop_p2p_connecting": 1941990.0,
+   "identical_nonstop": 91656520.0
+  },
+  "outside_markets": 47828,
+  "outside_passengers": 95743520.0,
+  "outside_hs_nonstop_p2p_connecting": {
+   "markets": 6492,
+   "passengers": 1941990.0,
+   "routed": "p2p"
+  }
+ },
+ "outputs_sha256": {
+  "pipeline_totals.json": "8137ad1599058c46c43959d6907c426b8b820cd68e6f2f05abcbd12d6e4635f5",
+  "pipeline_totals.csv": "39d48a398a940bdf31e3a445d073a005f28106a52b56de7ea5b84123dd1746c4",
+  "segments.csv": "b00ceecd7a1bc9bc2221244ac9c44ba4b746c72d459528bb9d5e8d4983e58438",
+  "segment_species.csv": "63e1efb56119ddc8503aa89dfe9e0b829baeb86bc0d0a32052feafd89028e5a5",
+  "airport_ground.csv": "c2cf45f7dfb9f0ff7fa783b22290b40f09ccd8f6f3a1d0883e3a10504056d7a2",
+  "fleet_mapping.csv": "c5c1605607851325b583cd28e77e3edbc4b695aa13fbde4456fdea54231cd76a",
+  "MODEL.txt": "2ffaf5b2fc6b942abc0297c3254c7335f68b26bbb901d22f2fcccace7a8d3865",
+  "coverage.json": "3f934f63c5b04dcace5add02b3494052a7023e1f9d5fd1ccac7bda4512c53f18",
+  "hybrid_routes.csv": "4bb9ce1ed24ff5ef5f5dddacb67fdd90235b0f411899e67e1c582d5e3bc239b3"
+ },
+ "coverage_legs": {
+  "p2p": {
+   "segments_total": 31390,
+   "segments_missing": 0,
+   "passenger_legs_total": 137581020.0,
+   "passenger_legs_on_missing_segments": 0,
+   "missing_leg_share": 0.0,
+   "by_mix_source": {
+    "t100": {
+     "segments": 7278,
+     "passenger_legs": 120720100.0,
+     "passenger_leg_share": 0.877447339756603
+    },
+    "origin_band": {
+     "segments": 21341,
+     "passenger_legs": 15983220.0,
+     "passenger_leg_share": 0.11617314655757022
+    },
+    "fallback": {
+     "segments": 2771,
+     "passenger_legs": 877700.0,
+     "passenger_leg_share": 0.0063795136858267225
+    },
+    "unpriced": {
+     "segments": 0,
+     "passenger_legs": 0.0,
+     "passenger_leg_share": 0.0
+    }
+   },
+   "unpriced_leg_share": 0.0
+  },
+  "hub_spoke": {
+   "segments_total": 16751,
+   "segments_missing": 0,
+   "passenger_legs_total": 173389530.0,
+   "passenger_legs_on_missing_segments": 0,
+   "missing_leg_share": 0.0,
+   "by_mix_source": {
+    "t100": {
+     "segments": 4613,
+     "passenger_legs": 150518810.0,
+     "passenger_leg_share": 0.868096303162019
+    },
+    "origin_band": {
+     "segments": 7408,
+     "passenger_legs": 20126270.0,
+     "passenger_leg_share": 0.11607546314936086
+    },
+    "fallback": {
+     "segments": 4730,
+     "passenger_legs": 2744450.0,
+     "passenger_leg_share": 0.015828233688620068
+    },
+    "unpriced": {
+     "segments": 0,
+     "passenger_legs": 0.0,
+     "passenger_leg_share": 0.0
+    }
+   },
+   "unpriced_leg_share": 0.0
+  },
+  "hybrid": {
+   "segments_total": 30061,
+   "segments_missing": 0,
+   "passenger_legs_total": 138859270.0,
+   "passenger_legs_on_missing_segments": 0,
+   "missing_leg_share": 0.0,
+   "by_mix_source": {
+    "t100": {
+     "segments": 7191,
+     "passenger_legs": 122363220.0,
+     "passenger_leg_share": 0.8812031058495411
+    },
+    "origin_band": {
+     "segments": 20099,
+     "passenger_legs": 15613200.0,
+     "passenger_leg_share": 0.11243901829528558
+    },
+    "fallback": {
+     "segments": 2771,
+     "passenger_legs": 882850.0,
+     "passenger_leg_share": 0.006357875855173371
+    },
+    "unpriced": {
+     "segments": 0,
+     "passenger_legs": 0.0,
+     "passenger_leg_share": 0.0
+    }
+   },
+   "unpriced_leg_share": 0.0
+  }
+ },
+ "totals": {
+  "p2p": {
+   "fuel_kg": 7417471565.0575,
+   "nox_kg": 102177636.77948186,
+   "flights": 1403975.7359787761,
+   "passengers": 133494020.0,
+   "passenger_legs": 137581020.0,
+   "proxy_NOx_R10": 4829335916475.415,
+   "proxy_NOx_R25": 21892942064770.53,
+   "proxy_NOx_R50": 43384923423245.5
+  },
+  "hub_spoke": {
+   "fuel_kg": 8375110643.021892,
+   "nox_kg": 114538342.76875098,
+   "flights": 2021408.3959047254,
+   "passengers": 133494020.0,
+   "passenger_legs": 173389530.0,
+   "proxy_NOx_R10": 6597091069634.819,
+   "proxy_NOx_R25": 29986356006178.414,
+   "proxy_NOx_R50": 60498811052574.836
+  },
+  "hybrid": {
+   "fuel_kg": 7365605183.812917,
+   "nox_kg": 102155235.31875272,
+   "flights": 1409343.7738210505,
+   "passengers": 133494020.0,
+   "passenger_legs": 138859270.0,
+   "proxy_NOx_R10": 4872393698437.612,
+   "proxy_NOx_R25": 22110774404007.81,
+   "proxy_NOx_R50": 43830375426974.266
+  }
+ }
+}
