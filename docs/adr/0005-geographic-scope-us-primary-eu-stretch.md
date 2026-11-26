@@ -34,3 +34,5 @@ repeating this same free/public-data check for it.
 
 `project-methods.html`'s existing "US domestic only" scope-limit language
 was, in retrospect, the correct call and should be kept rather than loosened.
+
+Update: the EU stretch was dropped in `0018-eu-stretch-dropped.md`. Scope is US only.

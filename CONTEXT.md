@@ -14,7 +14,8 @@ coarsest resolution the data supports (e.g., annual O&ndash;D pairs).
 Routing and aircraft assignment respond to demand; demand itself does not
 change between the two scenarios being compared.
 
-**Geographic scope**: US primary, with EU as a possible stretch region.
+**Geographic scope**: US only. The EU stretch was dropped
+(`docs/adr/0018-eu-stretch-dropped.md`).
 Not global &mdash; route-level origin&ndash;destination passenger demand
 at the resolution this project needs is not freely available globally as
 a single dataset. See

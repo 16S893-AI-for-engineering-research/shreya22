@@ -25,3 +25,5 @@ Numbered oldest first: `NNNN-short-title.md`. Status is `proposed`,
 - [0014](0014-market-level-conditions-hybrid-allowed.md) &mdash; "under what conditions" answered at market level; hybrid network allowed
 - [0015](0015-demand-responsive-aircraft-size.md) &mdash; aircraft size responds to leg demand (sensitivity only; headline uses the observed fleet)
 - [0016](0016-market-attribution-and-classification-choices.md) &mdash; market attribution by average cost per passenger; large-airport threshold 0.25%; ground emissions split by origin share 0.5
+- [0017](0017-hybrid-reference-routing-and-leg-mix.md) &mdash; hybrid: point-to-point is the reference routing; shared legs take the point-to-point mix
+- [0018](0018-eu-stretch-dropped.md) &mdash; EU stretch region dropped; scope is US only
