@@ -69,7 +69,8 @@ changes are against the same run's own point-to-point network. The `adr0009` row
    So the 1,500 nm value is retained at one decimal but is no longer the finding; the demand condition is. The tree is not unique: `win250` (no prior) puts the threshold at 1,380, `prior30win250` at 1,502.
 3. **The hybrid fuel saving falls by more than the edge shifts did.** -0.70 % (default) -> -0.28 % (`prior30`) of point-to-point fuel; proxy +0.99 % -> +0.22 %. NW-62's edge shifts gave -0.27 to -0.42 % and +0.36 to +1.47 %: the fixed value lies inside that
    range, i.e. the shifted-edge results sit nearer the fixed value than the base does. Roughly 60 % of the base hybrid saving (0.70 to 0.28) goes away with the prior.
-4. **Is the point-to-point side or the hub-and-spoke side wrong?** Hub-and-spoke fuel over point-to-point is 1.129 (default) and 1.143 (`prior30`): the pricing of thin P2P legs by business jets lowers the P2P fuel advantage by 1.4 points. Direction of the proxy ratio unchanged (1.370 -> 1.373).
+4. **Which side moves?** The pricing of thin point-to-point legs by business jets was inflating point-to-point fuel (7.417 Mt -> 7.200 with `prior30`, -2.9 %) more than hub-and-spoke fuel (8.375 -> 8.227, -1.8 %; the hub legs that use the pool shrink too). Hub-and-spoke fuel over
+   point-to-point fuel rises from 1.129 to 1.143, i.e. point-to-point's fuel advantage was understated by 1.4 points. The proxy ratio is unchanged to the third digit (1.370 -> 1.373).
 5. **What does not change.** The sign pair (fuel falls, proxy rises) and the HS-saves-on-thin-long-markets story: every refit has a thin-demand condition (<= 53.5 to 86 pax/day).
 
 ## Recommendation (flagged, not applied)
