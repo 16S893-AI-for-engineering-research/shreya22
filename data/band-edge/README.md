@@ -15,7 +15,7 @@ Point-to-point nonstop markets, 100 nm either side of the edge, split by where t
 | ADR 0009 origin-band pool | 771 / 538 | 139 -> **84** | 3 % -> **52 %** | **1.64** |
 
 The jump is not widebodies. The pool does not add long-haul types just over the edge; the network-wide pools of the two bands have almost the same composition (151-200 seat narrowbodies 65 % -> 80 %, widebodies > 260 seats 0.6 % -> 1.1 %).
-It is **business jets** (Global 5000, Challenger 300, Gulfstream G-V, Challenger 3; 8 to 13 seats; charter and fractional operators, T-100 code `688`, `609`, `667`, `515`) taken from **thin origin pools**:
+It is **business jets** (Global 5000, Challenger 300, Gulfstream G-V, Challenger 3; 8 to 13 seats per departure; T-100 codes `688`, `609`, `667`, `515`, flown in Q1 2019 by small carriers such as 27Q and 3EQ) taken from **thin origin pools**:
 
 * A pool is the origin's own T-100 departures in the band. In 1,500 to 2,000 nm, 92 origins have one; 26 of them have under 10 departures and 13 have half or more of their departures in <= 20-seat types
   (in 1,000 to 1,500 nm: 168 origins, 25 thin, 5 business-jet-dominated). A pool of one business-jet departure becomes 100 % of the mix of every leg of that origin in the band.
@@ -24,7 +24,7 @@ It is **business jets** (Global 5000, Challenger 300, Gulfstream G-V, Challenger
 * Removing those legs leaves a step of **1.08** for origin-band legs, the same as the 1.07 of observed T-100 legs. So the whole excess of the 1.64 is this effect; the real (observed) step of about 7 % remains.
 * The same mechanism, weaker, is at 2,000 nm (1.06 origin-band vs 1.14 observed there; 19 business-jet legs above) and absent at 1,000 nm (0.95; 10 legs). It is a feature of thin pools, not of the 1,500 edge as such;
   the edge matters because the 1,500 to 2,000 nm band has the most thin pools.
-* Payload-range does not remove them: a 12-seat jet at LF 0.5 (the NW-57 floor) is range-feasible for 1,500 to 2,000 nm with room to spare, and the types are kept.
+* Payload-range does not remove them: the types pass the ADR 0009 range test at these distances (the legs exist in the run with these mixes).
 * These legs are real in the sense that the model is internally consistent, and wrong in the sense that Aspen to Albany is not flown by a Gulfstream with 130 passengers a quarter; the demand is small in absolute terms but fuel per passenger is ten times that of an airliner.
   ADR 0009 acknowledges the pool "can give a thin market an aircraft larger than its demand would justify"; this is the opposite case (smaller), which it did not consider.
   Under the responsive gauge the NW-60 pool reference traffic will interact with the same pools (not run here).
@@ -68,14 +68,14 @@ changes are against the same run's own point-to-point network. The `adr0009` row
    passengers per day <= 53.5 *and* distance > 1,502 (58 markets connect; the share of connected decision-set passengers falls from 3.4 % to 0.9 %), and a distance cut-off cross-validates at about zero (CV fuel change +0.8 %, against -0.6 % for the default).
    So the 1,500 nm value is retained at one decimal but is no longer the finding; the demand condition is. The tree is not unique: `win250` (no prior) puts the threshold at 1,380, `prior30win250` at 1,502.
 3. **The hybrid fuel saving falls by more than the edge shifts did.** -0.70 % (default) -> -0.28 % (`prior30`) of point-to-point fuel; proxy +0.99 % -> +0.22 %. NW-62's edge shifts gave -0.27 to -0.42 % and +0.36 to +1.47 %: the fixed value lies inside that
-   range, i.e. the shifted-edge results were the better estimate of the band-edge-free answer than the base. About 60 % of the base hybrid saving is the business-jet artefact.
+   range, i.e. the shifted-edge results sit nearer the fixed value than the base does. Roughly 60 % of the base hybrid saving (0.70 to 0.28) goes away with the prior.
 4. **Is the point-to-point side or the hub-and-spoke side wrong?** Hub-and-spoke fuel over point-to-point is 1.129 (default) and 1.143 (`prior30`): the pricing of thin P2P legs by business jets lowers the P2P fuel advantage by 1.4 points. Direction of the proxy ratio unchanged (1.370 -> 1.373).
 5. **What does not change.** The sign pair (fuel falls, proxy rises) and the HS-saves-on-thin-long-markets story: every refit has a thin-demand condition (<= 53.5 to 86 pax/day).
 
 ## Recommendation (flagged, not applied)
 
-Use `pool_prior_departures = 30` as the proposed default for the origin-band pool, keeping ADR 0009's origin-and-band pool. Reasons: removes the artefact (step 1.64 -> 1.00 in origin-band legs), makes the fitted threshold edge-independent, a conservative
-size (N0 is 6 % of a typical 500-departure origin-band pool; sensitivity `prior100` gives the same: step 1.055, threshold 1,502). It changes the ADR 0009 rule, so it needs the user's decision (and a superseding ADR); this task does not make it. The default stays ADR 0009 in code,
+Use `pool_prior_departures = 30` as the proposed default for the origin-band pool, keeping ADR 0009's origin-and-band pool. Reasons: removes the artefact (step 1.64 -> 1.00 in origin-band legs), makes the fitted threshold edge-independent, a modest
+size (N0 = 30 is 16 % of the median 1,000 to 1,500 nm pool of 188 departures; sensitivity `prior100` gives the same: step 1.055, threshold 1,502). It changes the ADR 0009 rule, so it needs the user's decision (and a superseding ADR); this task does not make it. The default stays ADR 0009 in code,
 CLI and every committed result outside this folder.
 
 ## Limits
@@ -85,7 +85,7 @@ CLI and every committed result outside this folder.
   they are legitimate data in the pool; the issue is that they are used as the mix of unrelated commercial markets.
 * Observed gauge only. The responsive gauge's reference traffic for pooled legs (`pool_reference_traffic`) uses the same pools and was not rerun. The calibration bands of the responsive gauge are not shifted.
 * Hybrid whole-network totals were computed with the hybrid defaults (`--hybrid-outside p2p`, ADR 0017).
-* The attribution of the 1.64 to business jets uses the market table's attributed P2P fuel (average attribution, ADR 0016) for fuel and the leg's own flights for composition.
+* The attribution of the 1.64 to business-jet-dominated legs (at least half of flights in <= 20-seat types) uses the market table's attributed P2P fuel (average attribution, ADR 0016) for fuel and the leg's own flights for composition.
 * `window` mode does not renormalise for density: a window with few origin departures is a thin pool just like a band; it is intended to be used together with the prior.
 
 ## Reproduce
