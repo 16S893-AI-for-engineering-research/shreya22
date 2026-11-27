@@ -27,7 +27,7 @@ It is **business jets** (Global 5000, Challenger 300, Gulfstream G-V, Challenger
 * Payload-range does not remove them: the types pass the ADR 0009 range test at these distances (the legs exist in the run with these mixes).
 * These legs are real in the sense that the model is internally consistent, and wrong in the sense that Aspen to Albany is not flown by a Gulfstream with 130 passengers a quarter; the demand is small in absolute terms but fuel per passenger is ten times that of an airliner.
   ADR 0009 acknowledges the pool "can give a thin market an aircraft larger than its demand would justify"; this is the opposite case (smaller), which it did not consider.
-  Under the responsive gauge the NW-60 pool reference traffic will interact with the same pools (not run here).
+  The responsive gauge uses the same pools for its reference traffic (not rerun here).
 
 ## 2. The fix, as parameters (AC2). Default unchanged.
 
@@ -62,8 +62,8 @@ changes are against the same run's own point-to-point network. The `adr0009` row
 
 (hybrid = whole-network rerun; "edge -> x" rows use that variant's own refitted rule, as in NW-62. Hybrid proxy rises in every row: the sign of the trade-off does not depend on the pooling.)
 
-1. **The jump goes away with the prior.** With `prior30` the step at 1,500 is 1.06, and the observed-T-100 step is 1.07 either way. The scan's best distance cut-off collapses from -2.91 % to -0.07 % (at T = 1,650): with
-   realistic aircraft on those legs, connecting markets longer than 1,500 nm saves almost nothing by distance alone.
+1. **The jump goes away with the prior.** With `prior30` the step at 1,500 is 1.06, and the observed-T-100 step is 1.07 either way. The scan's best distance cut-off (with the base rule's demand and detour conditions) collapses from -2.91 % to -0.07 % (at T = 1,650); the distance cut-off alone goes from -1.07 % (T = 2,500) to +0.10 %,
+   i.e. no saving. With plausible aircraft on those legs, connecting markets just by length saves almost nothing.
 2. **The fitted threshold becomes stable but means less.** With the prior the refitted threshold is 1,502 nm in all five edge variants (against 1,262 to 1,668), but the rule it sits in is a demand rule: its leaf is
    passengers per day <= 53.5 *and* distance > 1,502 (58 markets connect; the share of connected decision-set passengers falls from 3.4 % to 0.9 %), and a distance cut-off cross-validates at about zero (CV fuel change +0.8 %, against -0.6 % for the default).
    So the 1,500 nm value is retained at one decimal but is no longer the finding; the demand condition is. The tree is not unique: `win250` (no prior) puts the threshold at 1,380, `prior30win250` at 1,502.
@@ -75,12 +75,12 @@ changes are against the same run's own point-to-point network. The `adr0009` row
 ## Recommendation (flagged, not applied)
 
 Use `pool_prior_departures = 30` as the proposed default for the origin-band pool, keeping ADR 0009's origin-and-band pool. Reasons: removes the artefact (step 1.64 -> 1.00 in origin-band legs), makes the fitted threshold edge-independent, a modest
-size (N0 = 30 is 16 % of the median 1,000 to 1,500 nm pool of 188 departures; sensitivity `prior100` gives the same: step 1.055, threshold 1,502). It changes the ADR 0009 rule, so it needs the user's decision (and a superseding ADR); this task does not make it. The default stays ADR 0009 in code,
+size (N0 = 30 is 16 % of the median 1,000 to 1,500 nm pool of 188 departures; sensitivity `prior100` gives the same: all-market step 1.055, threshold 1,502). It changes the ADR 0009 rule, so it needs the user's decision (and a superseding ADR); this task does not make it. The default stays ADR 0009 in code,
 CLI and every committed result outside this folder.
 
 ## Limits
 
-* One rerun per row; no uncertainty on the thresholds. `prior30` and `win250` are one setting each (screening at the base edge: `results_screen.json`: `prior100` -1.19 % / `win100` -2.80 % refitted rule fuel; `win100` leaves a smaller business-jet effect, `win250` less again).
+* One rerun per row; no uncertainty on the thresholds. `prior30` and `win250` are one setting each (screening at the base edge: `results_screen.json`: `prior100`: attributed refitted-rule fuel -1.19 %, threshold 1,502, step 1.055; `win100`: -2.80 %, thresholds 1,456 and 2,031, step 1.095: a narrow window leaves more of the effect).
 * The business-jet legs are identified by seats per departure of the T-100 aircraft code (<= 20), not by an independent operator list. Cargo-coded rows are already excluded (AIRCRAFT_CONFIG == 1). The business-jet departures are real 2019 T-100 flights (charter) so
   they are legitimate data in the pool; the issue is that they are used as the mix of unrelated commercial markets.
 * Observed gauge only. The responsive gauge's reference traffic for pooled legs (`pool_reference_traffic`) uses the same pools and was not rerun. The calibration bands of the responsive gauge are not shifted.
