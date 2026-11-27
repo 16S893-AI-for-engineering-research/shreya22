@@ -1,0 +1,83 @@
+{
+ "label": "Committed files read by scripts/run_results.py (NW-64); sha256 of each",
+ "directories": {
+  "data/national-2019q1": {
+   "what": "national Q1 2019 run, observed gauge: legs, proxy by structure and airport; fuel-gap decomposition",
+   "digest_sha256": "2a3edd6eeaf5ecd9bf5bd25e489493e2d6d9b3e9105da8bce2dfb78a71038f4d",
+   "files": {
+    "national-2019q1/gauge-observed/segments.csv.gz": "70c75e5878f41614c26f5ef19800a7e5b6a1e99e26ce8cf2f4470266b1757ad7",
+    "national-2019q1/gauge-observed/manifest.json": "ea90cfe881cfa784c889acc76676350e25d4f1b3e702b94d92b8db266d6be18c",
+    "national-2019q1/gauge-observed/exposure-proxy/exposure_proxy_by_structure.csv": "da1217b59d3f70cc5217436fb6c9cf39df2115abf7977b0402eb54fd35210337",
+    "national-2019q1/gauge-observed/exposure-proxy/exposure_proxy_by_airport.csv": "b86ccedaf107dac8eb5361e604d59051bf407c056fb2fbd0731c26dcc0a4a1d3",
+    "national-2019q1/fuel-gap/gap_analysis.json": "86d2e4ab78db48c20259543e0f7fe94c0f86179633dc17d96b6f93810e89497b"
+   }
+  },
+  "data/market": {
+   "what": "market tables (both gauges), average-vs-marginal check",
+   "digest_sha256": "dc1c556b1292ca685232f095eef7d16ba35e559955bfaf408307dddcb4cb6557",
+   "files": {
+    "market/national-2019Q1-observed/market_table.csv.gz": "de93fe3d87f41c5c04410ebf37af4cc6d3f09fc150ea2026337e7e63c9644849",
+    "market/national-2019Q1-responsive/market_table.csv.gz": "3ed6c2351cde6a7746659bed160092b4415cebc808ad5b8aff29d632414ce38c",
+    "market/marginal-check/observed/marginal_summary.json": "0e3dc9455abf7b63ecbfd29c78e4b734be7ef18efafb71d626dae012d7bd4b41",
+    "market/marginal-check/responsive/marginal_summary.json": "65ee556b75171028ca4a5c647440163222265ae3b65b856270d1c46dcc2005a6"
+   }
+  },
+  "data/conditions": {
+   "what": "rules and quadrant shares",
+   "digest_sha256": "d600bfeaf0b280ce4570bf0fb8d37103f00871262d33df68996df1ce57c4017b",
+   "files": {
+    "conditions/rules_summary.json": "a76ebde2caf4123dfe0287a03e6fe088c1ac837e0344def3700879c7ba5edd24",
+    "conditions/hybrid_rules/observed_fuel_led.json": "38a2b97954e4cdd873b65a3fe1c3977087e7686e6f66139a2333ab17c0f3fb36",
+    "conditions/hybrid_rules/observed_both_axes.json": "400951cbca769505ba74fc63b91fc249fff916e26c10f4a761267c843176b898",
+    "conditions/hybrid_rules/observed_proxy_led.json": "d658912cf9ec0ac3b10da8ed0d0f2ef9f1a0e60df4178adba8e39761cf3f108f"
+   }
+  },
+  "data/hybrid": {
+   "what": "full-pipeline hybrid runs and the band-edge study",
+   "digest_sha256": "71d831d3aa57e0098e2c905fc990c9f79d36baddfe1605c5cdb1ca3b57b09b52",
+   "files": {
+    "hybrid/results.json": "e419ca7c28898a30d53f94aae669d013e87da7cbcbf184c70d02051fb876ff37",
+    "hybrid/band_edges_fits.json": "7cc3b3bdaf6b9eaa823227c7731e7e765d5988d8ef03110eed6bc44c4efc5a43",
+    "hybrid/points.csv": "bd36be8a288951dd76850b6ec917a5af12ee5642a244055a16f824ef2caf9604"
+   }
+  },
+  "data/sensitivity": {
+   "what": "sensitivity tables v2 (observed headline, responsive sensitivity)",
+   "digest_sha256": "d63ee17444da27beb558ca20439849edd9a71b8227f2900e12dc770f972f9d92",
+   "files": {
+    "sensitivity/national-q1-v2/observed/sensitivity_table.json": "8807144420a69ca911ffdaf0e5d6f519c6bca008921c5fa4df1fcba83f1bfc4c",
+    "sensitivity/national-q1-v2/observed/sensitivity_table.md": "2217f9a6e8293dfa5aa254bb7c6b5a55678d9c27a230b0cb3f9a700147f3ab94",
+    "sensitivity/national-q1-v2/responsive/sensitivity_table.json": "460f5819862fe79e701bd30e91e3bd9e8dc0c0433c3ae7eaf501017641a2658f",
+    "sensitivity/national-q1-v2/responsive/sensitivity_table.md": "e16613961472fb4be505336d074a6d6b9bd35ece2f0ccffd513f6ad68ff650ac"
+   }
+  },
+  "data (map outline)": {
+   "what": "site world outline for the airport map",
+   "digest_sha256": "624ac23827b1555da33d22f39402fd53e61d51c001aeceafbffdf5c738b88e78",
+   "files": {
+    "world-outline.path.txt": "894f9c76ea76ca7309afb895d4ff7f907b4599bd50fec2e774ad1c0bd7aadd05"
+   }
+  }
+ },
+ "outputs": [
+  "airport_changes.csv",
+  "fig-airport-map.png",
+  "fig-airport-map.svg",
+  "fig-heatmap-observed.png",
+  "fig-heatmap-observed.svg",
+  "fig-heatmap-responsive.png",
+  "fig-heatmap-responsive.svg",
+  "fig-sensitivity.png",
+  "fig-sensitivity.svg",
+  "fig-totals.png",
+  "fig-totals.svg",
+  "fig-tradeoff.png",
+  "fig-tradeoff.svg",
+  "heatmap_data.csv",
+  "sensitivity_grid_observed.csv",
+  "sensitivity_grid_responsive.csv",
+  "species_ratio.csv",
+  "totals.csv",
+  "tradeoff_points.csv"
+ ]
+}
