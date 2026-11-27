@@ -1,0 +1,12 @@
+NW-63 modelling choices (all reversible; none is an ADR; ADR 0009 is not edited, the default is unchanged)
+
+1. pool_prior_departures (N0, default 0 = off).  The origin's band pool gets the network pool of the same band added, scaled to N0
+   departures (weights on deps, seats, pax).  Chosen over a minimum-pool-size cutoff because a cutoff creates a new discontinuity.
+   N0 = 30 is a screening value (prior100 gives the same threshold and step); it is not calibrated.
+2. pool_halfwidth_nm (h, default 0 = off).  Overlapping bands: origin's segments within h nm of the leg, triangular weight.  Band edges
+   then do not decide the pool.  Network fallback uses the same window.
+3. Both apply to the ADR 0009 plan (p2p_rule.plan_p2p) and the NW-56 leg fill (leg_mix.fill_leg_mixes).  Not applied to the responsive-gauge
+   calibration/pool reference traffic (gauge.py keeps the ADR 0009 band pools).  Observed gauge only.
+4. Parameters are recorded in manifests only when non-zero, so default manifests/outputs are byte-identical to before (tested).
+5. Proposed default (needs the user's decision and a superseding ADR): pool_prior_departures = 30.  Not applied.
+Limits: see README.md.

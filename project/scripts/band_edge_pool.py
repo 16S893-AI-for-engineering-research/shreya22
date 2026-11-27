@@ -7,7 +7,8 @@ observed gauge (the headline, ADR 0015), 2019 carrier hubs, p2p_rule adr0009, sp
     uv run --directory project -p 3.11 python scripts/band_edge_pool.py hybrid MODE VARIANT [WORKDIR]  # whole-network hybrid rerun
 
 MODE     adr0009 (the default pooling, ADR 0009) | prior<N0> (pool_prior_departures = N0, e.g. prior100)
-         | win<h> (pool_halfwidth_nm = h, e.g. win250).   NOT defaults: proposals (NW-63).
+         | win<h> (pool_halfwidth_nm = h, e.g. win250)
+         | prior<N0>win<h> (both, e.g. prior30win250).   NOT defaults: proposals (NW-63).
 VARIANT  base | e1500_1250 | e1500_1750 | scale0.833 | scale1.167   (the NW-62 band-edge shifts)
 WORKDIR  default /tmp/nw63; may hold perf-observed.json (OpenAP per-flight cache) and pop_cache.json.
 The main() guard matters: CachedPerf prefetch spawns worker processes that re-import this file.
@@ -41,6 +42,9 @@ def params_for(mode: str, variant: str):
         kw["pool_prior_departures"] = float(mode[5:])
     elif re.fullmatch(r"win\d+(\.\d+)?", mode):
         kw["pool_halfwidth_nm"] = float(mode[3:])
+    elif re.fullmatch(r"prior\d+(\.\d+)?win\d+(\.\d+)?", mode):          # both knobs, e.g. prior30win250
+        a, b = mode[5:].split("win")
+        kw["pool_prior_departures"], kw["pool_halfwidth_nm"] = float(a), float(b)
     else:
         raise SystemExit(f"unknown mode {mode!r}")
     return p2p_rule.P2PParams(band_edges_nm=VARIANTS[variant], **kw)

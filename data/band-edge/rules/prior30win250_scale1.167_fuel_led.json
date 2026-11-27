@@ -1,0 +1,161 @@
+{
+ "kind": "market-level hybrid rule candidate (NW-61, ADR 0014)",
+ "decision": "nonstop: route the market point-to-point nonstop when a leaf says nonstop=true; otherwise connect it through its hub-and-spoke routing",
+ "applies_to": "markets with routing_case == 'p2p_nonstop_hs_connecting' (nonstop in point-to-point, via hub in hub-and-spoke); every other market keeps its routing",
+ "metric": "fuel_kg",
+ "metric_label": "fuel",
+ "is_proxy": false,
+ "label_note": "fuel burn (flight phase), CO2-proportional",
+ "gauge": "observed",
+ "fit_weighting": "fuel_led",
+ "features": [
+  "distance_nm",
+  "passengers_per_day",
+  "hs_detour",
+  "n_small_endpoints"
+ ],
+ "feature_definitions": {
+  "distance_nm": "great-circle stage length, nm",
+  "passengers_per_day": "market Q1 2019 passengers / 90",
+  "hs_detour": "hub-and-spoke path length / great-circle distance (>= 1)",
+  "n_small_endpoints": "number of the two endpoints that are 'small' airports (not a 2019 hub, under 0.25 % of originating passengers)"
+ },
+ "inequalities": "'<=' sends a market left; '>' sends it right; all conditions in 'if' must hold",
+ "leaves": [
+  {
+   "if": [
+    {
+     "feature": "distance_nm",
+     "op": "<=",
+     "threshold": 1501.57106
+    },
+    {
+     "feature": "passengers_per_day",
+     "op": "<=",
+     "threshold": 112.111111
+    }
+   ],
+   "nonstop": true,
+   "n_markets": 15823,
+   "weight": 423384581.56174004,
+   "weight_nonstop_lower": 391004434.92152
+  },
+  {
+   "if": [
+    {
+     "feature": "distance_nm",
+     "op": "<=",
+     "threshold": 1501.57106
+    },
+    {
+     "feature": "passengers_per_day",
+     "op": "<=",
+     "threshold": 114.5555555
+    },
+    {
+     "feature": "passengers_per_day",
+     "op": ">",
+     "threshold": 112.111111
+    }
+   ],
+   "nonstop": false,
+   "n_markets": 12,
+   "weight": 6385631.071,
+   "weight_nonstop_lower": 2694696.951
+  },
+  {
+   "if": [
+    {
+     "feature": "distance_nm",
+     "op": "<=",
+     "threshold": 1501.57106
+    },
+    {
+     "feature": "passengers_per_day",
+     "op": ">",
+     "threshold": 114.5555555
+    }
+   ],
+   "nonstop": true,
+   "n_markets": 690,
+   "weight": 607956726.615,
+   "weight_nonstop_lower": 607878935.572
+  },
+  {
+   "if": [
+    {
+     "feature": "distance_nm",
+     "op": ">",
+     "threshold": 1501.57106
+    },
+    {
+     "feature": "passengers_per_day",
+     "op": "<=",
+     "threshold": 53.5
+    }
+   ],
+   "nonstop": true,
+   "n_markets": 1845,
+   "weight": 94919414.33243999,
+   "weight_nonstop_lower": 69550356.04462999
+  },
+  {
+   "if": [
+    {
+     "feature": "distance_nm",
+     "op": ">",
+     "threshold": 1501.57106
+    },
+    {
+     "feature": "passengers_per_day",
+     "op": "<=",
+     "threshold": 86.22222225
+    },
+    {
+     "feature": "passengers_per_day",
+     "op": ">",
+     "threshold": 53.5
+    }
+   ],
+   "nonstop": false,
+   "n_markets": 71,
+   "weight": 37024128.786000006,
+   "weight_nonstop_lower": 9364935.470000003
+  },
+  {
+   "if": [
+    {
+     "feature": "distance_nm",
+     "op": ">",
+     "threshold": 1501.57106
+    },
+    {
+     "feature": "passengers_per_day",
+     "op": ">",
+     "threshold": 86.22222225
+    }
+   ],
+   "nonstop": true,
+   "n_markets": 100,
+   "weight": 77180203.82900001,
+   "weight_nonstop_lower": 77080628.17300001
+  }
+ ],
+ "caveat": "fitted to average-cost attribution (ADR 0014); median 3-13 % (max about 50 %) per-market error vs marginal under the responsive gauge (NW-59). Evaluate with the full pipeline (NW-62).",
+ "candidate": "fuel_led",
+ "description": "connect via hub where the fuel-stake-weighted tree says hub-and-spoke burns less fuel",
+ "band_edges_nm": [
+  291.666667,
+  583.333333,
+  875.0,
+  1166.666667,
+  1750.0,
+  2333.333333,
+  2916.666667,
+  4083.333333
+ ],
+ "variant": "scale1.167",
+ "pool_mode": "prior30win250",
+ "tree_text": "if distance_nm <= 1502:\n  if passengers_per_day <= 114.6:\n    if passengers_per_day <= 112.1:\n      -> nonstop   (n=15823, 92.4% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=12, 42.2% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=690, 100.0% of passengers here have nonstop lower)\nelse:\n  if passengers_per_day <= 86.22:\n    if passengers_per_day <= 53.5:\n      -> nonstop   (n=1845, 73.3% of passengers here have nonstop lower)\n    else:\n      -> connect via hub   (n=71, 25.3% of passengers here have nonstop lower)\n  else:\n    -> nonstop   (n=100, 99.9% of passengers here have nonstop lower)",
+ "note": "NW-63: fuel_led refitted on the market table of pool mode prior30win250, band-edge variant scale1.167"
+}

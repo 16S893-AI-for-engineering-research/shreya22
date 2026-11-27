@@ -1,0 +1,11 @@
+CAUGHT uniform window weight !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+MISSED window ignores band-width (h doubled) ...................                                                      [100%]
+MISSED window boundary included (w>=0 w/ clamp) ...................                                                      [100%]
+CAUGHT prior scale uses n0 only !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+CAUGHT prior drops origin pool !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+CAUGHT prior invents pool !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+CAUGHT default leaks (halfwidth default 1) !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+CAUGHT as_dict always records !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+CAUGHT validation removed !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+CAUGHT network window uses band !!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+CAUGHT combined: window 2h and no weight guard (the two single mutants are equivalent: each guard covers the other)
