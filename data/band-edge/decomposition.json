@@ -1,0 +1,4844 @@
+{
+ "definition": [
+  "stage-length band edge, versus observed T-100 legs at the same distances?  Observed gauge (ADR 0015 headline), national Q1 2019.",
+  "",
+  "    uv run --directory project -p 3.11 python scripts/band_edge_decompose.py [--work /tmp/nw63] [--out ../data/band-edge]",
+  "        [--modes adr0009,prior30,win250,prior30win250]",
+  "",
+  "Needs scripts/band_edge_pool.py run MODE base (run-MODE-base/segments.csv, mt-MODE-base/market_table.csv.gz) for each mode.",
+  "Unit of analysis: point-to-point NONSTOP markets (market table p2p_legs == 1; fuel = the market's attributed P2P fuel, composition weighted by the",
+  "market's own leg's flights), split by the leg's mix source",
+  "(segments.csv mix_source: t100 = observed T-100 mix, origin_band = ADR 0009 pool).  Window = 100 nm either side of the edge",
+  "(the NW-62 definition).  Per window: legs, flights, flight-weighted seats per departure, share of flights by seat class, fuel per",
+  "passenger-nm, and the NW-62 step (above / below).  Per mode, the origin pools themselves: number of origins with a pool in the bands"
+ ],
+ "window_nm": 100.0,
+ "modes": {
+  "adr0009": {
+   "by_edge": {
+    "1000": {
+     "t100_below": {
+      "legs": 443,
+      "flights": 82404.63512196482,
+      "mean_seats_per_departure_flight_weighted": 148.37535885518685,
+      "flight_share_by_seat_class": {
+       "<=20": 0.002487966596088425,
+       "21-50": 0.017118009674004595,
+       "51-100": 0.1454440542079125,
+       "101-150": 0.22445816617173125,
+       "151-200": 0.600495977726521,
+       "201-260": 0.00737789739535539,
+       ">260": 0.002617928228386684
+      },
+      "fuel_per_paxnm_kg": 0.04827096076331653,
+      "top_types_flight_share": [
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.2091644382935206
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.16282794824074642
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.1366463720141165
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.11568976849784006
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06788282527689124
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.06038372494626301
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.041090206941196424
+       },
+       {
+        "code": "638",
+        "name": "Canadair CRJ 900",
+        "seats_per_dep": 76.1,
+        "share": 0.04003321069437478
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 358,
+      "flights": 58087.929928558886,
+      "mean_seats_per_departure_flight_weighted": 142.12645659676403,
+      "flight_share_by_seat_class": {
+       "<=20": 0.021489210738459635,
+       "21-50": 0.0064074598246112655,
+       "51-100": 0.183860960251016,
+       "101-150": 0.22869372614312636,
+       "151-200": 0.5515057431356692,
+       "201-260": 0.0037984010753998607,
+       ">260": 0.004244498831717641
+      },
+      "fuel_per_paxnm_kg": 0.04873789583188484,
+      "top_types_flight_share": [
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.19522985749326624
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.1948901532767877
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.11945746824590202
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.09954508959298772
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.09785686644058013
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.07948562174781663
+       },
+       {
+        "code": "678",
+        "name": "Embraer 190",
+        "seats_per_dep": 99.8,
+        "share": 0.031205651688332423
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.030615913992871724
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 1333,
+      "flights": 10356.735345955247,
+      "mean_seats_per_departure_flight_weighted": 114.39259995281348,
+      "flight_share_by_seat_class": {
+       "<=20": 0.05943456220472657,
+       "21-50": 0.051853574424067156,
+       "51-100": 0.3375525807915141,
+       "101-150": 0.2399583475467528,
+       "151-200": 0.30842698534170293,
+       "201-260": 0.002054955581340871,
+       ">260": 0.0007189941098957107
+      },
+      "fuel_per_paxnm_kg": 0.05501061710466118,
+      "top_types_flight_share": [
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.18311702744018923
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.13381044325059074
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.11915444942229965
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.09734749270545835
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.0856587526326718
+       },
+       {
+        "code": "638",
+        "name": "Canadair CRJ 900",
+        "seats_per_dep": 76.1,
+        "share": 0.0607332734127961
+       },
+       {
+        "code": "631",
+        "name": "Canadair RJ-700",
+        "seats_per_dep": 68.5,
+        "share": 0.057972183681871015
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.03470762725798042
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 1074,
+      "flights": 7470.07515782271,
+      "mean_seats_per_departure_flight_weighted": 124.56062189657594,
+      "flight_share_by_seat_class": {
+       "<=20": 0.06406575446795867,
+       "21-50": 0.023290096935592065,
+       "51-100": 0.2800349604024862,
+       "101-150": 0.19065331540932615,
+       "151-200": 0.4347797542640091,
+       "201-260": 0.0057757061921768485,
+       ">260": 0.001400412328451
+      },
+      "fuel_per_paxnm_kg": 0.05206723784089949,
+      "top_types_flight_share": [
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.17319104398992988
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.15898865468810192
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.13630026757222757
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.1085734141140903
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.0789957876397541
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.047814081590486064
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.04226639521382746
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.03184428043767807
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.0096732085126252,
+     "origin_band_step_above_over_below": 0.946494342025618,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 0.946494342025618,
+      "step_without_those_legs": 0.9365886119910641,
+      "legs_below_above_all": [
+       1333,
+       1074
+      ],
+      "legs_below_above_without": [
+       1327,
+       1064
+      ],
+      "share_of_window_legs": 0.006647278770253427,
+      "share_of_window_fuel": 0.045616419359336156,
+      "share_of_window_passengers": 0.004496123120990321
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 10,
+      "legs_below": 6,
+      "origins_above": 3,
+      "top_origins_above": [
+       {
+        "origin": "RST",
+        "legs": 3,
+        "passengers": 2050.0,
+        "fuel_kg": 1257442.237,
+        "share_of_window_origin_band_fuel": 0.01384944501532609
+       },
+       {
+        "origin": "HPN",
+        "legs": 5,
+        "passengers": 1800.0,
+        "fuel_kg": 628545.3238,
+        "share_of_window_origin_band_fuel": 0.006922786308162189
+       },
+       {
+        "origin": "TXK",
+        "legs": 2,
+        "passengers": 390.0,
+        "fuel_kg": 284055.749,
+        "share_of_window_origin_band_fuel": 0.003128584646916683
+       }
+      ],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       0.4830189652149787,
+       0.05140814645678116
+      ]
+     }
+    },
+    "1500": {
+     "t100_below": {
+      "legs": 122,
+      "flights": 20633.179424581347,
+      "mean_seats_per_departure_flight_weighted": 156.3009496092305,
+      "flight_share_by_seat_class": {
+       "<=20": 0.03222517772504262,
+       "21-50": 0.0,
+       "51-100": 0.04589460760551328,
+       "101-150": 0.17650158153275652,
+       "151-200": 0.7341879900275876,
+       "201-260": 0.007820998681501818,
+       ">260": 0.0033696444275983007
+      },
+      "fuel_per_paxnm_kg": 0.046914212779546334,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.3069612042937542
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.17979784779230895
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.09525121031305274
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.08977901380598727
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08672256772676926
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.0741615486634965
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.0416869198303722
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.03333824511339989
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 121,
+      "flights": 21450.247425571033,
+      "mean_seats_per_departure_flight_weighted": 135.66471304362673,
+      "flight_share_by_seat_class": {
+       "<=20": 0.20821992966194605,
+       "21-50": 0.0014030545041582442,
+       "51-100": 0.02251463378977159,
+       "101-150": 0.13998382386530828,
+       "151-200": 0.5835823849878918,
+       "201-260": 0.04144234384132992,
+       ">260": 0.002853829349594023
+      },
+      "fuel_per_paxnm_kg": 0.0503060428282987,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21301864676861723
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.14686993785916977
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.09853186480149585
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.08761642241727698
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08286759956250987
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.07918463900175501
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.05711622430279837
+       },
+       {
+        "code": "774",
+        "name": "Dassault Falcon 2000",
+        "seats_per_dep": 8.0,
+        "share": 0.04755189904168886
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 771,
+      "flights": 6006.406853779019,
+      "mean_seats_per_departure_flight_weighted": 138.75877880563635,
+      "flight_share_by_seat_class": {
+       "<=20": 0.02514975981880467,
+       "21-50": 0.01502660295476576,
+       "51-100": 0.21835061573309028,
+       "101-150": 0.18287477635434732,
+       "151-200": 0.5484134882104402,
+       "201-260": 0.00787032548199669,
+       ">260": 0.0023144314465550525
+      },
+      "fuel_per_paxnm_kg": 0.047411785369911,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.19308112117849258
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1354032022198203
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.13097792501145306
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.09684317372668563
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.08275841742311249
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.0716643020757613
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.051928362357708355
+       },
+       {
+        "code": "631",
+        "name": "Canadair RJ-700",
+        "seats_per_dep": 68.5,
+        "share": 0.04573078476792547
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 538,
+      "flights": 10259.597218738174,
+      "mean_seats_per_departure_flight_weighted": 83.68354656290403,
+      "flight_share_by_seat_class": {
+       "<=20": 0.5211985479071357,
+       "21-50": 0.0030984966667187068,
+       "51-100": 0.01075219079382378,
+       "101-150": 0.11007883849040999,
+       "151-200": 0.3461857637107929,
+       "201-260": 0.007266478788524631,
+       ">260": 0.0014196836425943804
+      },
+      "fuel_per_paxnm_kg": 0.07776617412808226,
+      "top_types_flight_share": [
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.18636334218417416
+       },
+       {
+        "code": "609",
+        "name": "Bombardier BD-100-1A10 Challenger 300",
+        "seats_per_dep": 8.7,
+        "share": 0.1516692886593713
+       },
+       {
+        "code": "667",
+        "name": "Gulfstream III/V/ G-V Exec/ G-5/550",
+        "seats_per_dep": 12.9,
+        "share": 0.1385858183273588
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.1236361774179974
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.07241743005296379
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06383758718054428
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.05192410496559094
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.04623025530979062
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.072298560453116,
+     "origin_band_step_above_over_below": 1.6402287642480364,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.6402287642480364,
+      "step_without_those_legs": 1.0777296282328244,
+      "legs_below_above_all": [
+       771,
+       538
+      ],
+      "legs_below_above_without": [
+       768,
+       500
+      ],
+      "share_of_window_legs": 0.03132161955691368,
+      "share_of_window_fuel": 0.24755393621905974,
+      "share_of_window_passengers": 0.028464798040663996
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 38,
+      "legs_below": 3,
+      "origins_above": 10,
+      "top_origins_above": [
+       {
+        "origin": "ASE",
+        "legs": 8,
+        "passengers": 15570.0,
+        "fuel_kg": 14389341.603,
+        "share_of_window_origin_band_fuel": 0.11913441716867966
+       },
+       {
+        "origin": "GRR",
+        "legs": 7,
+        "passengers": 9020.0,
+        "fuel_kg": 7827277.516299999,
+        "share_of_window_origin_band_fuel": 0.06480478194551283
+       },
+       {
+        "origin": "MEM",
+        "legs": 5,
+        "passengers": 6440.0,
+        "fuel_kg": 2685569.1489,
+        "share_of_window_origin_band_fuel": 0.022234770995615553
+       },
+       {
+        "origin": "GUC",
+        "legs": 4,
+        "passengers": 1080.0,
+        "fuel_kg": 1096069.758,
+        "share_of_window_origin_band_fuel": 0.009074746809007684
+       },
+       {
+        "origin": "PBI",
+        "legs": 4,
+        "passengers": 1090.0,
+        "fuel_kg": 971354.4318,
+        "share_of_window_origin_band_fuel": 0.008042184784367093
+       }
+      ],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       0.5302488251158568,
+       0.048512475090709585
+      ]
+     }
+    },
+    "2000": {
+     "t100_below": {
+      "legs": 56,
+      "flights": 11662.106038257527,
+      "mean_seats_per_departure_flight_weighted": 156.7438877567873,
+      "flight_share_by_seat_class": {
+       "<=20": 0.09067217944680649,
+       "21-50": 0.0,
+       "51-100": 0.007288563465394467,
+       "101-150": 0.06660181680121292,
+       "151-200": 0.8340982095596656,
+       "201-260": 0.0009270155531340587,
+       ">260": 0.0004122151737865121
+      },
+      "fuel_per_paxnm_kg": 0.04716592906752011,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.23259418288581116
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.19273466289377164
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.15598948075555608
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.13524895750135932
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.09654632066458727
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.07329395753716006
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.05620450494493418
+       },
+       {
+        "code": "839",
+        "name": "Boeing B737 Max 900",
+        "seats_per_dep": 179.0,
+        "share": 0.015348838046120727
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 96,
+      "flights": 22368.16064666744,
+      "mean_seats_per_departure_flight_weighted": 145.3273152360347,
+      "flight_share_by_seat_class": {
+       "<=20": 0.19434166809617257,
+       "21-50": 0.0013174435047153623,
+       "51-100": 0.0003257813115696203,
+       "101-150": 0.09333095007474929,
+       "151-200": 0.6645688270214936,
+       "201-260": 0.005660787877780301,
+       ">260": 0.04045454211351906
+      },
+      "fuel_per_paxnm_kg": 0.053769359329703725,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21129453336267867
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.1502946075276338
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.12331593774803605
+       },
+       {
+        "code": "515",
+        "name": "Bomardier Challenger 350",
+        "seats_per_dep": 8.0,
+        "share": 0.07214848531691215
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06930489592762105
+       },
+       {
+        "code": "774",
+        "name": "Dassault Falcon 2000",
+        "seats_per_dep": 8.0,
+        "share": 0.06487068731285114
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.06095581905983715
+       },
+       {
+        "code": "667",
+        "name": "Gulfstream III/V/ G-V Exec/ G-5/550",
+        "seats_per_dep": 12.9,
+        "share": 0.05128942062435181
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 362,
+      "flights": 6043.314660503467,
+      "mean_seats_per_departure_flight_weighted": 121.88025806828604,
+      "flight_share_by_seat_class": {
+       "<=20": 0.28700615431570503,
+       "21-50": 0.007829046197720995,
+       "51-100": 0.017469841353328023,
+       "101-150": 0.10175291084280225,
+       "151-200": 0.5724391124298684,
+       "201-260": 0.011422047615663703,
+       ">260": 0.002080887244911642
+      },
+      "fuel_per_paxnm_kg": 0.05504172557058119,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21814793922366682
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.10237760254148394
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.08927344754596027
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.08316469987980156
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.08058576550568138
+       },
+       {
+        "code": "770",
+        "name": "Dassault Falcon 900/900EX",
+        "seats_per_dep": 13.4,
+        "share": 0.06921990001668066
+       },
+       {
+        "code": "682",
+        "name": "Dassault Falcon 2000EX/2000lxs",
+        "seats_per_dep": 10.0,
+        "share": 0.06921461776919402
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.05944949277250689
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 307,
+      "flights": 4490.123484748219,
+      "mean_seats_per_departure_flight_weighted": 127.4260292032706,
+      "flight_share_by_seat_class": {
+       "<=20": 0.291134427401046,
+       "21-50": 4.027069072677514e-05,
+       "51-100": 9.85843312178666e-06,
+       "101-150": 0.0974609944988039,
+       "151-200": 0.5668749450679106,
+       "201-260": 0.011691476263946562,
+       ">260": 0.03278802764444445
+      },
+      "fuel_per_paxnm_kg": 0.0585630233370027,
+      "top_types_flight_share": [
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.2876679875158125
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.19730043802115174
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1031667887224758
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.09751827868100207
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.08151669271054106
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.05058058054896307
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.05001362164291959
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.04744737285588428
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.140004244435226,
+     "origin_band_step_above_over_below": 1.063975061281574,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.063975061281574,
+      "step_without_those_legs": 1.0742996040979211,
+      "legs_below_above_all": [
+       362,
+       307
+      ],
+      "legs_below_above_without": [
+       350,
+       288
+      ],
+      "share_of_window_legs": 0.04633781763826607,
+      "share_of_window_fuel": 0.17672254124087033,
+      "share_of_window_passengers": 0.018770850918445277
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 19,
+      "legs_below": 12,
+      "origins_above": 3,
+      "top_origins_above": [
+       {
+        "origin": "SBA",
+        "legs": 10,
+        "passengers": 4650.0,
+        "fuel_kg": 5163726.724,
+        "share_of_window_origin_band_fuel": 0.04597245362226076
+       },
+       {
+        "origin": "MRY",
+        "legs": 7,
+        "passengers": 2910.0,
+        "fuel_kg": 3267381.316,
+        "share_of_window_origin_band_fuel": 0.02908936588721989
+       },
+       {
+        "origin": "HPN",
+        "legs": 2,
+        "passengers": 620.0,
+        "fuel_kg": 433651.247,
+        "share_of_window_origin_band_fuel": 0.003860779802363345
+       }
+      ],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       0.5252031409333575,
+       0.047491735561304815
+      ]
+     }
+    },
+    "2500": {
+     "t100_below": {
+      "legs": 11,
+      "flights": 630.7378622406723,
+      "mean_seats_per_departure_flight_weighted": 171.05053937907581,
+      "flight_share_by_seat_class": {
+       "<=20": 0.007023895656808814,
+       "21-50": 0.014047791313617629,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.972916589636486,
+       "201-260": 0.0,
+       ">260": 0.0060117233930875634
+      },
+      "fuel_per_paxnm_kg": 0.051129132311582975,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.549411434249833
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.41587472213168725
+       },
+       {
+        "code": "819",
+        "name": "Boeing 747-400",
+        "seats_per_dep": 47.5,
+        "share": 0.014047791313617629
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.007630433254965789
+       },
+       {
+        "code": "821",
+        "name": "Boeing B747-8",
+        "seats_per_dep": 0.0,
+        "share": 0.007023895656808814
+       },
+       {
+        "code": "627",
+        "name": "Boeing 777-200ER/200LR/233LR",
+        "seats_per_dep": 319.8,
+        "share": 0.0060117233930875634
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 10,
+      "flights": 925.6738510282142,
+      "mean_seats_per_departure_flight_weighted": 246.41284811435202,
+      "flight_share_by_seat_class": {
+       "<=20": 0.004689324941062462,
+       "21-50": 0.0,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.22112565269785364,
+       "201-260": 0.22290651617088628,
+       ">260": 0.5512785061901977
+      },
+      "fuel_per_paxnm_kg": 0.05089313750556532,
+      "top_types_flight_share": [
+       {
+        "code": "687",
+        "name": "Airbus Industrie A330-300/333",
+        "seats_per_dep": 292.4,
+        "share": 0.4456310818619015
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.2190430655170953
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.10965521651765094
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.10564742432829624
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.08269931413714036
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.028771122043062345
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.004689324941062462
+       },
+       {
+        "code": "624",
+        "name": "Boeing 767-400/ER",
+        "seats_per_dep": 242.9,
+        "share": 0.0038634506537909676
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 44,
+      "flights": 296.7892184494682,
+      "mean_seats_per_departure_flight_weighted": 184.32394049975474,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0027850798000377828,
+       "21-50": 2.780762770496394e-06,
+       "51-100": 0.0,
+       "101-150": 0.01670328361972799,
+       "151-200": 0.8586512470155978,
+       "201-260": 0.026418120193833328,
+       ">260": 0.09543948860803265
+      },
+      "fuel_per_paxnm_kg": 0.047892761908242064,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.4563625121871516
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.1346585870261104
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.08638543581198559
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.083192960732957
+       },
+       {
+        "code": "721",
+        "name": "Airbus Industrie A321-200n",
+        "seats_per_dep": 187.2,
+        "share": 0.07845308619974951
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.0631361292095328
+       },
+       {
+        "code": "839",
+        "name": "Boeing B737 Max 900",
+        "seats_per_dep": 179.0,
+        "share": 0.020159996864540695
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.018730797798586434
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 24,
+      "flights": 168.13213383161855,
+      "mean_seats_per_departure_flight_weighted": 218.98960702238762,
+      "flight_share_by_seat_class": {
+       "<=20": 0.006783931747158123,
+       "21-50": 0.0,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.6106171803711008,
+       "201-260": 0.061513812169802264,
+       ">260": 0.3210850757119386
+      },
+      "fuel_per_paxnm_kg": 0.06357844712616413,
+      "top_types_flight_share": [
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.2668305269538362
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.253830378882289
+       },
+       {
+        "code": "627",
+        "name": "Boeing 777-200ER/200LR/233LR",
+        "seats_per_dep": 319.8,
+        "share": 0.17964372918387825
+       },
+       {
+        "code": "687",
+        "name": "Airbus Industrie A330-300/333",
+        "seats_per_dep": 292.4,
+        "share": 0.11840992689281471
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.08995627453497569
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.06052589433064122
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.017622882771505245
+       },
+       {
+        "code": "788",
+        "name": "Bombardier Global 6000/Global Xrs",
+        "seats_per_dep": 13.4,
+        "share": 0.00560008450135356
+       }
+      ]
+     },
+     "t100_step_above_over_below": 0.9953843377474216,
+     "origin_band_step_above_over_below": 1.3275168228546588,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.3275168228546588,
+      "step_without_those_legs": 1.3275168228546588,
+      "legs_below_above_all": [
+       44,
+       24
+      ],
+      "legs_below_above_without": [
+       44,
+       24
+      ],
+      "share_of_window_legs": 0.0,
+      "share_of_window_fuel": 0.0,
+      "share_of_window_passengers": 0.0
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 0,
+      "legs_below": 0,
+      "origins_above": 0,
+      "top_origins_above": [],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       null,
+       0.05443761088573256
+      ]
+     }
+    }
+   },
+   "pools_adr0009": {
+    "1000-1500": {
+     "origins_with_pool": 168,
+     "pools_under_10_departures": 25,
+     "pools_half_or_more_le20_seat": 5,
+     "departure_percentiles_10_25_50": [
+      3.0,
+      46.25,
+      187.5
+     ],
+     "departure_share_by_seat_class_pooled_over_origins": {
+      "101-150": 0.17203815626592878,
+      "151-200": 0.6481031092987694,
+      "201-260": 0.03624359814558606,
+      "21-50": 0.0018058690744920992,
+      "51-100": 0.13490618704337484,
+      "<=20": 0.0012573120706813271,
+      ">260": 0.005645768101167504
+     }
+    },
+    "1500-2000": {
+     "origins_with_pool": 92,
+     "pools_under_10_departures": 26,
+     "pools_half_or_more_le20_seat": 13,
+     "departure_percentiles_10_25_50": [
+      1.0,
+      3.0,
+      90.5
+     ],
+     "departure_share_by_seat_class_pooled_over_origins": {
+      "101-150": 0.131841445581784,
+      "151-200": 0.8021333820764571,
+      "201-260": 0.048621265928556506,
+      "21-50": 2.6112387716732817e-05,
+      "51-100": 0.005614163359097556,
+      "<=20": 0.000992270733235847,
+      ">260": 0.010771359933152288
+     }
+    }
+   },
+   "p2p_plan": {
+    "nonstop_markets": 27191,
+    "origin_band_markets": 20096
+   }
+  },
+  "prior30": {
+   "by_edge": {
+    "1000": {
+     "t100_below": {
+      "legs": 443,
+      "flights": 82404.63512196482,
+      "mean_seats_per_departure_flight_weighted": 148.37535885518685,
+      "flight_share_by_seat_class": {
+       "<=20": 0.002487966596088425,
+       "21-50": 0.017118009674004595,
+       "51-100": 0.1454440542079125,
+       "101-150": 0.22445816617173125,
+       "151-200": 0.600495977726521,
+       "201-260": 0.00737789739535539,
+       ">260": 0.002617928228386684
+      },
+      "fuel_per_paxnm_kg": 0.04827096076331653,
+      "top_types_flight_share": [
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.2091644382935206
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.16282794824074642
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.1366463720141165
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.11568976849784006
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06788282527689124
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.06038372494626301
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.041090206941196424
+       },
+       {
+        "code": "638",
+        "name": "Canadair CRJ 900",
+        "seats_per_dep": 76.1,
+        "share": 0.04003321069437478
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 358,
+      "flights": 58087.929928558886,
+      "mean_seats_per_departure_flight_weighted": 142.12645659676403,
+      "flight_share_by_seat_class": {
+       "<=20": 0.021489210738459635,
+       "21-50": 0.0064074598246112655,
+       "51-100": 0.183860960251016,
+       "101-150": 0.22869372614312636,
+       "151-200": 0.5515057431356692,
+       "201-260": 0.0037984010753998607,
+       ">260": 0.004244498831717641
+      },
+      "fuel_per_paxnm_kg": 0.04873789583188484,
+      "top_types_flight_share": [
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.19522985749326624
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.1948901532767877
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.11945746824590202
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.09954508959298772
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.09785686644058013
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.07948562174781663
+       },
+       {
+        "code": "678",
+        "name": "Embraer 190",
+        "seats_per_dep": 99.8,
+        "share": 0.031205651688332423
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.030615913992871724
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 1335,
+      "flights": 9179.6171674322,
+      "mean_seats_per_departure_flight_weighted": 127.160004426025,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0004914451383070099,
+       "21-50": 0.04004294248191969,
+       "51-100": 0.3171461877165281,
+       "101-150": 0.25565496350181666,
+       "151-200": 0.38177986173217765,
+       "201-260": 0.003655498199552512,
+       ">260": 0.001229101229698376
+      },
+      "fuel_per_paxnm_kg": 0.051621969661354204,
+      "top_types_flight_share": [
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.16441475100079955
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.1390808410776433
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.13707400943656642
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.11485357852101377
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.08946033268390981
+       },
+       {
+        "code": "638",
+        "name": "Canadair CRJ 900",
+        "seats_per_dep": 76.1,
+        "share": 0.05868544418088473
+       },
+       {
+        "code": "631",
+        "name": "Canadair RJ-700",
+        "seats_per_dep": 68.5,
+        "share": 0.05750684321264461
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.0543700539280708
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 1074,
+      "flights": 6545.320177596232,
+      "mean_seats_per_departure_flight_weighted": 140.58659528513948,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0013572780252777705,
+       "21-50": 0.002692746933388027,
+       "51-100": 0.24762403115540363,
+       "101-150": 0.20936475885620398,
+       "151-200": 0.526644878973298,
+       "201-260": 0.009753490087962793,
+       ">260": 0.002562815968465735
+      },
+      "fuel_per_paxnm_kg": 0.04864300982463999,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.19199320920316748
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.16608326972700646
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.15585756406433443
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.10688513757657918
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.09846562100575128
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.06278352337176112
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.0502768610444699
+       },
+       {
+        "code": "677",
+        "name": "Embraer-Emb-170",
+        "seats_per_dep": 69.6,
+        "share": 0.029697933884643146
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.0096732085126252,
+     "origin_band_step_above_over_below": 0.9422927901384524,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 0.9422927901384524,
+      "step_without_those_legs": 0.9422927901384524,
+      "legs_below_above_all": [
+       1335,
+       1074
+      ],
+      "legs_below_above_without": [
+       1335,
+       1074
+      ],
+      "share_of_window_legs": 0.0,
+      "share_of_window_fuel": 0.0,
+      "share_of_window_passengers": 0.0
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 0,
+      "legs_below": 0,
+      "origins_above": 0,
+      "top_origins_above": [],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       null,
+       0.05021445190730748
+      ]
+     }
+    },
+    "1500": {
+     "t100_below": {
+      "legs": 122,
+      "flights": 20628.57795633264,
+      "mean_seats_per_departure_flight_weighted": 156.3011384042765,
+      "flight_share_by_seat_class": {
+       "<=20": 0.032232365963244226,
+       "21-50": 0.0,
+       "51-100": 0.045852222534765466,
+       "101-150": 0.17649505553808476,
+       "151-200": 0.7342799968102708,
+       "201-260": 0.007769963083733428,
+       ">260": 0.003370396069901315
+      },
+      "fuel_per_paxnm_kg": 0.046914212779546334,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.30696201343235563
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.17983653451000817
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.09527245731421946
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.08977601283764777
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08671904270043698
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.07417809134579735
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.041643596181030224
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.03334520847128967
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 121,
+      "flights": 21427.009693545137,
+      "mean_seats_per_departure_flight_weighted": 135.61968852314362,
+      "flight_share_by_seat_class": {
+       "<=20": 0.20844574553626252,
+       "21-50": 0.0014042502415332807,
+       "51-100": 0.022538399288431085,
+       "101-150": 0.13989908606677084,
+       "151-200": 0.5835221236249625,
+       "201-260": 0.041335426202285086,
+       ">260": 0.00285496903975451
+      },
+      "fuel_per_paxnm_kg": 0.0503060428282987,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21301427142220672
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.14674137392210634
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.09859375120512477
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.0877114429999117
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08284158026502213
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.07917926762737192
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.05705750580174869
+       },
+       {
+        "code": "774",
+        "name": "Dassault Falcon 2000",
+        "seats_per_dep": 8.0,
+        "share": 0.04760346938692402
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 771,
+      "flights": 5649.701593572549,
+      "mean_seats_per_departure_flight_weighted": 146.9620567308591,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0008685014743218802,
+       "21-50": 0.0036661472123944833,
+       "51-100": 0.19095161465245583,
+       "101-150": 0.19399262561938813,
+       "151-200": 0.5966649167535252,
+       "201-260": 0.010690788169873778,
+       ">260": 0.003165406118040658
+      },
+      "fuel_per_paxnm_kg": 0.04649869806178773,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21256822614363546
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.13755220281827157
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.12588616402029737
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.10532236265172859
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.08485570932840145
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.08485065409216133
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.06552294111442684
+       },
+       {
+        "code": "631",
+        "name": "Canadair RJ-700",
+        "seats_per_dep": 68.5,
+        "share": 0.028146724115924757
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 542,
+      "flights": 4497.70291371909,
+      "mean_seats_per_departure_flight_weighted": 168.57548508110213,
+      "flight_share_by_seat_class": {
+       "<=20": 0.004226970291970076,
+       "21-50": 0.00031273275742272754,
+       "51-100": 0.00791368954186857,
+       "101-150": 0.17313347796436002,
+       "151-200": 0.7822029262546177,
+       "201-260": 0.026086728144765432,
+       ">260": 0.00612347504499547
+      },
+      "fuel_per_paxnm_kg": 0.04650125857096059,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.23121587441018093
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.15672218838361113
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.147989289369495
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.12212582860062692
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.09004372555227484
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08305461633429921
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.0814194484101993
+       },
+       {
+        "code": "722",
+        "name": "Airbus Industrie A320-200n",
+        "seats_per_dep": 185.4,
+        "share": 0.02555936409546137
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.072298560453116,
+     "origin_band_step_above_over_below": 1.0000550662551768,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.0000550662551768,
+      "step_without_those_legs": 1.0000550662551768,
+      "legs_below_above_all": [
+       771,
+       542
+      ],
+      "legs_below_above_without": [
+       771,
+       542
+      ],
+      "share_of_window_legs": 0.0,
+      "share_of_window_fuel": 0.0,
+      "share_of_window_passengers": 0.0
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 0,
+      "legs_below": 0,
+      "origins_above": 0,
+      "top_origins_above": [],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       null,
+       0.04649998186540211
+      ]
+     }
+    },
+    "2000": {
+     "t100_below": {
+      "legs": 56,
+      "flights": 11652.955547387392,
+      "mean_seats_per_departure_flight_weighted": 156.72810764836453,
+      "flight_share_by_seat_class": {
+       "<=20": 0.09074337983428152,
+       "21-50": 0.0,
+       "51-100": 0.007294286814563294,
+       "101-150": 0.06665307997015348,
+       "151-200": 0.833970006973008,
+       "201-260": 0.0009267075419757353,
+       ">260": 0.00041253886601797445
+      },
+      "fuel_per_paxnm_kg": 0.04716592906752011,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.23263386641876893
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.19282488681980453
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.1559907653618114
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.13525985436633747
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.09635796629160327
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.0733515116646561
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.056248639568744235
+       },
+       {
+        "code": "839",
+        "name": "Boeing B737 Max 900",
+        "seats_per_dep": 179.0,
+        "share": 0.015263511363413782
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 96,
+      "flights": 22366.43320744,
+      "mean_seats_per_departure_flight_weighted": 145.3256894420869,
+      "flight_share_by_seat_class": {
+       "<=20": 0.19435147103801098,
+       "21-50": 0.0013175452555653471,
+       "51-100": 0.0003258064728196038,
+       "101-150": 0.09333815835614123,
+       "151-200": 0.664548127235127,
+       "201-260": 0.005661225080571985,
+       ">260": 0.04045766656176375
+      },
+      "fuel_per_paxnm_kg": 0.053769359329703725,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21130651342742032
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.1503062153149957
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.12325864183173785
+       },
+       {
+        "code": "515",
+        "name": "Bomardier Challenger 350",
+        "seats_per_dep": 8.0,
+        "share": 0.07215405760117317
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06931024859135465
+       },
+       {
+        "code": "774",
+        "name": "Dassault Falcon 2000",
+        "seats_per_dep": 8.0,
+        "share": 0.0648756975068743
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.06096052689465409
+       },
+       {
+        "code": "667",
+        "name": "Gulfstream III/V/ G-V Exec/ G-5/550",
+        "seats_per_dep": 12.9,
+        "share": 0.05129338188881975
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 370,
+      "flights": 4069.4140824349233,
+      "mean_seats_per_departure_flight_weighted": 172.90562912211422,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0024701058459414356,
+       "21-50": 0.00047669536023368106,
+       "51-100": 0.0024142122418208383,
+       "101-150": 0.10885807178172602,
+       "151-200": 0.853600605541563,
+       "201-260": 0.02656677721279009,
+       ">260": 0.005613532015924929
+      },
+      "fuel_per_paxnm_kg": 0.04430489024720869,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.25886617857559047
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.1632253978589251
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.12831826183933187
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.12683274247770498
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.11861467271228808
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.061117063686787675
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.04770620989326019
+       },
+       {
+        "code": "722",
+        "name": "Airbus Industrie A320-200n",
+        "seats_per_dep": 185.4,
+        "share": 0.04321754114412046
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 307,
+      "flights": 3161.9078066081984,
+      "mean_seats_per_departure_flight_weighted": 176.38515405612839,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0022008734159830136,
+       "21-50": 0.0004677762909922541,
+       "51-100": 1.686938826459473e-05,
+       "101-150": 0.1307874245657316,
+       "151-200": 0.7939736728577915,
+       "201-260": 0.02051477197612222,
+       ">260": 0.05203861150511476
+      },
+      "fuel_per_paxnm_kg": 0.04947450008191852,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.24605069203612573
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.14352501596983935
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.13847426808580388
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.12516610155753505
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.0835884045346724
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06798107772642051
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.06280634683931113
+       },
+       {
+        "code": "721",
+        "name": "Airbus Industrie A321-200n",
+        "seats_per_dep": 187.2,
+        "share": 0.04265687020478338
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.140004244435226,
+     "origin_band_step_above_over_below": 1.116682601082293,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.116682601082293,
+      "step_without_those_legs": 1.116682601082293,
+      "legs_below_above_all": [
+       370,
+       307
+      ],
+      "legs_below_above_without": [
+       370,
+       307
+      ],
+      "share_of_window_legs": 0.0,
+      "share_of_window_fuel": 0.0,
+      "share_of_window_passengers": 0.0
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 0,
+      "legs_below": 0,
+      "origins_above": 0,
+      "top_origins_above": [],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       null,
+       0.04658044078082501
+      ]
+     }
+    },
+    "2500": {
+     "t100_below": {
+      "legs": 11,
+      "flights": 630.7378622406723,
+      "mean_seats_per_departure_flight_weighted": 171.05053937907581,
+      "flight_share_by_seat_class": {
+       "<=20": 0.007023895656808814,
+       "21-50": 0.014047791313617629,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.972916589636486,
+       "201-260": 0.0,
+       ">260": 0.0060117233930875634
+      },
+      "fuel_per_paxnm_kg": 0.051129132311582975,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.549411434249833
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.41587472213168725
+       },
+       {
+        "code": "819",
+        "name": "Boeing 747-400",
+        "seats_per_dep": 47.5,
+        "share": 0.014047791313617629
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.007630433254965789
+       },
+       {
+        "code": "821",
+        "name": "Boeing B747-8",
+        "seats_per_dep": 0.0,
+        "share": 0.007023895656808814
+       },
+       {
+        "code": "627",
+        "name": "Boeing 777-200ER/200LR/233LR",
+        "seats_per_dep": 319.8,
+        "share": 0.0060117233930875634
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 10,
+      "flights": 925.6738510282142,
+      "mean_seats_per_departure_flight_weighted": 246.41284811435202,
+      "flight_share_by_seat_class": {
+       "<=20": 0.004689324941062462,
+       "21-50": 0.0,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.22112565269785364,
+       "201-260": 0.22290651617088628,
+       ">260": 0.5512785061901977
+      },
+      "fuel_per_paxnm_kg": 0.05089313750556532,
+      "top_types_flight_share": [
+       {
+        "code": "687",
+        "name": "Airbus Industrie A330-300/333",
+        "seats_per_dep": 292.4,
+        "share": 0.4456310818619015
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.2190430655170953
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.10965521651765094
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.10564742432829624
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.08269931413714036
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.028771122043062345
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.004689324941062462
+       },
+       {
+        "code": "624",
+        "name": "Boeing 767-400/ER",
+        "seats_per_dep": 242.9,
+        "share": 0.0038634506537909676
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 44,
+      "flights": 296.74489364975994,
+      "mean_seats_per_departure_flight_weighted": 184.9857587155885,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0029329091502942823,
+       "21-50": 0.005469373285244475,
+       "51-100": 2.692446024036249e-06,
+       "101-150": 0.02086367252372071,
+       "151-200": 0.8407060144539071,
+       "201-260": 0.029352178451261455,
+       ">260": 0.10067315968954804
+      },
+      "fuel_per_paxnm_kg": 0.048986393914824324,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.39586945505087606
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.1444124668283615
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.10457998217726279
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.08549277213351593
+       },
+       {
+        "code": "721",
+        "name": "Airbus Industrie A321-200n",
+        "seats_per_dep": 187.2,
+        "share": 0.08083066880267034
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.06909742694586893
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.023890040546573482
+       },
+       {
+        "code": "839",
+        "name": "Boeing B737 Max 900",
+        "seats_per_dep": 179.0,
+        "share": 0.020748051318879277
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 24,
+      "flights": 156.3433794831981,
+      "mean_seats_per_departure_flight_weighted": 234.01248253403182,
+      "flight_share_by_seat_class": {
+       "<=20": 0.004608706889539785,
+       "21-50": 0.0,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.5047167625405635,
+       "201-260": 0.06431948309992637,
+       ">260": 0.42635504746997027
+      },
+      "fuel_per_paxnm_kg": 0.0667075081580097,
+      "top_types_flight_share": [
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.28458283390882533
+       },
+       {
+        "code": "627",
+        "name": "Boeing 777-200ER/200LR/233LR",
+        "seats_per_dep": 319.8,
+        "share": 0.249063366840677
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.16290081945517926
+       },
+       {
+        "code": "687",
+        "name": "Airbus Industrie A330-300/333",
+        "seats_per_dep": 292.4,
+        "share": 0.1449560321084725
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.06327229125256
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.05723310917655898
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.029317406325769013
+       },
+       {
+        "code": "788",
+        "name": "Bombardier Global 6000/Global Xrs",
+        "seats_per_dep": 13.4,
+        "share": 0.003264353848429479
+       }
+      ]
+     },
+     "t100_step_above_over_below": 0.9953843377474216,
+     "origin_band_step_above_over_below": 1.361755843346995,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.361755843346995,
+      "step_without_those_legs": 1.361755843346995,
+      "legs_below_above_all": [
+       44,
+       24
+      ],
+      "legs_below_above_without": [
+       44,
+       24
+      ],
+      "share_of_window_legs": 0.0,
+      "share_of_window_fuel": 0.0,
+      "share_of_window_passengers": 0.0
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 0,
+      "legs_below": 0,
+      "origins_above": 0,
+      "top_origins_above": [],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       null,
+       0.05638052524049863
+      ]
+     }
+    }
+   },
+   "pools_adr0009": null,
+   "p2p_plan": {
+    "nonstop_markets": 27225,
+    "origin_band_markets": 20130
+   }
+  },
+  "win250": {
+   "by_edge": {
+    "1000": {
+     "t100_below": {
+      "legs": 443,
+      "flights": 82615.68708478846,
+      "mean_seats_per_departure_flight_weighted": 148.4737788485113,
+      "flight_share_by_seat_class": {
+       "<=20": 0.002481168376911625,
+       "21-50": 0.017045765354951038,
+       "51-100": 0.1444419938043418,
+       "101-150": 0.22485679563201408,
+       "151-200": 0.6008021479509971,
+       "201-260": 0.0077795721069187215,
+       ">260": 0.002592556773865765
+      },
+      "fuel_per_paxnm_kg": 0.04827096076331653,
+      "top_types_flight_share": [
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.2084955992363146
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.16420895275193037
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.1362531323944593
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.11532228536546167
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06871416361344687
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.060377517125993395
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.04092097783211156
+       },
+       {
+        "code": "638",
+        "name": "Canadair CRJ 900",
+        "seats_per_dep": 76.1,
+        "share": 0.03923477520927019
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 358,
+      "flights": 57919.46620308314,
+      "mean_seats_per_departure_flight_weighted": 142.1488315431822,
+      "flight_share_by_seat_class": {
+       "<=20": 0.021551713947412576,
+       "21-50": 0.006401899270964204,
+       "51-100": 0.18335538575904212,
+       "101-150": 0.22912950200373322,
+       "151-200": 0.5515869488889326,
+       "201-260": 0.0037231782404424153,
+       ">260": 0.0042513718894730025
+      },
+      "fuel_per_paxnm_kg": 0.04873789583188484,
+      "top_types_flight_share": [
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1954694603542428
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.19476226541237693
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.11980897018733418
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.09968678197406541
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.09730444356399136
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.07951685884797757
+       },
+       {
+        "code": "678",
+        "name": "Embraer 190",
+        "seats_per_dep": 99.8,
+        "share": 0.03129641599753517
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.030619693778675412
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 1390,
+      "flights": 10234.696330776029,
+      "mean_seats_per_departure_flight_weighted": 118.29665567373658,
+      "flight_share_by_seat_class": {
+       "<=20": 0.02247165122280266,
+       "21-50": 0.08149560079277013,
+       "51-100": 0.3204103313355655,
+       "101-150": 0.23716466596143357,
+       "151-200": 0.33495869731116995,
+       "201-260": 0.0026246810337729612,
+       ">260": 0.0008743723424852733
+      },
+      "fuel_per_paxnm_kg": 0.05314829440788872,
+      "top_types_flight_share": [
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.15144023594661374
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.13302511520759963
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.1268094367083955
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.10606523507086114
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.09164692499208792
+       },
+       {
+        "code": "631",
+        "name": "Canadair RJ-700",
+        "seats_per_dep": 68.5,
+        "share": 0.06516261780091465
+       },
+       {
+        "code": "638",
+        "name": "Canadair CRJ 900",
+        "seats_per_dep": 76.1,
+        "share": 0.05386333258798898
+       },
+       {
+        "code": "675",
+        "name": "Embraer-145",
+        "seats_per_dep": 50.0,
+        "share": 0.053040751152569926
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 1186,
+      "flights": 8140.327337181497,
+      "mean_seats_per_departure_flight_weighted": 122.02394642151835,
+      "flight_share_by_seat_class": {
+       "<=20": 0.055344781262716615,
+       "21-50": 0.04243719856582601,
+       "51-100": 0.27866194806211614,
+       "101-150": 0.23343111443688538,
+       "151-200": 0.38537125721134774,
+       "201-260": 0.003293745455603356,
+       ">260": 0.0014599550055047013
+      },
+      "fuel_per_paxnm_kg": 0.05213598125009677,
+      "top_types_flight_share": [
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.14717168572988076
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1386578766419878
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.13375600802923274
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.12707471002161022
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.09902034310418234
+       },
+       {
+        "code": "631",
+        "name": "Canadair RJ-700",
+        "seats_per_dep": 68.5,
+        "share": 0.042357519838733364
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.04068560047609448
+       },
+       {
+        "code": "675",
+        "name": "Embraer-145",
+        "seats_per_dep": 50.0,
+        "share": 0.03812441241787407
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.0096732085126252,
+     "origin_band_step_above_over_below": 0.9809530452657066,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 0.9809530452657066,
+      "step_without_those_legs": 0.9608311809737068,
+      "legs_below_above_all": [
+       1390,
+       1186
+      ],
+      "legs_below_above_without": [
+       1387,
+       1181
+      ],
+      "share_of_window_legs": 0.003105590062111801,
+      "share_of_window_fuel": 0.025334702710877604,
+      "share_of_window_passengers": 0.002248989645629125
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 5,
+      "legs_below": 3,
+      "origins_above": 2,
+      "top_origins_above": [
+       {
+        "origin": "RST",
+        "legs": 3,
+        "passengers": 2050.0,
+        "fuel_kg": 1335286.947,
+        "share_of_window_origin_band_fuel": 0.014369134115381835
+       },
+       {
+        "origin": "TXK",
+        "legs": 2,
+        "passengers": 390.0,
+        "fuel_kg": 284055.749,
+        "share_of_window_origin_band_fuel": 0.0030567475873230715
+       }
+      ],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       0.6222978399616019,
+       0.051447169200299674
+      ]
+     }
+    },
+    "1500": {
+     "t100_below": {
+      "legs": 122,
+      "flights": 20877.345104046835,
+      "mean_seats_per_departure_flight_weighted": 156.48102343041342,
+      "flight_share_by_seat_class": {
+       "<=20": 0.031849559413717934,
+       "21-50": 0.0,
+       "51-100": 0.045340043375031995,
+       "101-150": 0.17471896369378845,
+       "151-200": 0.7369642441905603,
+       "201-260": 0.007734444424194828,
+       ">260": 0.0033927449027066456
+      },
+      "fuel_per_paxnm_kg": 0.046914212779546334,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.3072363098927905
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1802145264177572
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.09444119396181165
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.08904699572928235
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08567196796450607
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.07469858310635032
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.04117057385632519
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.033027888130206934
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 121,
+      "flights": 21543.424982497614,
+      "mean_seats_per_departure_flight_weighted": 135.8691094836027,
+      "flight_share_by_seat_class": {
+       "<=20": 0.20731935677880026,
+       "21-50": 0.0013964498739712668,
+       "51-100": 0.022530878280634038,
+       "101-150": 0.13971959763142835,
+       "151-200": 0.584521183444945,
+       "201-260": 0.041399382701656835,
+       ">260": 0.0031131512885643033
+      },
+      "fuel_per_paxnm_kg": 0.0503060428282987,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21240853360291456
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.14824598619392695
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.09882041345996544
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.08723747226454494
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08274950173769377
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.07880344254585848
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.05697009589373458
+       },
+       {
+        "code": "774",
+        "name": "Dassault Falcon 2000",
+        "seats_per_dep": 8.0,
+        "share": 0.0473462321255173
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 677,
+      "flights": 6746.020351757101,
+      "mean_seats_per_departure_flight_weighted": 112.84320669283204,
+      "flight_share_by_seat_class": {
+       "<=20": 0.288357351246979,
+       "21-50": 0.0021595772860851237,
+       "51-100": 0.09728660297149234,
+       "101-150": 0.12883323479198733,
+       "151-200": 0.46476307695238583,
+       "201-260": 0.012671449486842968,
+       ">260": 0.005928707264227489
+      },
+      "fuel_per_paxnm_kg": 0.05815528822733657,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.16613264731298885
+       },
+       {
+        "code": "609",
+        "name": "Bombardier BD-100-1A10 Challenger 300",
+        "seats_per_dep": 8.7,
+        "share": 0.1244024401471418
+       },
+       {
+        "code": "667",
+        "name": "Gulfstream III/V/ G-V Exec/ G-5/550",
+        "seats_per_dep": 12.9,
+        "share": 0.12438477570718932
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.11857719314882473
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.08828885301122683
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.07406374155320589
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.06612760032624018
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.054552576072271174
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 602,
+      "flights": 8309.465924272594,
+      "mean_seats_per_departure_flight_weighted": 101.75977191328639,
+      "flight_share_by_seat_class": {
+       "<=20": 0.39056597028511475,
+       "21-50": 0.0038325270563914246,
+       "51-100": 0.028793894919776623,
+       "101-150": 0.1425052954124777,
+       "151-200": 0.4178789578780178,
+       "201-260": 0.011427760124554816,
+       ">260": 0.004995594323666901
+      },
+      "fuel_per_paxnm_kg": 0.06298462756867543,
+      "top_types_flight_share": [
+       {
+        "code": "609",
+        "name": "Bombardier BD-100-1A10 Challenger 300",
+        "seats_per_dep": 8.7,
+        "share": 0.1872545672907417
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.1762602653528294
+       },
+       {
+        "code": "667",
+        "name": "Gulfstream III/V/ G-V Exec/ G-5/550",
+        "seats_per_dep": 12.9,
+        "share": 0.1711162873453972
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.09893664038712782
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.0760087523805842
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06643945037780773
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.0479901968160979
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.040991966916329996
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.072298560453116,
+     "origin_band_step_above_over_below": 1.0830421357806763,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.0830421357806763,
+      "step_without_those_legs": 1.0013829106858083,
+      "legs_below_above_all": [
+       677,
+       602
+      ],
+      "legs_below_above_without": [
+       664,
+       584
+      ],
+      "share_of_window_legs": 0.024237685691946835,
+      "share_of_window_fuel": 0.22572689787215475,
+      "share_of_window_passengers": 0.023324750460932037
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 18,
+      "legs_below": 13,
+      "origins_above": 5,
+      "top_origins_above": [
+       {
+        "origin": "ASE",
+        "legs": 8,
+        "passengers": 15570.0,
+        "fuel_kg": 14389341.603,
+        "share_of_window_origin_band_fuel": 0.12512926992545767
+       },
+       {
+        "origin": "GUC",
+        "legs": 4,
+        "passengers": 1080.0,
+        "fuel_kg": 1096069.758,
+        "share_of_window_origin_band_fuel": 0.009531388745216729
+       },
+       {
+        "origin": "FNT",
+        "legs": 1,
+        "passengers": 670.0,
+        "fuel_kg": 668637.979,
+        "share_of_window_origin_band_fuel": 0.005814455203374985
+       },
+       {
+        "origin": "HPN",
+        "legs": 1,
+        "passengers": 280.0,
+        "fuel_kg": 208277.951,
+        "share_of_window_origin_band_fuel": 0.0018111786257660816
+       },
+       {
+        "origin": "PBI",
+        "legs": 4,
+        "passengers": 1090.0,
+        "fuel_kg": 154277.44189999998,
+        "share_of_window_origin_band_fuel": 0.0013415918673366843
+       }
+      ],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       0.5770329501588265,
+       0.04817911958238958
+      ]
+     }
+    },
+    "2000": {
+     "t100_below": {
+      "legs": 56,
+      "flights": 11816.125410833336,
+      "mean_seats_per_departure_flight_weighted": 156.8388833409191,
+      "flight_share_by_seat_class": {
+       "<=20": 0.08949029691738829,
+       "21-50": 0.0,
+       "51-100": 0.007193559398249936,
+       "101-150": 0.06594428639766278,
+       "151-200": 0.8360516169286045,
+       "201-260": 0.0009139105600699851,
+       ">260": 0.0004063297980244853
+      },
+      "fuel_per_paxnm_kg": 0.04716592906752011,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.24062893699674906
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.18987989409982306
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.15355017633009832
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.13637073242553974
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.0950130071203277
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.07233859450901196
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.05568352178340903
+       },
+       {
+        "code": "839",
+        "name": "Boeing B737 Max 900",
+        "seats_per_dep": 179.0,
+        "share": 0.015052223974889107
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 96,
+      "flights": 22272.851922745365,
+      "mean_seats_per_departure_flight_weighted": 145.3841276090379,
+      "flight_share_by_seat_class": {
+       "<=20": 0.1945093083146542,
+       "21-50": 0.0008436477293725087,
+       "51-100": 0.0003271753764693943,
+       "101-150": 0.0937596425381624,
+       "151-200": 0.6640241781900178,
+       "201-260": 0.005725679190027794,
+       ">260": 0.040810368661296025
+      },
+      "fuel_per_paxnm_kg": 0.053769359329703725,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21140263335505716
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.1506146256073552
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.12275680664742372
+       },
+       {
+        "code": "515",
+        "name": "Bomardier Challenger 350",
+        "seats_per_dep": 8.0,
+        "share": 0.0724571328885428
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06962722656648004
+       },
+       {
+        "code": "774",
+        "name": "Dassault Falcon 2000",
+        "seats_per_dep": 8.0,
+        "share": 0.06514827827646827
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.06150908921861902
+       },
+       {
+        "code": "667",
+        "name": "Gulfstream III/V/ G-V Exec/ G-5/550",
+        "seats_per_dep": 12.9,
+        "share": 0.05150889540231762
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 350,
+      "flights": 5674.157251917232,
+      "mean_seats_per_departure_flight_weighted": 124.36523957219292,
+      "flight_share_by_seat_class": {
+       "<=20": 0.2849439606656724,
+       "21-50": 1.8563658521468165e-05,
+       "51-100": 0.00023292797607854897,
+       "101-150": 0.1048622384001838,
+       "151-200": 0.5987538392554014,
+       "201-260": 0.006617941997725908,
+       ">260": 0.004570528046416353
+      },
+      "fuel_per_paxnm_kg": 0.05410416105538763,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.2181560458701583
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.1654743521784309
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.11874606763221762
+       },
+       {
+        "code": "515",
+        "name": "Bomardier Challenger 350",
+        "seats_per_dep": 8.0,
+        "share": 0.0881859280662802
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08223327163603043
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.08117623850467398
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.07821019851381195
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.04665327910039209
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 328,
+      "flights": 5316.270565335624,
+      "mean_seats_per_departure_flight_weighted": 114.7543655969415,
+      "flight_share_by_seat_class": {
+       "<=20": 0.3628152836253686,
+       "21-50": 2.542229549957642e-05,
+       "51-100": 4.9810465613707244e-05,
+       "101-150": 0.08257935086813671,
+       "151-200": 0.5280834844121394,
+       "201-260": 0.008464306666453997,
+       ">260": 0.017982341666787964
+      },
+      "fuel_per_paxnm_kg": 0.058751543339900535,
+      "top_types_flight_share": [
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.2836337722434459
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.1748909632809002
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.10159174884408062
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.0891316996672559
+       },
+       {
+        "code": "641",
+        "name": "Gulfstream Aerospace G-III/G-IV",
+        "seats_per_dep": 12.7,
+        "share": 0.07406690864382101
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.06935642940164558
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.045941421042271495
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.03663792982586521
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.140004244435226,
+     "origin_band_step_above_over_below": 1.0858969475518765,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.0858969475518765,
+      "step_without_those_legs": 1.015674906955013,
+      "legs_below_above_all": [
+       350,
+       328
+      ],
+      "legs_below_above_without": [
+       326,
+       297
+      ],
+      "share_of_window_legs": 0.08112094395280237,
+      "share_of_window_fuel": 0.19773055398829598,
+      "share_of_window_passengers": 0.020960108181203516
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 31,
+      "legs_below": 24,
+      "origins_above": 6,
+      "top_origins_above": [
+       {
+        "origin": "SBA",
+        "legs": 10,
+        "passengers": 4650.0,
+        "fuel_kg": 5163726.724,
+        "share_of_window_origin_band_fuel": 0.04565926936882285
+       },
+       {
+        "origin": "MRY",
+        "legs": 7,
+        "passengers": 2910.0,
+        "fuel_kg": 3267381.316,
+        "share_of_window_origin_band_fuel": 0.0288911965353461
+       },
+       {
+        "origin": "ABE",
+        "legs": 6,
+        "passengers": 2340.0,
+        "fuel_kg": 2600738.8368,
+        "share_of_window_origin_band_fuel": 0.02299653747273133
+       },
+       {
+        "origin": "BFL",
+        "legs": 5,
+        "passengers": 1100.0,
+        "fuel_kg": 1215969.52,
+        "share_of_window_origin_band_fuel": 0.010751978721087374
+       },
+       {
+        "origin": "HPN",
+        "legs": 2,
+        "passengers": 620.0,
+        "fuel_kg": 387841.98000000004,
+        "share_of_window_origin_band_fuel": 0.003429418786833074
+       }
+      ],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       0.5270378491846992,
+       0.04614305221639815
+      ]
+     }
+    },
+    "2500": {
+     "t100_below": {
+      "legs": 11,
+      "flights": 636.8060386733631,
+      "mean_seats_per_departure_flight_weighted": 171.18920241053894,
+      "flight_share_by_seat_class": {
+       "<=20": 0.006876173830810658,
+       "21-50": 0.013752347661621317,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.9734170413146707,
+       "201-260": 0.0,
+       ">260": 0.005954437192897331
+      },
+      "fuel_per_paxnm_kg": 0.051129132311582975,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.5434085378321948
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.42245078124536634
+       },
+       {
+        "code": "819",
+        "name": "Boeing 747-400",
+        "seats_per_dep": 47.5,
+        "share": 0.013752347661621317
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.007557722237109448
+       },
+       {
+        "code": "821",
+        "name": "Boeing B747-8",
+        "seats_per_dep": 0.0,
+        "share": 0.006876173830810658
+       },
+       {
+        "code": "627",
+        "name": "Boeing 777-200ER/200LR/233LR",
+        "seats_per_dep": 319.8,
+        "share": 0.005954437192897331
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 10,
+      "flights": 948.3700680706293,
+      "mean_seats_per_departure_flight_weighted": 245.5902095666403,
+      "flight_share_by_seat_class": {
+       "<=20": 0.00534909491699018,
+       "21-50": 0.0,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.21583371448064878,
+       "201-260": 0.24073177964846232,
+       ">260": 0.5380854109538988
+      },
+      "fuel_per_paxnm_kg": 0.05089313750556532,
+      "top_types_flight_share": [
+       {
+        "code": "687",
+        "name": "Airbus Industrie A330-300/333",
+        "seats_per_dep": 292.4,
+        "share": 0.4349663212422837
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.23696078838106835
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.10703096815964365
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.10311908971161521
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.08072016944868146
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.02808257687232366
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.00534909491699018
+       },
+       {
+        "code": "624",
+        "name": "Boeing 767-400/ER",
+        "seats_per_dep": 242.9,
+        "share": 0.0037709912673939594
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 33,
+      "flights": 231.26465172932424,
+      "mean_seats_per_departure_flight_weighted": 193.5755169836898,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0010747572521970716,
+       "21-50": 0.0,
+       "51-100": 0.0,
+       "101-150": 0.0009371037939268498,
+       "151-200": 0.7670670269975587,
+       "201-260": 0.05597352237743623,
+       ">260": 0.17494758957888118
+      },
+      "fuel_per_paxnm_kg": 0.049402099239897475,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.4044862278722539
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.2662688290730737
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.15533064419803594
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.03546333530098186
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.030941290832556645
+       },
+       {
+        "code": "721",
+        "name": "Airbus Industrie A321-200n",
+        "seats_per_dep": 187.2,
+        "share": 0.02892150798961644
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.02818388904026805
+       },
+       {
+        "code": "625",
+        "name": "Boeing 767-200/ER/EM",
+        "seats_per_dep": 219.2,
+        "share": 0.023942770224400913
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 27,
+      "flights": 213.59001346992403,
+      "mean_seats_per_departure_flight_weighted": 165.9625697319628,
+      "flight_share_by_seat_class": {
+       "<=20": 0.15870494040667005,
+       "21-50": 0.0,
+       "51-100": 5.241876638350678e-06,
+       "101-150": 0.0003325692851700527,
+       "151-200": 0.6263503428353858,
+       "201-260": 0.06341509083993181,
+       ">260": 0.15119181475620386
+      },
+      "fuel_per_paxnm_kg": 0.05117008702099169,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.34206532919798305
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.22511236399091455
+       },
+       {
+        "code": "669",
+        "name": "Bombardier Challenger 604/605",
+        "seats_per_dep": 3.5,
+        "share": 0.15731072560062023
+       },
+       {
+        "code": "687",
+        "name": "Airbus Industrie A330-300/333",
+        "seats_per_dep": 292.4,
+        "share": 0.09528755325480662
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.05586724567914746
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.05524375222033553
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.054930104491234956
+       },
+       {
+        "code": "625",
+        "name": "Boeing 767-200/ER/EM",
+        "seats_per_dep": 219.2,
+        "share": 0.006221210357450451
+       }
+      ]
+     },
+     "t100_step_above_over_below": 0.9953843377474216,
+     "origin_band_step_above_over_below": 1.0357877055488844,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.0357877055488844,
+      "step_without_those_legs": 0.9985913491546663,
+      "legs_below_above_all": [
+       33,
+       27
+      ],
+      "legs_below_above_without": [
+       33,
+       26
+      ],
+      "share_of_window_legs": 0.016666666666666666,
+      "share_of_window_fuel": 0.018332101792863858,
+      "share_of_window_passengers": 0.0017551557700745941
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 1,
+      "legs_below": 0,
+      "origins_above": 1,
+      "top_origins_above": [
+       {
+        "origin": "LAX",
+        "legs": 1,
+        "passengers": 120.0,
+        "fuel_kg": 156819.702,
+        "share_of_window_origin_band_fuel": 0.018332101792863858
+       }
+      ],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       0.5124306333698189,
+       0.04937067021705409
+      ]
+     }
+    }
+   },
+   "pools_adr0009": null,
+   "p2p_plan": {
+    "nonstop_markets": 28044,
+    "origin_band_markets": 20949
+   }
+  },
+  "prior30win250": {
+   "by_edge": {
+    "1000": {
+     "t100_below": {
+      "legs": 443,
+      "flights": 82615.68708478846,
+      "mean_seats_per_departure_flight_weighted": 148.4737788485113,
+      "flight_share_by_seat_class": {
+       "<=20": 0.002481168376911625,
+       "21-50": 0.017045765354951038,
+       "51-100": 0.1444419938043418,
+       "101-150": 0.22485679563201408,
+       "151-200": 0.6008021479509971,
+       "201-260": 0.0077795721069187215,
+       ">260": 0.002592556773865765
+      },
+      "fuel_per_paxnm_kg": 0.04827096076331653,
+      "top_types_flight_share": [
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.2084955992363146
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.16420895275193037
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.1362531323944593
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.11532228536546167
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06871416361344687
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.060377517125993395
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.04092097783211156
+       },
+       {
+        "code": "638",
+        "name": "Canadair CRJ 900",
+        "seats_per_dep": 76.1,
+        "share": 0.03923477520927019
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 358,
+      "flights": 57919.46620308314,
+      "mean_seats_per_departure_flight_weighted": 142.1488315431822,
+      "flight_share_by_seat_class": {
+       "<=20": 0.021551713947412576,
+       "21-50": 0.006401899270964204,
+       "51-100": 0.18335538575904212,
+       "101-150": 0.22912950200373322,
+       "151-200": 0.5515869488889326,
+       "201-260": 0.0037231782404424153,
+       ">260": 0.0042513718894730025
+      },
+      "fuel_per_paxnm_kg": 0.04873789583188484,
+      "top_types_flight_share": [
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1954694603542428
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.19476226541237693
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.11980897018733418
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.09968678197406541
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.09730444356399136
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.07951685884797757
+       },
+       {
+        "code": "678",
+        "name": "Embraer 190",
+        "seats_per_dep": 99.8,
+        "share": 0.03129641599753517
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.030619693778675412
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 1391,
+      "flights": 9141.936979529797,
+      "mean_seats_per_departure_flight_weighted": 130.33066103645692,
+      "flight_share_by_seat_class": {
+       "<=20": 0.00042994203762924385,
+       "21-50": 0.034554235747915316,
+       "51-100": 0.2923897663105084,
+       "101-150": 0.25131256726149653,
+       "151-200": 0.41519509305279895,
+       "201-260": 0.004472669397729023,
+       ">260": 0.0016457261919224945
+      },
+      "fuel_per_paxnm_kg": 0.050871873219878745,
+      "top_types_flight_share": [
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1485328901179815
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.145387026544906
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.13165163859187204
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.13123381134791537
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.09539148488316221
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.05582903152454372
+       },
+       {
+        "code": "638",
+        "name": "Canadair CRJ 900",
+        "seats_per_dep": 76.1,
+        "share": 0.05078336658626471
+       },
+       {
+        "code": "631",
+        "name": "Canadair RJ-700",
+        "seats_per_dep": 68.5,
+        "share": 0.04725460661752687
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 1186,
+      "flights": 7150.591793659035,
+      "mean_seats_per_departure_flight_weighted": 137.0428269440299,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0005463780007884564,
+       "21-50": 0.014190245315749271,
+       "51-100": 0.25299265344508975,
+       "101-150": 0.24610129030752836,
+       "151-200": 0.4777129572557416,
+       "201-260": 0.005822603235944519,
+       ">260": 0.0026338724391579164
+      },
+      "fuel_per_paxnm_kg": 0.049133101141267455,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.16502850970397884
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.16023374116844252
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.1413952770083006
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.13386822422837535
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.1013902774277982
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.06342339156188233
+       },
+       {
+        "code": "638",
+        "name": "Canadair CRJ 900",
+        "seats_per_dep": 76.1,
+        "share": 0.03408343077166056
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.03105119643102344
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.0096732085126252,
+     "origin_band_step_above_over_below": 0.9658205611754072,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 0.9658205611754072,
+      "step_without_those_legs": 0.9658205611754072,
+      "legs_below_above_all": [
+       1391,
+       1186
+      ],
+      "legs_below_above_without": [
+       1391,
+       1186
+      ],
+      "share_of_window_legs": 0.0,
+      "share_of_window_fuel": 0.0,
+      "share_of_window_passengers": 0.0
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 0,
+      "legs_below": 0,
+      "origins_above": 0,
+      "top_origins_above": [],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       null,
+       0.05003782352225978
+      ]
+     }
+    },
+    "1500": {
+     "t100_below": {
+      "legs": 122,
+      "flights": 20877.345104046835,
+      "mean_seats_per_departure_flight_weighted": 156.48102343041342,
+      "flight_share_by_seat_class": {
+       "<=20": 0.031849559413717934,
+       "21-50": 0.0,
+       "51-100": 0.045340043375031995,
+       "101-150": 0.17471896369378845,
+       "151-200": 0.7369642441905603,
+       "201-260": 0.007734444424194828,
+       ">260": 0.0033927449027066456
+      },
+      "fuel_per_paxnm_kg": 0.046914212779546334,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.3072363098927905
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1802145264177572
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.09444119396181165
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.08904699572928235
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08567196796450607
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.07469858310635032
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.04117057385632519
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.033027888130206934
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 121,
+      "flights": 21540.87702086692,
+      "mean_seats_per_departure_flight_weighted": 135.87161146082468,
+      "flight_share_by_seat_class": {
+       "<=20": 0.2073438795392181,
+       "21-50": 0.0013966150529792813,
+       "51-100": 0.02246744292948365,
+       "101-150": 0.13972684710626507,
+       "151-200": 0.5845474162188322,
+       "201-260": 0.041404279625702964,
+       ">260": 0.003113519527518833
+      },
+      "fuel_per_paxnm_kg": 0.0503060428282987,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21240176778526218
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.14826352146346872
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.09883210242794857
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.08724779114487063
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.08275001250740284
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.07881160415096936
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.056976834598862214
+       },
+       {
+        "code": "774",
+        "name": "Dassault Falcon 2000",
+        "seats_per_dep": 8.0,
+        "share": 0.04735183247236933
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 678,
+      "flights": 4591.455765794843,
+      "mean_seats_per_departure_flight_weighted": 159.46938000931743,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0019236797198267852,
+       "21-50": 0.00026479654408787586,
+       "51-100": 0.09205045178395109,
+       "101-150": 0.1720193362028488,
+       "151-200": 0.7069345008040329,
+       "201-260": 0.02101486360644602,
+       ">260": 0.0057923713388064475
+      },
+      "fuel_per_paxnm_kg": 0.04614197697377424,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.2536064993217874
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.14855582601109554
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.12062739371044132
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.11178551413006492
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.08764200109125582
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.08560876495637133
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.05986344567909773
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.043883330893414035
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 602,
+      "flights": 4858.277901484686,
+      "mean_seats_per_departure_flight_weighted": 164.79127681817417,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0027062407792790124,
+       "21-50": 0.00027262179230290527,
+       "51-100": 0.02936971421463637,
+       "101-150": 0.19949850578850234,
+       "151-200": 0.7349694164927401,
+       "201-260": 0.025338061949150822,
+       ">260": 0.00784543898338854
+      },
+      "fuel_per_paxnm_kg": 0.046174378910481186,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.2902510278439109
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1485902874924728
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.11460458631199044
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.10335184513523284
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.10080193520905649
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.0848037993717934
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.05140066686501965
+       },
+       {
+        "code": "673",
+        "name": "Embraer ERJ-175",
+        "seats_per_dep": 75.5,
+        "share": 0.02506638818777574
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.072298560453116,
+     "origin_band_step_above_over_below": 1.0007022225494446,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.0007022225494446,
+      "step_without_those_legs": 1.0007022225494446,
+      "legs_below_above_all": [
+       678,
+       602
+      ],
+      "legs_below_above_without": [
+       678,
+       602
+      ],
+      "share_of_window_legs": 0.0,
+      "share_of_window_fuel": 0.0,
+      "share_of_window_passengers": 0.0
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 0,
+      "legs_below": 0,
+      "origins_above": 0,
+      "top_origins_above": [],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       null,
+       0.04615951579333046
+      ]
+     }
+    },
+    "2000": {
+     "t100_below": {
+      "legs": 56,
+      "flights": 11816.125410833336,
+      "mean_seats_per_departure_flight_weighted": 156.8388833409191,
+      "flight_share_by_seat_class": {
+       "<=20": 0.08949029691738829,
+       "21-50": 0.0,
+       "51-100": 0.007193559398249936,
+       "101-150": 0.06594428639766278,
+       "151-200": 0.8360516169286045,
+       "201-260": 0.0009139105600699851,
+       ">260": 0.0004063297980244853
+      },
+      "fuel_per_paxnm_kg": 0.04716592906752011,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.24062893699674906
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.18987989409982306
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.15355017633009832
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.13637073242553974
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.0950130071203277
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.07233859450901196
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.05568352178340903
+       },
+       {
+        "code": "839",
+        "name": "Boeing B737 Max 900",
+        "seats_per_dep": 179.0,
+        "share": 0.015052223974889107
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 96,
+      "flights": 22272.851922745365,
+      "mean_seats_per_departure_flight_weighted": 145.3841276090379,
+      "flight_share_by_seat_class": {
+       "<=20": 0.1945093083146542,
+       "21-50": 0.0008436477293725087,
+       "51-100": 0.0003271753764693943,
+       "101-150": 0.0937596425381624,
+       "151-200": 0.6640241781900178,
+       "201-260": 0.005725679190027794,
+       ">260": 0.040810368661296025
+      },
+      "fuel_per_paxnm_kg": 0.053769359329703725,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.21140263335505716
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.1506146256073552
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.12275680664742372
+       },
+       {
+        "code": "515",
+        "name": "Bomardier Challenger 350",
+        "seats_per_dep": 8.0,
+        "share": 0.0724571328885428
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06962722656648004
+       },
+       {
+        "code": "774",
+        "name": "Dassault Falcon 2000",
+        "seats_per_dep": 8.0,
+        "share": 0.06514827827646827
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.06150908921861902
+       },
+       {
+        "code": "667",
+        "name": "Gulfstream III/V/ G-V Exec/ G-5/550",
+        "seats_per_dep": 12.9,
+        "share": 0.05150889540231762
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 350,
+      "flights": 3991.7981715509227,
+      "mean_seats_per_departure_flight_weighted": 171.82899409108674,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0024411273591431904,
+       "21-50": 0.0021183882557987326,
+       "51-100": 0.0001590287062092073,
+       "101-150": 0.12147953694691654,
+       "151-200": 0.8487066536852317,
+       "201-260": 0.012748426758451658,
+       ">260": 0.012346838288248894
+      },
+      "fuel_per_paxnm_kg": 0.04618000610928335,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.2706107764409124
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.14755811394901536
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.14574914252986002
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1355375628031736
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.08021990110774468
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.0801917541683093
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.04127926117526828
+       },
+       {
+        "code": "721",
+        "name": "Airbus Industrie A321-200n",
+        "seats_per_dep": 187.2,
+        "share": 0.024255380625593473
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 328,
+      "flights": 3383.9592409850743,
+      "mean_seats_per_departure_flight_weighted": 175.0488409322405,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0025580020808580344,
+       "21-50": 0.0007134493523978237,
+       "51-100": 7.285481797958315e-05,
+       "101-150": 0.12456538753273089,
+       "151-200": 0.8169051830861611,
+       "201-260": 0.018172331647071997,
+       ">260": 0.03701279148280046
+      },
+      "fuel_per_paxnm_kg": 0.047751321940213795,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.25000935645701344
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.16159941585584328
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.14115136576334425
+       },
+       {
+        "code": "694",
+        "name": "Airbus Industrie A320-100/200",
+        "seats_per_dep": 161.1,
+        "share": 0.1280448052451231
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.06738302444596306
+       },
+       {
+        "code": "698",
+        "name": "Airbus Industrie A319",
+        "seats_per_dep": 134.0,
+        "share": 0.06378845669573008
+       },
+       {
+        "code": "612",
+        "name": "Boeing 737-700/700LR/Max 7",
+        "seats_per_dep": 141.8,
+        "share": 0.060776930837000656
+       },
+       {
+        "code": "721",
+        "name": "Airbus Industrie A321-200n",
+        "seats_per_dep": 187.2,
+        "share": 0.03831800489165367
+       }
+      ]
+     },
+     "t100_step_above_over_below": 1.140004244435226,
+     "origin_band_step_above_over_below": 1.0340258904949466,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 1.0340258904949466,
+      "step_without_those_legs": 1.0340258904949466,
+      "legs_below_above_all": [
+       350,
+       328
+      ],
+      "legs_below_above_without": [
+       350,
+       328
+      ],
+      "share_of_window_legs": 0.0,
+      "share_of_window_fuel": 0.0,
+      "share_of_window_passengers": 0.0
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 0,
+      "legs_below": 0,
+      "origins_above": 0,
+      "top_origins_above": [],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       null,
+       0.04692314595825296
+      ]
+     }
+    },
+    "2500": {
+     "t100_below": {
+      "legs": 11,
+      "flights": 636.8060386733631,
+      "mean_seats_per_departure_flight_weighted": 171.18920241053894,
+      "flight_share_by_seat_class": {
+       "<=20": 0.006876173830810658,
+       "21-50": 0.013752347661621317,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.9734170413146707,
+       "201-260": 0.0,
+       ">260": 0.005954437192897331
+      },
+      "fuel_per_paxnm_kg": 0.051129132311582975,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.5434085378321948
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.42245078124536634
+       },
+       {
+        "code": "819",
+        "name": "Boeing 747-400",
+        "seats_per_dep": 47.5,
+        "share": 0.013752347661621317
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.007557722237109448
+       },
+       {
+        "code": "821",
+        "name": "Boeing B747-8",
+        "seats_per_dep": 0.0,
+        "share": 0.006876173830810658
+       },
+       {
+        "code": "627",
+        "name": "Boeing 777-200ER/200LR/233LR",
+        "seats_per_dep": 319.8,
+        "share": 0.005954437192897331
+       }
+      ]
+     },
+     "t100_above": {
+      "legs": 10,
+      "flights": 948.3700680706293,
+      "mean_seats_per_departure_flight_weighted": 245.5902095666403,
+      "flight_share_by_seat_class": {
+       "<=20": 0.00534909491699018,
+       "21-50": 0.0,
+       "51-100": 0.0,
+       "101-150": 0.0,
+       "151-200": 0.21583371448064878,
+       "201-260": 0.24073177964846232,
+       ">260": 0.5380854109538988
+      },
+      "fuel_per_paxnm_kg": 0.05089313750556532,
+      "top_types_flight_share": [
+       {
+        "code": "687",
+        "name": "Airbus Industrie A330-300/333",
+        "seats_per_dep": 292.4,
+        "share": 0.4349663212422837
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.23696078838106835
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.10703096815964365
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.10311908971161521
+       },
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.08072016944868146
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.02808257687232366
+       },
+       {
+        "code": "688",
+        "name": "Bombardier Global 5000",
+        "seats_per_dep": 12.2,
+        "share": 0.00534909491699018
+       },
+       {
+        "code": "624",
+        "name": "Boeing 767-400/ER",
+        "seats_per_dep": 242.9,
+        "share": 0.0037709912673939594
+       }
+      ]
+     },
+     "origin_band_below": {
+      "legs": 33,
+      "flights": 232.25440117649345,
+      "mean_seats_per_departure_flight_weighted": 194.13895829006972,
+      "flight_share_by_seat_class": {
+       "<=20": 0.001086871809580445,
+       "21-50": 0.0045378376120212855,
+       "51-100": 7.540617028499178e-06,
+       "101-150": 0.0029629180954504177,
+       "151-200": 0.7559400062523881,
+       "201-260": 0.056405358390403476,
+       ">260": 0.17905946722312777
+      },
+      "fuel_per_paxnm_kg": 0.050169558065900934,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.35316119628081216
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.2750685401308974
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.1565383282831635
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.05131840408751274
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.04137382322019524
+       },
+       {
+        "code": "721",
+        "name": "Airbus Industrie A321-200n",
+        "seats_per_dep": 187.2,
+        "share": 0.02975969397678546
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.02795721455807136
+       },
+       {
+        "code": "625",
+        "name": "Boeing 767-200/ER/EM",
+        "seats_per_dep": 219.2,
+        "share": 0.023421377162398564
+       }
+      ]
+     },
+     "origin_band_above": {
+      "legs": 27,
+      "flights": 177.140098071728,
+      "mean_seats_per_departure_flight_weighted": 200.84859825652677,
+      "flight_share_by_seat_class": {
+       "<=20": 0.0017896722547721827,
+       "21-50": 0.0,
+       "51-100": 1.1609468483988895e-05,
+       "101-150": 0.0015036779779339987,
+       "151-200": 0.7016861509532618,
+       "201-260": 0.07796070316966228,
+       ">260": 0.21704818617588573
+      },
+      "fuel_per_paxnm_kg": 0.0499349648301253,
+      "top_types_flight_share": [
+       {
+        "code": "614",
+        "name": "Boeing 737-800",
+        "seats_per_dep": 167.3,
+        "share": 0.3472151214392344
+       },
+       {
+        "code": "622",
+        "name": "Boeing 757-200",
+        "seats_per_dep": 180.7,
+        "share": 0.27792193507053276
+       },
+       {
+        "code": "687",
+        "name": "Airbus Industrie A330-300/333",
+        "seats_per_dep": 292.4,
+        "share": 0.12699741185070967
+       },
+       {
+        "code": "696",
+        "name": "Airbus Industrie A330-200",
+        "seats_per_dep": 269.0,
+        "share": 0.08986420472387387
+       },
+       {
+        "code": "626",
+        "name": "Boeing 767-300/300ER",
+        "seats_per_dep": 218.7,
+        "share": 0.0653201826272397
+       },
+       {
+        "code": "888",
+        "name": "Boeing 737-900ER",
+        "seats_per_dep": 179.1,
+        "share": 0.058969636345117676
+       },
+       {
+        "code": "699",
+        "name": "Airbus Industrie A321Neoxlr",
+        "seats_per_dep": 189.0,
+        "share": 0.014555229584443299
+       },
+       {
+        "code": "625",
+        "name": "Boeing 767-200/ER/EM",
+        "seats_per_dep": 219.2,
+        "share": 0.009894198580166338
+       }
+      ]
+     },
+     "t100_step_above_over_below": 0.9953843377474216,
+     "origin_band_step_above_over_below": 0.9953239923806488,
+     "origin_band_legs_half_or_more_le20_seat": {
+      "step_all_origin_band_legs": 0.9953239923806488,
+      "step_without_those_legs": 0.9953239923806488,
+      "legs_below_above_all": [
+       33,
+       27
+      ],
+      "legs_below_above_without": [
+       33,
+       27
+      ],
+      "share_of_window_legs": 0.0,
+      "share_of_window_fuel": 0.0,
+      "share_of_window_passengers": 0.0
+     },
+     "bizjet_dominated_legs_by_origin": {
+      "legs_above": 0,
+      "legs_below": 0,
+      "origins_above": 0,
+      "top_origins_above": [],
+      "fuel_per_paxnm_kg_above_vs_rest": [
+       null,
+       0.05006337784395432
+      ]
+     }
+    }
+   },
+   "pools_adr0009": null,
+   "p2p_plan": {
+    "nonstop_markets": 28059,
+    "origin_band_markets": 20964
+   }
+  }
+ }
+}

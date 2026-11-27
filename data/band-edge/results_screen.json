@@ -1,0 +1,482 @@
+{
+ "label": "NW-63: origin-band pooling fix vs ADR 0009 pooling (default), observed gauge, national Q1 2019. Proxy = ADR 0013 interim NOx proxy (not exposure, not health burden). Pooling variants are PROPOSALS, not defaults.",
+ "ts_nm": [
+  900.0,
+  950.0,
+  1000.0,
+  1050.0,
+  1100.0,
+  1150.0,
+  1200.0,
+  1250.0,
+  1300.0,
+  1350.0,
+  1400.0,
+  1450.0,
+  1500.0,
+  1550.0,
+  1600.0,
+  1650.0,
+  1700.0,
+  1750.0,
+  1800.0,
+  1850.0,
+  1900.0,
+  1950.0,
+  2000.0,
+  2050.0,
+  2100.0,
+  2150.0,
+  2200.0,
+  2250.0,
+  2300.0,
+  2350.0,
+  2400.0,
+  2450.0,
+  2500.0,
+  2550.0,
+  2600.0,
+  2650.0
+ ],
+ "rows": [
+  {
+   "mode": "adr0009",
+   "variant": "base",
+   "edge_nm": 1500.0,
+   "band_edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "network": {
+    "p2p_fuel_kg": 7417471565.173471,
+    "hs_fuel_kg": 8375110642.929832,
+    "hs_over_p2p_fuel": 1.1291058643558096,
+    "hs_over_p2p_proxy_R25": 1.3696814214443407
+   },
+   "decision_set_markets": 17814,
+   "decision_set_pax_share": 0.28278794810434205,
+   "p2p_fuel_per_paxnm_step": {
+    "at_1500": 1.190751402143811,
+    "at_variant_edge": 1.190751402143811
+   },
+   "scan_best_T_nm": 1500.0,
+   "scan_best_change": -0.029100872466111816,
+   "scan_T_within_0p5pp_of_best": [
+    1300.0,
+    1650.0
+   ],
+   "scan_change_at_1500": -0.029100872466111816,
+   "scan_distance_only": {
+    "best_T_nm": 2500.0,
+    "best_change": -0.010682097438607485,
+    "change_at_1500": 0.02371141646801611
+   },
+   "refitted_fuel_led": {
+    "distance_thresholds_nm": [
+     1501.1
+    ],
+    "connect_pax_share_of_decision_set": 0.0338604786691567,
+    "attributed_fuel_vs_all_nonstop": -0.029100872466111816,
+    "attributed_fuel_vs_all_nonstop_cv": -0.005619672185552704,
+    "attributed_proxy_R25_vs_all_nonstop": 0.059411085516454465
+   },
+   "conditions_fuel_tree": {
+    "passengers": {
+     "distance_thresholds_nm": [],
+     "features_used": [],
+     "accuracy_pax_weighted": 0.9726560409556676,
+     "accuracy_pax_weighted_cv": 0.9726560409556676,
+     "baseline_pax_weighted": 0.9726560409556676,
+     "n_leaves": 1
+    },
+    "stake": {
+     "distance_thresholds_nm": [
+      1501.1
+     ],
+     "features_used": [
+      "distance_nm",
+      "hs_detour",
+      "passengers_per_day"
+     ],
+     "accuracy_pax_weighted": 0.9527417079026275,
+     "accuracy_pax_weighted_cv": 0.9567349596700911,
+     "baseline_pax_weighted": 0.9726560409556676,
+     "n_leaves": 4
+    },
+    "markets": {
+     "distance_thresholds_nm": [
+      1500.5,
+      2499.8
+     ],
+     "features_used": [
+      "distance_nm"
+     ],
+     "accuracy_pax_weighted": 0.9727919487481912,
+     "accuracy_pax_weighted_cv": 0.9726862426873395,
+     "baseline_pax_weighted": 0.9726560409556676,
+     "n_leaves": 3
+    }
+   },
+   "nonstop_lower_pax_share": 0.9726560409556676,
+   "hybrid_whole_network": {
+    "fuel_vs_p2p": -0.006992461081875567,
+    "proxy_R25_vs_p2p": 0.009949888808585827,
+    "hs_fuel_vs_p2p": 0.12910586438587424,
+    "p2p_fuel_kg": 7417471565.0575,
+    "hybrid_fuel_kg": 7365605183.812917,
+    "p2p_proxy_R25": 21892942064770.53,
+    "hybrid_proxy_R25": 22110774404007.81,
+    "connected_passenger_share_of_decision_set": 0.0338604786691567
+   }
+  },
+  {
+   "mode": "prior30",
+   "variant": "base",
+   "edge_nm": 1500.0,
+   "band_edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "network": {
+    "p2p_fuel_kg": 7199771290.946705,
+    "hs_fuel_kg": 8227432542.240693,
+    "hs_over_p2p_fuel": 1.1427352633529086,
+    "hs_over_p2p_proxy_R25": 1.3729631281737604
+   },
+   "decision_set_markets": 17834,
+   "decision_set_pax_share": 0.2828355906878825,
+   "p2p_fuel_per_paxnm_step": {
+    "at_1500": 1.0573666828717188,
+    "at_variant_edge": 1.0573666828717188
+   },
+   "scan_best_T_nm": 1650.0,
+   "scan_best_change": -0.0007249590402511608,
+   "scan_T_within_0p5pp_of_best": [
+    1450.0,
+    2650.0
+   ],
+   "scan_change_at_1500": 0.0014347205668472363,
+   "scan_distance_only": {
+    "best_T_nm": 2500.0,
+    "best_change": 0.0010132625955314722,
+    "change_at_1500": 0.06176852630902219
+   },
+   "refitted_fuel_led": {
+    "distance_thresholds_nm": [
+     1501.6
+    ],
+    "connect_pax_share_of_decision_set": 0.008571157665123636,
+    "attributed_fuel_vs_all_nonstop": -0.011798465615738607,
+    "attributed_fuel_vs_all_nonstop_cv": 0.007923321752369983,
+    "attributed_proxy_R25_vs_all_nonstop": 0.013005604388084402
+   },
+   "conditions_fuel_tree": {
+    "passengers": {
+     "distance_thresholds_nm": [],
+     "features_used": [],
+     "accuracy_pax_weighted": 0.9799828038060485,
+     "accuracy_pax_weighted_cv": 0.9799828038060485,
+     "baseline_pax_weighted": 0.9799828038060485,
+     "n_leaves": 1
+    },
+    "stake": {
+     "distance_thresholds_nm": [
+      1501.6
+     ],
+     "features_used": [
+      "distance_nm",
+      "passengers_per_day"
+     ],
+     "accuracy_pax_weighted": 0.9742655725945857,
+     "accuracy_pax_weighted_cv": 0.967971426558319,
+     "baseline_pax_weighted": 0.9799828038060485,
+     "n_leaves": 4
+    },
+    "markets": {
+     "distance_thresholds_nm": [],
+     "features_used": [],
+     "accuracy_pax_weighted": 0.9799828038060485,
+     "accuracy_pax_weighted_cv": 0.9799828038060485,
+     "baseline_pax_weighted": 0.9799828038060485,
+     "n_leaves": 1
+    }
+   },
+   "nonstop_lower_pax_share": 0.9799828038060485,
+   "hybrid_whole_network": {
+    "fuel_vs_p2p": -0.0027527795183580617,
+    "proxy_R25_vs_p2p": 0.002168081724625015,
+    "hs_fuel_vs_p2p": 0.14273526338176956,
+    "p2p_fuel_kg": 7199771290.869112,
+    "hybrid_fuel_kg": 7179951907.922745,
+    "p2p_proxy_R25": 21704535756611.35,
+    "hybrid_proxy_R25": 21751592963926.73,
+    "connected_passenger_share_of_decision_set": 0.008571157665123636
+   }
+  },
+  {
+   "mode": "prior100",
+   "variant": "base",
+   "edge_nm": 1500.0,
+   "band_edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "network": {
+    "p2p_fuel_kg": 7196414242.577014,
+    "hs_fuel_kg": 8225756610.368149,
+    "hs_over_p2p_fuel": 1.1430354525315,
+    "hs_over_p2p_proxy_R25": 1.372236381377611
+   },
+   "decision_set_markets": 17834,
+   "decision_set_pax_share": 0.2828355906878825,
+   "p2p_fuel_per_paxnm_step": {
+    "at_1500": 1.0548636151885133,
+    "at_variant_edge": 1.0548636151885133
+   },
+   "scan_best_T_nm": 1650.0,
+   "scan_best_change": -0.0012179345885867665,
+   "scan_T_within_0p5pp_of_best": [
+    1450.0,
+    2650.0
+   ],
+   "scan_change_at_1500": 0.0010863322939369535,
+   "scan_distance_only": {
+    "best_T_nm": 2500.0,
+    "best_change": 0.0007621783365630019,
+    "change_at_1500": 0.06148196430072983
+   },
+   "refitted_fuel_led": {
+    "distance_thresholds_nm": [
+     1501.6
+    ],
+    "connect_pax_share_of_decision_set": 0.014298328833488801,
+    "attributed_fuel_vs_all_nonstop": -0.01188513945670544,
+    "attributed_fuel_vs_all_nonstop_cv": 0.007801126752897014,
+    "attributed_proxy_R25_vs_all_nonstop": 0.021362166264446092
+   },
+   "conditions_fuel_tree": {
+    "passengers": {
+     "distance_thresholds_nm": [],
+     "features_used": [],
+     "accuracy_pax_weighted": 0.9822668885325332,
+     "accuracy_pax_weighted_cv": 0.9822668885325332,
+     "baseline_pax_weighted": 0.9822668885325332,
+     "n_leaves": 1
+    },
+    "stake": {
+     "distance_thresholds_nm": [
+      1501.6
+     ],
+     "features_used": [
+      "distance_nm",
+      "passengers_per_day"
+     ],
+     "accuracy_pax_weighted": 0.9726897845813818,
+     "accuracy_pax_weighted_cv": 0.9702555112848036,
+     "baseline_pax_weighted": 0.9822668885325332,
+     "n_leaves": 6
+    },
+    "markets": {
+     "distance_thresholds_nm": [],
+     "features_used": [],
+     "accuracy_pax_weighted": 0.9822668885325332,
+     "accuracy_pax_weighted_cv": 0.9822668885325332,
+     "baseline_pax_weighted": 0.9822668885325332,
+     "n_leaves": 1
+    }
+   },
+   "nonstop_lower_pax_share": 0.9822668885325332
+  },
+  {
+   "mode": "win100",
+   "variant": "base",
+   "edge_nm": 1500.0,
+   "band_edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "network": {
+    "p2p_fuel_kg": 7549132837.51472,
+    "hs_fuel_kg": 8475648229.525523,
+    "hs_over_p2p_fuel": 1.122731366893767,
+    "hs_over_p2p_proxy_R25": 1.3651175235997535
+   },
+   "decision_set_markets": 16437,
+   "decision_set_pax_share": 0.27775049399216534,
+   "p2p_fuel_per_paxnm_step": {
+    "at_1500": 1.0947672591014515,
+    "at_variant_edge": 1.0947672591014515
+   },
+   "scan_best_T_nm": 1450.0,
+   "scan_best_change": -0.023053404870131744,
+   "scan_T_within_0p5pp_of_best": [
+    1200.0,
+    1650.0
+   ],
+   "scan_change_at_1500": -0.02216631827979798,
+   "scan_distance_only": {
+    "best_T_nm": 2500.0,
+    "best_change": -0.0006674450134634968,
+    "change_at_1500": 0.022518944122209117
+   },
+   "refitted_fuel_led": {
+    "distance_thresholds_nm": [
+     1455.6,
+     2030.5
+    ],
+    "connect_pax_share_of_decision_set": 0.04222824136018014,
+    "attributed_fuel_vs_all_nonstop": -0.028026603030314345,
+    "attributed_fuel_vs_all_nonstop_cv": -0.013467152928208992,
+    "attributed_proxy_R25_vs_all_nonstop": 0.08055161295586699
+   },
+   "conditions_fuel_tree": {
+    "passengers": {
+     "distance_thresholds_nm": [],
+     "features_used": [],
+     "accuracy_pax_weighted": 0.9719920126688157,
+     "accuracy_pax_weighted_cv": 0.9719920126688157,
+     "baseline_pax_weighted": 0.9719920126688157,
+     "n_leaves": 1
+    },
+    "stake": {
+     "distance_thresholds_nm": [
+      1455.6,
+      2030.5
+     ],
+     "features_used": [
+      "distance_nm",
+      "passengers_per_day"
+     ],
+     "accuracy_pax_weighted": 0.9424492450310477,
+     "accuracy_pax_weighted_cv": 0.9466721836039609,
+     "baseline_pax_weighted": 0.9719920126688157,
+     "n_leaves": 4
+    },
+    "markets": {
+     "distance_thresholds_nm": [],
+     "features_used": [],
+     "accuracy_pax_weighted": 0.9719920126688157,
+     "accuracy_pax_weighted_cv": 0.9719920126688157,
+     "baseline_pax_weighted": 0.9719920126688157,
+     "n_leaves": 1
+    }
+   },
+   "nonstop_lower_pax_share": 0.9719920126688157
+  },
+  {
+   "mode": "win250",
+   "variant": "base",
+   "edge_nm": 1500.0,
+   "band_edges_nm": [
+    250.0,
+    500.0,
+    750.0,
+    1000.0,
+    1500.0,
+    2000.0,
+    2500.0,
+    3500.0
+   ],
+   "network": {
+    "p2p_fuel_kg": 7354171844.2685,
+    "hs_fuel_kg": 8341908917.961962,
+    "hs_over_p2p_fuel": 1.1343097624871599,
+    "hs_over_p2p_proxy_R25": 1.372887428627574
+   },
+   "decision_set_markets": 18536,
+   "decision_set_pax_share": 0.28415782220057495,
+   "p2p_fuel_per_paxnm_step": {
+    "at_1500": 1.0823277480442284,
+    "at_variant_edge": 1.0823277480442284
+   },
+   "scan_best_T_nm": 1650.0,
+   "scan_best_change": -0.015831025490047335,
+   "scan_T_within_0p5pp_of_best": [
+    1200.0,
+    1650.0
+   ],
+   "scan_change_at_1500": -0.015602708382003727,
+   "scan_distance_only": {
+    "best_T_nm": 2650.0,
+    "best_change": -0.003933663161337586,
+    "change_at_1500": 0.04178660119094313
+   },
+   "refitted_fuel_led": {
+    "distance_thresholds_nm": [
+     1380.3
+    ],
+    "connect_pax_share_of_decision_set": 0.038644075124356206,
+    "attributed_fuel_vs_all_nonstop": -0.017524225983295394,
+    "attributed_fuel_vs_all_nonstop_cv": 0.0005696963342802785,
+    "attributed_proxy_R25_vs_all_nonstop": 0.06965588328680372
+   },
+   "conditions_fuel_tree": {
+    "passengers": {
+     "distance_thresholds_nm": [],
+     "features_used": [],
+     "accuracy_pax_weighted": 0.9751045702436523,
+     "accuracy_pax_weighted_cv": 0.9751045702436523,
+     "baseline_pax_weighted": 0.9751045702436523,
+     "n_leaves": 1
+    },
+    "stake": {
+     "distance_thresholds_nm": [
+      1380.3
+     ],
+     "features_used": [
+      "distance_nm",
+      "hs_detour",
+      "passengers_per_day"
+     ],
+     "accuracy_pax_weighted": 0.9486114205338652,
+     "accuracy_pax_weighted_cv": 0.946368284995274,
+     "baseline_pax_weighted": 0.9751045702436523,
+     "n_leaves": 4
+    },
+    "markets": {
+     "distance_thresholds_nm": [],
+     "features_used": [],
+     "accuracy_pax_weighted": 0.9751045702436523,
+     "accuracy_pax_weighted_cv": 0.9751045702436523,
+     "baseline_pax_weighted": 0.9751045702436523,
+     "n_leaves": 1
+    }
+   },
+   "nonstop_lower_pax_share": 0.9751045702436523,
+   "hybrid_whole_network": {
+    "fuel_vs_p2p": -0.004168218191364592,
+    "proxy_R25_vs_p2p": 0.011665759955691968,
+    "hs_fuel_vs_p2p": 0.13430976250805715,
+    "p2p_fuel_kg": 7354171844.211991,
+    "hybrid_fuel_kg": 7323518051.348526,
+    "p2p_proxy_R25": 21814956487115.71,
+    "hybrid_proxy_R25": 22069444532938.27,
+    "connected_passenger_share_of_decision_set": 0.038644075124356206
+   }
+  }
+ ]
+}

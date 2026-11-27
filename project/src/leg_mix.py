@@ -37,7 +37,7 @@ from __future__ import annotations
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Tuple
 
 from p2p_rule import (
-    P2PParams, TypeStat, _entry_from, _filter, _lf_of, _origin_band_mixes, band_index,
+    P2PParams, PoolSource, TypeStat, _entry_from, _filter, _lf_of,
 )
 from payload_range import RangeModel
 
@@ -79,10 +79,8 @@ def fill_leg_mixes(
     the origin's own band pool cannot price stays 'unpriced' (default True = the NW-56 rule).
     """
     legs = sorted(set(legs))
-    edges = params.band_edges_nm
     stats_in = {s: v for s, v in stats.items() if s in mix}
-    ob = _origin_band_mixes(mix, stats_in, distance_fn, edges)
-    net = _network_band_pools(ob)
+    pools = PoolSource(mix, stats_in, distance_fn, params)      # ADR 0009 band pools unless NW-63 pool knobs are set
 
     filled: Dict[_Seg, Dict] = dict(mix)
     source: Dict[_Seg, str] = {}
@@ -95,10 +93,9 @@ def fill_leg_mixes(
             counts[source[seg]] = counts.get(source[seg], 0) + 1
             continue
         d = distance_fn(seg[0], seg[1])
-        b = band_index(d, edges)
         entry = None
-        for tier, pool in (("origin_band", ob.get(seg[0], {}).get(b)),
-                           ("fallback", net.get(b) if network_fallback else None)):
+        for tier, pool in (("origin_band", pools.origin_pool(seg[0], d)),
+                           ("fallback", pools.network_pool(d) if network_fallback else None)):
             if not pool:
                 continue
             lf = max(_lf_of(pool), lf_floor)       # NW-57: effective LF (payload of the range test)
