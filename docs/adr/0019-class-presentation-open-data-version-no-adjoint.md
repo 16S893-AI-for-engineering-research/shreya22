@@ -108,6 +108,18 @@ paths; it describes decisions in words. The workflow on the Story page includes
 the author's `project-claim-audit` and `project-quiz` skills, and the timeline
 includes the 23 Nov claim audit (ground-emission placement finding).
 
+**Story page shortened and self-contained (accepted).** The Story page explains
+its own terms (the two networks, fixed demand, the proxy with its formula,
+species, radius and omissions) so a first-time reader does not need other
+pages. It keeps a 5-step workflow, three moments (one per tag) and three
+results; detail moves out. The full timeline and a "what changed" list move to
+the Progress page. The proxy-gap table, aircraft check and cruise
+counterfactual move to a new results section; the NW-63 outcome replaces the
+pending note on the results page. Methods, Data, Background and Progress are
+updated to the current state (the claim-audit mismatches are corrected); the
+Proposal and Prototype pages are kept as historical, with a notice. The proxy
+explanation on the Story page is an agent draft for the author to edit.
+
 **Open (not decided here).** Edits to each figure (after the author reads the
 Story page); whether the results-page author placeholders are the author's or
 get agent factual drafts.

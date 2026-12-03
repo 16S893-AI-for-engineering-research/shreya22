@@ -1262,3 +1262,32 @@ ul.limits li {
   border-left: 1px solid var(--line);
   padding-left: 18px;
 }
+
+.author-draft {
+  border-left: 3px dashed #b45309;
+  padding: 4px 0 4px 18px;
+  margin: 12px 0 20px;
+}
+.author-draft__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7c3a06;
+  margin: 0 0 6px;
+}
+.formula {
+  font-size: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  text-align: center;
+}
+ol.flow li, ul.moments li {
+  margin-bottom: 8px;
+}
+ul.moments {
+  list-style: none;
+  padding-left: 0;
+}

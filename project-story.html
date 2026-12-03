@@ -20,330 +20,167 @@
       <p>
         <strong>Note</strong> This is a version of the project that can be done with open data for one quarter
         (2019&nbsp;Q1, US domestic). A full version with proprietary data and the GEOS-Chem adjoint is future work outside
-        this class. Every air-quality number here is the <strong>interim proxy</strong> : near-ground NO<sub>x</sub>
-        times the people living within 25&nbsp;km of the airport. It is <strong>not exposure and not health burden</strong>.
-        Fuel and the proxy are kept on separate axes. 
+        this class. Every air-quality number here is a <strong>proxy</strong>, explained in section&nbsp;2. It is
+        <strong>not exposure and not health burden</strong>. Fuel and the proxy are kept on separate axes.
       </p>
     </div>
 
     <h2 id="question">1 &middot; The question</h2>
     <p>
-      Airlines can serve the same passengers with two network structures. <strong>Hub-and-spoke</strong> sends most
-      trips through a connecting hub; <strong>point-to-point</strong> flies them nonstop where an aircraft can. For the
-      <em>same fixed demand</em>, which structure is better for climate, which for air quality, and under what
-      conditions? Fuel stands in for climate (CO<sub>2</sub> is proportional to it); it is a poor stand-in for air
-      quality, which depends on where emissions are released and who lives there.
+      Airlines can serve the same passengers in two ways. <strong>Hub-and-spoke</strong> sends most trips through a
+      connecting hub. <strong>Point-to-point</strong> flies them nonstop wherever an aircraft can. I hold the passengers
+      fixed (<strong>the same origin&ndash;destination demand</strong> in both networks) and change only how they are flown.
+    </p>
+    <div class="story-split">
+      <div class="card">
+        <h3>Hub-and-spoke</h3>
+        <ul>
+          <li>Fewer, fuller, larger aircraft on trunk routes.</li>
+          <li>A connecting trip has <strong>two take-offs and two landings</strong>, and a detour.</li>
+          <li>Near-ground emissions concentrate at a few large hubs.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Point-to-point</h3>
+        <ul>
+          <li>More, smaller aircraft on thinner routes.</li>
+          <li>One take-off and one landing per trip, shortest distance.</li>
+          <li>Near-ground emissions spread over many airports.</li>
+        </ul>
+      </div>
+    </div>
+    <p>
+      Fuel stands in for climate, because CO<sub>2</sub> is proportional to fuel burned wherever it is burned. Fuel is a
+      poor stand-in for air quality, which depends on where pollutants are released and who breathes them. So the two
+      networks can rank differently on the two measures, and that is the question.
     </p>
 
-    <h2 id="split">2 &middot; Two halves of the work</h2>
+    <h2 id="proxy">2 &middot; How air quality is measured here: the proxy</h2>
+    <div class="author-draft">
+      <p class="author-draft__label">Draft for you to edit</p>
+      <p>
+        The right measure is population-weighted exposure and the health burden that follows from it. That needs
+        atmospheric modelling (the GEOS-Chem adjoint), which is outside this class version. In its place I use a simple
+        proxy that keeps the one feature network structure changes most directly: <strong>where</strong> emissions are
+        released near the ground, and <strong>how many people live close by</strong>.
+      </p>
+      <p>For each airport:</p>
+      <p class="formula">
+        proxy = (emissions released near the ground at that airport) &times; (people living within 25&nbsp;km of it)
+      </p>
+      <p>
+        summed over all airports, in kg&nbsp;&times;&nbsp;persons. <em>Near the ground</em> means take-off and landing below
+        3,000&nbsp;ft, plus taxiing, idling and the auxiliary power unit at the gate. Population is the WorldPop 2019 1&nbsp;km
+        map of the US, which is openly licensed.
+      </p>
+      <ul>
+        <li><strong>Why NO<sub>x</sub>.</strong> The pipeline computes the proxy for NO<sub>x</sub>, CO, hydrocarbons,
+          non-volatile particles and sulfur species. NO<sub>x</sub> leads because it is the main aviation precursor of
+          surface ozone and of nitrate particles. The ranking of the two networks is the same for every species.</li>
+        <li><strong>Why 25&nbsp;km.</strong> It is a middle value, not a physical one. At 10 and 50&nbsp;km the
+          hub-and-spoke ratio is 1.366 and 1.394, against 1.370 at 25&nbsp;km.</li>
+        <li><strong>What it leaves out.</strong> Wind and transport, chemistry (NO<sub>x</sub> to ozone and nitrate is not
+          linear) and cruise emissions, which count zero. Cruise emissions do affect surface air quality, so the proxy is a
+          comparison between networks, not an estimate of harm.</li>
+      </ul>
+      <p class="author-todo">[Author: your judgement as the air-quality person &mdash; is this proxy defensible for comparing two networks, and what
+        would you expect the adjoint to change?]</p>
+    </div>
+
+    <h2 id="work">3 &middot; How the work was done</h2>
     <div class="story-split">
       <div class="card">
         <h3>Air quality and climate</h3>
         <div class="meta">The side I came in knowing</div>
         <ul>
           <li>Which emissions matter near the ground and at cruise.</li>
-          <li>The emissions-to-health pipeline (adjoint sensitivities, concentration-response functions) as prior art.</li>
-          <li>Choosing the comparison metric: population-weighted, not per passenger-kilometre.</li>
-          <li>The proxy and its limits.</li>
+          <li>The emissions-to-health pipeline, adopted as prior art.</li>
+          <li>Choosing the comparison measure, and the proxy and its limits.</li>
         </ul>
       </div>
       <div class="card">
         <h3>Network and demand</h3>
         <div class="meta">The side I had no expertise in: built with AI agents</div>
         <ul>
-          <li>Where demand data comes from: BTS DB1B, a 10% ticket sample.</li>
-          <li>Which aircraft fly a route: BTS T-100 segment data.</li>
-          <li>How to build a hub-and-spoke and a point-to-point network for the same demand.</li>
-          <li>Fuel and emissions per flight with OpenAP, airport taxi and APU.</li>
+          <li>Demand from BTS ticket data, aircraft per route from BTS flight data.</li>
+          <li>Building both networks for the same demand, with aircraft range checks.</li>
+          <li>Fuel and emissions per flight (OpenAP), taxi and gate emissions.</li>
         </ul>
       </div>
     </div>
-
-    <h2 id="how">3 &middot; How AI was used for the network side</h2>
-    <p>
-      The work was organised so that decisions stayed with me and implementation went to agents:
-    </p>
-    <ol>
-      <li><strong>Design interviews.</strong> The agent interviewed me with the <code>grill-me</code>,
-        <code>grill-with-docs</code> and <code>fight-me</code> skills. Each agreed choice was written down as a decision or a
-        glossary entry, so later sessions and agents read the same definitions.</li>
-      <li><strong>Tasks.</strong> The work was split into 64 tasks on a task board, each meant to be one tested,
-        atomic commit.</li>
-      <li><strong>Agents in parallel.</strong> A planning model (Opus) coordinated; implementation agents (Sonnet) took
-        tasks in parallel, each in its own git worktree; a small model (Haiku) answered quick questions.</li>
-      <li><strong>Checks before merging.</strong> Tests written first and seen to fail (red, then green); mutation checks
-        (planted bugs the tests must catch); a reviewer that recomputed key numbers independently from the raw files; tests
-        run on every push.</li>
-      <li><strong>Auditing my own claims.</strong> My <code>project-claim-audit</code> skill checks claims on my pages and
-        task board against the code and saved outputs, and reports each as supported, needing qualification, or a mismatch.
-        It is read-only: it reports, and I decide what to change.</li>
-      <li><strong>Checking my own understanding.</strong> My <code>project-quiz</code> skill quizzes me on the model, code,
-        data and decisions that agents built, one question at a time, with an answer key fixed from the sources before each
-        question. It tests whether I can explain the work, not whether the work is right.</li>
+    <p>Decisions stayed with me; implementation went to agents. Each step had a check:</p>
+    <ol class="flow">
+      <li><strong>Interview.</strong> The agent questioned me (<code>grill-me</code>, <code>fight-me</code>) until each
+        choice was explicit, and wrote it down so every later agent read the same definitions.</li>
+      <li><strong>Decide.</strong> I made the scientific choices: what to compare, what to hold fixed, which aircraft a new
+        route gets.</li>
+      <li><strong>Build.</strong> Agents built the code in parallel from small tasks, each test-first.</li>
+      <li><strong>Review.</strong> A reviewer recomputed key numbers from the raw data, and planted bugs had to be caught by
+        the tests.</li>
+      <li><strong>Audit and quiz.</strong> My <code>project-claim-audit</code> skill checked my pages against the code; my
+        <code>project-quiz</code> skill tests whether I can explain what the agents built.</li>
     </ol>
-    <p class="author-todo">[Author: why you split it this way &mdash; in the 21 Nov session you said you wanted the core intellectual
-      contribution to be yours and the coding to be the agent&rsquo;s.]</p>
 
-    <h3>Timeline</h3>
-    <p class="timeline-legend">
-      <span class="tag tag--decided">I decided</span> a choice I made, built by an agent &middot;
-      <span class="tag tag--review">review caught</span> a problem found in review, and what it changed &middot;
-      <span class="tag tag--failure">agent failure</span> where the agentwhere the agent was wrong about its own workrsquo;s report of its own work and what I saw disagreed
-    </p>
-
-    <ol class="timeline">
-      <li class="t-failure">
-        <div class="timeline__date">22 Sep 2026</div>
-        <h3><span class="tag tag--failure">agent failure</span> The agent insisted it had edited a file I could not see changed</h3>
-        <dl>
-          <dt>Who</dt><dd>Agent edited the Word proposal; I checked it in Word</dd>
-          <dt>What</dt><dd>The agent said, several times, that it had made and verified the edits. I could not see them. Its
-            own log blames a cloud-cached copy in Word; my note says the file was never updated.</dd>
-          <dt>Changed</dt><dd>Not resolved. I could not take the agent<dt>Changed</dt><dd>Never resolved. The agent&rsquo;s report of its own success and what I could see disagreed.</dd>rsquo;s report of its own success at face value.</dd>
-        </dl>
-      </li>
-      <li>
-        <div class="timeline__date">30 Sep 2026</div>
-        <h3><span class="tag tag--decided">I decided</span> Scope set in a design interview, before any code</h3>
-        <dl>
-          <dt>Who</dt><dd>Me, interviewed by the agent (<code>grill-me</code>, <code>fight-me</code>)</dd>
-          <dt>What</dt><dd>Two discrete networks, not a spectrum; same fixed demand; population-weighted metric; DB1B
-            demand; a point-to-point route only where the assigned aircraft can fly it.</dd>
-          <dt>Changed</dt><dd>Eight written decisions that every later task refers to.</dd>
-        </dl>
-      </li>
-      <li class="t-review">
-        <div class="timeline__date">20&ndash;21 Oct 2026</div>
-        <h3><span class="tag tag--review">review caught</span> Advice that would have inflated every number 100-fold</h3>
-        <dl>
-          <dt>Who</dt><dd>Agent built the pipeline; review caught the error</dd>
-          <dt>What</dt><dd>The agent told users to pass <code>--scale 10</code> for DB1B demand, but the demand file is already
-            multiplied by 10. Found by reading the code against the data.</dd>
-          <dt>Changed</dt><dd>The instructions were fixed and a regression test added.</dd>
-        </dl>
-      </li>
-      <li class="t-review">
-        <div class="timeline__date">21 Oct 2026</div>
-        <h3><span class="tag tag--review">review caught</span> Modelled fuel was 35% below what the flights imply</h3>
-        <dl>
-          <dt>Who</dt><dd>Agent decomposed the gap; reviewer recomputed one factor independently</dd>
-          <dt>What</dt><dd>For the six-airport test region, modelled fuel was 0.65 of what the T-100 flight data implies. The
-            cause is demand coverage: DB1B origin&ndash;destination demand misses connecting passengers on short legs. The fuel
-            model was not the cause.</dd>
-          <dt>Changed</dt><dd>The comparison is between two networks for the same demand, not against reported totals; that
-            limit is now stated.</dd>
-        </dl>
-      </li>
-      <li class="t-review">
-        <div class="timeline__date">21 Oct 2026</div>
-        <h3><span class="tag tag--review">review caught</span> Multi-hub runs silently used one hub</h3>
-        <dl>
-          <dt>Who</dt><dd>Agent; found when running two hubs gave the same answer as one</dd>
-          <dt>What</dt><dd>Every non-hub airport was sent to the first hub in the list, so adding Denver to Chicago changed
-            nothing.</dd>
-          <dt>Changed</dt><dd>Nearest-hub assignment, first as a stated modelling choice, later a recorded decision.</dd>
-        </dl>
-      </li>
-      <li>
-        <div class="timeline__date">23 Nov 2026</div>
-        <h3><span class="tag tag--decided">I decided</span> How to build the national networks</h3>
-        <dl>
-          <dt>Who</dt><dd>Me, answering the agent&rsquo;s open questions; agents built them</dd>
-          <dt>What</dt><dd>Range checked at the route&rsquo;s actual payload; real 2019 carrier hubs with nearest-hub assignment
-            and at most one hub per trip; size-class fallback for unmapped aircraft; taxi and APU included; EU dropped.</dd>
-          <dt>Changed</dt><dd>Four more written decisions and the first national run (all US domestic airports).</dd>
-        </dl>
-      </li>
-      <li class="t-review">
-        <div class="timeline__date">23 Nov 2026</div>
-        <h3><span class="tag tag--review">review caught</span> My claim audit: ground emissions put in the wrong place</h3>
-        <dl>
-          <dt>Who</dt><dd>Me, with my <code>project-claim-audit</code> skill, on the task board and methods pages</dd>
-          <dt>What</dt><dd>Of 10 claims, 1 was supported, 6 needed qualification, 2 did not match the code and 1 could not be
-            verified. The sharpest finding: two agents&rsquo; modules disagreed, so taxi and APU emissions were split 50/50
-            between the two airports instead of where they happen. Total mass was conserved, so no test caught it.</dd>
-          <dt>Changed</dt><dd>Two days later the split was written down as a stated choice with its effect measured: the
-            hub-and-spoke over point-to-point proxy moves only between 1.338 and 1.356 across the full range.</dd>
-        </dl>
-      </li>
-      <li class="t-review">
-        <div class="timeline__date">23 Nov 2026</div>
-        <h3><span class="tag tag--review">review caught</span> Airports whose code had been reassigned</h3>
-        <dl>
-          <dt>Who</dt><dd>Agent</dd>
-          <dt>What</dt><dd>The national run dropped 1.5% of passengers because Palm Beach and two others had no coordinates under
-            their 2019 codes. The agent&rsquo;s first fix was unsafe: it matched some codes to unrelated airports.</dd>
-          <dt>Changed</dt><dd>Matches are accepted only if they reproduce the distances BTS reports; all 65,642 markets are now
-            kept.</dd>
-        </dl>
-      </li>
-      <li class="t-review">
-        <div class="timeline__date">23 Nov 2026</div>
-        <h3><span class="tag tag--review">review caught</span> Hub legs with no aircraft had zero fuel, which reversed the result</h3>
-        <dl>
-          <dt>Who</dt><dd>Agents; caught when reviewing the preliminary national result</dd>
-          <dt>What</dt><dd>13% of hub-and-spoke passenger-legs were on legs no carrier flies in the data, so they had no aircraft
-            and burned no fuel.</dd>
-          <dt>Changed</dt><dd>Hub-and-spoke over point-to-point fuel went from <strong>0.965 to 1.144</strong>: the
-            preliminary &ldquo;hub-and-spoke uses less fuel&rdquo; was an artefact.</dd>
-        </dl>
-      </li>
-      <li class="t-review">
-        <div class="timeline__date">23 Nov 2026</div>
-        <h3><span class="tag tag--review">review caught</span> 205,600 flights for one short route</h3>
-        <dl>
-          <dt>Who</dt><dd>Agents</dd>
-          <dt>What</dt><dd>Flights are passengers divided by seats and load factor. Trenton&ndash;Philadelphia had 2 passengers on a
-            handful of departures in the data, so a near-zero load factor turned rerouted demand into 205,600 flights.</dd>
-          <dt>Changed</dt><dd>Load factor floored at 0.5 and seats at 10 per departure; both structures&rsquo; fuel fell by
-            6&ndash;7%.</dd>
-        </dl>
-      </li>
-      <li>
-        <div class="timeline__date">23&ndash;25 Nov 2026</div>
-        <h3><span class="tag tag--decided">I decided</span> Observed fleet for the headline, responsive size as a sensitivity</h3>
-        <dl>
-          <dt>Who</dt><dd>Me; agents built both</dd>
-          <dt>What</dt><dd>Fly each route with the aircraft actually available there, or with an aircraft sized to the demand?
-            They answer different questions. I kept the observed fleet as the headline.</dd>
-          <dt>Changed</dt><dd>The responsive case is shown on the results page as a sensitivity.</dd>
-        </dl>
-      </li>
-      <li>
-        <div class="timeline__date">23&ndash;26 Nov 2026</div>
-        <h3><span class="tag tag--decided">I decided</span> Report a trade-off, use a proxy, allow a hybrid</h3>
-        <dl>
-          <dt>Who</dt><dd>Me; agents built the market table, conditions map and hybrid</dd>
-          <dt>What</dt><dd>Fuel and air quality on separate axes with no exchange rate; a near-ground population proxy until the
-            adjoint is connected; &ldquo;under what conditions&rdquo; answered market by market; a hybrid network allowed.</dd>
-          <dt>Changed</dt><dd>The shape of every result on the results page and below.</dd>
-        </dl>
-      </li>
-      <li class="t-review">
-        <div class="timeline__date">26&ndash;27 Nov 2026</div>
-        <h3><span class="tag tag--review">review caught</span> Business jets on Aspen routes</h3>
-        <dl>
-          <dt>Who</dt><dd>Agent investigated a jump the review flagged</dd>
-          <dt>What</dt><dd>Point-to-point fuel per passenger jumped 1.64&times; at 1,500&nbsp;nm. The cause was not
-            widebodies but business jets: airports with few long flights (Aspen, Grand Rapids) lent their only aircraft, often a
-            Gulfstream, to every new route.</dd>
-          <dt>Changed</dt><dd>A fix exists but is not adopted; it is shown as a sensitivity below.</dd>
-        </dl>
-      </li>
-    </ol>
-    <p class="author-todo">[Author: which of these moments taught you the most, and what you would do differently.]</p>
+    <h3>Three moments</h3>
+    <ul class="moments">
+      <li><span class="tag tag--decided">I decided</span> <strong>Which aircraft fly a new route.</strong> Fly each route with
+        the aircraft actually available there, or with an aircraft sized to the demand? They answer different questions. I
+        kept the observed fleet for the headline and the other as a check.</li>
+      <li><span class="tag tag--review">review caught</span> <strong>A bug that reversed the result.</strong> 13% of
+        hub-and-spoke passenger-legs had no aircraft assigned and burned no fuel. Fixing it changed hub-and-spoke from 3.5%
+        less fuel than point-to-point to 14% more.</li>
+      <li><span class="tag tag--failure">agent failure</span> <strong>An edit I could not see.</strong> The agent insisted, more
+        than once, that it had made and verified edits to my proposal document. I could not see them. Since then
+        &ldquo;done&rdquo; needs evidence I can check myself.</li>
+    </ul>
+    <p>All thirteen moments, with what each changed, are on the <a href="project-progress.html#timeline">Progress page</a>.</p>
+    <p class="author-todo">[Author: why you split the work this way, and what you would do differently.]</p>
 
     <h2 id="results">4 &middot; What the open-data version shows</h2>
     <p>
-      2019&nbsp;Q1, all US domestic markets (65,642 origin&ndash;destination pairs, 133.5&nbsp;million passengers), the same
-      demand in both networks, the observed fleet. Percentages are hub-and-spoke relative to point-to-point.
+      2019&nbsp;Q1, all US domestic trips (65,642 origin&ndash;destination pairs, 133.5&nbsp;million passengers), the same
+      demand in both networks, the aircraft each airport actually flies.
     </p>
 
-    <h3>Point-to-point is lower on both axes</h3>
+    <h3>Point-to-point is lower on both measures</h3>
     <figure class="fig results-fig" id="story-fig-totals">
       <img class="fig__svg" src="data/results/fig-totals.png" width="1060" height="760" alt="Bar panels of fuel, NOx mass and NOx proxy for point-to-point, two hybrids and hub-and-spoke. Hub-and-spoke is +12.9% fuel and +37.0% NOx proxy against point-to-point; both hybrids are within about 1% of point-to-point." loading="lazy">
-      <figcaption>Hub-and-spoke: <strong>+12.9% fuel, +37% NOx proxy</strong> (+44% flights). The proxy is not exposure. Current
-        results-page figure; to be redrawn so the main point is clearer.</figcaption>
+      <figcaption>Against point-to-point, hub-and-spoke uses <strong>13% more fuel</strong> and has a <strong>37% higher NOx
+        proxy</strong>. Figure to be redrawn so the main point is clearer.</figcaption>
     </figure>
 
-    <h3>Hub-and-spoke saves fuel only on long markets</h3>
+    <h3>Hub-and-spoke saves fuel only on long, thin routes, and only a little</h3>
     <figure class="fig results-fig" id="story-fig-heatmap">
       <img class="fig__svg" src="data/results/fig-heatmap-observed.png" width="1100" height="390" alt="Two heatmaps of the hub-and-spoke over point-to-point ratio by stage length and demand per day, fuel on the left and NOx proxy on the right, for markets nonstop in point-to-point and connecting in hub-and-spoke." loading="lazy">
-      <figcaption>Markets that point-to-point flies nonstop and hub-and-spoke connects (28% of passengers). Hub-and-spoke has
-        less fuel in 11 of 52 cells, all at 1,500&nbsp;nm or more; it has more NOx proxy in every cell. Current figure; to be
-        redrawn.</figcaption>
+      <figcaption>Each cell compares the two networks for routes of one distance and demand. Hub-and-spoke uses less fuel only
+        above about 1,500&nbsp;nm; its proxy is higher everywhere. A network that connects just those routes saves 0.7% fuel
+        and raises the proxy by 1%. Figure to be redrawn.</figcaption>
     </figure>
-    <p>
-      A hybrid that connects only those long markets saves <strong>0.70% fuel and adds 0.99% proxy</strong> against
-      point-to-point. So the trade-off exists, but only at market level, and it is small.
-    </p>
 
-    <h3>Why the proxy gap is three times the fuel gap</h3>
-    <p>
-      The proxy ratio can be split exactly into three factors that multiply to it. The split uses only the saved model outputs;
-      nothing was rerun.
-    </p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Split of the hub-and-spoke over point-to-point NOx proxy ratio">
-    <table class="results-table">
-      <caption>HS/P2P NOx proxy (R = 25 km) = product of three factors. Share = share of the logarithm of 1.370.</caption>
-      <thead><tr><th scope="col">factor</th><th scope="col" class="num">HS/P2P</th><th scope="col" class="num">share of gap</th><th scope="col">hypothesis it tests</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">passenger-legs (connections)</th><td class="num">1.260</td><td class="num">74%</td><td>extra landing and take-off cycles</td></tr>
-        <tr><th scope="row">near-ground NO<sub>x</sub> per passenger-leg</th><td class="num">1.026</td><td class="num">8%</td><td>different aircraft on hub legs</td></tr>
-        <tr><th scope="row">population around the emitting airports</th><td class="num">1.059</td><td class="num">18%</td><td>hubs in densely populated areas</td></tr>
-        <tr><th scope="row">NO<sub>x</sub> proxy</th><td class="num"><strong>1.370</strong></td><td class="num">100%</td><td></td></tr>
-      </tbody>
-    </table>
-    </div>
-    <ul>
-      <li><strong>Extra cycles dominate.</strong> Hub-and-spoke has 26% more passenger-legs: each connecting trip has two
-        take-offs and landings. Near-ground emissions scale with cycles; fuel scales mostly with distance, and connections add
-        only a little distance. That is why the proxy gap is larger than the fuel gap.</li>
-      <li><strong>Hubs in dense areas is the smallest part</strong> (18%).</li>
-      <li><strong>Different aircraft: checked, small.</strong> Hub-and-spoke flies 44% more flights but only 29% more near-ground
-        NO<sub>x</sub>, so 10% less per flight. It is not mainly different aircraft types on the same legs: 82% of segments flown
-        in both networks have the same aircraft mix. It is the mix of legs. Hub-and-spoke adds many hub&ndash;spoke legs (88% of
-        its flights) flown by smaller aircraft (81 passengers per flight, 6.0&nbsp;kg near-ground NO<sub>x</sub>) than
-        point-to-point&rsquo;s average (98 passengers, 7.2&nbsp;kg). Per <em>passenger-leg</em> the difference is only
-        +2.6%.</li>
-    </ul>
+    <h3>The air-quality gap is mostly extra take-offs and landings</h3>
     <figure class="fig results-fig" id="story-fig-gap">
-      <img class="fig__svg" src="data/results/fig-proxy-gap.png" width="1040" height="390" alt="Left: a stepped bar chart in which passenger-legs (times 1.260, 74% of the gap), near-ground NOx per passenger-leg (times 1.026, 8%) and population weighting (times 1.059, 18%) multiply to the NOx proxy ratio of 1.370. Right: the proxy ratio with cruise NOx added at weight w from 0 to 1, falling from 1.37 toward 1.13 if a cruise kilogram reaches as many people as an airport kilogram, or toward 1.24 if it reaches one tenth as many; the fuel ratio 1.129 is marked." loading="lazy">
-      <figcaption>Left: the exact split. Right: <strong>illustrative only</strong>. Cruise NO<sub>x</sub> is added with an assumed
-        weight <em>w</em> and an assumed population, neither from atmospheric modelling. The proxy gap shrinks toward the fuel
-        gap as cruise counts more; only the adjoint could say where in this range reality is.</figcaption>
+      <img class="fig__svg" src="data/results/fig-proxy-gap-split.png" width="720" height="390" alt="Stepped bar chart: more take-offs and landings per trip (times 1.260, 74% of the gap), the aircraft on those legs (times 1.026, 8%) and more people around the busier airports (times 1.059, 18%) multiply to the NOx proxy ratio of 1.370; the fuel ratio of 1.129 is marked for comparison." loading="lazy">
+      <figcaption>The proxy gap splits exactly into three factors. Three quarters of it is the extra take-off and landing of
+        each connection: near-ground emissions grow with the number of take-offs, fuel mostly with distance. Hubs being in
+        dense cities is a smaller part. Details and the check on aircraft are on the
+        <a href="project-results.html#gap">results page</a>.</figcaption>
     </figure>
-    <p class="author-todo">[Author: your reading as the air-quality person &mdash; is a cycle-driven gap plausible, and what would cruise
-      and chemistry do to it?]</p>
-
-    <h3>Does it hold?</h3>
-    <ul>
-      <li>Across the sensitivity axes (fuel model bias, load factor, hub set, radius, gauge, ground emissions), the sign of
-        every hub-and-spoke minus point-to-point difference held, except one stress case: sending every airport to a single hub
-        flips the nvPM proxy by 1.6% (<a href="project-results.html#fig-sensitivity">results page, section 5</a>).</li>
-      <li>With aircraft sized to demand instead of the observed fleet, hub-and-spoke is +7.8% fuel and +35% proxy; the split
-        is almost the same (passenger-legs 77%, population 19%).</li>
-      <li>With the business-jet fix for point-to-point aircraft (shown, not adopted):</li>
-    </ul>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Headline with and without the origin-band pooling fix">
-    <table class="results-table">
-      <caption>How point-to-point aircraft are borrowed from the origin airport: the default and the fix (blend each airport&rsquo;s few flights with the national mix), observed fleet. From saved outputs; no rerun.</caption>
-      <thead><tr><th scope="col">pooling</th><th scope="col" class="num">HS/P2P fuel</th><th scope="col" class="num">HS/P2P NOx proxy</th><th scope="col" class="num">hybrid fuel vs P2P</th><th scope="col" class="num">hybrid proxy vs P2P</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">default (headline)</th><td class="num">1.129</td><td class="num">1.370</td><td class="num">&minus;0.70%</td><td class="num">+0.99%</td></tr>
-        <tr><th scope="row">with fix (sensitivity)</th><td class="num">1.143</td><td class="num">1.373</td><td class="num">&minus;0.28%</td><td class="num">+0.22%</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p>
-      The network-level result gets slightly stronger with the fix; the hybrid&rsquo;s already small effect shrinks. The
-      1,500&nbsp;nm threshold of the hybrid rule is partly an artefact of how point-to-point aircraft are pooled.
-    </p>
+    <p class="author-todo">[Author: your reading as the air-quality person &mdash; is a cycle-driven gap plausible?]</p>
 
     <h2 id="limits">5 &middot; What this does not show</h2>
     <ul>
-      <li><strong>No exposure or health.</strong> The proxy ignores transport, chemistry and cruise emissions, which matter for
-        surface air quality. The adjoint is not connected in the class version.</li>
-      <li><strong>Point-to-point is a constructed network</strong>, not one any airline flies; hub-and-spoke uses one hub per
-        trip and the nearest hub.</li>
-      <li><strong>One quarter, US only, observed fleet.</strong> Demand is a 10% ticket sample scaled by 10, and misses
-        connecting passengers on short legs.</li>
-      <li><strong>Fuel from OpenAP</strong>, 8&ndash;15% below reported fuel for five common narrowbodies.</li>
+      <li><strong>No exposure or health burden</strong>: the proxy ignores wind, chemistry and cruise.</li>
+      <li><strong>A constructed point-to-point network</strong> that no airline flies, for one quarter of US flying.</li>
+      <li><strong>The direction is robust, the size less so</strong>: the sign held across about 15 changed assumptions,
+        but which airports are hubs moves the proxy gap from +33% to +86%.</li>
     </ul>
     <p class="author-todo">[Author: which limit matters most to you, and what the proprietary-data version would change.]</p>
 
-    <h2 id="evidence">Where to look next</h2>
-    <ul>
-      <li><a href="project-results.html">Interim results</a>: every figure and table, with the sensitivity grid.</li>
-      <li><a href="project-trip-tool.html">Trip tool</a>: one trip, nonstop against via a hub.</li>
-      <li><a href="project-methods.html">Methods</a>, <a href="project-data.html">Data</a> and
-        <a href="project-progress.html">Progress</a>: the pipeline and its status.</li>
-      <li><a href="project-prototype.html">Prototype</a>: how the tests and review work, on the six-airport region.</li>
-    </ul>
-
     <nav class="next-up">
-      <span>Next:</span>
+      <span>Details:</span>
       <a href="project-results.html">Interim results &rarr;</a>
+      &middot; <a href="project-progress.html">Progress and full timeline &rarr;</a>
+      &middot; <a href="project-methods.html">Methods &rarr;</a>
     </nav>
   </main>
 
