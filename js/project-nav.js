@@ -4,7 +4,8 @@
 
 (function () {
   // ADR 0019: Story is the entry point; then results; then the evidence and
-  // process pages. "Reproduce Paper Result" is linked from About, not here.
+  // process pages. "Reproduce Paper Result" and "Pod clinic" are linked
+  // from About, not here.
   const SUB_LINKS = [
     { href: "project-story.html", label: "Story" },
     { group: "Results" },
@@ -17,7 +18,6 @@
     { href: "project-data.html", label: "Data" },
     { href: "project-progress.html", label: "Progress" },
     { href: "project-prototype.html", label: "Prototype" },
-    { href: "project-pod-clinic.html", label: "Pod clinic" },
   ];
 
   function currentPage() {

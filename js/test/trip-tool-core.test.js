@@ -519,9 +519,10 @@ test("project-nav.js follows the ADR 0019 order: Story, Results group, Evidence 
   const groups = [...src.matchAll(/group:\s*"([^"]+)"/g)].map((m) => m[1]);
   assert.match(src, /href:\s*"project-trip-tool\.html",\s*label:\s*"Trip tool"/);
   assert.deepEqual(labels, ["Story", "Interim results", "Trip tool", "Proposal", "Background", "Methods", "Data",
-    "Progress", "Prototype", "Pod clinic"]);
+    "Progress", "Prototype"]);
   assert.deepEqual(groups, ["Results", "Evidence & process"]);
   assert.ok(!labels.includes("Reproduce Paper Result"), "ADR 0019: linked from About, not from the project nav");
+  assert.ok(!labels.includes("Pod clinic"), "linked from About, not from the project nav");
   assert.equal(new Set(labels).size, labels.length, "no duplicate labels");
 });
 

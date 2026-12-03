@@ -101,6 +101,13 @@ The counterfactual is not a result.
 placeholders); the top-level Project link points to it. Figures on it are the
 current results-page figures, captioned as to be redrawn.
 
+**Later changes (accepted).** Pod clinic is removed from the project nav and,
+like Reproduce Paper Result, linked from the About page's coursework list. The
+Story page carries no references to decision records, tickets, or repository
+paths; it describes decisions in words. The workflow on the Story page includes
+the author's `project-claim-audit` and `project-quiz` skills, and the timeline
+includes the 23 Nov claim audit (ground-emission placement finding).
+
 **Open (not decided here).** Edits to each figure (after the author reads the
 Story page); whether the results-page author placeholders are the author's or
 get agent factual drafts.
