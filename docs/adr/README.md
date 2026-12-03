@@ -27,3 +27,4 @@ Numbered oldest first: `NNNN-short-title.md`. Status is `proposed`,
 - [0016](0016-market-attribution-and-classification-choices.md) &mdash; market attribution by average cost per passenger; large-airport threshold 0.25%; ground emissions split by origin share 0.5
 - [0017](0017-hybrid-reference-routing-and-leg-mix.md) &mdash; hybrid: point-to-point is the reference routing; shared legs take the point-to-point mix
 - [0018](0018-eu-stretch-dropped.md) &mdash; EU stretch region dropped; scope is US only
+- [0019](0019-class-presentation-open-data-version-no-adjoint.md) &mdash; class presentation: open-data version for the instructor, proxy is the final air-quality axis, AI-assisted network side shown
