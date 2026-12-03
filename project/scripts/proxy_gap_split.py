@@ -119,7 +119,8 @@ def split(run: str, hubs: set[str]) -> dict:
 
 
 def figure(obs: dict, out_dir: pathlib.Path) -> None:
-    """Two panels: the identity as a chain of factors, and the illustrative cruise counterfactual."""
+    """Two separate figures: the identity as a chain of factors (fig-proxy-gap-split) and the illustrative cruise
+    counterfactual (fig-proxy-gap-cruise)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -127,12 +128,18 @@ def figure(obs: dict, out_dir: pathlib.Path) -> None:
     rc = {"font.family": "DejaVu Sans", "font.size": 9, "svg.hashsalt": "adr0019-gap", "svg.fonttype": "none",
           "figure.dpi": 100, "savefig.dpi": 100}
     r = obs["ratios_hs_over_p2p"]
-    names = {"passenger_legs": "more passenger-legs\n(connections)",
-             "near_ground_nox_per_passenger_leg": "near-ground NOx\nper passenger-leg",
-             "population_weighting": "more people around\nthe emitting airports"}
+    names = {"passenger_legs": "more take-offs and\nlandings per trip\n(passenger-legs)",
+             "near_ground_nox_per_passenger_leg": "aircraft on\nthose legs\n(NOx per passenger-leg)",
+             "population_weighting": "more people around\nthe busier airports\n(population)"}
+
+    def save(fig, base):
+        fig.savefig(out_dir / f"{base}.svg", format="svg", metadata={"Date": None, "Creator": None})
+        fig.savefig(out_dir / f"{base}.png", format="png", metadata={"Software": None})
+        plt.close(fig)
+
     with plt.rc_context(rc):
-        fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 3.9), gridspec_kw={"width_ratios": [1.25, 1]})
-        x, labels, heights, bottoms = 0, [], [], []
+        fig, a = plt.subplots(figsize=(7.2, 3.9))
+        labels, heights, bottoms = [], [], []
         level = 1.0
         for k in obs["identity_factors"]:
             bottoms.append(level)
@@ -143,29 +150,34 @@ def figure(obs: dict, out_dir: pathlib.Path) -> None:
         a.bar(xs, heights, bottom=bottoms, color=["#4878CF", "#9AA5B8", "#D65F5F"], width=0.6)
         a.bar([len(xs)], [level - 1], bottom=[1], color="#1a1a2e", width=0.6)
         a.axhline(1, color="#55586b", lw=0.8)
+        a.axhline(r["fuel"], color="#4878CF", lw=1, ls=":")
+        a.text(len(xs) + 0.35, r["fuel"], f"fuel\n\u00d7{r['fuel']:.3f}", va="center", fontsize=8, color="#4878CF")
         for i, (h, b0) in enumerate(zip(heights, bottoms)):
-            a.text(i, b0 + h + 0.006, f"{obs['log_shares'][obs['identity_factors'][i]]:.0%} of gap", ha="center", fontsize=8)
+            a.text(i, b0 + h + 0.006, f"{obs['log_shares'][obs['identity_factors'][i]]:.0%} of the gap", ha="center", fontsize=8)
         a.text(len(xs), level + 0.006, f"\u00d7{level:.3f}", ha="center", fontsize=8, fontweight="bold")
-        a.set_xticks(xs + [len(xs)], labels + ["NOx proxy\nHS / P2P"], fontsize=7.5)
+        a.set_xticks(xs + [len(xs)], labels + ["NOx proxy\nhub-and-spoke /\npoint-to-point"], fontsize=7.5)
+        a.set_xlim(-0.6, len(xs) + 0.9)
         a.set_ylim(0.98, 1.42)
         a.set_ylabel("hub-and-spoke / point-to-point (cumulative)")
-        a.set_title("Why the proxy gap is +37 %: an exact product of three factors", fontsize=9.5)
+        a.set_title("Why the NOx proxy gap (+37 %) is larger than the fuel gap (+13 %)", fontsize=9.5)
+        fig.tight_layout()
+        save(fig, "fig-proxy-gap-split")
+
+        fig, b = plt.subplots(figsize=(6.4, 3.9))
         for name, style in (("A_p2p_mean_population", "-"), ("B_one_tenth", "--")):
             ws = obs["cruise_counterfactual"][name]["ratio_by_w"]
             b.plot([w for w, _ in ws], [v for _, v in ws], style, color="#D65F5F", marker="o", ms=3,
-                   label={"A_p2p_mean_population": "cruise kg sees the same people as an airport kg",
-                          "B_one_tenth": "cruise kg sees one tenth of them"}[name])
+                   label={"A_p2p_mean_population": "cruise kg reaches as many people as an airport kg",
+                          "B_one_tenth": "cruise kg reaches one tenth as many"}[name])
         b.axhline(r["fuel"], color="#4878CF", lw=1, ls=":")
         b.text(1.0, r["fuel"] - 0.012, f"fuel ratio {r['fuel']:.3f}", ha="right", va="top", fontsize=8, color="#4878CF")
         b.set_xlabel("weight w of one kg of cruise NOx relative to one kg near the ground (assumed)")
-        b.set_ylabel("NOx proxy HS / P2P with cruise added")
+        b.set_ylabel("NOx proxy hub-and-spoke / point-to-point")
         b.set_ylim(1.08, 1.40)
-        b.set_title("Illustrative only: if cruise NOx counted (w, people assumed)", fontsize=9.5)
+        b.set_title("Illustrative only: if cruise NOx counted (w and people assumed)", fontsize=9.5)
         b.legend(fontsize=7.5, loc="upper right", frameon=False)
         fig.tight_layout()
-        fig.savefig(out_dir / "fig-proxy-gap.svg", format="svg", metadata={"Date": None, "Creator": None})
-        fig.savefig(out_dir / "fig-proxy-gap.png", format="png", metadata={"Software": None})
-        plt.close(fig)
+        save(fig, "fig-proxy-gap-cruise")
 
 
 def main() -> int:
