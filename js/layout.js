@@ -7,7 +7,7 @@
   const NAV_LINKS = [
     { href: "index.html", label: "Home" },
     { href: "about.html", label: "About" },
-    { href: "project.html", label: "Project" },
+    { href: "project-story.html", label: "Project" },
     { href: "devlog.html", label: "Dev Log" },
   ];
 
@@ -19,7 +19,7 @@
   // Every project-*.html sub-page should light up the "Project" nav item.
   function activeTopLevel() {
     const page = currentPage();
-    return page.startsWith("project") ? "project.html" : page;
+    return page.startsWith("project") ? "project-story.html" : page;
   }
 
   function buildNav() {

@@ -1,19 +1,23 @@
 // project-nav.js
-// Injects the sub-navigation shared by all Project sub-pages. The Project
-// section is a small deck of pages; the proposal is the landing page.
+// Injects the sub-navigation shared by all Project sub-pages. The Story page
+// is the entry point (ADR 0019).
 
 (function () {
+  // ADR 0019: Story is the entry point; then results; then the evidence and
+  // process pages. "Reproduce Paper Result" is linked from About, not here.
   const SUB_LINKS = [
+    { href: "project-story.html", label: "Story" },
+    { group: "Results" },
+    { href: "project-results.html", label: "Interim results" },
+    { href: "project-trip-tool.html", label: "Trip tool" },
+    { group: "Evidence & process" },
     { href: "project.html", label: "Proposal" },
     { href: "project-background.html", label: "Background" },
     { href: "project-methods.html", label: "Methods" },
     { href: "project-data.html", label: "Data" },
     { href: "project-progress.html", label: "Progress" },
     { href: "project-prototype.html", label: "Prototype" },
-    { href: "project-trip-tool.html", label: "Trip tool" },
-    { href: "project-results.html", label: "Interim results" },
     { href: "project-pod-clinic.html", label: "Pod clinic" },
-    { href: "project-assignment2.html", label: "Reproduce Paper Result" },
   ];
 
   function currentPage() {
@@ -30,7 +34,14 @@
     const inner = document.createElement("div");
     inner.className = "sub-nav__inner";
 
-    SUB_LINKS.forEach(({ href, label }) => {
+    SUB_LINKS.forEach(({ href, label, group }) => {
+      if (group) {
+        const g = document.createElement("span");
+        g.className = "sub-nav__group";
+        g.textContent = group;
+        inner.appendChild(g);
+        return;
+      }
       const a = document.createElement("a");
       a.href = href;
       a.textContent = label;

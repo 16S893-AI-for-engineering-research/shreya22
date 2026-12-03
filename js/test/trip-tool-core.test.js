@@ -511,19 +511,17 @@ test("profileGeometry: points stay inside the plot box, higher altitude -> small
 
 // ---------------------------------------------------------------- page wiring (static checks)
 
-test("project-nav.js has Trip tool right after Prototype and leaves the other labels alone", () => {
+test("project-nav.js follows the ADR 0019 order: Story, Results group, Evidence & process group", () => {
   /* KIND: example on source text. Tolerance: none.
      CANNOT CATCH: the nav rendering (manual browser check). */
   const src = fs.readFileSync(path.join(__dirname, "..", "project-nav.js"), "utf8");
   const labels = [...src.matchAll(/label:\s*"([^"]+)"/g)].map((m) => m[1]);
-  const i = labels.indexOf("Prototype");
-  assert.equal(labels[i + 1], "Trip tool");
+  const groups = [...src.matchAll(/group:\s*"([^"]+)"/g)].map((m) => m[1]);
   assert.match(src, /href:\s*"project-trip-tool\.html",\s*label:\s*"Trip tool"/);
-  // Every pre-existing label must still be present, in this relative order. (A fixed count would break whenever
-  // another page is added to the sub-nav, as it did when "Pod clinic" was added in parallel.)
-  const expected = ["Proposal", "Background", "Methods", "Data", "Progress", "Prototype", "Trip tool"];
-  assert.deepEqual(labels.slice(0, expected.length), expected);
-  assert.ok(labels.includes("Reproduce Paper Result"), "renamed Assignment 2 entry must remain");
+  assert.deepEqual(labels, ["Story", "Interim results", "Trip tool", "Proposal", "Background", "Methods", "Data",
+    "Progress", "Prototype", "Pod clinic"]);
+  assert.deepEqual(groups, ["Results", "Evidence & process"]);
+  assert.ok(!labels.includes("Reproduce Paper Result"), "ADR 0019: linked from About, not from the project nav");
   assert.equal(new Set(labels).size, labels.length, "no duplicate labels");
 });
 
