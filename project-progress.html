@@ -175,7 +175,7 @@
         Under each stage: the test that verifies it.
         Fuel and NOx now come from OpenAP with the real T-100 aircraft mix
         (<code>cli pipeline</code>). They are <strong>prototype outputs, not findings</strong>:
-        the comparison metric is population-weighted exposure (ADR 0003), which is not computed yet.
+        the comparison metric is population-weighted exposure, which is not computed yet.
         Stage 7 shows an interim <strong>proxy</strong> (airport-level emissions times nearby population),
         which is not exposure.
         The older <code>cli</code> mode without the <code>pipeline</code> subcommand still uses placeholder coefficients.
@@ -190,9 +190,8 @@
       <p>
         The BTS DB1B adapter (streaming reader, &times;10 sample correction) now covers all US domestic
         airports: 65,642 directed origin&ndash;destination pairs and 133,494,020 passengers for Q1&nbsp;2019
-        (423 airports). Hub-and-spoke uses the 26 airports of the national 2019 carrier-hub list
-        (ADR&nbsp;0010), with at most one hub per itinerary. Point-to-point is constructed by the
-        ADR&nbsp;0009 rule: a nonstop only if the aircraft is range-feasible at the route&rsquo;s payload and
+        (423 airports). Hub-and-spoke uses the 26 airports of the national 2019 carrier-hub list, with at most one hub per itinerary. Point-to-point is constructed by a
+        rule: a nonstop only if the aircraft is range-feasible at the route&rsquo;s payload and
         demand clears a floor of one passenger per day each way. That makes 27,191 pairs nonstop
         (129.4&nbsp;M passengers); 38,451 pairs stay connecting (4.1&nbsp;M passengers).
         Passenger conservation, routing invariants and input hashes are checked for each run.
@@ -206,11 +205,11 @@
       <div class="meta">Status: done as a prototype; not a validation</div>
       <p>
         Real aircraft per route from BTS T-100 (passenger-configured flights only). Aircraft codes
-        with no OpenAP model use a size-class fallback (ADR&nbsp;0011); legs with no T-100 mix take
+        with no OpenAP model use a size-class fallback; legs with no T-100 mix take
         the origin&rsquo;s mix in the same stage-length band; a floor on load factor (0.5) and seats
         per departure (10) bounds flights per passenger. Emissions cover NOx, HC, CO, nvPM, SO<sub>2</sub> and SO<sub>4</sub>
         for take-off and landing (below 3,000&nbsp;ft), climb/cruise/descent, and taxi, idle and APU
-        on the ground (ADR&nbsp;0012); the species list is provisional. Against BTS Form&nbsp;41
+        on the ground; the species list is provisional. Against BTS Form&nbsp;41
         Schedule&nbsp;T-2 reported fuel per nautical mile, OpenAP is 8&ndash;15% lower
         on five narrowbody types, a comparison with one reported figure rather than a
         validation.
@@ -222,8 +221,7 @@
       <div class="meta">Status: run and committed in <code>data/national-2019q1/</code>; prototype outputs, not findings</div>
       <p>
         Both structures were run on the same fixed national demand, once with each leg keeping its observed
-        T-100 aircraft size and once with aircraft size responding to the passengers routed onto the leg
-        (ADR&nbsp;0015; the pipeline default is still the observed option, pending review). Modelled flight fuel
+        T-100 aircraft size and once with aircraft size responding to the passengers routed onto the leg. Modelled flight fuel
         for hub-and-spoke relative to point-to-point is 1.13 (observed) and 1.08 (responsive); flights 1.44
         and 1.09; NOx 1.12 in both. These are model outputs from one quarter and one set of
         flagged assumptions; the exposure and health steps have not been applied. Sensitivity tests and the trade-off on the proxy
@@ -231,7 +229,7 @@
       </p>
       <p>
         <strong>Interim proxy, not exposure.</strong> The proxy multiplies near-ground emissions at each airport
-        by the WorldPop population within 25&nbsp;km (ADR&nbsp;0013). For NOx, hub-and-spoke relative to point-to-point is
+        by the WorldPop population within 25&nbsp;km. For NOx, hub-and-spoke relative to point-to-point is
         1.37 (observed) and 1.35 (responsive); the near-ground NOx mass alone gives 1.29 and 1.27. The proxy ignores
         transport, chemistry and cruise emissions and must not be read as exposure or health burden.
       </p>

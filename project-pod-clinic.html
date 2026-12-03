@@ -23,9 +23,8 @@
       with very different flights: different aircraft, different stage lengths,
       and emissions released over different places. Is one structure better
       for air quality than the other? I want to answer this with
-      <strong>open data only</strong> (ADR&nbsp;0004), and to compare the two
-      structures on population-weighted exposure rather than on fuel burn
-      (ADR&nbsp;0003), because fuel is a good proxy for climate but a poor one
+      <strong>open data only</strong>, and to compare the two
+      structures on population-weighted exposure rather than on fuel burn, because fuel is a good proxy for climate but a poor one
       for air quality.
     </p>
 
@@ -83,8 +82,7 @@
             understates hub-and-spoke more.</li>
         <li><strong>Demand is 61% of T-100 passengers</strong> in this region, and the point-to-point
             network gets a nonstop only where T-100 shows one (all 30 directed pairs here have one).</li>
-        <li><strong>None of this is exposure.</strong> The project compares population-weighted exposure
-            (ADR&nbsp;0003); fuel and NO<sub>x</sub> totals say nothing about where the emissions land.</li>
+        <li><strong>None of this is exposure.</strong> The project compares population-weighted exposure; fuel and NO<sub>x</sub> totals say nothing about where the emissions land.</li>
       </ul>
       <p style="margin-top:6px; font-size:13px;">
         Reproducible from <a href="https://github.com/16S893-AI-for-engineering-research/shreya22/tree/main/data/part1-region">data/part1-region</a>
@@ -110,7 +108,7 @@
       </p>
       <ul style="margin:0; padding-left:1.2em; color:#55586b; font-size:14px; line-height:1.8;">
         <li><strong>Point-to-point</strong>: the nonstop, if one is actually flown
-            (at least weekly in T-100). If not, ADR&nbsp;0007 says point-to-point stays
+            (at least weekly in T-100). If not, the range rule says point-to-point stays
             connecting, and the tool shows that instead of inventing a flight.</li>
         <li><strong>Hub-and-spoke</strong>: via the airport DB1B passengers most
             often connect through for that pair.</li>
@@ -160,7 +158,7 @@
       <ol style="margin:0; padding-left:1.4em; color:#55586b; font-size:14px; line-height:1.9;">
         <li>Demand (DB1B) &mdash; <strong>done</strong></li>
         <li>Network structures (hub-and-spoke, point-to-point) &mdash; <strong>done</strong>;
-            aircraft-range cutoff of ADR&nbsp;0007 in progress</li>
+            aircraft-range cutoff in progress</li>
         <li>Aircraft assignment (T-100) &mdash; <strong>done</strong></li>
         <li>Trajectories, fuel and NO<sub>x</sub> (OpenAP) &mdash; <strong>done</strong>, as a prototype</li>
         <li>Where emissions happen (gridding along trajectories) &mdash; <strong>to be done</strong></li>

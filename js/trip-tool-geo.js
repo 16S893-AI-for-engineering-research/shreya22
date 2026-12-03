@@ -283,7 +283,7 @@
     var connecting = !!trip.point_to_point_is_connecting;
     var maps = STRUCTURES.map(function (s) {
       var note = connecting && s.id === "point_to_point"
-        ? "No nonstop was observed for this pair, so this is the same connecting trip as the hub-and-spoke map (ADR 0007)."
+        ? "No nonstop was observed for this pair, so this is the same connecting trip as the hub-and-spoke map."
         : null;
       return mapModel(s, trip, trip[s.id], airports, vb, vb.w / widthPx, note);
     });

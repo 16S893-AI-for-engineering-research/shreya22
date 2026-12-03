@@ -18,7 +18,7 @@
   var SCHEMA_VERSION = 1;
   var DEFAULT_PAIR = { o: "BOS", d: "SFO" };
   var ADR7_BANNER =
-    "No observed nonstop for this pair, so under ADR 0007 point-to-point is the same connecting trip.";
+    "No observed nonstop for this pair, so point-to-point is the same connecting trip.";
   // Route totals are rounded independently of their legs (docs/trip-schema.md:
   // nm to 2 decimals, per-passenger values to 4), so a sum of rounded legs can
   // differ from the rounded total by up to half a unit in the last decimal per
@@ -235,7 +235,7 @@
       w.push(key + ": point_to_point_is_connecting and nonstop_observed contradict each other.");
     }
     if (trip.point_to_point_is_connecting && !deepEqual(trip.point_to_point, trip.hub_and_spoke)) {
-      w.push(key + ": ADR 0007 requires the point-to-point trip to be identical to hub-and-spoke when there is no observed nonstop, but the data differ.");
+      w.push(key + ": the observed-nonstop rule requires the point-to-point trip to be identical to hub-and-spoke when there is no observed nonstop, but the data differ.");
     }
     return w;
   }

@@ -120,6 +120,13 @@ updated to the current state (the claim-audit mismatches are corrected); the
 Proposal and Prototype pages are kept as historical, with a notice. The proxy
 explanation on the Story page is an agent draft for the author to edit.
 
+**Reader-facing pages carry no decision-record or ticket numbers (accepted).**
+Decisions are described in words on every site page, in figure text and in the
+trip tool's messages; the records themselves stay in `docs/adr/` for future
+readers of the repository. The results page drops the sensitivity section (its
+finding is one limitation bullet) and the provenance digests, and its author
+placeholders are filled with agent-drafted factual text for the author to edit.
+
 **Open (not decided here).** Edits to each figure (after the author reads the
 Story page); whether the results-page author placeholders are the author's or
 get agent factual drafts.

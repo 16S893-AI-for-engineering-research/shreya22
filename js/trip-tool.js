@@ -240,7 +240,7 @@
     title.id = "h-" + col.id;
     sec.appendChild(title);
     if (view.connecting) {
-      sec.appendChild(h("p", "compare__same", "Same connecting trip as the " + (isP2P ? "hub-and-spoke" : "point-to-point") + " column (ADR 0007)."));
+      sec.appendChild(h("p", "compare__same", "Same connecting trip as the " + (isP2P ? "hub-and-spoke" : "point-to-point") + " column: no nonstop was observed."));
     }
 
     var legList = null, dl = null, legTitle = "";

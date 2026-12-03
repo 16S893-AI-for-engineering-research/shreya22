@@ -25,7 +25,7 @@
       <ul>
         <li><strong>These are intermediate model outputs, not findings.</strong>
             The project's comparison metric is population-weighted exposure
-            (<a href="docs/adr/0003-comparison-metric-population-weighted-exposure.md">ADR 0003</a>),
+            (the project&rsquo;s chosen measure for air quality),
             which has <strong>not been computed yet</strong>. Fuel and NO<sub>x</sub> per
             passenger are only the inputs to it.</li>
         <li><strong>One quarter only:</strong> 2019 Q1 (T-100 segments, DB1B 10% sample scaled &times;10).</li>
@@ -36,7 +36,7 @@
             where seats and load factor are T-100 averages for that segment.</li>
         <li>Point-to-point is only a nonstop when one was actually observed
             (at least 13 departures in the quarter); otherwise it is the same connecting trip
-            (<a href="docs/adr/0007-point-to-point-feasibility-cutoff.md">ADR 0007</a>).</li>
+            (a nonstop is not invented where none is flown).</li>
       </ul>
     </aside>
 

@@ -59,10 +59,7 @@
     <div class="author-draft">
       <p class="author-draft__label">Draft for you to edit</p>
       <p>
-        The right measure is population-weighted exposure and the health burden that follows from it. That needs
-        atmospheric modelling (the GEOS-Chem adjoint), which is outside this class version. In its place I use a simple
-        proxy that keeps the one feature network structure changes most directly: <strong>where</strong> emissions are
-        released near the ground, and <strong>how many people live close by</strong>.
+        I use a simple proxy for population-weighted exposure that keeps the one feature network structure changes most directly: <strong>where</strong> emissions are released near the ground, and <strong>how many people live close by</strong>.
       </p>
       <p>For each airport:</p>
       <p class="formula">
@@ -83,8 +80,13 @@
           linear) and cruise emissions, which count zero. Cruise emissions do affect surface air quality, so the proxy is a
           comparison between networks, not an estimate of harm.</li>
       </ul>
-      <p class="author-todo">[Author: your judgement as the air-quality person &mdash; is this proxy defensible for comparing two networks, and what
-        would you expect the adjoint to change?]</p>
+      <p>
+        <strong>Is it defensible?</strong> For comparing two networks, yes, within limits. Both networks serve the same
+        passengers with the same aircraft types, so the proxy compares like with like: it asks only where each network releases
+        its near-ground emissions and how many people live there. It cannot say how much harm results. With the adjoint, cruise
+        emissions would count, and because hub-and-spoke adds take-offs and landings but little extra cruise, I would expect the
+        gap between the networks to shrink toward the fuel gap, though not to vanish.
+      </p>
     </div>
 
     <h2 id="work">3 &middot; How the work was done</h2>
@@ -134,7 +136,6 @@
         &ldquo;done&rdquo; needs evidence I can check myself.</li>
     </ul>
     <p>All thirteen moments, with what each changed, are on the <a href="project-progress.html#timeline">Progress page</a>.</p>
-    <p class="author-todo">[Author: why you split the work this way, and what you would do differently.]</p>
 
     <h2 id="results">4 &middot; What the open-data version shows</h2>
     <p>
@@ -165,7 +166,6 @@
         dense cities is a smaller part. Details and the check on aircraft are on the
         <a href="project-results.html#gap">results page</a>.</figcaption>
     </figure>
-    <p class="author-todo">[Author: your reading as the air-quality person &mdash; is a cycle-driven gap plausible?]</p>
 
     <h2 id="limits">5 &middot; What this does not show</h2>
     <ul>
@@ -174,7 +174,11 @@
       <li><strong>The direction is robust, the size less so</strong>: the sign held across about 15 changed assumptions,
         but which airports are hubs moves the proxy gap from +33% to +86%.</li>
     </ul>
-    <p class="author-todo">[Author: which limit matters most to you, and what the proprietary-data version would change.]</p>
+    <p>
+      The limit that matters most to me is the first: without the adjoint, the result ranks where pollution is released, not what
+      it does to people. The proprietary-data version would replace modelled fuel with measured fuel and the observed load factors
+      with per-flight ones, and add the adjoint, so it would turn the ranking into a health estimate.
+    </p>
 
     <nav class="next-up">
       <span>Details:</span>

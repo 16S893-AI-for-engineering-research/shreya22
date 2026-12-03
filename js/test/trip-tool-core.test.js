@@ -301,7 +301,7 @@ test("ADR 0007 connecting case: banner present and both columns' rows are identi
     const [o, d] = key.split("-");
     const v = core.buildView(DATA, o, d);
     assert.equal(v.connecting, true);
-    assert.match(v.banner, /No observed nonstop for this pair, so under ADR 0007 point-to-point is the same connecting trip/);
+    assert.match(v.banner, /No observed nonstop for this pair, so point-to-point is the same connecting trip/);
     const [p2p, hs] = core.renderRows(v);
     assert.deepEqual(visible(p2p.rows), visible(hs.rows));
     assert.equal(p2p.kind, "connecting");
@@ -344,7 +344,7 @@ test("checkTrip flags an ADR 0007 violation and contradictory flags in the data"
   const d = clone(DATA);
   d.pairs["ORD-SFO"].point_to_point.legs[0].fuel_kg_per_flight += 1;
   const w = core.buildView(d, "ORD", "SFO").warnings;
-  assert.ok(w.some((x) => /ADR 0007/.test(x)));
+  assert.ok(w.some((x) => /observed-nonstop rule/.test(x)));
   const e = clone(DATA);
   e.pairs["BOS-SFO"].nonstop_observed = false;
   assert.ok(core.buildView(e, "BOS", "SFO").warnings.some((x) => /contradict/.test(x)));
@@ -545,7 +545,7 @@ test("project-trip-tool.html has labelled selects, a swap button, an aria-live r
   assert.match(html, /<button[^>]+id="swap"/);
   assert.match(html, /aria-live="polite"/);
   assert.match(html, /population-weighted exposure/i);
-  assert.match(html, /ADR 0003/);
+  assert.doesNotMatch(html, /ADR \d{4}/);                      // decision-record numbers are not shown to readers
   assert.match(html, /2019 Q1/);
   assert.match(html, /80% MTOW/);
   assert.match(html, /no wind/i);
