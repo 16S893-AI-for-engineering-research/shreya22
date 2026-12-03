@@ -115,7 +115,7 @@ def test_page_is_well_formed_has_no_nested_lists_and_unique_ids(page):
 def test_every_image_has_alt_text_dimensions_and_an_existing_file_and_figure_links_resolve(page):
     c = _Collect()
     c.feed(page)
-    assert len(c.imgs) == 6
+    assert len(c.imgs) == 8                                                          # 6 generated + 2 proxy-gap figures (ADR 0019)
     for im in c.imgs:
         assert len(im["alt"]) > 60
         assert (ROOT / im["src"]).is_file() and im["width"].isdigit() and im["height"].isdigit()
@@ -126,7 +126,7 @@ def test_every_image_has_alt_text_dimensions_and_an_existing_file_and_figure_lin
         assert (ROOT / href.split("#")[0]).exists(), href
     # every air-quality figure alt text names the proxy; the structure of the alt text is descriptive, not interpretive
     for im in c.imgs:
-        if any(k in im["src"] for k in ("heatmap", "totals", "tradeoff", "airport", "sensitivity")):
+        if any(k in im["src"] for k in ("heatmap", "totals", "tradeoff", "airport", "sensitivity", "proxy-gap")):
             assert "proxy" in im["alt"].lower()
 
 
@@ -137,14 +137,16 @@ def test_nav_links_the_page_and_the_page_has_the_nav_slot(page):
 
 
 def test_no_author_voice_outside_generated_blocks(page):
-    """Outside generated blocks every <p> is a notice paragraph (status, provenance, reproduce, NW-63 note) or an author placeholder; the
-    placeholders say who writes them; the NW-63 spot and its marker exist."""
+    """Outside generated blocks every <p> is a factual paragraph or an author placeholder; the placeholders say who writes them; the
+    NW-63 spot exists and now states its outcome (ADR 0019: the fix is a sensitivity, not adopted)."""
     outside = RP.BLOCK.sub("", page)
     paras = re.findall(r"<p([^>]*)>(.*?)</p>", outside, flags=re.S)
     todo = [t for a, t in paras if "author-todo" in a]
     assert len(todo) >= 7 and all(t.strip().startswith("[") and t.strip().endswith("]") for t in todo)
     assert sum("[Author:" in t for t in todo) >= 6
-    assert any("NW-63 OUTCOME" in t for t in todo)
+    assert not any("NW-63 OUTCOME" in t for t in todo)                               # placeholder replaced by the outcome
+    spot = page.split('id="band-edge-outcome"')[1]
+    assert "Outcome (NW-63)" in spot and "not adopted" in spot
     for a, t in paras:
         if "author-todo" in a:
             continue

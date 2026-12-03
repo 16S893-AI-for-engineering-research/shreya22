@@ -51,6 +51,23 @@ FILES_READ = {  # directory -> (what, [files relative to data/])
 LABELS = {"p2p": "point-to-point", "hybrid_fuel_led": "hybrid, fuel-led rule", "hybrid_both_axes": "hybrid, both-axes rule", "hub_spoke": "hub-and-spoke"}
 METRIC_LABEL = {"fuel_kg": "fuel", "nox_kg": "NOx mass", "exposure_proxy_NOx": "NOx proxy", "exposure_proxy_nvPM": "nvPM proxy"}
 HEATMAP_MIN_N = 10
+# Plain-language names for the sensitivity axes (the harness ids stay in the CSVs). What each axis varies:
+AXIS_LABEL = {
+    "openap_fuel_bias": "fuel model raised 8-15%",
+    "load_factor": "load factor \u00b110%, or tilted toward hubs",
+    "lf_guard": "floor on load factor and seats",
+    "unmapped_treatment": "drop aircraft with no model",
+    "gauge": "aircraft sized to demand",
+    "ground": "taxi and gate emissions off or changed",
+    "proxy_radius_R": "proxy radius 10 or 50 km",
+    "proxy_origin_share": "ground emissions all at one end",
+    "p2p_adr0009_params": "point-to-point demand floor, alternate",
+    "p2p_rule": "other point-to-point rules",
+    "leg_fill_fallback": "no network-wide aircraft fallback",
+    "hub_set": "top 5 to 20 airports as hubs",
+    "hub_assign": "every airport to one hub (stress case)",
+    "demand_scale": "demand \u00b110%",
+}
 
 
 def png_size(path) -> tuple:
@@ -120,8 +137,9 @@ def build(root: pathlib.Path, out: pathlib.Path, page_text: str | None):
     size["fig-heatmap-responsive"] = put_fig("fig-heatmap-responsive", C.heatmap_figure({"responsive": tables["responsive"]}, min_n=HEATMAP_MIN_N))
     size["fig-tradeoff"] = put_fig("fig-tradeoff", HR.tradeoff_figure(points, annotate=["fuel-led hybrid", "both-axes hybrid"]))
     size["fig-airport-map"] = put_fig("fig-airport-map", RF.airport_map_figure(airports, outline, top_n=14))
-    size["fig-sensitivity"] = put_fig("fig-sensitivity", RF.sensitivity_figure({"observed gauge (headline)": grids["observed"],
-                                                                                 "responsive gauge (sensitivity only)": grids["responsive"]}))
+    named = {g: df.assign(axis=df["axis"].map(lambda a: AXIS_LABEL.get(a, a))) for g, df in grids.items()}
+    size["fig-sensitivity"] = put_fig("fig-sensitivity", RF.sensitivity_figure({"observed fleet (headline)": named["observed"],
+                                                                                 "aircraft sized to demand (check)": named["responsive"]}))
 
     # ── page blocks ──────────────────────────────────────────────────────────────────────────────────────────
     rules = {r: jload(data / "conditions" / "hybrid_rules" / f"{r}.json") for r in HYBRID_RULES}
@@ -160,7 +178,7 @@ def build(root: pathlib.Path, out: pathlib.Path, page_text: str | None):
 
     def fail_txt(g):
         fl = sens_fail[g]
-        return "; ".join(f"{a} / {METRIC_LABEL.get(m, m)}: {k} of {n} levels" for a, m, k, n in fl) or "none"
+        return "; ".join(f"{AXIS_LABEL.get(a, a)} / {METRIC_LABEL.get(m, m)}: {k} of {n} levels" for a, m, k, n in fl) or "none"
 
     blocks = {
         "provenance": RP.provenance_block(reads),
@@ -192,10 +210,10 @@ def build(root: pathlib.Path, out: pathlib.Path, page_text: str | None):
                                "a person within R km of several airports counts once per airport. The proxy is not exposure and not health burden."),
         "airport-table": RP.airport_block(airports, 15),
         "sensitivity-fig": fig("fig-sensitivity", "fig-sensitivity",
-                               f"Two grids, one per gauge. Rows are sensitivity axes, columns are fuel, NOx mass, NOx proxy and nvPM proxy. Each cell prints the number of levels that keep the sign of the baseline difference out of the number of levels. Hatched orange cells, where not every level keeps the sign: observed gauge, {fail_txt('observed')}; responsive gauge, {fail_txt('responsive')}.",
-                               "Sign survival of the hub-and-spoke minus point-to-point difference across the NW-46 sensitivity axes (one at a time). Hatched orange cells are those where not every level keeps the baseline sign. "
-                               "Proxy columns are the interim proxy (ADR 0013)."),
-        "sensitivity-table": RP.sensitivity_block({"observed gauge (headline)": grids["observed"], "responsive gauge (sensitivity)": grids["responsive"]}, METRIC_LABEL),
+                               f"Two grids, one for the observed fleet and one for aircraft sized to demand. Rows are the assumptions changed, columns are fuel, NOx mass, NOx proxy and nvPM proxy. Each cell prints how many of the tested values keep hub-and-spoke above point-to-point, out of how many were tested. Hatched orange cells, where not every value does: observed fleet, {fail_txt('observed')}; aircraft sized to demand, {fail_txt('responsive')}.",
+                               "Does hub-and-spoke stay above point-to-point when one assumption is changed at a time? Each cell: tested values that keep the sign / values tested. "
+                               "Hatched orange: not every value keeps it. Proxy columns are the interim proxy, not exposure."),
+        "sensitivity-table": RP.sensitivity_block({"observed fleet (headline)": named["observed"], "aircraft sized to demand (check)": named["responsive"]}, METRIC_LABEL),
         "threshold-now": (f'<p class="data-note">In the committed rule files at the time this page was built, the observed-gauge fuel-led rule connects markets longer than '
                           f'<strong>{", ".join(f"{x:,.0f}" for x in thr)} nm</strong> (distance thresholds in the observed-gauge rules: '
                           f'{", ".join(f"{x:,.0f}" for x in thr_all)} nm). The ADR 0009 stage-length band edges include 1,500 nm.</p>'),

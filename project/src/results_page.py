@@ -208,6 +208,6 @@ def sensitivity_block(grids: Mapping[str, pd.DataFrame], labels: Mapping[str, st
             else:
                 row.append("&ndash;")
         rows.append(row)
-    return table(["sensitivity axis", "metric"] + [esc(k) for k in keys], rows, numeric_from=2,
-                 caption="Levels that keep the baseline sign of (hub-and-spoke &minus; point-to-point), out of all levels, and the range of the relative "
-                         "difference over those levels. One axis at a time; levels are declared ranges, not distributions. 'Proxy' = interim NOx or nvPM proxy.")
+    return table(["assumption changed", "metric"] + [esc(k) for k in keys], rows, numeric_from=2,
+                 caption="Tested values that keep hub-and-spoke above point-to-point, out of all values tested, and the range of hub-and-spoke relative to "
+                         "point-to-point over those values. One assumption at a time; the values are chosen ranges, not probabilities. 'Proxy' = interim NOx or nvPM proxy.")
