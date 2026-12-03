@@ -14,8 +14,8 @@
     <h1>Methods</h1>
     <p class="lede">
       Two discrete network designs, hub-and-spoke and point-to-point, are
-      built to serve the same fixed demand and pushed through an
-      eight-stage pipeline to population-weighted exposure and health burden.
+      built to serve the same fixed demand and pushed through an eight-stage pipeline. The class version runs stages 1&ndash;6
+      and an interim air-quality proxy; population-weighted exposure and health burden are future work.
     </p>
 
     <h2>The comparison: two networks, one demand</h2>
@@ -29,9 +29,10 @@
       </p>
       <p>
         <strong>Fixed demand:</strong> the origin&ndash;destination passenger
-        volume is identical in both scenarios. Routing and aircraft assignment
-        respond to demand; demand itself does not respond to fares or
-        itinerary quality. US demand is taken from the BTS DB1B 10% ticket
+        volume is identical in both scenarios. Routing responds to demand; demand itself does not respond to fares or
+        itinerary quality. In the headline, each leg flies the aircraft its carriers flew on that segment in 2019 (or the
+        origin&rsquo;s mix at that distance), so aircraft size does not adapt to the rerouted passengers; aircraft sized to
+        demand is run as a check (ADR&nbsp;0015). US demand is taken from the BTS DB1B 10% ticket
         sample (not T-100, which has no itinerary information), scaled by
         &times;10 (ADR&nbsp;0008).
       </p>
@@ -40,16 +41,18 @@
         served nonstop only if the aircraft assigned to it can fly that stage
         length. Pairs that fail this cutoff stay connecting even in the
         point-to-point scenario, which limits how far the two scenarios can
-        differ on thin, long-haul pairs by construction (ADR&nbsp;0007). The
-        aircraft-range cutoff is still in progress; the current prototype
-        uses a proxy, a nonstop wherever T-100 shows one.
+        differ on thin, long-haul pairs by construction (ADR&nbsp;0007). The cutoff is implemented (ADR&nbsp;0009): a nonstop takes the aircraft
+        the origin already flies at that distance, keeps only types that can fly the stage at the route&rsquo;s payload, and
+        needs at least one passenger a day each way. In the national 2019&nbsp;Q1 run 27,191 of 65,642 pairs are nonstop
+        (129.4&nbsp;M of 133.5&nbsp;M passengers).
       </p>
       <p>
         <strong>Comparison metric:</strong> population-weighted exposure and
         health burden, not fuel burn or emissions per passenger-kilometre
-        (ADR&nbsp;0003). The hypothesis is contradicted if the two networks
-        give statistically indistinguishable exposure and burden for the same
-        demand.
+        (ADR&nbsp;0003). In the class version an interim proxy stands in for it: near-ground
+        emissions at each airport times the people living within 25&nbsp;km, summed over airports (ADR&nbsp;0013). Fuel and
+        the proxy are reported as a trade-off on separate axes, with no exchange rate, and &ldquo;under what
+        conditions&rdquo; is answered market by market (ADR&nbsp;0014).
       </p>
     </div>
 
@@ -59,18 +62,19 @@
         <li><strong>BTS DB1B demand.</strong> Stream the quarterly itinerary sample and apply the &times;10 sample correction.</li>
         <li><strong>Network builder.</strong> Route the same demand through a hub-and-spoke and a point-to-point network, conserving passengers for every origin&ndash;destination pair.</li>
         <li><strong>Invariant checks.</strong> Verify endpoints, absence of loops, and that hub-and-spoke interiors pass only through hubs.</li>
-        <li><strong>Fleet.</strong> Assign real aircraft per route from BTS T-100 (passenger-configured flights) and map them to OpenAP models.</li>
-        <li><strong>Fuel and NO<sub>x</sub>.</strong> Estimate fuel burn and NO<sub>x</sub> per flight leg with OpenAP.</li>
+        <li><strong>Fleet.</strong> Assign real aircraft per route from BTS T-100 (passenger-configured flights) and map them to OpenAP models; types with no model use a size-class stand-in (ADR&nbsp;0011); legs no carrier flies take the origin&rsquo;s mix at that distance; load factor and seats per departure are floored so flights per passenger stay bounded.</li>
+        <li><strong>Fuel and emissions.</strong> Estimate fuel burn and NO<sub>x</sub>, CO, hydrocarbons, nvPM and sulfur species per flight leg with OpenAP and ICAO emission indices, by phase (below 3,000&nbsp;ft, climb/cruise/descent), plus taxi, idle and APU at the airport (ADR&nbsp;0012).</li>
         <li><strong>Network totals.</strong> Sum leg-level quantities over each network.</li>
         <li><strong>Exposure.</strong> Apply GEOS-Chem adjoint sensitivities to emissions by location to obtain changes in ozone and PM<sub>2.5</sub> exposure.</li>
         <li><strong>Health burden.</strong> Apply the Turner et al. ozone and GEMM PM<sub>2.5</sub> concentration-response functions, weighted by the population exposed.</li>
       </ol>
       <p>
-        Stages 1&ndash;6 are built and tested; stages 7&ndash;8 are not started.
+        Stages 1&ndash;6 are built, tested and run nationally. For stage 7 the interim proxy
+        is computed; code for applying adjoint sensitivities and for the stage-8 concentration-response functions exists and is
+        tested on synthetic inputs, but has not been applied to any run. Both are future work for the full version.
         Per-stage checks and current status are on the
-        <a href="project-progress.html">Progress page</a>. Fuel and NO<sub>x</sub>
-        totals from stages 1&ndash;6 are intermediate prototype outputs, not
-        results.
+        <a href="project-progress.html">Progress page</a>. Fuel, emissions and proxy totals are model outputs, not findings; they are on the
+        <a href="project-results.html">interim results</a> page.
       </p>
     </div>
 
@@ -81,8 +85,7 @@
         adjoint sensitivities, Turner et al. ozone and GEMM PM<sub>2.5</sub>
         concentration-response functions) is established prior art, for
         example Barrett, Britter and Waitz (2010), and is adopted here rather
-        than re-derived (ADR&nbsp;0004). The GEOS-Chem adjoint runs are
-        already complete.
+        than re-derived (ADR&nbsp;0004). The GEOS-Chem adjoint runs exist but are not connected in the class version.
       </p>
       <p>
         The contribution is applying that pipeline to compare how
@@ -101,10 +104,8 @@
 
     <h2>Deliberate scope limits</h2>
     <p>
-      US only, using BTS DB1B demand; the EU is a possible stretch region.
-      Route-level origin&ndash;destination demand is not freely available as
-      a single global dataset, so no further region is added without a
-      verified source (ADR&nbsp;0005). Passenger operations only. Relative
+      US only, using BTS DB1B demand. The EU stretch region was dropped: Eurostat has
+      segment traffic but no open origin&ndash;destination demand (ADR&nbsp;0018). One quarter, 2019&nbsp;Q1. Passenger operations only. Relative
       comparison between the two network structures rather than absolute fuel
       accounting. Demand is fixed rather than responding to fares or
       itinerary quality.

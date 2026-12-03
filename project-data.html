@@ -17,51 +17,57 @@
       in for each thing I cannot see.
     </p>
 
-    <h2>Open inputs</h2>
+    <h2>Open inputs actually used</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Open inputs used in the class version">
+    <table class="results-table">
+      <caption>Every input of the class version is open. 2019; Q1 unless stated.</caption>
+      <thead><tr><th scope="col">input</th><th scope="col">what it gives</th><th scope="col">source</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Passenger demand</th><td>Origin&ndash;destination itineraries, a 10% ticket sample, scaled by 10</td><td>BTS DB1B Market</td></tr>
+        <tr><th scope="row">Aircraft per route</th><td>Departures, seats and passengers by carrier, segment and aircraft type (load factor from passengers over seats)</td><td>BTS T-100 Domestic Segment</td></tr>
+        <tr><th scope="row">Fuel check</th><td>Reported fuel and aircraft miles by carrier and type, used only to compare with the model</td><td>BTS Form 41 Schedule T-2</td></tr>
+        <tr><th scope="row">Taxi times</th><td>Mean taxi-out and taxi-in per airport</td><td>BTS On-Time Performance</td></tr>
+        <tr><th scope="row">Airports</th><td>Coordinates, matched to 2019 BTS codes and checked against BTS distances</td><td>OurAirports</td></tr>
+        <tr><th scope="row">Hubs</th><td>The 26 airports US carriers named as hubs for 2019</td><td>Carrier annual reports (Form 10-K)</td></tr>
+        <tr><th scope="row">Fuel and emissions per flight</th><td>Synthetic trajectories, fuel flow, NO<sub>x</sub>, CO, hydrocarbons</td><td>OpenAP</td></tr>
+        <tr><th scope="row">Engine emission indices</th><td>NO<sub>x</sub>, CO, hydrocarbons, nvPM by engine and thrust</td><td>ICAO Engine Emissions Databank</td></tr>
+        <tr><th scope="row">APU emissions</th><td>Rates by aircraft size</td><td>ICAO Doc 9889</td></tr>
+        <tr><th scope="row">Population</th><td>People per 1&nbsp;km cell, US only</td><td>WorldPop 2019, UN-adjusted (CC-BY-4.0)</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>What is not used</h2>
     <div class="card">
-      <h3>Available and usable directly</h3>
+      <h3>Commercial or proprietary, outside the class version</h3>
       <p>
-        Scheduled flights and seat counts, airport-level passenger totals,
-        aircraft and engine type assignments, certified engine emission
-        indices, and gridded population and meteorological fields.
+        Actual fuel uplift per flight, per-flight load factors, airline cost and yield data, manufacturer performance decks,
+        real trajectories, and the GEOS-Chem adjoint sensitivities. A full version with proprietary data and the adjoint is
+        future work; it is not assumed to agree with the open-data version.
       </p>
     </div>
 
-    <h2>Restricted inputs</h2>
-    <div class="card">
-      <h3>Commercial or proprietary</h3>
-      <p>
-        Actual fuel uplift per flight, per-flight load factors, airline cost
-        and yield data, manufacturer performance decks, and full-resolution
-        real trajectories at national scale.
-      </p>
-    </div>
+    <h2>Assumptions that stand in for what is not seen</h2>
+    <ul class="limits">
+      <li><strong>Fuel</strong> comes from OpenAP synthetic flights at 80% of maximum take-off mass, no wind, not measured
+        uplift. It is 8&ndash;15% below reported fuel per mile for five common narrowbodies.</li>
+      <li><strong>Load factor</strong> is each segment&rsquo;s 2019 T-100 value, floored at 0.5, with at least 10 seats per
+        departure, so a nearly empty segment cannot turn rerouted demand into absurd flight counts.</li>
+      <li><strong>Demand</strong> is a 10% ticket sample scaled by 10. It misses some connecting passengers on short legs, so
+        modelled fuel is below the fuel implied by flown traffic; the comparison is between networks for the same demand, not
+        against reported totals.</li>
+      <li><strong>New nonstops</strong> fly the aircraft the origin already flies at that distance. Where the origin has very
+        few such flights, this can lend a business jet to a whole route; a fix is shown as a sensitivity.</li>
+      <li><strong>Air quality</strong> is an interim proxy, near-ground emissions times nearby population, not exposure.</li>
+    </ul>
 
-    <h2>The bridge</h2>
-    <div class="card">
-      <h3>Proxies, stated as assumptions</h3>
-      <p>
-        Fuel burn comes from open performance models rather than measured
-        uplift. Load factors come from published averages by route type
-        rather than per flight. Trajectories are idealised
-        climb&ndash;cruise&ndash;descent profiles rather than observed
-        tracks.
-      </p>
-      <p>
-        Each of these is a declared assumption with an associated sensitivity
-        test, and the conclusions are stated as relative differences between
-        network structures rather than absolute totals.
-      </p>
-    </div>
-
-    <h2>Why this is defensible</h2>
+    <h2>Why the comparison is still informative</h2>
     <p>
-      The question is comparative: does the fuel-optimal network differ from
-      the health-optimal one? Systematic bias in a fuel model affects both
-      candidate networks in the same direction, so the <em>sign</em> and
-      rough magnitude of the difference is far more robust than either
-      absolute number. Where that is not true, the sensitivity analysis
-      should expose it.
+      The question is comparative: for the same demand, how do the two networks differ? A bias that scales both networks
+      equally cancels in their ratio. Biases that do not (different aircraft, routing or load factors on the two networks)
+      need not cancel, so robustness has to be tested, not assumed. The sensitivity tests on the
+      <a href="project-results.html#sensitivity">results page</a> change one assumption at a time: the direction held in every
+      case but one stress case, and the size varied, most with the choice of hubs.
     </p>
 
     <nav class="next-up">

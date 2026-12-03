@@ -13,9 +13,9 @@
   <main>
     <h1>Progress</h1>
     <p class="lede">
-      Current status of the pipeline and task work.
-      Narrative notes live in the <a href="devlog.html">Dev Log</a>;
-      this page tracks the research pipeline itself.
+      Where the pipeline stands for the class version (open data, 2019&nbsp;Q1, US domestic), what changed along the way,
+      and every moment in the AI-assisted workflow that changed the result. Narrative notes live in the
+      <a href="devlog.html">Dev Log</a>.
     </p>
 
     <h2>Pipeline diagram</h2>
@@ -118,7 +118,7 @@
         <!-- Arrow 6→7 -->
         <line x1="606" y1="59" x2="617" y2="59" class="pipeline-arrow" />
 
-        <!-- Stage 7: Exposure (GEOS-Chem adjoint) — IN PROGRESS (interim proxy computed; adjoint not connected) -->
+        <!-- Stage 7: Exposure (GEOS-Chem adjoint) — IN PROGRESS: interim proxy computed; adjoint is future work -->
         <rect x="620" y="20" width="88" height="78" rx="6"
               class="status--in-progress" fill-opacity="0.15" stroke-width="2" />
         <!-- triangle = IN PROGRESS shape cue -->
@@ -126,7 +126,7 @@
         <text x="664" y="57" class="pipeline-stage-label">Exposure:</text>
         <text x="664" y="70" class="pipeline-stage-label">GEOS-Chem adj.</text>
         <text x="664" y="107" class="pipeline-check-label">interim proxy only;</text>
-        <text x="664" y="117" class="pipeline-check-label">adjoint not connected</text>
+        <text x="664" y="117" class="pipeline-check-label">adjoint: future work</text>
 
         <!-- Arrow 7→8 -->
         <line x1="708" y1="59" x2="719" y2="59" class="pipeline-arrow" />
@@ -138,7 +138,7 @@
         <text x="766" y="57" class="pipeline-stage-label">Health</text>
         <text x="766" y="70" class="pipeline-stage-label">burden</text>
         <text x="766" y="107" class="pipeline-check-label">CRF code only;</text>
-        <text x="766" y="117" class="pipeline-check-label">not applied to a run</text>
+        <text x="766" y="117" class="pipeline-check-label">future work</text>
 
         <!-- ── Legend ── -->
         <g aria-label="Status legend">
@@ -152,14 +152,14 @@
           <!-- IN PROGRESS -->
           <polygon points="20,205 12,219 28,219" class="status--in-progress" />
           <text x="33" y="213" font-size="11" fill="#1a1a2e" font-weight="600">IN PROGRESS</text>
-          <text x="33" y="226" font-size="10" fill="#55586b">exposure (interim proxy only),</text>
-          <text x="33" y="238" font-size="10" fill="#55586b">health burden (code, not applied)</text>
+          <text x="33" y="226" font-size="10" fill="#55586b">exposure (interim proxy only; adjoint</text>
+          <text x="33" y="238" font-size="10" fill="#55586b">and health burden are future work)</text>
 
           <!-- NOT STARTED -->
           <rect x="13" y="252" width="14" height="14" rx="2"
                 class="status--not-started" fill-opacity="0.4" />
           <text x="33" y="263" font-size="11" fill="#1a1a2e" font-weight="600">NOT STARTED</text>
-          <text x="33" y="276" font-size="10" fill="#55586b">trade-off synthesis (not a diagram stage)</text>
+          <text x="33" y="276" font-size="10" fill="#55586b">open-data reproduction run with the adjoint</text>
         </g>
 
         <!-- ── Note on fuel placeholder ── -->
@@ -226,8 +226,8 @@
         (ADR&nbsp;0015; the pipeline default is still the observed option, pending review). Modelled flight fuel
         for hub-and-spoke relative to point-to-point is 1.13 (observed) and 1.08 (responsive); flights 1.44
         and 1.09; NOx 1.12 in both. These are model outputs from one quarter and one set of
-        flagged assumptions; they have not been through sensitivity tests, and the exposure and health
-        steps have not been applied.
+        flagged assumptions; the exposure and health steps have not been applied. Sensitivity tests and the trade-off on the proxy
+        are now done (05 below).
       </p>
       <p>
         <strong>Interim proxy, not exposure.</strong> The proxy multiplies near-ground emissions at each airport
@@ -244,23 +244,199 @@
 
     <div class="card">
       <h3>04 &middot; Emissions to impacts</h3>
-      <div class="meta">Status: in progress; adjoint not connected</div>
+      <div class="meta">Status: out of scope for the class version; future work</div>
       <p>
         Code exists for gridding emissions, applying sensitivities with population weighting, and the
-        Turner et al. ozone and GEMM PM<sub>2.5</sub> concentration-response functions. None of it has
+        Turner et al. ozone and GEMM PM<sub>2.5</sub> concentration-response functions, tested on synthetic inputs. None of it has
         been applied to the national run, so no population-weighted exposure and no health burden has been
-        computed. Until it is, the interim proxy above is the only air-quality axis.
+        computed. The class version is the open-data version and its air-quality axis is the interim proxy; the adjoint
+        and the full version with proprietary data are future work.
       </p>
     </div>
 
     <div class="card">
       <h3>05 &middot; Trade-off mapping</h3>
-      <div class="meta">Status: not started</div>
+      <div class="meta">Status: done on the proxy for the class version (model outputs, not findings)</div>
       <p>
-        Final synthesis and sensitivity tests on every proxy assumption.
-        Depends on the earlier stages being complete.
+        Fuel and the NOx proxy reported on separate axes, with no exchange rate. Market-level conditions
+        (distance &times; demand), interpretable rules, and two hybrid networks evaluated with the full pipeline.
+        Sensitivity tests on about 15 assumptions, one at a time; the sign of every hub-and-spoke minus point-to-point
+        difference held except one stress case. The proxy gap was split into its causes: mostly the extra take-offs
+        and landings of connecting trips. The 1,500&nbsp;nm band-edge jump was traced to business jets lent from thin
+        origin pools; the fix is shown as a sensitivity, not adopted. See the
+        <a href="project-results.html">interim results</a>.
       </p>
     </div>
+
+    <h2 id="changed">What changed along the way</h2>
+    <ul>
+      <li><strong>Scope.</strong> The EU stretch region was dropped: there is no open origin&ndash;destination demand for it. The
+        class version is US only, open data only, one quarter.</li>
+      <li><strong>The air-quality measure.</strong> Population-weighted exposure from the adjoint was the plan. The class version
+        uses an interim proxy (near-ground emissions &times; people within 25&nbsp;km) and treats the adjoint as future work.</li>
+      <li><strong>The question.</strong> &ldquo;Which network is better?&rdquo; became &ldquo;under what conditions, market by
+        market&rdquo;, reported as a fuel&ndash;air-quality trade-off, with hybrid networks allowed.</li>
+      <li><strong>The point-to-point network.</strong> From &ldquo;nonstop wherever one is flown today&rdquo; to a constructed
+        network: nonstop only if an aircraft the origin flies can make the distance at the route&rsquo;s payload, and demand
+        clears one passenger a day.</li>
+      <li><strong>Hubs.</strong> From two fixed hubs in the prototype to the 26 real 2019 carrier hubs, nearest hub, one per trip.</li>
+      <li><strong>Aircraft size.</strong> Both options were built; the headline keeps the aircraft actually flown, and aircraft
+        sized to demand is a check.</li>
+      <li><strong>The headline result reversed once.</strong> Before hub legs with no aircraft were priced, hub-and-spoke looked
+        3.5% lower on fuel; after, it is 13% higher (see the timeline).</li>
+    </ul>
+
+    <h2 id="timeline">How the AI-assisted work went: timeline</h2>
+    <p>
+      Decisions stayed with me; implementation went to agents in parallel, each step test-first and reviewed. These are the
+      moments that changed the work, each with who decided or built it, what happened, and what changed as a result.
+    </p>
+    <p class="timeline-legend">
+      <span class="tag tag--decided">I decided</span> a choice I made, built by an agent &middot;
+      <span class="tag tag--review">review caught</span> a problem found in review, and what it changed &middot;
+      <span class="tag tag--failure">agent failure</span> where the agent&rsquo;s report of its own work and what I saw disagreed
+    </p>
+
+    <ol class="timeline">
+      <li class="t-failure">
+        <div class="timeline__date">22 Sep 2026</div>
+        <h3><span class="tag tag--failure">agent failure</span> The agent insisted it had edited a file I could not see changed</h3>
+        <dl>
+          <dt>Who</dt><dd>Agent edited the Word proposal; I checked it in Word</dd>
+          <dt>What</dt><dd>The agent said, several times, that it had made and verified the edits. I could not see them. Its
+            own log blames a cloud-cached copy in Word; my note says the file was never updated.</dd>
+          <dt>Changed</dt><dd>Not resolved. I could not take the agent&rsquo;s report of its own success at face value.</dd>
+        </dl>
+      </li>
+      <li>
+        <div class="timeline__date">30 Sep 2026</div>
+        <h3><span class="tag tag--decided">I decided</span> Scope set in a design interview, before any code</h3>
+        <dl>
+          <dt>Who</dt><dd>Me, interviewed by the agent (<code>grill-me</code>, <code>fight-me</code>)</dd>
+          <dt>What</dt><dd>Two discrete networks compared, not a continuum; same fixed demand; population-weighted metric; DB1B
+            demand; a point-to-point route only where the assigned aircraft can fly it.</dd>
+          <dt>Changed</dt><dd>Eight written decisions that every later task refers to.</dd>
+        </dl>
+      </li>
+      <li class="t-review">
+        <div class="timeline__date">20&ndash;21 Oct 2026</div>
+        <h3><span class="tag tag--review">review caught</span> Advice that would have inflated every number 100-fold</h3>
+        <dl>
+          <dt>Who</dt><dd>Agent built the pipeline; review caught the error</dd>
+          <dt>What</dt><dd>The agent told users to pass <code>--scale 10</code> for DB1B demand, but the demand file is already
+            multiplied by 10. Found by reading the code against the data.</dd>
+          <dt>Changed</dt><dd>The instructions were fixed and a regression test added.</dd>
+        </dl>
+      </li>
+      <li class="t-review">
+        <div class="timeline__date">21 Oct 2026</div>
+        <h3><span class="tag tag--review">review caught</span> Modelled fuel was 35% below what the flights imply</h3>
+        <dl>
+          <dt>Who</dt><dd>Agent decomposed the gap; reviewer recomputed one factor independently</dd>
+          <dt>What</dt><dd>For the six-airport test region, modelled fuel was 0.65 of what the T-100 flight data implies. The
+            cause is demand coverage: DB1B origin&ndash;destination demand misses connecting passengers on short legs. The fuel
+            model was not the cause.</dd>
+          <dt>Changed</dt><dd>The comparison is between two networks for the same demand, not against reported totals; that
+            limit is now stated.</dd>
+        </dl>
+      </li>
+      <li class="t-review">
+        <div class="timeline__date">21 Oct 2026</div>
+        <h3><span class="tag tag--review">review caught</span> Multi-hub runs silently used one hub</h3>
+        <dl>
+          <dt>Who</dt><dd>Agent; found when running two hubs gave the same answer as one</dd>
+          <dt>What</dt><dd>Every non-hub airport was sent to the first hub in the list, so adding Denver to Chicago changed
+            nothing.</dd>
+          <dt>Changed</dt><dd>Nearest-hub assignment, first as a stated modelling choice, later a recorded decision.</dd>
+        </dl>
+      </li>
+      <li>
+        <div class="timeline__date">23 Nov 2026</div>
+        <h3><span class="tag tag--decided">I decided</span> How to build the national networks</h3>
+        <dl>
+          <dt>Who</dt><dd>Me, answering the agent&rsquo;s open questions; agents built them</dd>
+          <dt>What</dt><dd>Range checked at the route&rsquo;s actual payload; real 2019 carrier hubs with nearest-hub assignment
+            and at most one hub per trip; size-class fallback for unmapped aircraft; taxi and APU included; EU dropped.</dd>
+          <dt>Changed</dt><dd>Four more written decisions and the first national run (all US domestic airports).</dd>
+        </dl>
+      </li>
+      <li class="t-review">
+        <div class="timeline__date">23 Nov 2026</div>
+        <h3><span class="tag tag--review">review caught</span> My claim audit: ground emissions put in the wrong place</h3>
+        <dl>
+          <dt>Who</dt><dd>Me, with my <code>project-claim-audit</code> skill, on the task board and methods pages</dd>
+          <dt>What</dt><dd>Of 10 claims, 1 was supported, 6 needed qualification, 2 did not match the code and 1 could not be
+            verified. The sharpest finding: two agents&rsquo; modules disagreed, so taxi and APU emissions were split 50/50
+            between the two airports instead of where they happen. Total mass was conserved, so no test caught it.</dd>
+          <dt>Changed</dt><dd>Two days later the split was written down as a stated choice with its effect measured: the
+            hub-and-spoke over point-to-point proxy moves only between 1.338 and 1.356 across the full range.</dd>
+        </dl>
+      </li>
+      <li class="t-review">
+        <div class="timeline__date">23 Nov 2026</div>
+        <h3><span class="tag tag--review">review caught</span> Airports whose code had been reassigned</h3>
+        <dl>
+          <dt>Who</dt><dd>Agent</dd>
+          <dt>What</dt><dd>The national run dropped 1.5% of passengers because Palm Beach and two others had no coordinates under
+            their 2019 codes. The agent&rsquo;s first fix was unsafe: it matched some codes to unrelated airports.</dd>
+          <dt>Changed</dt><dd>Matches are accepted only if they reproduce the distances BTS reports; all 65,642 markets are now
+            kept.</dd>
+        </dl>
+      </li>
+      <li class="t-review">
+        <div class="timeline__date">23 Nov 2026</div>
+        <h3><span class="tag tag--review">review caught</span> Hub legs with no aircraft had zero fuel, which reversed the result</h3>
+        <dl>
+          <dt>Who</dt><dd>Agents; caught when reviewing the preliminary national result</dd>
+          <dt>What</dt><dd>13% of hub-and-spoke passenger-legs were on legs no carrier flies in the data, so they had no aircraft
+            and burned no fuel.</dd>
+          <dt>Changed</dt><dd>Hub-and-spoke over point-to-point fuel went from <strong>0.965 to 1.144</strong>: the
+            preliminary &ldquo;hub-and-spoke uses less fuel&rdquo; was an artefact.</dd>
+        </dl>
+      </li>
+      <li class="t-review">
+        <div class="timeline__date">23 Nov 2026</div>
+        <h3><span class="tag tag--review">review caught</span> 205,600 flights for one short route</h3>
+        <dl>
+          <dt>Who</dt><dd>Agents</dd>
+          <dt>What</dt><dd>Flights are passengers divided by seats and load factor. Trenton&ndash;Philadelphia had 2 passengers on a
+            handful of departures in the data, so a near-zero load factor turned rerouted demand into 205,600 flights.</dd>
+          <dt>Changed</dt><dd>Load factor floored at 0.5 and seats at 10 per departure; both structures&rsquo; fuel fell by
+            6&ndash;7%.</dd>
+        </dl>
+      </li>
+      <li>
+        <div class="timeline__date">23&ndash;25 Nov 2026</div>
+        <h3><span class="tag tag--decided">I decided</span> Observed fleet for the headline, responsive size as a sensitivity</h3>
+        <dl>
+          <dt>Who</dt><dd>Me; agents built both</dd>
+          <dt>What</dt><dd>Fly each route with the aircraft actually available there, or with an aircraft sized to the demand?
+            They answer different questions. I kept the observed fleet as the headline.</dd>
+          <dt>Changed</dt><dd>The responsive case is shown on the results page as a sensitivity.</dd>
+        </dl>
+      </li>
+      <li>
+        <div class="timeline__date">23&ndash;26 Nov 2026</div>
+        <h3><span class="tag tag--decided">I decided</span> Report a trade-off, use a proxy, allow a hybrid</h3>
+        <dl>
+          <dt>Who</dt><dd>Me; agents built the market table, conditions map and hybrid</dd>
+          <dt>What</dt><dd>Fuel and air quality on separate axes with no exchange rate; a near-ground population proxy until the
+            adjoint is connected; &ldquo;under what conditions&rdquo; answered market by market; a hybrid network allowed.</dd>
+          <dt>Changed</dt><dd>The shape of every result on the results page and below.</dd>
+        </dl>
+      </li>
+      <li class="t-review">
+        <div class="timeline__date">26&ndash;27 Nov 2026</div>
+        <h3><span class="tag tag--review">review caught</span> Business jets on Aspen routes</h3>
+        <dl>
+          <dt>Who</dt><dd>Agent investigated a jump the review flagged</dd>
+          <dt>What</dt><dd>Point-to-point fuel per passenger jumped 1.64&times; at 1,500&nbsp;nm. The cause was not
+            widebodies but business jets: airports with few long flights (Aspen, Grand Rapids) lent their only aircraft, often a
+            Gulfstream, to every new route.</dd>
+          <dt>Changed</dt><dd>A fix exists but is not adopted; it is shown as a sensitivity below.</dd>
+        </dl>
+      </li>
+    </ol>
 
     <h2>Why the home page looks the way it does</h2>
     <p>
