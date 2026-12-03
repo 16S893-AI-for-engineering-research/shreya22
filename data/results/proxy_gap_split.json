@@ -1,0 +1,290 @@
+{
+ "label": "Split of the HS/P2P NOx PROXY gap (ADR 0013 proxy, R = 25 km): not exposure, not health burden. Cruise counterfactual is illustrative: w and the cruise population are assumptions, not model outputs.",
+ "observed": {
+  "cruise_counterfactual": {
+   "A_p2p_mean_population": {
+    "population_per_cruise_kg": 2162444.5763642075,
+    "ratio_by_w": [
+     [
+      0.0,
+      1.3696814214125914
+     ],
+     [
+      0.01,
+      1.3474657695500207
+     ],
+     [
+      0.05,
+      1.2868291453506853
+     ],
+     [
+      0.1,
+      1.2439224684700603
+     ],
+     [
+      0.25,
+      1.1872312176403863
+     ],
+     [
+      0.5,
+      1.1549673542356316
+     ],
+     [
+      1.0,
+      1.134141304132224
+     ]
+    ]
+   },
+   "B_one_tenth": {
+    "population_per_cruise_kg": 216244.45763642076,
+    "ratio_by_w": [
+     [
+      0.0,
+      1.3696814214125914
+     ],
+     [
+      0.01,
+      1.367275430668245
+     ],
+     [
+      0.05,
+      1.3580795312677552
+     ],
+     [
+      0.1,
+      1.3474657695500207
+     ],
+     [
+      0.25,
+      1.3204338821255195
+     ],
+     [
+      0.5,
+      1.2868291453506853
+     ],
+     [
+      1.0,
+      1.2439224684700603
+     ]
+    ]
+   }
+  },
+  "identity_factors": [
+   "passenger_legs",
+   "near_ground_nox_per_passenger_leg",
+   "population_weighting"
+  ],
+  "leg_types": {
+   "hub_spoke": {
+    "all": {
+     "flight_share": 1.0,
+     "near_ground_nox_kg_per_flight": 6.476344704290611,
+     "passengers_per_flight": 85.77659534376093,
+     "segments": 16751
+    },
+    "hub-hub": {
+     "flight_share": 0.1220274916732729,
+     "near_ground_nox_kg_per_flight": 9.662725076981394,
+     "passengers_per_flight": 123.3207974327977,
+     "segments": 635
+    },
+    "hub-spoke": {
+     "flight_share": 0.8779725083267251,
+     "near_ground_nox_kg_per_flight": 6.033476618207309,
+     "passengers_per_flight": 80.55840825436002,
+     "segments": 16116
+    }
+   },
+   "p2p": {
+    "all": {
+     "flight_share": 1.0,
+     "near_ground_nox_kg_per_flight": 7.211067158811586,
+     "passengers_per_flight": 97.99387302379928,
+     "segments": 31390
+    },
+    "hub-hub": {
+     "flight_share": 0.1855411290000149,
+     "near_ground_nox_kg_per_flight": 9.802730631832242,
+     "passengers_per_flight": 124.22956215881158,
+     "segments": 642
+    },
+    "hub-spoke": {
+     "flight_share": 0.5428187256563096,
+     "near_ground_nox_kg_per_flight": 6.403816913992644,
+     "passengers_per_flight": 88.53028154034675,
+     "segments": 12934
+    },
+    "spoke-spoke": {
+     "flight_share": 0.27164014534367764,
+     "near_ground_nox_kg_per_flight": 7.05398574678387,
+     "passengers_per_flight": 98.98494629330878,
+     "segments": 17814
+    }
+   }
+  },
+  "log_shares": {
+   "near_ground_nox_per_passenger_leg": 0.08169060045021662,
+   "passenger_legs": 0.7353583983691009,
+   "population_weighting": 0.18295100118068242
+  },
+  "ratios_hs_over_p2p": {
+   "cruise_nox": 1.1088412863287385,
+   "flights": 1.4397744520103892,
+   "fuel": 1.1291058643858742,
+   "near_ground_nox": 1.29307846429585,
+   "near_ground_nox_per_flight": 0.898111827509021,
+   "near_ground_nox_per_passenger_leg": 1.0260311222820468,
+   "passenger_legs": 1.2602721654484026,
+   "population_weighting": 1.0592407647578106,
+   "proxy": 1.3696814214125914
+  },
+  "shared_segment_aircraft": {
+   "same_lto_nox_per_flight": 11156,
+   "shared_segments": 13552
+  }
+ },
+ "radius_km": 25.0,
+ "responsive_sensitivity": {
+  "cruise_counterfactual": {
+   "A_p2p_mean_population": {
+    "population_per_cruise_kg": 2139780.3596849972,
+    "ratio_by_w": [
+     [
+      0.0,
+      1.3477197973770474
+     ],
+     [
+      0.01,
+      1.3278080598083146
+     ],
+     [
+      0.05,
+      1.2731552386420322
+     ],
+     [
+      0.1,
+      1.2342110351046294
+     ],
+     [
+      0.25,
+      1.1824062164003506
+     ],
+     [
+      0.5,
+      1.1527442721472063
+     ],
+     [
+      1.0,
+      1.1335282537505056
+     ]
+    ]
+   },
+   "B_one_tenth": {
+    "population_per_cruise_kg": 213978.03596849972,
+    "ratio_by_w": [
+     [
+      0.0,
+      1.3477197973770474
+     ],
+     [
+      0.01,
+      1.345566198623693
+     ],
+     [
+      0.05,
+      1.3373285330673736
+     ],
+     [
+      0.1,
+      1.3278080598083146
+     ],
+     [
+      0.25,
+      1.3034990244143811
+     ],
+     [
+      0.5,
+      1.2731552386420322
+     ],
+     [
+      1.0,
+      1.2342110351046294
+     ]
+    ]
+   }
+  },
+  "identity_factors": [
+   "passenger_legs",
+   "near_ground_nox_per_passenger_leg",
+   "population_weighting"
+  ],
+  "leg_types": {
+   "hub_spoke": {
+    "all": {
+     "flight_share": 1.0,
+     "near_ground_nox_kg_per_flight": 7.556862719619033,
+     "passengers_per_flight": 99.50982305497618,
+     "segments": 16751
+    },
+    "hub-hub": {
+     "flight_share": 0.15837859618708,
+     "near_ground_nox_kg_per_flight": 8.625665667815566,
+     "passengers_per_flight": 110.22869586300101,
+     "segments": 635
+    },
+    "hub-spoke": {
+     "flight_share": 0.8416214038129202,
+     "near_ground_nox_kg_per_flight": 7.355732484849457,
+     "passengers_per_flight": 97.49271652661108,
+     "segments": 16116
+    }
+   },
+   "p2p": {
+    "all": {
+     "flight_share": 1.0,
+     "near_ground_nox_kg_per_flight": 6.452409471460641,
+     "passengers_per_flight": 85.79732934762981,
+     "segments": 31390
+    },
+    "hub-hub": {
+     "flight_share": 0.17978062499240455,
+     "near_ground_nox_kg_per_flight": 8.852978418616804,
+     "passengers_per_flight": 112.2527813325035,
+     "segments": 642
+    },
+    "hub-spoke": {
+     "flight_share": 0.5440974399266678,
+     "near_ground_nox_kg_per_flight": 5.735940036540132,
+     "passengers_per_flight": 77.32943390305158,
+     "segments": 12934
+    },
+    "spoke-spoke": {
+     "flight_share": 0.2761219350809342,
+     "near_ground_nox_kg_per_flight": 6.301220467519609,
+     "passengers_per_flight": 85.25837376160447,
+     "segments": 17814
+    }
+   }
+  },
+  "log_shares": {
+   "near_ground_nox_per_passenger_leg": 0.03261914433536858,
+   "passenger_legs": 0.7751901878776986,
+   "population_weighting": 0.19219066778693272
+  },
+  "ratios_hs_over_p2p": {
+   "cruise_nox": 1.1101104101475827,
+   "flights": 1.0866061533130251,
+   "fuel": 1.0778387572622814,
+   "near_ground_nox": 1.2725995718652214,
+   "near_ground_nox_per_flight": 1.1711691195426317,
+   "near_ground_nox_per_passenger_leg": 1.0097815430307728,
+   "passenger_legs": 1.2602721654484026,
+   "population_weighting": 1.0590289570832747,
+   "proxy": 1.3477197973770474
+  },
+  "shared_segment_aircraft": {
+   "same_lto_nox_per_flight": 5079,
+   "shared_segments": 13552
+  }
+ }
+}
