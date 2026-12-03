@@ -137,9 +137,6 @@ def build(root: pathlib.Path, out: pathlib.Path, page_text: str | None):
     size["fig-heatmap-responsive"] = put_fig("fig-heatmap-responsive", C.heatmap_figure({"responsive": tables["responsive"]}, min_n=HEATMAP_MIN_N))
     size["fig-tradeoff"] = put_fig("fig-tradeoff", HR.tradeoff_figure(points, annotate=["fuel-led hybrid", "both-axes hybrid"]))
     size["fig-airport-map"] = put_fig("fig-airport-map", RF.airport_map_figure(airports, outline, top_n=14))
-    named = {g: df.assign(axis=df["axis"].map(lambda a: AXIS_LABEL.get(a, a))) for g, df in grids.items()}
-    size["fig-sensitivity"] = put_fig("fig-sensitivity", RF.sensitivity_figure({"observed fleet (headline)": named["observed"],
-                                                                                 "aircraft sized to demand (check)": named["responsive"]}))
 
     # ── page blocks ──────────────────────────────────────────────────────────────────────────────────────────
     rules = {r: jload(data / "conditions" / "hybrid_rules" / f"{r}.json") for r in HYBRID_RULES}
@@ -186,16 +183,16 @@ def build(root: pathlib.Path, out: pathlib.Path, page_text: str | None):
                           "Four bar panels. Flight fuel, NOx mass and NOx proxy (R = 25 km) of point-to-point, two hybrids and hub-and-spoke, then the hub-and-spoke over point-to-point proxy ratio for six species. "
                           f"Hub-and-spoke is {t_h['fuel_vs_p2p_pct']:+.1f}% fuel and {t_h['proxy_vs_p2p_pct']:+.1f}% NOx proxy against point-to-point; both hybrids are within about 1% of point-to-point on both.",
                           "Network totals by structure, Q1 2019, observed gauge. Bars start at zero on linear axes; printed values are the table below. "
-                          "The air-quality panels are the interim proxy (near-ground emissions &times; population within R km, ADR 0013), not exposure and not health burden."),
+                          "The air-quality panels are the interim proxy (near-ground emissions &times; population within R km), not exposure and not health burden."),
         "totals-tables": RP.totals_block(totals, species, LABELS),
         "heatmap-observed-fig": fig("fig-heatmap-observed", "fig-heatmap-observed",
                                     "Two heatmaps of the hub-and-spoke over point-to-point ratio by stage length and demand per day for markets that are nonstop in point-to-point and connect in hub-and-spoke, observed gauge: fuel on the left, NOx proxy on the right. Cells with fewer than ten markets are blank.",
                                     f"Distance &times; demand conditions maps, observed gauge (headline). Decision-set markets only ({ds['markets']:,} markets, {100 * ds['pax_share']:.1f}% of passengers). "
-                                    "Each cell is the ratio of the sums of hub-and-spoke to point-to-point attributed totals (average cost per passenger, ADR 0016); cells with fewer than 10 markets are blank. "
+                                    "Each cell is the ratio of the sums of hub-and-spoke to point-to-point attributed totals (average cost per passenger); cells with fewer than 10 markets are blank. "
                                     "Right panel is the NOx proxy (R = 25 km), not exposure."),
         "heatmap-responsive-fig": fig("fig-heatmap-responsive", "fig-heatmap-responsive",
                                       "The same two heatmaps for the responsive gauge, shown as a sensitivity case: fuel on the left, NOx proxy on the right.",
-                                      "Same maps with the demand-responsive aircraft size (ADR 0015 sensitivity case, not the headline). Attribution error is larger under this gauge (see limitations)."),
+                                      "Same maps with aircraft sized to demand (a check, not the headline). Attribution error is larger under this gauge (see limitations)."),
         "tradeoff-fig": fig("fig-tradeoff", "fig-tradeoff",
                             "Left: total fuel against the NOx proxy for point-to-point, hub-and-spoke and hybrid networks in nine whole-network runs. "
                             f"Right: the hybrids as percent change from point-to-point, from {hy_f_lo:+.2f}% to {hy_f_hi:+.2f}% in fuel and from {hy_p_lo:+.2f}% to {hy_p_hi:+.2f}% in the NOx proxy.",
@@ -209,22 +206,17 @@ def build(root: pathlib.Path, out: pathlib.Path, page_text: str | None):
                                f"Per-airport change in the NOx proxy (R = 25 km), hub-and-spoke minus point-to-point, observed gauge. The airports are the {len(airports)} in the run; "
                                "a person within R km of several airports counts once per airport. The proxy is not exposure and not health burden."),
         "airport-table": RP.airport_block(airports, 15),
-        "sensitivity-fig": fig("fig-sensitivity", "fig-sensitivity",
-                               f"Two grids, one for the observed fleet and one for aircraft sized to demand. Rows are the assumptions changed, columns are fuel, NOx mass, NOx proxy and nvPM proxy. Each cell prints how many of the tested values keep hub-and-spoke above point-to-point, out of how many were tested. Hatched orange cells, where not every value does: observed fleet, {fail_txt('observed')}; aircraft sized to demand, {fail_txt('responsive')}.",
-                               "Does hub-and-spoke stay above point-to-point when one assumption is changed at a time? Each cell: tested values that keep the sign / values tested. "
-                               "Hatched orange: not every value keeps it. Proxy columns are the interim proxy, not exposure."),
-        "sensitivity-table": RP.sensitivity_block({"observed fleet (headline)": named["observed"], "aircraft sized to demand (check)": named["responsive"]}, METRIC_LABEL),
         "threshold-now": (f'<p class="data-note">In the committed rule files at the time this page was built, the observed-gauge fuel-led rule connects markets longer than '
                           f'<strong>{", ".join(f"{x:,.0f}" for x in thr)} nm</strong> (distance thresholds in the observed-gauge rules: '
-                          f'{", ".join(f"{x:,.0f}" for x in thr_all)} nm). The ADR 0009 stage-length band edges include 1,500 nm.</p>'),
+                          f'{", ".join(f"{x:,.0f}" for x in thr_all)} nm). The distance bands used to borrow aircraft for new nonstops have an edge at 1,500 nm.</p>'),
         "band-edge-table": RP.band_edge_block(fits, runs),
         "limit-numbers": (
-            f"<li><strong>Thin long-haul limit by construction (ADR 0007, ADR 0009).</strong> In the point-to-point network {conn['od_pairs']['connecting']:,} of {conn['od_pairs']['total']:,} "
+            f"<li><strong>Thin long-haul limit by construction.</strong> In the point-to-point network {conn['od_pairs']['connecting']:,} of {conn['od_pairs']['total']:,} "
             f"origin&ndash;destination pairs ({conn['passengers']['connecting'] / 1e6:.2f} M of {(conn['passengers']['nonstop'] + conn['passengers']['connecting']) / 1e6:.1f} M passengers) stay connecting: "
             f"{conn['connecting_by_reason']['below_floor']['od_pairs']:,} below the demand floor, {conn['connecting_by_reason']['no_origin_mix']['od_pairs']:,} with no aircraft mix at the origin "
             f"in the stage-length band, {conn['connecting_by_reason']['no_feasible_type']['od_pairs']:,} with no range-feasible type. "
             "For those pairs the two structures are the same by construction.</li>\n"
-            f"<li><strong>Average attribution (ADR 0016).</strong> Market-level numbers divide each leg among its passengers (average cost per passenger). Against whole-pipeline marginal reruns on "
+            f"<li><strong>Average attribution.</strong> Market-level numbers divide each leg among its passengers (average cost per passenger). Against whole-pipeline marginal reruns on "
             f"{marg['observed']['meta']['n_markets']} markets, the observed gauge agrees to a maximum relative difference of {obs_hs_max:.1e} for hub-and-spoke and {obs_max:.1e} for point-to-point; "
             f"the responsive gauge differs by a median of {100 * min(res_med):.1f}% to {100 * max(res_med):.1f}% per market (maximum {100 * min(res_max):.0f}% to {100 * max(res_max):.0f}%), depending on metric and structure.</li>\n"
             f"<li><strong>Fuel model against T-100.</strong> Modelled flight fuel for point-to-point nonstop service of the national demand is {gap['total_ratio']:.2f} of a T-100 reference "
@@ -232,8 +224,9 @@ def build(root: pathlib.Path, out: pathlib.Path, page_text: str | None):
             f"{gap['factors']['f2_flights_per_pax']:.2f}, nautical miles per flight {gap['factors']['f3_nm_per_flight']:.2f}, fuel per nautical mile {gap['factors']['f4_kg_per_nm']:.2f}. "
             f"This is a check on the fuel model in a different configuration from the runs above (all pairs nonstop, no ground phase), not a hub-versus-point-to-point statement; the control run reproduces T-100 flights to "
             f"{100 * (1 - gap['control']['flight_ratio']):.2f}%.</li>\n"
-            f"<li><strong>Sensitivity cases that change a sign.</strong> Observed gauge: {RP.esc(fail_txt('observed'))}. Responsive gauge: {RP.esc(fail_txt('responsive'))}. "
-            "The hub-assignment case sends every non-hub airport to the first listed hub and is a stress case, not an alternative scenario.</li>"),
+            f"<li><strong>Robustness of the direction.</strong> Changing one assumption at a time (fuel model, load factor, hub set, proxy radius, ground emissions, aircraft size, demand) "
+            f"kept hub-and-spoke above point-to-point in every case except one stress case that sends every airport to a single hub ({RP.esc(fail_txt('observed'))}). "
+            "Which airports are hubs changes the size of the gap most. Assumptions were not changed together, and the ranges are not probabilities.</li>"),
     }
     for k, v in blocks.items():
         RP.check_wording(v)

@@ -776,7 +776,7 @@ _SVG_META = {"Date": None, "Creator": None}
 _PNG_META = {"Software": None}
 HEATMAP_METRICS = ("fuel_kg", "proxy_NOx_R25")
 _PANEL_TITLE = {"fuel_kg": "fuel",
-                "proxy_NOx_R25": "NOx population-proximity PROXY, R = 25 km (interim, ADR 0013)"}
+                "proxy_NOx_R25": "NOx population-proximity PROXY, R = 25 km (interim)"}
 
 
 def _cell_ratios(s: pd.DataFrame, key: str, dist_edges, dem_edges, min_n: int):

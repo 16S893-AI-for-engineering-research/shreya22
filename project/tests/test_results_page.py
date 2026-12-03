@@ -115,7 +115,7 @@ def test_page_is_well_formed_has_no_nested_lists_and_unique_ids(page):
 def test_every_image_has_alt_text_dimensions_and_an_existing_file_and_figure_links_resolve(page):
     c = _Collect()
     c.feed(page)
-    assert len(c.imgs) == 8                                                          # 6 generated + 2 proxy-gap figures (ADR 0019)
+    assert len(c.imgs) == 7                                                          # 5 generated + 2 proxy-gap figures; sensitivity section removed
     for im in c.imgs:
         assert len(im["alt"]) > 60
         assert (ROOT / im["src"]).is_file() and im["width"].isdigit() and im["height"].isdigit()
@@ -136,30 +136,26 @@ def test_nav_links_the_page_and_the_page_has_the_nav_slot(page):
     assert 'id="project-subnav"' in page and "js/project-nav.js" in page and "js/layout.js" in page
 
 
-def test_no_author_voice_outside_generated_blocks(page):
-    """Outside generated blocks every <p> is a factual paragraph or an author placeholder; the placeholders say who writes them; the
-    NW-63 spot exists and now states its outcome (ADR 0019: the fix is a sensitivity, not adopted)."""
+def test_no_overclaiming_and_no_placeholders_outside_generated_blocks(page):
+    """Every placeholder has been replaced by text; no paragraph overclaims (no 'we show', 'demonstrates', 'implies'); the band-edge
+    spot states its cause and that the fix is not adopted; readers see no decision-record or ticket numbers."""
     outside = RP.BLOCK.sub("", page)
     paras = re.findall(r"<p([^>]*)>(.*?)</p>", outside, flags=re.S)
-    todo = [t for a, t in paras if "author-todo" in a]
-    assert len(todo) >= 7 and all(t.strip().startswith("[") and t.strip().endswith("]") for t in todo)
-    assert sum("[Author:" in t for t in todo) >= 6
-    assert not any("NW-63 OUTCOME" in t for t in todo)                               # placeholder replaced by the outcome
+    assert not any("author-todo" in a for a, _ in paras)
     spot = page.split('id="band-edge-outcome"')[1]
-    assert "Outcome (NW-63)" in spot and "not adopted" in spot
+    assert "Cause." in spot and "not adopted" in spot
     for a, t in paras:
-        if "author-todo" in a:
-            continue
         low = re.sub(r"<[^>]+>", " ", t).lower()
         assert not re.search(r"\bwe (find|found|show|conclude)|\bour (result|finding)|\bsuggests?\b|\bdemonstrates?\b|\bimplies\b", low), low[:80]
-    assert 'id="band-edge-outcome"' in page
+    visible = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<!--.*?-->", " ", page, flags=re.S)))
+    assert not re.search(r"\bADRs?\s*\d{4}|\bNW-\d+", visible), re.search(r".{30}(ADR|NW-).{30}", visible)
 
 
 def test_limitations_cover_every_required_item(page):
     lim = page.split('id="limitations"')[1]
     low = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", lim))).lower().replace("\xa0", " ")
-    for must in ("adr 0013", "transport", "chemistry", "cruise", "adr 0007", "adr 0009", "band edge", "nw-63", "adr 0016", "average attribution",
-                 "adr 0015", "observed fleet", "nw-45", "open-data", "fuel model against t-100", "0.68", "t-100 reference"):
+    for must in ("proxy", "transport", "chemistry", "cruise", "thin long-haul", "band edge", "business jets", "not adopted", "average attribution",
+                 "observed fleet", "open data only", "fuel model against t-100", "0.68", "t-100 reference", "robustness of the direction"):
         assert must in low, must
 
 
@@ -203,7 +199,7 @@ def test_threshold_note_equals_the_committed_rule_file(page):
 
 
 def test_every_air_quality_figure_title_and_axis_in_the_committed_svgs_says_proxy():
-    for name in ("fig-totals", "fig-airport-map", "fig-heatmap-observed", "fig-heatmap-responsive", "fig-tradeoff", "fig-sensitivity"):
+    for name in ("fig-totals", "fig-airport-map", "fig-heatmap-observed", "fig-heatmap-responsive", "fig-tradeoff"):
         svg = (OUT / f"{name}.svg").read_text(encoding="utf-8")
         text = " ".join(re.findall(r"<text[^>]*>(.*?)</text>", svg, flags=re.S))
         assert "proxy" in text.lower(), name

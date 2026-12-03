@@ -126,9 +126,9 @@ def tradeoff_points(runs: Sequence[Mapping]) -> pd.DataFrame:
 _STYLE = {"p2p": ("s", "point-to-point (open)"), "hub_spoke": ("^", "hub-and-spoke"), "hybrid": ("o", "hybrid")}
 _COLOR = {"headline": "#1b4f9c", "responsive": "#d9822b", "outside_hs": "#2a9d8f", "band_edges": "#8d5aa8",
           "sensitivity": "#d9822b"}
-_GROUP_LABEL = {"headline": "headline: observed gauge", "responsive": "sensitivity: responsive gauge (ADR 0015)",
+_GROUP_LABEL = {"headline": "headline: observed gauge", "responsive": "sensitivity: aircraft sized to demand",
                 "outside_hs": "sensitivity: outside markets on hub-and-spoke routes",
-                "band_edges": "sensitivity: ADR 0009 band edges shifted", "sensitivity": "sensitivity"}
+                "band_edges": "sensitivity: distance-band edges shifted", "sensitivity": "sensitivity"}
 
 
 def tradeoff_figure(points: pd.DataFrame, *, annotate: Sequence[str] = ()):

@@ -84,10 +84,9 @@ def figure(fid: str, src_base: str, alt: str, caption: str, *, width: int | None
 def provenance_block(reads: Mapping[str, Mapping]) -> str:
     rows = []
     for d, info in reads.items():
-        rows.append([f"<code>{esc(d)}</code>", esc(info["what"]), str(len(info["files"])), f"<code>{info['digest'][:16]}</code>"])
-    return table(["directory (committed)", "files read by the script", "n files", "digest (sha256, first 16 hex)"], rows, numeric_from=2,
-                 caption="Committed data directories this page is built from. The digest is the sha256 of the sorted list of "
-                         "'file name, file sha256'; every file hash is in <a href=\"data/results/inputs.json\"><code>data/results/inputs.json</code></a>.")
+        rows.append([f"<code>{esc(d)}</code>", esc(info["what"]), str(len(info["files"]))])
+    return table(["data directory", "what this page uses from it", "files"], rows, numeric_from=2,
+                 caption="Saved model outputs this page is built from; nothing is rerun to make it.")
 
 
 def totals_block(t: pd.DataFrame, sp: pd.DataFrame, labels: Mapping[str, str]) -> str:
@@ -100,8 +99,8 @@ def totals_block(t: pd.DataFrame, sp: pd.DataFrame, labels: Mapping[str, str]) -
     t1 = table(["network", "flights (M)", "flight fuel (Mt)", "fuel vs P2P", "NOx, all phases (kt)", "NOx vs P2P",
                 "NOx proxy, R = 25 km (1e13 kg&middot;persons)", "NOx proxy vs P2P"], rows,
                caption="Q1 2019 network totals, observed gauge (headline). 'Proxy' is the interim near-ground NOx &times; population-within-25-km "
-                       "quantity (ADR 0013), not exposure and not health burden. P2P = constructed point-to-point network; hybrids are "
-                       "full-pipeline reruns with point-to-point as the reference routing (ADR 0017).")
+                       "quantity, not exposure and not health burden. P2P = constructed point-to-point network; hybrids are "
+                       "full-pipeline reruns with point-to-point as the reference routing.")
     rows2 = [[esc(r["species"]), f(r["ratio_R10"], 3), f(r["ratio_R25"], 3), f(r["ratio_R50"], 3), f(r["near_ground_mass_ratio"], 3),
               sci(r["hs_R25_kg_person"]), sci(r["p2p_R25_kg_person"])] for _, r in sp.iterrows()]
     t2 = table(["species", "proxy ratio R = 10 km", "proxy ratio R = 25 km", "proxy ratio R = 50 km", "near-ground mass ratio (no population)",
@@ -123,7 +122,7 @@ def hybrid_runs_block(runs: Mapping[str, Mapping]) -> str:
                   "hybrid NOx proxy (R = 25 km) vs P2P", "hub-and-spoke fuel vs P2P", "hub-and-spoke NOx proxy vs P2P"], rows, numeric_from=4,
                  caption="Hybrid networks evaluated with the full pipeline (data/hybrid), changes against the same run's own point-to-point network. "
                          "Headline = observed gauge, outside-set markets on their point-to-point routing; every other group is a labelled sensitivity. "
-                         "Proxy = interim NOx proxy (ADR 0013). No exchange rate between the fuel and proxy columns is assumed.")
+                         "Proxy = interim NOx proxy. No exchange rate between the fuel and proxy columns is assumed.")
 
 
 def _rule_text(spec: Mapping) -> str:
@@ -150,7 +149,7 @@ def conditions_block(rules: Mapping[str, Mapping], quad: Mapping, ds: Mapping) -
     t1 = table(["rule file", "rule (fitted on the market table; attributed totals)", "decision-set passengers connected", "attributed fuel vs all nonstop",
                 "attributed proxy vs all nonstop"], rows, numeric_from=2,
                caption="Candidate market-level hybrid rules (data/conditions/hybrid_rules, observed gauge). Rules are depth-3 trees on four market "
-                       "features; scores are attributed (average cost per passenger, ADR 0016) totals over the decision set, not network reruns. "
+                       "features; scores are attributed (average cost per passenger) totals over the decision set, not network reruns. "
                        "Proxy = interim NOx proxy.")
     qrows = []
     for g, q in quad.items():
@@ -177,7 +176,7 @@ def band_edge_block(fits: Sequence[Mapping], runs: Mapping[str, Mapping]) -> str
                      pct(100 * r["attributed_fuel_vs_all_nonstop"]), pct(100 * r["attributed_proxy_R25_vs_all_nonstop"]),
                      "n/a" if full is None else pct(100 * full["hybrid_vs_p2p"]["fuel_kg"]),
                      "n/a" if full is None else pct(100 * full["hybrid_vs_p2p"]["proxy_NOx_R25"])])
-    return table(["ADR 0009 stage-length band edges", "fitted distance threshold (nm)", "decision-set passengers connected", "attributed fuel vs all nonstop",
+    return table(["distance-band edges for borrowed aircraft", "fitted distance threshold (nm)", "decision-set passengers connected", "attributed fuel vs all nonstop",
                   "attributed proxy vs all nonstop", "full-pipeline hybrid: fuel vs P2P", "full-pipeline hybrid: NOx proxy vs P2P"], rows, numeric_from=1,
                  caption="Fuel-led rule refitted after moving the band edges of the point-to-point aircraft pricing (data/hybrid, band-edge study; observed gauge). "
                          "The distance threshold of the fitted rule is the quantity that moves with the edge. Proxy = interim NOx proxy.")

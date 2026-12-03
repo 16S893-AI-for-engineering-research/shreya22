@@ -93,7 +93,7 @@ def totals_figure(totals: pd.DataFrame, species: pd.DataFrame):
             ax.set_xticks(range(len(order)), xl)
             ax.set_ylabel(ylab)
             ax.set_ylim(0, float(vals.max()) * 1.18)
-            ax.set_title({"fuel_Mt": "Fuel", "nox_kt": "NOx mass", "proxy_NOx_R25_1e13": "NOx PROXY (interim, ADR 0013)"}[col], fontsize=9.5)
+            ax.set_title({"fuel_Mt": "Fuel", "nox_kt": "NOx mass", "proxy_NOx_R25_1e13": "NOx PROXY (interim)"}[col], fontsize=9.5)
         ax = axs.flat[3]
         ax.set_gid("totals:species_ratio_R25")
         rat = species["ratio_R25"].to_numpy(float)

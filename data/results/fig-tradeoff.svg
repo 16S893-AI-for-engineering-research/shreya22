@@ -464,7 +464,7 @@ z
      </g>
     </g>
     <g id="text_19">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="65.033053" y="86.165615" transform="rotate(-0 65.033053 86.165615)">sensitivity: responsive gauge (ADR 0015)</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="65.033053" y="86.165615" transform="rotate(-0 65.033053 86.165615)">sensitivity: aircraft sized to demand</text>
     </g>
     <g id="line2d_17">
      <defs>
@@ -506,7 +506,7 @@ z
      </g>
     </g>
     <g id="text_21">
-     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="65.033053" y="109.650615" transform="rotate(-0 65.033053 109.650615)">sensitivity: ADR 0009 band edges shifted</text>
+     <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: start" x="65.033053" y="109.650615" transform="rotate(-0 65.033053 109.650615)">sensitivity: distance-band edges shifted</text>
     </g>
    </g>
   </g>

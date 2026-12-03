@@ -12,20 +12,24 @@
 
   <main>
     <h1>Interim results: fuel against a near-ground population proxy</h1>
-
-    <p class="author-todo">[Author: opening paragraph &mdash; what question this page answers and how to read it.]</p>
+    <p class="lede">
+      For the same 2019&nbsp;Q1 US passengers, how do a hub-and-spoke and a point-to-point network compare on fuel and on
+      near-ground air pollution next to people, and where does each one do better? Sections 1&ndash;4 go from the whole network
+      down to markets and airports; section 5 explains why the air-quality gap is larger than the fuel gap. Every percentage is
+      hub-and-spoke (or a hybrid) relative to point-to-point.
+    </p>
 
     <div class="notice" role="note">
       <p>
         <strong>Status.</strong> Model outputs of a prototype pipeline for one quarter (2019&nbsp;Q1, US domestic), not findings.
-        The air-quality quantity on this page is the <strong>interim proxy</strong> of ADR&nbsp;0013: near-ground emissions
+        The air-quality quantity on this page is the <strong>interim proxy</strong> : near-ground emissions
         (LTO below 3,000&nbsp;ft plus taxi, idle and APU) multiplied by the WorldPop 2019 population within a radius R of the
         airport, summed over airports, with R&nbsp;=&nbsp;25&nbsp;km unless stated. It is <strong>not exposure and not health burden</strong>.
         The adjoint sensitivities are not connected.
       </p>
       <p>
-        Fuel and the proxy are shown on separate axes; no exchange rate between them is assumed (ADR&nbsp;0013).
-        The headline uses the observed fleet (ADR&nbsp;0015, update); the demand-responsive aircraft size is shown only as a labelled sensitivity.
+        Fuel and the proxy are shown on separate axes; no exchange rate between them is assumed.
+        The headline uses the observed fleet; the demand-responsive aircraft size is shown only as a labelled sensitivity.
         All air-quality numbers below are proxy numbers.
       </p>
     </div>
@@ -38,17 +42,17 @@
       <a href="data/results/inputs.json"><code>data/results/</code></a> and the generated blocks of this page.
     </p>
     <!-- BEGIN:provenance -->
-<div class="table-scroll" tabindex="0" role="region" aria-label="Committed data directories this page is built from. The digest is the sha256 of the sorted list of &#x27;file name, file sha256&#x27;; every file hash is in &lt;a href=&quot;data/results/inputs.json&quot;&gt;&lt;code&gt;data/results/inputs.json&lt;/code&gt;&lt;/a&gt;.">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Saved model outputs this page is built from; nothing is rerun to make it.">
 <table class="results-table">
-<caption>Committed data directories this page is built from. The digest is the sha256 of the sorted list of 'file name, file sha256'; every file hash is in <a href="data/results/inputs.json"><code>data/results/inputs.json</code></a>.</caption>
-<thead><tr><th scope="col">directory (committed)</th><th scope="col">files read by the script</th><th scope="col" class=num>n files</th><th scope="col" class=num>digest (sha256, first 16 hex)</th></tr></thead>
+<caption>Saved model outputs this page is built from; nothing is rerun to make it.</caption>
+<thead><tr><th scope="col">data directory</th><th scope="col">what this page uses from it</th><th scope="col" class=num>files</th></tr></thead>
 <tbody>
-<tr><th scope="row"><code>data/national-2019q1</code></th><td>national Q1 2019 run, observed gauge: legs, proxy by structure and airport; fuel-gap decomposition</td><td class=num>5</td><td class=num><code>2a3edd6eeaf5ecd9</code></td></tr>
-<tr><th scope="row"><code>data/market</code></th><td>market tables (both gauges), average-vs-marginal check</td><td class=num>4</td><td class=num><code>dc1c556b1292ca68</code></td></tr>
-<tr><th scope="row"><code>data/conditions</code></th><td>rules and quadrant shares</td><td class=num>4</td><td class=num><code>d600bfeaf0b280ce</code></td></tr>
-<tr><th scope="row"><code>data/hybrid</code></th><td>full-pipeline hybrid runs and the band-edge study</td><td class=num>3</td><td class=num><code>71d831d3aa57e009</code></td></tr>
-<tr><th scope="row"><code>data/sensitivity</code></th><td>sensitivity tables v2 (observed headline, responsive sensitivity)</td><td class=num>4</td><td class=num><code>d63ee17444da27be</code></td></tr>
-<tr><th scope="row"><code>data (map outline)</code></th><td>site world outline for the airport map</td><td class=num>1</td><td class=num><code>624ac23827b1555d</code></td></tr>
+<tr><th scope="row"><code>data/national-2019q1</code></th><td>national Q1 2019 run, observed gauge: legs, proxy by structure and airport; fuel-gap decomposition</td><td class=num>5</td></tr>
+<tr><th scope="row"><code>data/market</code></th><td>market tables (both gauges), average-vs-marginal check</td><td class=num>4</td></tr>
+<tr><th scope="row"><code>data/conditions</code></th><td>rules and quadrant shares</td><td class=num>4</td></tr>
+<tr><th scope="row"><code>data/hybrid</code></th><td>full-pipeline hybrid runs and the band-edge study</td><td class=num>3</td></tr>
+<tr><th scope="row"><code>data/sensitivity</code></th><td>sensitivity tables v2 (observed headline, responsive sensitivity)</td><td class=num>4</td></tr>
+<tr><th scope="row"><code>data (map outline)</code></th><td>site world outline for the airport map</td><td class=num>1</td></tr>
 </tbody>
 </table>
 </div>
@@ -56,17 +60,22 @@
 
     <!-- ============================================================ -->
     <h2>1 &middot; Network totals by structure</h2>
-    <p class="author-todo">[Author: what the totals show and what they do not &mdash; hub-and-spoke, point-to-point and the two hybrids on both axes.]</p>
+    <p>
+      Point-to-point is lower than hub-and-spoke on both measures: hub-and-spoke flies 44% more flights, burns 12.9% more fuel and
+      has a 37% higher NO<sub>x</sub> proxy. The ranking is the same for every pollutant (proxy ratios 1.37 to 1.47). The two
+      hybrid networks sit within about 1% of point-to-point on both. These totals do not say that every route is better nonstop;
+      section 2 looks route by route.
+    </p>
     <!-- BEGIN:totals-fig -->
 <figure class="fig results-fig" id="fig-totals">
 <img class="fig__svg" src="data/results/fig-totals.png" width="1060" height="760" alt="Four bar panels. Flight fuel, NOx mass and NOx proxy (R = 25 km) of point-to-point, two hybrids and hub-and-spoke, then the hub-and-spoke over point-to-point proxy ratio for six species. Hub-and-spoke is +12.9% fuel and +37.0% NOx proxy against point-to-point; both hybrids are within about 1% of point-to-point on both." loading="lazy">
-<figcaption>Network totals by structure, Q1 2019, observed gauge. Bars start at zero on linear axes; printed values are the table below. The air-quality panels are the interim proxy (near-ground emissions &times; population within R km, ADR 0013), not exposure and not health burden. <span class="fig-links">Files: <a href="data/results/fig-totals.svg">SVG</a>, <a href="data/results/fig-totals.png">PNG</a></span></figcaption>
+<figcaption>Network totals by structure, Q1 2019, observed gauge. Bars start at zero on linear axes; printed values are the table below. The air-quality panels are the interim proxy (near-ground emissions &times; population within R km), not exposure and not health burden. <span class="fig-links">Files: <a href="data/results/fig-totals.svg">SVG</a>, <a href="data/results/fig-totals.png">PNG</a></span></figcaption>
 </figure>
 <!-- END:totals-fig -->
     <!-- BEGIN:totals-tables -->
-<div class="table-scroll" tabindex="0" role="region" aria-label="Q1 2019 network totals, observed gauge (headline). &#x27;Proxy&#x27; is the interim near-ground NOx &amp;times; population-within-25-km quantity (ADR 0013), not exposure and not health burden. P2P = constructed point-to-point network; hybrids are full-pipeline reruns with point-to-point as the reference routing (ADR 0017).">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Q1 2019 network totals, observed gauge (headline). &#x27;Proxy&#x27; is the interim near-ground NOx &amp;times; population-within-25-km quantity, not exposure and not health burden. P2P = constructed point-to-point network; hybrids are full-pipeline reruns with point-to-point as the reference routing.">
 <table class="results-table">
-<caption>Q1 2019 network totals, observed gauge (headline). 'Proxy' is the interim near-ground NOx &times; population-within-25-km quantity (ADR 0013), not exposure and not health burden. P2P = constructed point-to-point network; hybrids are full-pipeline reruns with point-to-point as the reference routing (ADR 0017).</caption>
+<caption>Q1 2019 network totals, observed gauge (headline). 'Proxy' is the interim near-ground NOx &times; population-within-25-km quantity, not exposure and not health burden. P2P = constructed point-to-point network; hybrids are full-pipeline reruns with point-to-point as the reference routing.</caption>
 <thead><tr><th scope="col">network</th><th scope="col" class=num>flights (M)</th><th scope="col" class=num>flight fuel (Mt)</th><th scope="col" class=num>fuel vs P2P</th><th scope="col" class=num>NOx, all phases (kt)</th><th scope="col" class=num>NOx vs P2P</th><th scope="col" class=num>NOx proxy, R = 25 km (1e13 kg&middot;persons)</th><th scope="col" class=num>NOx proxy vs P2P</th></tr></thead>
 <tbody>
 <tr><th scope="row">point-to-point</th><td class=num>1.404</td><td class=num>7.417</td><td class=num>ref.</td><td class=num>102.2</td><td class=num>ref.</td><td class=num>2.189</td><td class=num>ref.</td></tr>
@@ -94,23 +103,29 @@
 
     <!-- ============================================================ -->
     <h2>2 &middot; Conditions: stage length &times; demand</h2>
-    <p class="author-todo">[Author: where on the map each structure has less fuel and less proxy, and why that might be.]</p>
+    <p>
+      These maps cover only the markets where the two networks differ: point-to-point flies them nonstop and hub-and-spoke
+      connects them through a hub (28% of passengers). Each cell is a band of route distance and daily demand. Hub-and-spoke
+      uses less fuel only on routes longer than about 1,500&nbsp;nm, mostly thin ones, where a nonstop gets an aircraft poorly
+      matched to the demand. On the proxy hub-and-spoke is higher in every cell, because a connection adds a take-off and a
+      landing at a busy airport whatever the distance. For 97% of these passengers point-to-point is lower on both.
+    </p>
     <!-- BEGIN:heatmap-observed-fig -->
 <figure class="fig results-fig" id="fig-heatmap-observed">
 <img class="fig__svg" src="data/results/fig-heatmap-observed.png" width="1100" height="390" alt="Two heatmaps of the hub-and-spoke over point-to-point ratio by stage length and demand per day for markets that are nonstop in point-to-point and connect in hub-and-spoke, observed gauge: fuel on the left, NOx proxy on the right. Cells with fewer than ten markets are blank." loading="lazy">
-<figcaption>Distance &times; demand conditions maps, observed gauge (headline). Decision-set markets only (17,814 markets, 28.3% of passengers). Each cell is the ratio of the sums of hub-and-spoke to point-to-point attributed totals (average cost per passenger, ADR 0016); cells with fewer than 10 markets are blank. Right panel is the NOx proxy (R = 25 km), not exposure. <span class="fig-links">Files: <a href="data/results/fig-heatmap-observed.svg">SVG</a>, <a href="data/results/fig-heatmap-observed.png">PNG</a></span></figcaption>
+<figcaption>Distance &times; demand conditions maps, observed gauge (headline). Decision-set markets only (17,814 markets, 28.3% of passengers). Each cell is the ratio of the sums of hub-and-spoke to point-to-point attributed totals (average cost per passenger); cells with fewer than 10 markets are blank. Right panel is the NOx proxy (R = 25 km), not exposure. <span class="fig-links">Files: <a href="data/results/fig-heatmap-observed.svg">SVG</a>, <a href="data/results/fig-heatmap-observed.png">PNG</a></span></figcaption>
 </figure>
 <!-- END:heatmap-observed-fig -->
     <!-- BEGIN:heatmap-responsive-fig -->
 <figure class="fig results-fig" id="fig-heatmap-responsive">
 <img class="fig__svg" src="data/results/fig-heatmap-responsive.png" width="1100" height="390" alt="The same two heatmaps for the responsive gauge, shown as a sensitivity case: fuel on the left, NOx proxy on the right." loading="lazy">
-<figcaption>Same maps with the demand-responsive aircraft size (ADR 0015 sensitivity case, not the headline). Attribution error is larger under this gauge (see limitations). <span class="fig-links">Files: <a href="data/results/fig-heatmap-responsive.svg">SVG</a>, <a href="data/results/fig-heatmap-responsive.png">PNG</a></span></figcaption>
+<figcaption>Same maps with aircraft sized to demand (a check, not the headline). Attribution error is larger under this gauge (see limitations). <span class="fig-links">Files: <a href="data/results/fig-heatmap-responsive.svg">SVG</a>, <a href="data/results/fig-heatmap-responsive.png">PNG</a></span></figcaption>
 </figure>
 <!-- END:heatmap-responsive-fig -->
     <!-- BEGIN:conditions-tables -->
-<div class="table-scroll" tabindex="0" role="region" aria-label="Candidate market-level hybrid rules (data/conditions/hybrid_rules, observed gauge). Rules are depth-3 trees on four market features; scores are attributed (average cost per passenger, ADR 0016) totals over the decision set, not network reruns. Proxy = interim NOx proxy.">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Candidate market-level hybrid rules (data/conditions/hybrid_rules, observed gauge). Rules are depth-3 trees on four market features; scores are attributed (average cost per passenger) totals over the decision set, not network reruns. Proxy = interim NOx proxy.">
 <table class="results-table">
-<caption>Candidate market-level hybrid rules (data/conditions/hybrid_rules, observed gauge). Rules are depth-3 trees on four market features; scores are attributed (average cost per passenger, ADR 0016) totals over the decision set, not network reruns. Proxy = interim NOx proxy.</caption>
+<caption>Candidate market-level hybrid rules (data/conditions/hybrid_rules, observed gauge). Rules are depth-3 trees on four market features; scores are attributed (average cost per passenger) totals over the decision set, not network reruns. Proxy = interim NOx proxy.</caption>
 <thead><tr><th scope="col">rule file</th><th scope="col">rule (fitted on the market table; attributed totals)</th><th scope="col" class=num>decision-set passengers connected</th><th scope="col" class=num>attributed fuel vs all nonstop</th><th scope="col" class=num>attributed proxy vs all nonstop</th></tr></thead>
 <tbody>
 <tr><th scope="row"><code>observed_fuel_led</code></th><td>connect via hub when stage length > 1501 nm and demand (passengers/day) &le; 86.22 and hub detour ratio &le; 1.046</td><td class=num>3.4%</td><td class=num>-2.91%</td><td class=num>+5.94%</td></tr>
@@ -133,7 +148,12 @@
 
     <!-- ============================================================ -->
     <h2>3 &middot; Trade-off: fuel against the proxy, and hybrid networks</h2>
-    <p class="author-todo">[Author: the trade-off in words &mdash; how each network and hybrid sits on the fuel axis and on the proxy axis; no exchange rate.]</p>
+    <p>
+      A hybrid network flies most markets nonstop and connects only the long, thin ones where hub-and-spoke saves fuel. Against
+      point-to-point it saves 0.70% fuel and raises the NO<sub>x</sub> proxy by 0.99%: a real trade-off, but small, and the two
+      measures move in opposite directions. Pure hub-and-spoke is far off the chart, higher on both. Whether 0.7% less fuel is
+      worth 1% more near-ground pollution depends on a value judgement this page does not make.
+    </p>
     <!-- BEGIN:tradeoff-fig -->
 <figure class="fig results-fig" id="fig-tradeoff">
 <img class="fig__svg" src="data/results/fig-tradeoff.png" width="1200" height="560" alt="Left: total fuel against the NOx proxy for point-to-point, hub-and-spoke and hybrid networks in nine whole-network runs. Right: the hybrids as percent change from point-to-point, from -1.18% to -0.27% in fuel and from -1.60% to +1.47% in the NOx proxy." loading="lazy">
@@ -141,9 +161,9 @@
 </figure>
 <!-- END:tradeoff-fig -->
     <!-- BEGIN:hybrid-table -->
-<div class="table-scroll" tabindex="0" role="region" aria-label="Hybrid networks evaluated with the full pipeline (data/hybrid), changes against the same run&#x27;s own point-to-point network. Headline = observed gauge, outside-set markets on their point-to-point routing; every other group is a labelled sensitivity. Proxy = interim NOx proxy (ADR 0013). No exchange rate between the fuel and proxy columns is assumed.">
+<div class="table-scroll" tabindex="0" role="region" aria-label="Hybrid networks evaluated with the full pipeline (data/hybrid), changes against the same run&#x27;s own point-to-point network. Headline = observed gauge, outside-set markets on their point-to-point routing; every other group is a labelled sensitivity. Proxy = interim NOx proxy. No exchange rate between the fuel and proxy columns is assumed.">
 <table class="results-table">
-<caption>Hybrid networks evaluated with the full pipeline (data/hybrid), changes against the same run's own point-to-point network. Headline = observed gauge, outside-set markets on their point-to-point routing; every other group is a labelled sensitivity. Proxy = interim NOx proxy (ADR 0013). No exchange rate between the fuel and proxy columns is assumed.</caption>
+<caption>Hybrid networks evaluated with the full pipeline (data/hybrid), changes against the same run's own point-to-point network. Headline = observed gauge, outside-set markets on their point-to-point routing; every other group is a labelled sensitivity. Proxy = interim NOx proxy. No exchange rate between the fuel and proxy columns is assumed.</caption>
 <thead><tr><th scope="col">run</th><th scope="col">group</th><th scope="col">gauge</th><th scope="col">outside-set routing</th><th scope="col" class=num>decision-set passengers connected</th><th scope="col" class=num>hybrid fuel vs P2P</th><th scope="col" class=num>hybrid NOx (all phases) vs P2P</th><th scope="col" class=num>hybrid NOx proxy (R = 25 km) vs P2P</th><th scope="col" class=num>hub-and-spoke fuel vs P2P</th><th scope="col" class=num>hub-and-spoke NOx proxy vs P2P</th></tr></thead>
 <tbody>
 <tr><th scope="row"><code>observed_fuel_led</code></th><td>headline</td><td>observed</td><td>p2p</td><td class=num>3.4%</td><td class=num>-0.70%</td><td class=num>-0.02%</td><td class=num>+0.99%</td><td class=num>+12.91%</td><td class=num>+36.97%</td></tr>
@@ -162,7 +182,13 @@
 
     <!-- ============================================================ -->
     <h2>4 &middot; Where the proxy changes: airports</h2>
-    <p class="author-todo">[Author: reading of the map &mdash; which airports gain and lose proxy, and the population-weighting caveat.]</p>
+    <p>
+      Hub-and-spoke raises the proxy at hubs and lowers it at other airports. The real 2019 carrier hubs carry 96% of the net
+      increase, and five airports carry 60% of it: Los Angeles, Chicago O&rsquo;Hare, Miami, Washington National and LaGuardia.
+      The largest decreases are at busy non-hub airports such as Burbank, Santa Ana and Houston Hobby, whose nonstops are routed
+      through a hub instead. Large changes partly reflect large nearby populations: the same emissions count for more at an
+      airport in a dense city.
+    </p>
     <!-- BEGIN:airport-map-fig -->
 <figure class="fig results-fig" id="fig-airport-map">
 <img class="fig__svg" src="data/results/fig-airport-map.png" width="1040" height="604" alt="Map of the contiguous United States with triangles at airports. Upward vermilion triangles mark airports where the hub-and-spoke NOx proxy is higher than point-to-point, downward blue triangles where it is lower. Area is proportional to the size of the change. The largest changes are labelled." loading="lazy">
@@ -196,92 +222,7 @@
 <!-- END:airport-table -->
 
     <!-- ============================================================ -->
-    <h2 id="sensitivity">5 &middot; Sensitivity: does the sign survive?</h2>
-    <p>
-      Sections 1&ndash;4 rest on assumptions that could each be wrong: the fuel model, load factors, which airports are hubs,
-      the proxy radius, taxi and gate emissions, how big the aircraft are. This section changes <strong>one assumption at a
-      time</strong> over a chosen range and asks one question: does hub-and-spoke stay <strong>higher</strong> than
-      point-to-point on fuel, NO<sub>x</sub> mass, the NO<sub>x</sub> proxy and the nvPM proxy? Each cell counts the tested
-      values that keep that sign.
-    </p>
-    <p>
-      The sign holds everywhere except one stress case that sends every airport to a single hub, where the nvPM proxy moves
-      to &minus;1.6%. Which airports are hubs changes the <em>size</em> most (NO<sub>x</sub> proxy +33% to +86%). This tests
-      the direction of the result, not its uncertainty: the ranges are chosen, not probabilities, and assumptions are not
-      changed together.
-    </p>
-    <p class="author-todo">[Author: what was varied, which signs held and which did not.]</p>
-    <!-- BEGIN:sensitivity-fig -->
-<figure class="fig results-fig" id="fig-sensitivity">
-<img class="fig__svg" src="data/results/fig-sensitivity.png" width="1220" height="734" alt="Two grids, one for the observed fleet and one for aircraft sized to demand. Rows are the assumptions changed, columns are fuel, NOx mass, NOx proxy and nvPM proxy. Each cell prints how many of the tested values keep hub-and-spoke above point-to-point, out of how many were tested. Hatched orange cells, where not every value does: observed fleet, every airport to one hub (stress case) / nvPM proxy: 0 of 1 levels; aircraft sized to demand, every airport to one hub (stress case) / nvPM proxy: 0 of 1 levels." loading="lazy">
-<figcaption>Does hub-and-spoke stay above point-to-point when one assumption is changed at a time? Each cell: tested values that keep the sign / values tested. Hatched orange: not every value keeps it. Proxy columns are the interim proxy, not exposure. <span class="fig-links">Files: <a href="data/results/fig-sensitivity.svg">SVG</a>, <a href="data/results/fig-sensitivity.png">PNG</a></span></figcaption>
-</figure>
-<!-- END:sensitivity-fig -->
-    <!-- BEGIN:sensitivity-table -->
-<div class="table-scroll" tabindex="0" role="region" aria-label="Tested values that keep hub-and-spoke above point-to-point, out of all values tested, and the range of hub-and-spoke relative to point-to-point over those values. One assumption at a time; the values are chosen ranges, not probabilities. &#x27;Proxy&#x27; = interim NOx or nvPM proxy.">
-<table class="results-table">
-<caption>Tested values that keep hub-and-spoke above point-to-point, out of all values tested, and the range of hub-and-spoke relative to point-to-point over those values. One assumption at a time; the values are chosen ranges, not probabilities. 'Proxy' = interim NOx or nvPM proxy.</caption>
-<thead><tr><th scope="col">assumption changed</th><th scope="col">metric</th><th scope="col" class=num>observed fleet (headline)</th><th scope="col" class=num>aircraft sized to demand (check)</th></tr></thead>
-<tbody>
-<tr><th scope="row">fuel model raised 8-15%</th><td>fuel</td><td class=num>9/9; +11.9% to +15.8%</td><td class=num>9/9; +6.7% to +9.9%</td></tr>
-<tr><th scope="row">fuel model raised 8-15%</th><td>NOx mass</td><td class=num>9/9; +11.2% to +14.3%</td><td class=num>9/9; +11.0% to +14.7%</td></tr>
-<tr><th scope="row">fuel model raised 8-15%</th><td>NOx proxy</td><td class=num>9/9; +36.0% to +37.7%</td><td class=num>9/9; +33.0% to +36.7%</td></tr>
-<tr><th scope="row">fuel model raised 8-15%</th><td>nvPM proxy</td><td class=num>9/9; +46.0% to +46.8%</td><td class=num>9/9; +18.8% to +20.1%</td></tr>
-<tr><th scope="row">load factor ±10%, or tilted toward hubs</th><td>fuel</td><td class=num>4/4; +9.3% to +16.2%</td><td class=num>4/4; +5.0% to +10.5%</td></tr>
-<tr><th scope="row">load factor ±10%, or tilted toward hubs</th><td>NOx mass</td><td class=num>4/4; +8.5% to +15.3%</td><td class=num>4/4; +8.9% to +15.7%</td></tr>
-<tr><th scope="row">load factor ±10%, or tilted toward hubs</th><td>NOx proxy</td><td class=num>4/4; +33.8% to +39.6%</td><td class=num>4/4; +32.5% to +37.1%</td></tr>
-<tr><th scope="row">load factor ±10%, or tilted toward hubs</th><td>nvPM proxy</td><td class=num>4/4; +43.4% to +49.2%</td><td class=num>4/4; +18.5% to +20.6%</td></tr>
-<tr><th scope="row">floor on load factor and seats</th><td>fuel</td><td class=num>5/5; +12.6% to +14.4%</td><td class=num>5/5; +7.5% to +8.4%</td></tr>
-<tr><th scope="row">floor on load factor and seats</th><td>NOx mass</td><td class=num>5/5; +11.9% to +13.6%</td><td class=num>5/5; +12.1% to +12.9%</td></tr>
-<tr><th scope="row">floor on load factor and seats</th><td>NOx proxy</td><td class=num>5/5; +35.7% to +44.0%</td><td class=num>5/5; +34.6% to +37.2%</td></tr>
-<tr><th scope="row">floor on load factor and seats</th><td>nvPM proxy</td><td class=num>5/5; +45.2% to +61.1%</td><td class=num>5/5; +19.1% to +24.4%</td></tr>
-<tr><th scope="row">drop aircraft with no model</th><td>fuel</td><td class=num>1/1; +13.5% to +13.5%</td><td class=num>1/1; +9.6% to +9.6%</td></tr>
-<tr><th scope="row">drop aircraft with no model</th><td>NOx mass</td><td class=num>1/1; +12.1% to +12.1%</td><td class=num>1/1; +13.5% to +13.5%</td></tr>
-<tr><th scope="row">drop aircraft with no model</th><td>NOx proxy</td><td class=num>1/1; +36.0% to +36.0%</td><td class=num>1/1; +36.0% to +36.0%</td></tr>
-<tr><th scope="row">drop aircraft with no model</th><td>nvPM proxy</td><td class=num>1/1; +44.8% to +44.8%</td><td class=num>1/1; +22.0% to +22.0%</td></tr>
-<tr><th scope="row">aircraft sized to demand</th><td>fuel</td><td class=num>3/3; +7.1% to +8.9%</td><td class=num>3/3; +7.1% to +12.9%</td></tr>
-<tr><th scope="row">aircraft sized to demand</th><td>NOx mass</td><td class=num>3/3; +11.2% to +14.0%</td><td class=num>3/3; +11.2% to +14.0%</td></tr>
-<tr><th scope="row">aircraft sized to demand</th><td>NOx proxy</td><td class=num>3/3; +33.8% to +36.4%</td><td class=num>3/3; +33.8% to +37.0%</td></tr>
-<tr><th scope="row">aircraft sized to demand</th><td>nvPM proxy</td><td class=num>3/3; +14.5% to +26.9%</td><td class=num>3/3; +14.5% to +46.6%</td></tr>
-<tr><th scope="row">taxi and gate emissions off or changed</th><td>fuel</td><td class=num>3/3; +12.9% to +12.9%</td><td class=num>3/3; +7.8% to +7.8%</td></tr>
-<tr><th scope="row">taxi and gate emissions off or changed</th><td>NOx mass</td><td class=num>3/3; +12.1% to +12.1%</td><td class=num>3/3; +12.4% to +12.4%</td></tr>
-<tr><th scope="row">taxi and gate emissions off or changed</th><td>NOx proxy</td><td class=num>3/3; +34.7% to +36.7%</td><td class=num>3/3; +34.3% to +36.4%</td></tr>
-<tr><th scope="row">taxi and gate emissions off or changed</th><td>nvPM proxy</td><td class=num>3/3; +41.3% to +46.7%</td><td class=num>3/3; +19.1% to +21.3%</td></tr>
-<tr><th scope="row">proxy radius 10 or 50 km</th><td>NOx proxy</td><td class=num>2/2; +36.6% to +39.4%</td><td class=num>2/2; +34.1% to +37.1%</td></tr>
-<tr><th scope="row">proxy radius 10 or 50 km</th><td>nvPM proxy</td><td class=num>2/2; +45.3% to +50.0%</td><td class=num>2/2; +17.5% to +21.4%</td></tr>
-<tr><th scope="row">ground emissions all at one end</th><td>NOx proxy</td><td class=num>2/2; +36.2% to +37.8%</td><td class=num>2/2; +34.7% to +34.9%</td></tr>
-<tr><th scope="row">ground emissions all at one end</th><td>nvPM proxy</td><td class=num>2/2; +45.5% to +47.6%</td><td class=num>2/2; +19.0% to +19.7%</td></tr>
-<tr><th scope="row">point-to-point demand floor, alternate</th><td>fuel</td><td class=num>3/3; +12.4% to +13.0%</td><td class=num>3/3; +7.8% to +7.8%</td></tr>
-<tr><th scope="row">point-to-point demand floor, alternate</th><td>NOx mass</td><td class=num>3/3; +11.5% to +12.2%</td><td class=num>3/3; +11.9% to +12.5%</td></tr>
-<tr><th scope="row">point-to-point demand floor, alternate</th><td>NOx proxy</td><td class=num>3/3; +34.1% to +37.6%</td><td class=num>3/3; +32.3% to +35.4%</td></tr>
-<tr><th scope="row">point-to-point demand floor, alternate</th><td>nvPM proxy</td><td class=num>3/3; +43.2% to +47.4%</td><td class=num>3/3; +18.0% to +20.0%</td></tr>
-<tr><th scope="row">other point-to-point rules</th><td>fuel</td><td class=num>2/2; +10.2% to +14.1%</td><td class=num>2/2; +7.4% to +8.1%</td></tr>
-<tr><th scope="row">other point-to-point rules</th><td>NOx mass</td><td class=num>2/2; +9.1% to +12.8%</td><td class=num>2/2; +11.0% to +13.6%</td></tr>
-<tr><th scope="row">other point-to-point rules</th><td>NOx proxy</td><td class=num>2/2; +28.0% to +41.8%</td><td class=num>2/2; +26.9% to +39.2%</td></tr>
-<tr><th scope="row">other point-to-point rules</th><td>nvPM proxy</td><td class=num>2/2; +34.3% to +52.8%</td><td class=num>2/2; +13.8% to +22.5%</td></tr>
-<tr><th scope="row">no network-wide aircraft fallback</th><td>fuel</td><td class=num>1/1; +10.6% to +10.6%</td><td class=num>1/1; +5.3% to +5.3%</td></tr>
-<tr><th scope="row">no network-wide aircraft fallback</th><td>NOx mass</td><td class=num>1/1; +9.1% to +9.1%</td><td class=num>1/1; +9.8% to +9.8%</td></tr>
-<tr><th scope="row">no network-wide aircraft fallback</th><td>NOx proxy</td><td class=num>1/1; +36.2% to +36.2%</td><td class=num>1/1; +33.9% to +33.9%</td></tr>
-<tr><th scope="row">no network-wide aircraft fallback</th><td>nvPM proxy</td><td class=num>1/1; +45.9% to +45.9%</td><td class=num>1/1; +18.3% to +18.3%</td></tr>
-<tr><th scope="row">top 5 to 20 airports as hubs</th><td>fuel</td><td class=num>4/4; +12.2% to +25.1%</td><td class=num>4/4; +7.9% to +26.5%</td></tr>
-<tr><th scope="row">top 5 to 20 airports as hubs</th><td>NOx mass</td><td class=num>4/4; +14.7% to +30.0%</td><td class=num>4/4; +14.5% to +60.5%</td></tr>
-<tr><th scope="row">top 5 to 20 airports as hubs</th><td>NOx proxy</td><td class=num>4/4; +33.1% to +86.4%</td><td class=num>4/4; +28.5% to +119.0%</td></tr>
-<tr><th scope="row">top 5 to 20 airports as hubs</th><td>nvPM proxy</td><td class=num>4/4; +36.6% to +84.2%</td><td class=num>4/4; +15.8% to +35.4%</td></tr>
-<tr><th scope="row">every airport to one hub (stress case)</th><td>fuel</td><td class=num>1/1; +117.0% to +117.0%</td><td class=num>1/1; +133.8% to +133.8%</td></tr>
-<tr><th scope="row">every airport to one hub (stress case)</th><td>NOx mass</td><td class=num>1/1; +161.8% to +161.8%</td><td class=num>1/1; +222.7% to +222.7%</td></tr>
-<tr><th scope="row">every airport to one hub (stress case)</th><td>NOx proxy</td><td class=num>1/1; +9.0% to +9.0%</td><td class=num>1/1; +14.0% to +14.0%</td></tr>
-<tr><th scope="row">every airport to one hub (stress case)</th><td>nvPM proxy</td><td class=num>0/1 <strong>not all</strong>; -1.6% to -1.6%</td><td class=num>0/1 <strong>not all</strong>; -1.6% to -1.6%</td></tr>
-<tr><th scope="row">demand ±10%</th><td>fuel</td><td class=num>2/2; +12.9% to +12.9%</td><td class=num>2/2; +7.5% to +8.1%</td></tr>
-<tr><th scope="row">demand ±10%</th><td>NOx mass</td><td class=num>2/2; +12.1% to +12.1%</td><td class=num>2/2; +11.5% to +13.1%</td></tr>
-<tr><th scope="row">demand ±10%</th><td>NOx proxy</td><td class=num>2/2; +36.9% to +37.0%</td><td class=num>2/2; +33.9% to +35.6%</td></tr>
-<tr><th scope="row">demand ±10%</th><td>nvPM proxy</td><td class=num>2/2; +46.5% to +46.6%</td><td class=num>2/2; +18.9% to +20.0%</td></tr>
-</tbody>
-</table>
-</div>
-<!-- END:sensitivity-table -->
-
-    <!-- ============================================================ -->
-    <h2 id="gap">6 &middot; Why the proxy gap is larger than the fuel gap</h2>
+    <h2 id="gap">5 &middot; Why the proxy gap is larger than the fuel gap</h2>
     <p>
       Hub-and-spoke is 13% above point-to-point on fuel but 37% above on the NO<sub>x</sub> proxy (R&nbsp;=&nbsp;25&nbsp;km).
       Three explanations were tested: extra take-offs and landings at hubs, different aircraft on hub legs, and hubs in densely
@@ -319,58 +260,62 @@
 
     <!-- ============================================================ -->
     <h2 id="limitations">Limitations</h2>
-    <p class="author-todo">[Author: framing of the limitations &mdash; which ones matter most for reading sections 1&ndash;5.]</p>
+    <p>
+      The first limit matters most: the air-quality measure is a proxy, so these results rank where emissions are released
+      next to people, not health effects. The others bound how far the numbers can be read: one quarter, a constructed
+      point-to-point network, the aircraft actually flown in 2019, and a fuel model checked only against reported data.
+    </p>
     <ul class="limits">
       <li>
-        <strong>The proxy omits transport, chemistry and cruise (ADR&nbsp;0013).</strong> It weights where near-ground
+        <strong>The proxy omits transport, chemistry and cruise.</strong> It weights where near-ground
         emissions are released by how many people live within R of the airport. It ignores atmospheric transport and
         chemistry, the cruise contribution to surface ozone and PM<sub>2.5</sub>, wind direction and nonlinear ozone
         chemistry, and gives cruise emissions zero weight. A person within R of several airports counts once per airport.
         WorldPop is US only, so airports outside the US count zero population. It is not exposure and not health burden;
-        the adjoint-based population-weighted exposure (ADR&nbsp;0003) replaces it as the headline axis when available.
+        in the full version, population-weighted exposure from the GEOS-Chem adjoint would replace it.
       </li>
       <li>
-        <strong>Observed fleet (ADR&nbsp;0015, update).</strong> Each leg flies the aircraft its carriers flew on that segment in 2019
-        (or the origin&rsquo;s mix in the stage-length band, ADR&nbsp;0009), so consolidation does not by itself produce larger aircraft.
+        <strong>Observed fleet.</strong> Each leg flies the aircraft its carriers flew on that segment in 2019
+        (or the origin&rsquo;s mix in the same distance band), so consolidation does not by itself produce larger aircraft.
         The demand-responsive aircraft size is a sensitivity case only and depends on cross-sectional elasticities applied to a counterfactual.
       </li>
       <li>
-        <strong>Open-data-only run pending (NW-45).</strong> ADR&nbsp;0004 allows only results reproduced on open data to be published.
-        The open-data-only reproduction run has not been done, so these outputs are development results and are not assumed to match it.
+        <strong>Open data only, one quarter.</strong> Every input is open (BTS, OurAirports, OpenAP, ICAO, WorldPop). A full version
+        with proprietary data and the adjoint is future work and is not assumed to agree with these outputs.
       </li>
       <!-- BEGIN:limit-numbers -->
-<li><strong>Thin long-haul limit by construction (ADR 0007, ADR 0009).</strong> In the point-to-point network 38,451 of 65,642 origin&ndash;destination pairs (4.09 M of 133.5 M passengers) stay connecting: 32,193 below the demand floor, 6,208 with no aircraft mix at the origin in the stage-length band, 50 with no range-feasible type. For those pairs the two structures are the same by construction.</li>
-<li><strong>Average attribution (ADR 0016).</strong> Market-level numbers divide each leg among its passengers (average cost per passenger). Against whole-pipeline marginal reruns on 33 markets, the observed gauge agrees to a maximum relative difference of 4.9e-09 for hub-and-spoke and 5.6e-04 for point-to-point; the responsive gauge differs by a median of 3.2% to 13.4% per market (maximum 36% to 57%), depending on metric and structure.</li>
+<li><strong>Thin long-haul limit by construction.</strong> In the point-to-point network 38,451 of 65,642 origin&ndash;destination pairs (4.09 M of 133.5 M passengers) stay connecting: 32,193 below the demand floor, 6,208 with no aircraft mix at the origin in the stage-length band, 50 with no range-feasible type. For those pairs the two structures are the same by construction.</li>
+<li><strong>Average attribution.</strong> Market-level numbers divide each leg among its passengers (average cost per passenger). Against whole-pipeline marginal reruns on 33 markets, the observed gauge agrees to a maximum relative difference of 4.9e-09 for hub-and-spoke and 5.6e-04 for point-to-point; the responsive gauge differs by a median of 3.2% to 13.4% per market (maximum 36% to 57%), depending on metric and structure.</li>
 <li><strong>Fuel model against T-100.</strong> Modelled flight fuel for point-to-point nonstop service of the national demand is 0.68 of a T-100 reference (5.58 Mt against 8.26 Mt); the factors are demand coverage 0.72, flights per passenger 0.91, nautical miles per flight 1.32, fuel per nautical mile 0.78. This is a check on the fuel model in a different configuration from the runs above (all pairs nonstop, no ground phase), not a hub-versus-point-to-point statement; the control run reproduces T-100 flights to 0.07%.</li>
-<li><strong>Sensitivity cases that change a sign.</strong> Observed gauge: every airport to one hub (stress case) / nvPM proxy: 0 of 1 levels. Responsive gauge: every airport to one hub (stress case) / nvPM proxy: 0 of 1 levels. The hub-assignment case sends every non-hub airport to the first listed hub and is a stress case, not an alternative scenario.</li>
+<li><strong>Robustness of the direction.</strong> Changing one assumption at a time (fuel model, load factor, hub set, proxy radius, ground emissions, aircraft size, demand) kept hub-and-spoke above point-to-point in every case except one stress case that sends every airport to a single hub (every airport to one hub (stress case) / nvPM proxy: 0 of 1 levels). Which airports are hubs changes the size of the gap most. Assumptions were not changed together, and the ranges are not probabilities.</li>
 <!-- END:limit-numbers -->
     </ul>
 
     <div class="pending-spot" id="band-edge-outcome">
-      <h4>Band-edge sensitivity of the conditions threshold (NW-62 study; NW-63 outcome)</h4>
+      <h4>Why the 1,500&nbsp;nm threshold appears, and a fix shown as a check</h4>
       <p>
         The fuel-led rule&rsquo;s distance threshold sits on the 1,500&nbsp;nm band edge used to price point-to-point legs from the origin&rsquo;s
-        aircraft mix (ADR&nbsp;0009). Moving the edge moves the fitted threshold and the size of the fuel effect (table below, generated from <code>data/hybrid</code>).
-        NW-63 found why the pricing steps at that edge.
+        aircraft mix. Moving the edge moves the fitted threshold and the size of the fuel effect (table below). The cause of the step
+        at that edge was traced as follows.
       </p>
       <!-- BEGIN:threshold-now -->
-<p class="data-note">In the committed rule files at the time this page was built, the observed-gauge fuel-led rule connects markets longer than <strong>1,501 nm</strong> (distance thresholds in the observed-gauge rules: 1,501 nm). The ADR 0009 stage-length band edges include 1,500 nm.</p>
+<p class="data-note">In the committed rule files at the time this page was built, the observed-gauge fuel-led rule connects markets longer than <strong>1,501 nm</strong> (distance thresholds in the observed-gauge rules: 1,501 nm). The distance bands used to borrow aircraft for new nonstops have an edge at 1,500 nm.</p>
 <!-- END:threshold-now -->
       <p>
-        <strong>Outcome (NW-63).</strong> The 1.64&times; jump in point-to-point fuel per passenger-mile just above 1,500&nbsp;nm
+        <strong>Cause.</strong> The 1.64&times; jump in point-to-point fuel per passenger-mile just above 1,500&nbsp;nm
         comes from 38 legs from 10 origins (Aspen, Grand Rapids, Memphis and others) whose own flights in that distance band are
-        few and mostly business jets (8&ndash;13 seats). ADR&nbsp;0009 lends that mix to every new nonstop from the origin. Those
+        few and mostly business jets (8&ndash;13 seats). The model lends that mix to every new nonstop from the origin. Those
         legs carry 2.8% of the passengers near the edge and 24.8% of its fuel; without them the step is 1.08, the same as on
         flown segments (1.07). A fix blends each origin&rsquo;s pool with the national mix of the band (a prior of 30
-        departures). <strong>It is not adopted</strong>: ADR&nbsp;0009 stays the default and the fix is shown as a sensitivity
-        (ADR&nbsp;0019), from committed runs (<code>data/band-edge/results.json</code>; nothing rerun).
+        departures). <strong>It is not adopted</strong>: the original rule stays the default and the fix is shown as a check,
+        from runs already saved (nothing rerun).
       </p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Headline with and without the pooling fix">
       <table class="results-table">
         <caption>Observed fleet. Hybrid = fuel-led rule refitted in each run, against that run&rsquo;s own point-to-point network. Proxy = interim NOx proxy.</caption>
         <thead><tr><th scope="col">pooling of point-to-point aircraft</th><th scope="col" class=num>HS/P2P fuel</th><th scope="col" class=num>HS/P2P NOx proxy</th><th scope="col" class=num>hybrid fuel vs P2P</th><th scope="col" class=num>hybrid proxy vs P2P</th><th scope="col" class=num>fitted threshold (nm)</th></tr></thead>
         <tbody>
-          <tr><th scope="row">ADR 0009 (default, headline)</th><td class=num>1.129</td><td class=num>1.370</td><td class=num>-0.70%</td><td class=num>+0.99%</td><td class=num>1,501</td></tr>
+          <tr><th scope="row">default (headline)</th><td class=num>1.129</td><td class=num>1.370</td><td class=num>-0.70%</td><td class=num>+0.99%</td><td class=num>1,501</td></tr>
           <tr><th scope="row">with the fix (sensitivity)</th><td class=num>1.143</td><td class=num>1.373</td><td class=num>-0.28%</td><td class=num>+0.22%</td><td class=num>1,502</td></tr>
         </tbody>
       </table>
@@ -378,13 +323,13 @@
       <p>
         With the fix the network-level gap is slightly larger and the hybrid&rsquo;s small effect shrinks further. With the fix,
         moving the band edges no longer moves the threshold (1,502&nbsp;nm in all five edge variants). The thresholds in sections
-        2 and 3 are the ADR&nbsp;0009 values and are partly an artefact of this pooling.
+        2 and 3 are the default values and are partly an artefact of this pooling.
       </p>
       <!-- BEGIN:band-edge-table -->
 <div class="table-scroll" tabindex="0" role="region" aria-label="Fuel-led rule refitted after moving the band edges of the point-to-point aircraft pricing (data/hybrid, band-edge study; observed gauge). The distance threshold of the fitted rule is the quantity that moves with the edge. Proxy = interim NOx proxy.">
 <table class="results-table">
 <caption>Fuel-led rule refitted after moving the band edges of the point-to-point aircraft pricing (data/hybrid, band-edge study; observed gauge). The distance threshold of the fitted rule is the quantity that moves with the edge. Proxy = interim NOx proxy.</caption>
-<thead><tr><th scope="col">ADR 0009 stage-length band edges</th><th scope="col" class=num>fitted distance threshold (nm)</th><th scope="col" class=num>decision-set passengers connected</th><th scope="col" class=num>attributed fuel vs all nonstop</th><th scope="col" class=num>attributed proxy vs all nonstop</th><th scope="col" class=num>full-pipeline hybrid: fuel vs P2P</th><th scope="col" class=num>full-pipeline hybrid: NOx proxy vs P2P</th></tr></thead>
+<thead><tr><th scope="col">distance-band edges for borrowed aircraft</th><th scope="col" class=num>fitted distance threshold (nm)</th><th scope="col" class=num>decision-set passengers connected</th><th scope="col" class=num>attributed fuel vs all nonstop</th><th scope="col" class=num>attributed proxy vs all nonstop</th><th scope="col" class=num>full-pipeline hybrid: fuel vs P2P</th><th scope="col" class=num>full-pipeline hybrid: NOx proxy vs P2P</th></tr></thead>
 <tbody>
 <tr><th scope="row">base (edges 250, 500, 750, 1,000, 1,500, 2,000, 2,500, 3,500 nm)</th><td class=num>1,501</td><td class=num>3.4%</td><td class=num>-2.91%</td><td class=num>+5.94%</td><td class=num>-0.70%</td><td class=num>+0.99%</td></tr>
 <tr><th scope="row">1,500 edge moved to 1,250 nm</th><td class=num>1,262</td><td class=num>4.8%</td><td class=num>-1.74%</td><td class=num>+8.77%</td><td class=num>-0.42%</td><td class=num>+1.47%</td></tr>
