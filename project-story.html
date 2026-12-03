@@ -11,25 +11,18 @@
   <div id="project-subnav"></div>
 
   <main>
-    <h1>How this project was done</h1>
+    <h1>What this project is about</h1>
     <p class="lede">
-      Air quality impacts of changing airline network structures: the question, the half of it I did not know how to do,
-      how I used AI agents for that half, and what the open-data version shows.
+      This project is part of the requirements for the 16.897 Agentic AI for Engineering Research course offered by MIT AeroAstro in Fall 2026. My PhD is about the air quality and climate impacts of aviation. I chose a question I was interested in for a while : How do different network structures, which are used by airlines to meet their market demand, affect air quality and climate differently? 
     </p>
-
-    <p class="author-todo">[Author: opening in your own voice &mdash; who you are, why this question, and the sentence you said in class:
-      expertise on the air-quality/climate side, none on network analysis and demand.]</p>
 
     <div class="notice" role="note">
       <p>
-        <strong>What this page is.</strong> The version of the project that can be done with open data, for one quarter
+        <strong>Note</strong> This is a version of the project that can be done with open data for one quarter
         (2019&nbsp;Q1, US domestic). A full version with proprietary data and the GEOS-Chem adjoint is future work outside
-        this class (ADR&nbsp;0019).
-      </p>
-      <p>
-        Every air-quality number here is the <strong>interim proxy</strong> (ADR&nbsp;0013): near-ground NO<sub>x</sub>
+        this class. Every air-quality number here is the <strong>interim proxy</strong> : near-ground NO<sub>x</sub>
         times the people living within 25&nbsp;km of the airport. It is <strong>not exposure and not health burden</strong>.
-        Fuel and the proxy are kept on separate axes. These are model outputs, not findings.
+        Fuel and the proxy are kept on separate axes. 
       </p>
     </div>
 
@@ -39,7 +32,7 @@
       trips through a connecting hub; <strong>point-to-point</strong> flies them nonstop where an aircraft can. For the
       <em>same fixed demand</em>, which structure is better for climate, which for air quality, and under what
       conditions? Fuel stands in for climate (CO<sub>2</sub> is proportional to it); it is a poor stand-in for air
-      quality, which depends on where emissions are released and who lives there (ADR&nbsp;0003).
+      quality, which depends on where emissions are released and who lives there.
     </p>
 
     <h2 id="split">2 &middot; Two halves of the work</h2>
@@ -49,24 +42,22 @@
         <div class="meta">The side I came in knowing</div>
         <ul>
           <li>Which emissions matter near the ground and at cruise.</li>
-          <li>The emissions-to-health pipeline (adjoint sensitivities, concentration-response functions) as prior art
-            (ADR&nbsp;0004).</li>
-          <li>Choosing the comparison metric: population-weighted, not per passenger-kilometre (ADR&nbsp;0003).</li>
-          <li>The proxy and its limits (ADR&nbsp;0013).</li>
+          <li>The emissions-to-health pipeline (adjoint sensitivities, concentration-response functions) as prior art.</li>
+          <li>Choosing the comparison metric: population-weighted, not per passenger-kilometre.</li>
+          <li>The proxy and its limits.</li>
         </ul>
       </div>
       <div class="card">
         <h3>Network and demand</h3>
         <div class="meta">The side I had no expertise in: built with AI agents</div>
         <ul>
-          <li>Where demand data comes from: BTS DB1B, a 10% ticket sample (ADR&nbsp;0008).</li>
+          <li>Where demand data comes from: BTS DB1B, a 10% ticket sample.</li>
           <li>Which aircraft fly a route: BTS T-100 segment data.</li>
-          <li>How to build a hub-and-spoke and a point-to-point network for the same demand (ADRs&nbsp;0007, 0009, 0010).</li>
-          <li>Fuel and emissions per flight with OpenAP, airport taxi and APU (ADR&nbsp;0012).</li>
+          <li>How to build a hub-and-spoke and a point-to-point network for the same demand.</li>
+          <li>Fuel and emissions per flight with OpenAP, airport taxi and APU.</li>
         </ul>
       </div>
     </div>
-    <p class="author-todo">[Author: what not knowing the network side meant for you in practice &mdash; what you could judge and what you could not.]</p>
 
     <h2 id="how">3 &middot; How AI was used for the network side</h2>
     <p>
@@ -74,15 +65,21 @@
     </p>
     <ol>
       <li><strong>Design interviews.</strong> The agent interviewed me with the <code>grill-me</code>,
-        <code>grill-with-docs</code> and <code>fight-me</code> skills. Each agreed choice became a numbered decision record
-        (19 so far) or a glossary entry, so later sessions and agents read the same definitions.</li>
-      <li><strong>Tickets.</strong> The work was split into 64 backlog tickets, each meant to be one tested,
+        <code>grill-with-docs</code> and <code>fight-me</code> skills. Each agreed choice was written down as a decision or a
+        glossary entry, so later sessions and agents read the same definitions.</li>
+      <li><strong>Tasks.</strong> The work was split into 64 tasks on a task board, each meant to be one tested,
         atomic commit.</li>
       <li><strong>Agents in parallel.</strong> A planning model (Opus) coordinated; implementation agents (Sonnet) took
-        tickets in parallel, each in its own git worktree; a small model (Haiku) answered quick questions.</li>
+        tasks in parallel, each in its own git worktree; a small model (Haiku) answered quick questions.</li>
       <li><strong>Checks before merging.</strong> Tests written first and seen to fail (red, then green); mutation checks
         (planted bugs the tests must catch); a reviewer that recomputed key numbers independently from the raw files; tests
         run on every push.</li>
+      <li><strong>Auditing my own claims.</strong> My <code>project-claim-audit</code> skill checks claims on my pages and
+        task board against the code and saved outputs, and reports each as supported, needing qualification, or a mismatch.
+        It is read-only: it reports, and I decide what to change.</li>
+      <li><strong>Checking my own understanding.</strong> My <code>project-quiz</code> skill quizzes me on the model, code,
+        data and decisions that agents built, one question at a time, with an answer key fixed from the sources before each
+        question. It tests whether I can explain the work, not whether the work is right.</li>
     </ol>
     <p class="author-todo">[Author: why you split it this way &mdash; in the 21 Nov session you said you wanted the core intellectual
       contribution to be yours and the coding to be the agent&rsquo;s.]</p>
@@ -112,7 +109,7 @@
           <dt>Who</dt><dd>Me, interviewed by the agent (<code>grill-me</code>, <code>fight-me</code>)</dd>
           <dt>What</dt><dd>Two discrete networks, not a spectrum; same fixed demand; population-weighted metric; DB1B
             demand; a point-to-point route only where the assigned aircraft can fly it.</dd>
-          <dt>Changed</dt><dd>Decision records 0001&ndash;0008, which every later ticket refers to.</dd>
+          <dt>Changed</dt><dd>Eight written decisions that every later task refers to.</dd>
         </dl>
       </li>
       <li class="t-review">
@@ -144,7 +141,7 @@
           <dt>Who</dt><dd>Agent; found when running two hubs gave the same answer as one</dd>
           <dt>What</dt><dd>Every non-hub airport was sent to the first hub in the list, so adding Denver to Chicago changed
             nothing.</dd>
-          <dt>Changed</dt><dd>Nearest-hub assignment, first as a stated modelling choice, later recorded in ADR&nbsp;0010.</dd>
+          <dt>Changed</dt><dd>Nearest-hub assignment, first as a stated modelling choice, later a recorded decision.</dd>
         </dl>
       </li>
       <li>
@@ -154,7 +151,19 @@
           <dt>Who</dt><dd>Me, answering the agent&rsquo;s open questions; agents built them</dd>
           <dt>What</dt><dd>Range checked at the route&rsquo;s actual payload; real 2019 carrier hubs with nearest-hub assignment
             and at most one hub per trip; size-class fallback for unmapped aircraft; taxi and APU included; EU dropped.</dd>
-          <dt>Changed</dt><dd>Decision records 0009&ndash;0012 and the first national run (all US domestic airports).</dd>
+          <dt>Changed</dt><dd>Four more written decisions and the first national run (all US domestic airports).</dd>
+        </dl>
+      </li>
+      <li class="t-review">
+        <div class="timeline__date">23 Nov 2026</div>
+        <h3><span class="tag tag--review">review caught</span> My claim audit: ground emissions put in the wrong place</h3>
+        <dl>
+          <dt>Who</dt><dd>Me, with my <code>project-claim-audit</code> skill, on the task board and methods pages</dd>
+          <dt>What</dt><dd>Of 10 claims, 1 was supported, 6 needed qualification, 2 did not match the code and 1 could not be
+            verified. The sharpest finding: two agents&rsquo; modules disagreed, so taxi and APU emissions were split 50/50
+            between the two airports instead of where they happen. Total mass was conserved, so no test caught it.</dd>
+          <dt>Changed</dt><dd>Two days later the split was written down as a stated choice with its effect measured: the
+            hub-and-spoke over point-to-point proxy moves only between 1.338 and 1.356 across the full range.</dd>
         </dl>
       </li>
       <li class="t-review">
@@ -197,7 +206,7 @@
           <dt>Who</dt><dd>Me; agents built both</dd>
           <dt>What</dt><dd>Fly each route with the aircraft actually available there, or with an aircraft sized to the demand?
             They answer different questions. I kept the observed fleet as the headline.</dd>
-          <dt>Changed</dt><dd>ADR&nbsp;0015 update; the responsive case is shown on the results page as a sensitivity.</dd>
+          <dt>Changed</dt><dd>The responsive case is shown on the results page as a sensitivity.</dd>
         </dl>
       </li>
       <li>
@@ -207,7 +216,7 @@
           <dt>Who</dt><dd>Me; agents built the market table, conditions map and hybrid</dd>
           <dt>What</dt><dd>Fuel and air quality on separate axes with no exchange rate; a near-ground population proxy until the
             adjoint is connected; &ldquo;under what conditions&rdquo; answered market by market; a hybrid network allowed.</dd>
-          <dt>Changed</dt><dd>Decision records 0013, 0014, 0016, 0017.</dd>
+          <dt>Changed</dt><dd>The shape of every result on the results page and below.</dd>
         </dl>
       </li>
       <li class="t-review">
@@ -234,7 +243,7 @@
     <figure class="fig results-fig" id="story-fig-totals">
       <img class="fig__svg" src="data/results/fig-totals.png" width="1060" height="760" alt="Bar panels of fuel, NOx mass and NOx proxy for point-to-point, two hybrids and hub-and-spoke. Hub-and-spoke is +12.9% fuel and +37.0% NOx proxy against point-to-point; both hybrids are within about 1% of point-to-point." loading="lazy">
       <figcaption>Hub-and-spoke: <strong>+12.9% fuel, +37% NOx proxy</strong> (+44% flights). The proxy is not exposure. Current
-        results-page figure; to be redrawn so the main point is clearer (ADR&nbsp;0019).</figcaption>
+        results-page figure; to be redrawn so the main point is clearer.</figcaption>
     </figure>
 
     <h3>Hub-and-spoke saves fuel only on long markets</h3>
@@ -251,8 +260,8 @@
 
     <h3>Why the proxy gap is three times the fuel gap</h3>
     <p>
-      The proxy ratio can be split exactly into three factors that multiply to it. The split uses only committed outputs;
-      nothing was rerun (<code>project/scripts/proxy_gap_split.py</code>, <code>data/results/proxy_gap_split.json</code>).
+      The proxy ratio can be split exactly into three factors that multiply to it. The split uses only the saved model outputs;
+      nothing was rerun.
     </p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Split of the hub-and-spoke over point-to-point NOx proxy ratio">
     <table class="results-table">
@@ -298,10 +307,10 @@
     </ul>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Headline with and without the origin-band pooling fix">
     <table class="results-table">
-      <caption>Origin-band pooling of point-to-point aircraft: default (ADR 0009) and the committed fix (prior of 30 departures), observed fleet. From <code>data/band-edge/results.json</code>; no rerun.</caption>
+      <caption>How point-to-point aircraft are borrowed from the origin airport: the default and the fix (blend each airport&rsquo;s few flights with the national mix), observed fleet. From saved outputs; no rerun.</caption>
       <thead><tr><th scope="col">pooling</th><th scope="col" class="num">HS/P2P fuel</th><th scope="col" class="num">HS/P2P NOx proxy</th><th scope="col" class="num">hybrid fuel vs P2P</th><th scope="col" class="num">hybrid proxy vs P2P</th></tr></thead>
       <tbody>
-        <tr><th scope="row">ADR 0009 (default, headline)</th><td class="num">1.129</td><td class="num">1.370</td><td class="num">&minus;0.70%</td><td class="num">+0.99%</td></tr>
+        <tr><th scope="row">default (headline)</th><td class="num">1.129</td><td class="num">1.370</td><td class="num">&minus;0.70%</td><td class="num">+0.99%</td></tr>
         <tr><th scope="row">with fix (sensitivity)</th><td class="num">1.143</td><td class="num">1.373</td><td class="num">&minus;0.28%</td><td class="num">+0.22%</td></tr>
       </tbody>
     </table>
