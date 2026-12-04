@@ -56,38 +56,35 @@
     </p>
 
     <h2 id="proxy">2 &middot; How air quality is measured here: the proxy</h2>
-    <div class="author-draft">
-      <p class="author-draft__label">Draft for you to edit</p>
-      <p>
-        I use a simple proxy for population-weighted exposure that keeps the one feature network structure changes most directly: <strong>where</strong> emissions are released near the ground, and <strong>how many people live close by</strong>.
-      </p>
-      <p>For each airport:</p>
-      <p class="formula">
-        proxy = (emissions released near the ground at that airport) &times; (people living within 25&nbsp;km of it)
-      </p>
-      <p>
-        summed over all airports, in kg&nbsp;&times;&nbsp;persons. <em>Near the ground</em> means take-off and landing below
-        3,000&nbsp;ft, plus taxiing, idling and the auxiliary power unit at the gate. Population is the WorldPop 2019 1&nbsp;km
-        map of the US, which is openly licensed.
-      </p>
-      <ul>
-        <li><strong>Why NO<sub>x</sub>.</strong> The pipeline computes the proxy for NO<sub>x</sub>, CO, hydrocarbons,
-          non-volatile particles and sulfur species. NO<sub>x</sub> leads because it is the main aviation precursor of
-          surface ozone and of nitrate particles. The ranking of the two networks is the same for every species.</li>
-        <li><strong>Why 25&nbsp;km.</strong> It is a middle value, not a physical one. At 10 and 50&nbsp;km the
-          hub-and-spoke ratio is 1.366 and 1.394, against 1.370 at 25&nbsp;km.</li>
-        <li><strong>What it leaves out.</strong> Wind and transport, chemistry (NO<sub>x</sub> to ozone and nitrate is not
-          linear) and cruise emissions, which count zero. Cruise emissions do affect surface air quality, so the proxy is a
-          comparison between networks, not an estimate of harm.</li>
-      </ul>
-      <p>
-        <strong>Is it defensible?</strong> For comparing two networks, yes, within limits. Both networks serve the same
-        passengers with the same aircraft types, so the proxy compares like with like: it asks only where each network releases
-        its near-ground emissions and how many people live there. It cannot say how much harm results. With the adjoint, cruise
-        emissions would count, and because hub-and-spoke adds take-offs and landings but little extra cruise, I would expect the
-        gap between the networks to shrink toward the fuel gap, though not to vanish.
-      </p>
-    </div>
+    <p>
+      I use a simple proxy for population-weighted exposure that keeps the one feature network structure changes most directly: <strong>where</strong> emissions are released near the ground, and <strong>how many people live close by</strong>.
+    </p>
+    <p>For each airport:</p>
+    <p class="formula">
+      proxy = (emissions released near the ground at that airport) &times; (people living within 25&nbsp;km of it)
+    </p>
+    <p>
+      summed over all airports, in kg&nbsp;&times;&nbsp;persons. <em>Near the ground</em> means take-off and landing below
+      3,000&nbsp;ft, plus taxiing, idling and the auxiliary power unit at the gate. Population is the WorldPop 2019 1&nbsp;km
+      map of the US, which is openly licensed.
+    </p>
+    <ul>
+      <li><strong>Why NO<sub>x</sub>.</strong> The pipeline computes the proxy for NO<sub>x</sub>, CO, hydrocarbons,
+        non-volatile particles and sulfur species. NO<sub>x</sub> leads because it is the main aviation precursor of
+        surface ozone and of nitrate particles. The ranking of the two networks is the same for every species.</li>
+      <li><strong>Why 25&nbsp;km.</strong> It is a middle value, not a physical one. At 10 and 50&nbsp;km the
+        hub-and-spoke ratio is 1.366 and 1.394, against 1.370 at 25&nbsp;km.</li>
+      <li><strong>What it leaves out.</strong> Wind and transport, chemistry (NO<sub>x</sub> to ozone and nitrate is not
+        linear) and cruise emissions, which count zero. Cruise emissions do affect surface air quality, so the proxy is a
+        comparison between networks, not an estimate of harm.</li>
+    </ul>
+    <p>
+      <strong>Is it defensible?</strong> For comparing two networks, yes, within limits. Both networks serve the same
+      passengers with the same aircraft types, so the proxy compares like with like: it asks only where each network releases
+      its near-ground emissions and how many people live there. It cannot say how much harm results. With the adjoint, cruise
+      emissions would count, and because hub-and-spoke adds take-offs and landings but little extra cruise, I would expect the
+      gap between the networks to shrink toward the fuel gap, though not to vanish.
+    </p>
 
     <h2 id="work">3 &middot; How the work was done</h2>
     <div class="story-split">

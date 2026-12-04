@@ -1263,19 +1263,6 @@ ul.limits li {
   padding-left: 18px;
 }
 
-.author-draft {
-  border-left: 3px dashed #b45309;
-  padding: 4px 0 4px 18px;
-  margin: 12px 0 20px;
-}
-.author-draft__label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #7c3a06;
-  margin: 0 0 6px;
-}
 .formula {
   font-size: 16px;
   background: #fff;
